@@ -15,10 +15,9 @@ export async function POST(req: NextRequest) {
     // Enviar correo de bienvenida con clave de idempotencia única por usuario
     const result = await sendTransactionalEmail({
       templateId: 'welcome',
-      recipient: email,
+      to: email,
       data: {
-        studentName,
-        dashboardUrl: `${req.nextUrl.origin}/?view=dashboard`,
+        userName: studentName,
       },
       idempotencyKey: `welcome_${userId || email}`,
     });

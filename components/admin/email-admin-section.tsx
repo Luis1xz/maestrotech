@@ -152,7 +152,7 @@ export default function EmailAdminSection() {
             <h2 className="text-xl font-extrabold text-[#0038DF] font-display flex items-center gap-2">
               Centro de Comunicaciones
               <span className="text-xs bg-[#C99E32]/15 text-[#9C7316] px-2.5 py-0.5 rounded-full font-bold">
-                9 Plantillas Oficiales
+                10 Plantillas Oficiales
               </span>
             </h2>
             <p className="text-xs text-[#64748B]">
@@ -306,10 +306,10 @@ export default function EmailAdminSection() {
                 <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-[#1E293B]">
-                      Enviar correo de prueba autorizado
+                      Enviar correo directo con plantilla oficial
                     </span>
                     <span className="text-[10px] text-[#94A3B8]">
-                      Marcado como [PRUEBA] · No altera bases de datos
+                      Asunto oficial limpio · No altera bases de datos
                     </span>
                   </div>
 
@@ -469,7 +469,7 @@ export default function EmailAdminSection() {
               Matriz de Activación de Correos Transaccionales
             </h3>
             <p className="text-xs text-[#64748B]">
-              Relación entre los eventos del sistema y cada una de las 9 plantillas oficiales.
+              Relación entre los eventos del sistema y cada una de las 10 plantillas oficiales.
             </p>
           </div>
 
@@ -477,7 +477,7 @@ export default function EmailAdminSection() {
             <div className="p-4 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] space-y-2">
               <h4 className="text-xs font-bold text-[#0038DF] uppercase tracking-wider flex items-center gap-1.5">
                 <Shield className="w-4 h-4" />
-                <span>Supabase Auth (3 plantillas)</span>
+                <span>Supabase Auth (3 plantillas + seguridad)</span>
               </h4>
               <p className="text-xs text-[#64748B] leading-relaxed">
                 Gestionadas nativamente por Supabase Go Templates. Las plantillas HTML se encuentran en{' '}
@@ -496,7 +496,7 @@ export default function EmailAdminSection() {
             <div className="p-4 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] space-y-2">
               <h4 className="text-xs font-bold text-[#0038DF] uppercase tracking-wider flex items-center gap-1.5">
                 <Sparkles className="w-4 h-4" />
-                <span>Backend Transaccional / Resend (6 plantillas)</span>
+                <span>Backend Transaccional / Resend (7 plantillas)</span>
               </h4>
               <p className="text-xs text-[#64748B] leading-relaxed">
                 Gestionadas por la capa centralizada en{' '}
@@ -507,6 +507,7 @@ export default function EmailAdminSection() {
               </p>
               <ul className="text-xs text-[#1E293B] space-y-1 list-disc list-inside">
                 <li>Bienvenida a Legado Docente</li>
+                <li>Contraseña cambiada (alerta de seguridad)</li>
                 <li>Pago aprobado (integrable con Wompi/Nequi)</li>
                 <li>Matrícula exitosa</li>
                 <li>Certificado disponible</li>

@@ -123,3 +123,16 @@ Este documento detalla la evolución histórica de **Legado Docente** a través 
     - `docs/email-previews/password-changed.html`
   - Envío exitoso de prueba a `patriciajohnt@gmail.com` y `luisalfonso1818@gmail.com`.
   - Validación de compilación: `pnpm build` finalizado con éxito sin errores.
+
+---
+
+## 📌 Fase 10: Activación de Correo Oficial (`info@legadodocente.com`) y Limpieza Final
+- **Dominio y SMTP en Producción:**
+  - Verificación completa del dominio `legadodocente.com` en Resend (`status: verified`, DKIM y SPF/CNAME activos).
+  - Configuración oficial de remitente `Legado Docente <info@legadodocente.com>` tanto en Supabase Auth SMTP como en `.env.local` (`RESEND_FROM_EMAIL`) y `lib/email/transactional.ts`.
+  - Prueba exitosa de recuperación de contraseña de Supabase Auth hacia destinatario externo alias (`delivered`).
+- **Correcciones Críticas de Backend y Asuntos Limpios:**
+  - Corrección de firma `to` y variables de plantilla en `/api/auth/welcome` y `/api/payments/webhook`.
+  - Corrección de alcance de `isRecovery` en `app/auth/callback/page.tsx`.
+  - Corrección de ícono `iconSrc` en `emails/password-changed.tsx` y regeneración de HTMLs.
+  - Eliminación del prefijo `[PRUEBA]` en todos los envíos de `lib/email/transactional.ts` y scripts auxiliares para que salgan siempre con asuntos oficiales limpios.

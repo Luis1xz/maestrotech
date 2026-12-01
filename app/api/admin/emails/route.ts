@@ -78,7 +78,7 @@ export async function POST(request: NextRequest) {
         );
       }
 
-      const targetEmail = (to || authVerification.user?.email || 'luisalfonso1818@gmail.com').trim();
+      const targetEmail = (to || 'luisalfonso1818@gmail.com').trim();
       const res = await sendTransactionalEmail({
         templateId: templateId as EmailTemplateId,
         to: targetEmail,

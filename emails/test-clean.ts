@@ -30,9 +30,9 @@ async function main() {
   console.log(cleanHtml.slice(0, 200));
 
   const res = await resend.emails.send({
-    from: 'Legado Docente <onboarding@resend.dev>',
+    from: process.env.RESEND_FROM_EMAIL || 'Legado Docente <info@legadodocente.com>',
     to: 'luisalfonso1818@gmail.com',
-    subject: '🌟 Prueba limpia definitiva — Bienvenido a Legado Docente',
+    subject: '¡Bienvenido a Legado Docente!',
     html: cleanHtml,
   });
 

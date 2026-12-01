@@ -341,12 +341,12 @@ export async function sendTransactionalEmail(opts: SendEmailOptions): Promise<{
 
     if (resendApiKey && !resendApiKey.startsWith('placeholder')) {
       const resend = new Resend(resendApiKey);
-      const fromEmail = process.env.RESEND_FROM_EMAIL || 'Legado Docente <soporte@legadodocente.com>';
+      const fromEmail = process.env.RESEND_FROM_EMAIL || 'Legado Docente <info@legadodocente.com>';
 
       const sendResult = await resend.emails.send({
         from: fromEmail,
         to: cleanEmail,
-        subject: isTest ? `[PRUEBA] ${subject}` : subject,
+        subject,
         html,
       });
 
@@ -358,7 +358,7 @@ export async function sendTransactionalEmail(opts: SendEmailOptions): Promise<{
         id: logId,
         templateId,
         recipient: cleanEmail,
-        subject: isTest ? `[PRUEBA] ${subject}` : subject,
+        subject,
         status: 'sent',
         isTest,
         idempotencyKey,
@@ -370,14 +370,14 @@ export async function sendTransactionalEmail(opts: SendEmailOptions): Promise<{
     } else {
       // Development / test simulation mode (Resend key not yet added to .env)
       console.log(
-        `[SIMULACIÓN ENVÍO CORREO] ${isTest ? '[TEST]' : ''} A: ${cleanEmail} | Plantilla: ${templateId} | Asunto: ${subject}`
+        `[SIMULACIÓN ENVÍO CORREO] A: ${cleanEmail} | Plantilla: ${templateId} | Asunto: ${subject}`
       );
 
       saveEmailLog({
         id: logId,
         templateId,
         recipient: cleanEmail,
-        subject: isTest ? `[SIMULACIÓN PRUEBA] ${subject}` : `[SIMULACIÓN] ${subject}`,
+        subject: `[SIMULACIÓN] ${subject}`,
         status: 'simulated',
         isTest,
         idempotencyKey,

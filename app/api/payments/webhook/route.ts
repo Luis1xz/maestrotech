@@ -108,12 +108,12 @@ export async function POST(req: NextRequest) {
 
         await sendTransactionalEmail({
           templateId: 'payment-approved',
-          recipient: email,
+          to: email,
           data: {
-            studentName,
+            userName: studentName,
             courseName: 'Membresía Integral Legado Docente',
             amount: formattedAmount,
-            date: dateStr,
+            paymentDate: dateStr,
             reference: String(id || reference || `REF-${Date.now()}`),
           },
           idempotencyKey: `pay_${id || reference}`,
@@ -121,11 +121,11 @@ export async function POST(req: NextRequest) {
 
         await sendTransactionalEmail({
           templateId: 'enrollment-success',
-          recipient: email,
+          to: email,
           data: {
-            studentName,
+            userName: studentName,
             courseName: 'Membresía Integral Legado Docente',
-            accessUrl: `${baseUrl}/?view=dashboard`,
+            enrollmentDate: dateStr,
           },
           idempotencyKey: `enr_${id || reference}`,
         })

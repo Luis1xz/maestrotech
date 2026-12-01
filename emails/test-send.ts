@@ -14,6 +14,7 @@ import React from 'react';
 import ConfirmEmail from './confirm-email';
 import Welcome from './welcome';
 import ResetPassword from './reset-password';
+import PasswordChanged from './password-changed';
 import ChangeEmail from './change-email';
 import PaymentApproved from './payment-confirmation';
 import EnrollmentSuccess from './enrollment-success';
@@ -25,15 +26,16 @@ const resendApiKey = process.env.RESEND_API_KEY || '';
 const resend = new Resend(resendApiKey);
 
 const templates = [
-  { id: 'confirm-email', name: '1. Confirmación de cuenta', component: ConfirmEmail, subject: 'Estás a un paso de dejar huella — Confirma tu cuenta' },
-  { id: 'welcome', name: '2. Bienvenida a Legado Docente', component: Welcome, subject: 'Los grandes docentes dejan huella — Bienvenido a Legado Docente' },
-  { id: 'reset-password', name: '3. Recuperación de contraseña', component: ResetPassword, subject: 'Tu futuro sigue intacto — Restablece tu contraseña' },
-  { id: 'change-email', name: '4. Cambio de correo', component: ChangeEmail, subject: 'Confirma la actualización de tu correo electrónico' },
-  { id: 'payment-approved', name: '5. Pago aprobado', component: PaymentApproved, subject: 'Has invertido en tu futuro — Pago confirmado' },
-  { id: 'enrollment-success', name: '6. Matrícula exitosa', component: EnrollmentSuccess, subject: 'Tu próximo capítulo comienza hoy — Matrícula exitosa' },
-  { id: 'certificate-available', name: '7. Certificado disponible', component: CertificateAvailable, subject: 'Tu huella ha quedado registrada — Descarga tu certificado' },
-  { id: 'course-completed', name: '8. Curso finalizado', component: CourseCompleted, subject: '¡Felicidades por finalizar! — Logro académico completado' },
-  { id: 'new-course-launch', name: '9. Lanzamiento de nuevo curso', component: NewCourseLaunch, subject: 'Nunca dejes de aprender — Nuevo programa disponible' },
+  { id: 'confirm-email', name: '1. Confirmación de cuenta', component: ConfirmEmail, subject: 'Confirma tu cuenta en Legado Docente' },
+  { id: 'welcome', name: '2. Bienvenida a Legado Docente', component: Welcome, subject: '¡Bienvenido a Legado Docente!' },
+  { id: 'reset-password', name: '3. Recuperación de contraseña', component: ResetPassword, subject: 'Restablece tu contraseña de Legado Docente' },
+  { id: 'password-changed', name: '4. Contraseña cambiada', component: PasswordChanged, subject: 'Tu contraseña ha sido cambiada — Legado Docente' },
+  { id: 'change-email', name: '5. Cambio de correo', component: ChangeEmail, subject: 'Confirma tu nueva dirección de correo en Legado Docente' },
+  { id: 'payment-approved', name: '6. Pago aprobado', component: PaymentApproved, subject: 'Tu pago ha sido confirmado — Legado Docente' },
+  { id: 'enrollment-success', name: '7. Matrícula exitosa', component: EnrollmentSuccess, subject: '¡Matrícula activa! Ya puedes acceder a tu curso' },
+  { id: 'certificate-available', name: '8. Certificado disponible', component: CertificateAvailable, subject: 'Tu certificado oficial está listo para descargar' },
+  { id: 'course-completed', name: '9. Curso finalizado', component: CourseCompleted, subject: '¡Felicitaciones por finalizar tu curso en Legado Docente!' },
+  { id: 'new-course-launch', name: '10. Lanzamiento de nuevo curso', component: NewCourseLaunch, subject: 'Nuevo programa formativo en Legado Docente' },
 ];
 
 function cleanEmailHtml(raw: string): string {
@@ -51,8 +53,9 @@ async function main() {
   const targetEmail = process.argv[2] || 'luisalfonso1818@gmail.com';
   const filterId = process.argv[3] || 'welcome';
 
+  const fromEmail = process.env.RESEND_FROM_EMAIL || 'Legado Docente <info@legadodocente.com>';
   console.log(`\n🚀 Enviando correos de prueba vía Resend a: ${targetEmail}`);
-  console.log(`   Remitente: Legado Docente <onboarding@resend.dev>`);
+  console.log(`   Remitente: ${fromEmail}`);
   console.log(`   Modo: ${filterId === 'all' ? 'TODAS las 9 plantillas' : `Solo plantilla '${filterId}'`}\n`);
 
   const listToSend = filterId === 'all' 
@@ -66,14 +69,14 @@ async function main() {
 
   for (const tpl of listToSend) {
     try {
-      const Element = tpl.component;
+      const Element = tpl.component as React.ComponentType;
       const rawHtml = await render(React.createElement(Element), { pretty: false });
       const html = cleanEmailHtml(rawHtml);
       
       const res = await resend.emails.send({
-        from: 'Legado Docente <onboarding@resend.dev>',
+        from: fromEmail,
         to: targetEmail,
-        subject: `[PRUEBA] ${tpl.subject}`,
+        subject: tpl.subject,
         html,
       });
 

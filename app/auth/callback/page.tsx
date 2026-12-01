@@ -72,7 +72,7 @@ function AuthCallbackContent() {
             setStatus('recovery')
             return
           }
-          await processLoggedInUser(session.user, nextView)
+          await processLoggedInUser(session.user, nextView, isRecoveryFlow)
         }
       })
 
@@ -91,7 +91,7 @@ function AuthCallbackContent() {
               setStatus('recovery')
               return
             }
-            await processLoggedInUser(setSessionData.user, nextView)
+            await processLoggedInUser(setSessionData.user, nextView, isRecoveryFlow)
             return
           }
         }
@@ -108,7 +108,7 @@ function AuthCallbackContent() {
               setStatus('recovery')
               return
             }
-            await processLoggedInUser(data.session.user, nextView)
+            await processLoggedInUser(data.session.user, nextView, isRecoveryFlow)
             return
           }
 
@@ -124,7 +124,7 @@ function AuthCallbackContent() {
                 setStatus('recovery')
                 return
               }
-              await processLoggedInUser(sessionData.session.user, nextView)
+              await processLoggedInUser(sessionData.session.user, nextView, isRecoveryFlow)
               return
             }
           }
@@ -142,7 +142,7 @@ function AuthCallbackContent() {
               setStatus('recovery')
               return
             }
-            await processLoggedInUser(currentSessionData.session.user, nextView)
+            await processLoggedInUser(currentSessionData.session.user, nextView, isRecoveryFlow)
             return
           }
           await new Promise((r) => setTimeout(r, 500))
@@ -168,7 +168,8 @@ function AuthCallbackContent() {
 
     async function processLoggedInUser(
       user: { id: string; email?: string | null; user_metadata?: Record<string, unknown> },
-      nextView: string
+      nextView: string,
+      isRecovery: boolean = false
     ) {
       if (!isMounted) return
 
@@ -198,7 +199,7 @@ function AuthCallbackContent() {
         })
 
         // Enviar correo oficial de bienvenida automático tras confirmar la cuenta
-        if (!isRecoveryFlow) {
+        if (!isRecovery) {
           fetch('/api/auth/welcome', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },

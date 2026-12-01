@@ -76,7 +76,7 @@ export default function PasswordChanged({
 
         {/* Tarjeta de Seguridad "¿No fuiste tú?" */}
         <EmailInfoCard
-          icon={EMAIL_ASSETS.icons.infoShield}
+          iconSrc={EMAIL_ASSETS.icons.infoShield}
           title="¿No realizaste este cambio?"
           description="Si tú no solicitaste este cambio, te recomendamos restablecer tu contraseña de inmediato desde el login o comunicarte con nuestro equipo de soporte para proteger el acceso a tu cuenta."
         />

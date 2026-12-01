@@ -32,15 +32,12 @@ Este documento documenta la infraestructura backend, variables de entorno, auten
 
 - **API Key:** Configurada en variable de entorno `RESEND_API_KEY`.
 - **Librería SDK:** `resend` en Node.js / Next.js API Routes.
-- **Remitente Actual en Pruebas:** `Legado Docente <onboarding@resend.dev>`
-- **Remitente para Producción:** `Legado Docente <soporte@legadodocente.com>` (Requiere verificación de dominio en Resend DNS).
-
-### Advertencia Crítica de Sandbox:
-El dominio por defecto `onboarding@resend.dev` opera en modo Sandbox y **únicamente** permite enviar correos a la dirección del propietario de la cuenta (`luisalfonso1818@gmail.com`). Para enviar a cualquier otro docente o estudiante sin restricciones, se debe añadir el dominio `legadodocente.com` en el panel de Resend y configurar los registros TXT / MX en el proveedor de DNS.
+- **Dominio Verificado en Resend:** `legadodocente.com` (`status: verified`, DKIM y registros `send`/`rsend` activos).
+- **Remitente Oficial en Producción:** `Legado Docente <info@legadodocente.com>` (sin restricciones de sandbox; envía a cualquier destinatario).
 
 ---
 
-## 🔐 3. Variables de Entorno Requeridas (.env.local)
+## 🔐 3. Variables de Entorno Requeridas (.env.local / Vercel)
 
 ```env
 # Supabase Configuration
@@ -50,7 +47,7 @@ SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOi...
 
 # Resend Email Service
 RESEND_API_KEY=re_tu_api_key_de_resend_aqui
-EMAIL_FROM="Legado Docente <onboarding@resend.dev>"
+RESEND_FROM_EMAIL=Legado Docente <info@legadodocente.com>
 
 # Next.js Application URL
 NEXT_PUBLIC_APP_URL=https://legadodocente.com
