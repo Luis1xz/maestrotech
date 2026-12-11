@@ -1,6 +1,6 @@
 import { INITIAL_PLATFORM_STATE, PlatformStateData } from './platform-store'
 
-const LOCAL_STORAGE_KEY = 'legadodocente_platform_state_v4'
+const LOCAL_STORAGE_KEY = 'legadodocente_platform_state_v5'
 const DELETED_IDS_KEY = 'legadodocente_deleted_ids_v4'
 const DELETED_USER_IDS_KEY = 'legadodocente_deleted_user_ids_v4'
 
@@ -142,6 +142,11 @@ function mergeById<T extends { id: string }>(
   return Array.from(map.values())
 }
 
+/** Contenido del curso: el servidor (persistido en Supabase) manda; la copia local solo sirve sin conexión. */
+function serverFirst<T extends { id: string }>(serverArr: T[] | undefined, deleted: Set<string>): T[] {
+  return (serverArr || []).filter((item) => item && item.id && !deleted.has(item.id))
+}
+
 function mergeStates(
   local: PlatformStateData | null,
   server: PlatformStateData
@@ -156,14 +161,14 @@ function mergeStates(
   for (const delUid of server.deletedUserIds || []) deletedUsers.add(delUid)
 
   return {
-    courses: mergeById(local.courses, server.courses, deleted),
-    modules: mergeById(local.modules, server.modules, deleted).sort(
+    courses: serverFirst(server.courses, deleted),
+    modules: serverFirst(server.modules, deleted).sort(
       (a, b) => (a.order_index || 0) - (b.order_index || 0)
     ),
-    lessons: mergeById(local.lessons, server.lessons, deleted).sort(
+    lessons: serverFirst(server.lessons, deleted).sort(
       (a, b) => (a.order_index || 0) - (b.order_index || 0)
     ),
-    materials: mergeById(local.materials, server.materials, deleted),
+    materials: serverFirst(server.materials, deleted),
     enrollments: mergeById(local.enrollments, server.enrollments, deleted).filter(
       (e) => !deletedUsers.has(e.user_id)
     ),
@@ -175,7 +180,7 @@ function mergeStates(
     ),
     users: mergeById(local.users, server.users, deletedUsers),
     candidate_profiles: mergeById(local.candidate_profiles, server.candidate_profiles, deletedUsers),
-    exam_questions: mergeById(local.exam_questions, server.exam_questions, deleted),
+    exam_questions: serverFirst(server.exam_questions, deleted),
     deletedCourseIds: Array.from(deleted),
     deletedUserIds: Array.from(deletedUsers),
   }
