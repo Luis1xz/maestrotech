@@ -165,7 +165,24 @@ function MainApp({ initialRoute }: { initialRoute: AppRoute }) {
     setAuthModalOpen(true)
   }
 
+  // Cambiar de curso o ir al catálogo, al simulador o a pagos abre una pestaña nueva;
+  // inicio, aula virtual y los pasos dentro del curso siguen en la misma pestaña.
+  const openInNewTab = (route: AppRoute) => {
+    if (typeof window === 'undefined') return false
+    const path = buildPath(route)
+    if (window.location.pathname === path) return false
+    // Si el navegador bloquea la ventana, se navega en la misma pestaña.
+    const w = window.open(path, '_blank')
+    if (w) w.opener = null
+    return w !== null
+  }
+
   const navigate = (v: string) => {
+    if (v === 'courses' || v === 'exam' || v === 'pricing') {
+      const target: AppRoute =
+        v === 'courses' && isAuthenticated ? { view: 'dashboard', dashboardTab: 'courses' } : { view: v as AppView }
+      if (openInNewTab(target)) return
+    }
     if (v === 'login') {
       openAuth('signin')
       return
@@ -203,6 +220,7 @@ function MainApp({ initialRoute }: { initialRoute: AppRoute }) {
   }
 
   const handleSelectCourse = (slug: string) => {
+    if (openInNewTab({ view: 'learning', courseSlug: slug })) return
     setSelectedCourseSlug(slug)
     setSelectedLessonId(undefined)
     setViewState('learning')
