@@ -157,7 +157,7 @@ export default function HeroSection({ onNavigate, onOpenAuth, isAuthenticated, r
         {/* ========================================================
             COLUMNA DERECHA (30%): Bloque Azul Rey con Aros Dorados
             ======================================================== */}
-        <div className="w-full lg:w-[32%] xl:w-[30%] bg-royal-depth p-8 lg:p-12 relative overflow-hidden flex flex-col justify-between text-white shrink-0 min-h-[380px] lg:min-h-full">
+        <div className="w-full lg:w-[32%] xl:w-[30%] bg-royal-depth p-8 lg:p-12 lg:pt-28 relative overflow-hidden flex flex-col justify-between text-white shrink-0 min-h-[380px] lg:min-h-full">
           
           {/* Un solo arco dorado: eco del isotipo */}
           <div
