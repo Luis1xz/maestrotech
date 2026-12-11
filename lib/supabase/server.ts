@@ -8,6 +8,7 @@ import { readStore, mutateStore, hydrateStore, flushStore } from '@/lib/platform
 const KNOWN_SUPERUSER_EMAILS = [
   'luisalfonso1818@gmail.com',
   'patriciajhon@gmail.com',
+  'patriciajohnt@gmail.com',
 ]
 
 /**
@@ -28,8 +29,7 @@ export function getSupabaseAdminClient(): SupabaseClient | null {
     process.env.SUPABASE_SERVICE_ROLE_KEY ||
     process.env.SUPABASE_SERVICE_KEY ||
     process.env.SUPABASE_SECRET_KEY ||
-    process.env.SERVICE_ROLE_KEY ||
-    process.env.NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY
+    process.env.SERVICE_ROLE_KEY
 
   const serviceKey = rawServiceKey?.trim()?.replace(/^['"]|['"]$/g, '')
 
@@ -75,8 +75,9 @@ export async function verifyAdminRequest(authHeader: string | null): Promise<{
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
 
-  // 1. Manejo de sesiones de desarrollo o locales
-  if (token.startsWith('custom-session:')) {
+  // 1. Sesiones locales de desarrollo: solo cuando Supabase NO está configurado.
+  //    En producción una cabecera «custom-session:» nunca concede permisos.
+  if (token.startsWith('custom-session:') && (!url || !anonKey)) {
     await hydrateStore()
   const store = readStore()
     const customUser = store.users.find((u) => u.role === 'admin')
@@ -122,8 +123,8 @@ export async function verifyAdminRequest(authHeader: string | null): Promise<{
 
   const userEmail = (user.email || '').trim().toLowerCase()
   const isKnownAdminEmail = KNOWN_SUPERUSER_EMAILS.includes(userEmail)
-  const isMetadataAdmin =
-    user.app_metadata?.role === 'admin' || user.user_metadata?.role === 'admin'
+  // user_metadata lo puede editar el propio usuario: solo se confía en app_metadata (lo fija el servidor).
+  const isMetadataAdmin = user.app_metadata?.role === 'admin'
 
   await hydrateStore()
   const store = readStore()
@@ -132,9 +133,9 @@ export async function verifyAdminRequest(authHeader: string | null): Promise<{
       u.id === user.id ||
       (userEmail && (u.email || '').toLowerCase() === userEmail)
   )
-  const isStoreAdmin = storeUser?.role === 'admin'
-
-  const isConfirmedAdmin = isKnownAdminEmail || isMetadataAdmin || isStoreAdmin
+  // El rol del almacén de la plataforma no prueba nada por sí solo: lo confirma la tabla profiles más abajo.
+  void storeUser
+  const isConfirmedAdmin = isKnownAdminEmail || isMetadataAdmin
 
   // 3. Consultar perfil en Supabase
   const adminClient = getSupabaseAdminClient()

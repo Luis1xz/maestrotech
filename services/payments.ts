@@ -2,6 +2,18 @@ import { getSupabase, isSupabaseConfigured } from '@/lib/supabase/client'
 import { Payment } from '@/types/database'
 import { enrollInCourse } from '@/services/enrollments'
 
+/** Sesión actual para que el servidor verifique que quien consulta o confirma pagos es administrador. */
+async function sessionHeaders(): Promise<Record<string, string>> {
+  try {
+    if (!isSupabaseConfigured()) return {}
+    const { data } = await getSupabase().auth.getSession()
+    const token = data?.session?.access_token
+    return token ? { Authorization: `Bearer ${token}` } : {}
+  } catch {
+    return {}
+  }
+}
+
 export interface NequiPaymentRecord {
   id: string
   userId: string
@@ -95,7 +107,7 @@ function saveStoredPayments(list: NequiPaymentRecord[]): void {
 
 export async function getAllNequiPayments(): Promise<NequiPaymentRecord[]> {
   try {
-    const res = await fetch('/api/payments/nequi', { cache: 'no-store' })
+    const res = await fetch('/api/payments/nequi', { cache: 'no-store', headers: await sessionHeaders() })
     if (res.ok) {
       const json = await res.json()
       if (json.data && Array.isArray(json.data) && json.data.length > 0) {
@@ -200,7 +212,7 @@ export async function confirmNequiPayment(
   try {
     const res = await fetch('/api/payments/nequi', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...(await sessionHeaders()) },
       body: JSON.stringify({
         action: 'confirm',
         payload: { paymentId, confirmedBy },

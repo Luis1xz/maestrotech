@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { getRequestUser } from '@/lib/supabase/request-user'
 import {
   updateMaTechDocumentStatus,
   deleteMaTechDocument,
@@ -10,6 +11,10 @@ export async function PATCH(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  // Base de conocimiento, permisos y ajustes de MaTech: solo administradores.
+  if ((await getRequestUser(request.headers.get('authorization')))?.role !== 'admin') {
+    return NextResponse.json({ error: 'Solo administradores' }, { status: 403 })
+  }
   try {
     const { id } = await params
     const body = await request.json()
@@ -86,6 +91,10 @@ export async function DELETE(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  // Base de conocimiento, permisos y ajustes de MaTech: solo administradores.
+  if ((await getRequestUser(request.headers.get('authorization')))?.role !== 'admin') {
+    return NextResponse.json({ error: 'Solo administradores' }, { status: 403 })
+  }
   try {
     const { id } = await params
     const { searchParams } = new URL(request.url)

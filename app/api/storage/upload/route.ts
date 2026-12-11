@@ -3,8 +3,14 @@ import fs from 'fs/promises'
 import path from 'path'
 import os from 'os'
 import { getSupabaseAdminClient } from '@/lib/supabase/server'
+import { getRequestUser, isStaff } from '@/lib/supabase/request-user'
 
 export async function POST(request: NextRequest) {
+  // Solo el equipo docente sube videos y materiales del curso.
+  const me = await getRequestUser(request.headers.get('authorization'))
+  if (!isStaff(me)) {
+    return NextResponse.json({ error: 'Solo el equipo docente puede subir archivos.' }, { status: 403 })
+  }
   try {
     const formData = await request.formData()
     const file = (formData.get('chunk') || formData.get('file')) as File | null

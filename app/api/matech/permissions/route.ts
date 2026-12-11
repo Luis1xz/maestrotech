@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { getRequestUser } from '@/lib/supabase/request-user'
 import {
   getTeacherPermissions,
   grantTeacherPermission,
@@ -7,6 +8,10 @@ import {
 } from '@/services/matech'
 
 export async function GET(request: NextRequest) {
+  // Base de conocimiento, permisos y ajustes de MaTech: solo administradores.
+  if ((await getRequestUser(request.headers.get('authorization')))?.role !== 'admin') {
+    return NextResponse.json({ error: 'Solo administradores' }, { status: 403 })
+  }
   try {
     const { searchParams } = new URL(request.url)
     const courseId = searchParams.get('course_id') || undefined
@@ -28,6 +33,10 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  // Base de conocimiento, permisos y ajustes de MaTech: solo administradores.
+  if ((await getRequestUser(request.headers.get('authorization')))?.role !== 'admin') {
+    return NextResponse.json({ error: 'Solo administradores' }, { status: 403 })
+  }
   try {
     const body = await request.json()
     const {
@@ -94,6 +103,10 @@ export async function POST(request: NextRequest) {
 }
 
 export async function DELETE(request: NextRequest) {
+  // Base de conocimiento, permisos y ajustes de MaTech: solo administradores.
+  if ((await getRequestUser(request.headers.get('authorization')))?.role !== 'admin') {
+    return NextResponse.json({ error: 'Solo administradores' }, { status: 403 })
+  }
   try {
     const body = await request.json()
     const {

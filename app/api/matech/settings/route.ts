@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { getRequestUser } from '@/lib/supabase/request-user'
 import {
   getMaTechSettings,
   updateMaTechSettings,
@@ -8,6 +9,10 @@ import {
 } from '@/services/matech'
 
 export async function GET(request: NextRequest) {
+  // Base de conocimiento, permisos y ajustes de MaTech: solo administradores.
+  if ((await getRequestUser(request.headers.get('authorization')))?.role !== 'admin') {
+    return NextResponse.json({ error: 'Solo administradores' }, { status: 403 })
+  }
   try {
     const { searchParams } = new URL(request.url)
     const includeAudit = searchParams.get('include_audit') === 'true'
@@ -35,6 +40,10 @@ export async function GET(request: NextRequest) {
 }
 
 export async function PATCH(request: NextRequest) {
+  // Base de conocimiento, permisos y ajustes de MaTech: solo administradores.
+  if ((await getRequestUser(request.headers.get('authorization')))?.role !== 'admin') {
+    return NextResponse.json({ error: 'Solo administradores' }, { status: 403 })
+  }
   try {
     const body = await request.json()
     const { actorId = 'admin', actorName = 'Superusuario', ...settingsPayload } = body

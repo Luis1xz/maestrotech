@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { mutateStore, hydrateStore, flushStore } from '@/lib/platform-store-server'
 import { sendTransactionalEmail } from '@/lib/email/transactional'
+import { verifyWompiTransaction } from '@/lib/payments/wompi'
 import crypto from 'crypto'
 
 export async function POST(req: NextRequest) {
@@ -27,6 +28,10 @@ export async function POST(req: NextRequest) {
 
     // Verificación criptográfica si WOMPI_EVENT_SECRET está configurado
     const eventSecret = process.env.WOMPI_EVENT_SECRET || process.env.PAYMENT_WEBHOOK_SECRET
+    if (eventSecret && !(body.signature?.checksum && Array.isArray(body.signature?.properties))) {
+      // Con secreto configurado, un evento sin firma no se acepta.
+      return NextResponse.json({ success: false, error: 'Evento sin firma' }, { status: 401 })
+    }
     if (eventSecret && body.signature?.checksum && Array.isArray(body.signature?.properties)) {
       const concatValues =
         body.signature.properties
@@ -47,8 +52,10 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    if (status === 'APPROVED') {
-      const email = customer_email || 'estudiante@legadodocente.co'
+    // Nunca confiar solo en el cuerpo del evento: se consulta la transacción en Wompi.
+    const check = status === 'APPROVED' ? await verifyWompiTransaction(id) : { approved: false, amount: 0 }
+    if (status === 'APPROVED' && check.approved) {
+      const email = check.email || customer_email || 'estudiante@legadodocente.co'
 
       // Registrar y activar directamente en el store de la plataforma
       mutateStore((state) => {
@@ -99,7 +106,7 @@ export async function POST(req: NextRequest) {
             userName: email.split('@')[0],
             reference: id || reference,
             courseId: 'all',
-            secretKey: 'internal_webhook_auth',
+            secretKey: process.env.PAYMENT_WEBHOOK_SECRET,
           },
         }),
       }).catch(() => {})

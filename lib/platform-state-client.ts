@@ -1,5 +1,18 @@
 import { INITIAL_PLATFORM_STATE, PlatformStateData } from './platform-store'
 
+/** Token de la sesión de Supabase para que el servidor sepa quién hace la petición. */
+async function authHeaders(): Promise<Record<string, string>> {
+  try {
+    const { getSupabase, isSupabaseConfigured } = await import('@/lib/supabase/client')
+    if (!isSupabaseConfigured()) return {}
+    const { data } = await getSupabase().auth.getSession()
+    const token = data?.session?.access_token
+    return token ? { Authorization: `Bearer ${token}` } : {}
+  } catch {
+    return {}
+  }
+}
+
 const LOCAL_STORAGE_KEY = 'legadodocente_platform_state_v5'
 const DELETED_IDS_KEY = 'legadodocente_deleted_ids_v4'
 const DELETED_USER_IDS_KEY = 'legadodocente_deleted_user_ids_v4'
@@ -457,6 +470,7 @@ export async function fetchPlatformState(): Promise<PlatformStateData> {
   try {
     const res = await fetch(`${getBaseUrl()}/api/platform-state`, {
       cache: 'no-store',
+      headers: await authHeaders(),
     })
     if (res.ok) {
       const rawText = await res.text()
@@ -495,7 +509,7 @@ export async function mutatePlatformState(
   try {
     const res = await fetch(`${getBaseUrl()}/api/platform-state`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...(await authHeaders()) },
       body: JSON.stringify({ action, payload }),
     })
     if (res.ok) {

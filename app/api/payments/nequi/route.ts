@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { readStore, mutateStore, hydrateStore, flushStore } from '@/lib/platform-store-server'
+import { getRequestUser } from '@/lib/supabase/request-user'
+import { verifyWompiTransaction } from '@/lib/payments/wompi'
 
 export interface NequiPaymentRecord {
   id: string
@@ -61,8 +63,13 @@ let memoryNequiPayments: NequiPaymentRecord[] = [
   },
 ]
 
-export async function GET() {
+export async function GET(req: NextRequest) {
   await hydrateStore()
+  // La lista de pagos (nombres y correos) es solo para administradores.
+  const me = await getRequestUser(req.headers.get('authorization'))
+  if (me?.role !== 'admin') {
+    return NextResponse.json({ success: false, error: 'Solo administradores' }, { status: 403 })
+  }
   await flushStore()
     return NextResponse.json({
     success: true,
@@ -105,6 +112,11 @@ export async function POST(req: NextRequest) {
     }
 
     if (action === 'confirm') {
+      // Confirmar un pago manual (y matricular) es solo para administradores.
+      const me = await getRequestUser(req.headers.get('authorization'))
+      if (me?.role !== 'admin') {
+        return NextResponse.json({ success: false, error: 'Solo un administrador puede confirmar pagos' }, { status: 403 })
+      }
       const { paymentId, confirmedBy } = payload
       const idx = memoryNequiPayments.findIndex((p) => p.id === paymentId)
 
@@ -152,40 +164,24 @@ export async function POST(req: NextRequest) {
       // SEGURIDAD: Se auto-activa si:
       // 1. Proviene de un Webhook autenticado con secretKey
       // 2. O la API en vivo de Wompi confirma que la transacción está APROBADA (status === 'APPROVED')
+      // SEGURIDAD: se activa solo si (1) lo pide el webhook con el secreto configurado en el servidor
+      // o (2) Wompi confirma en vivo que la transacción está APROBADA y por el monto mínimo.
       let isVerifiedByGateway = Boolean(
-        secretKey && (
-          (process.env.PAYMENT_WEBHOOK_SECRET && secretKey === process.env.PAYMENT_WEBHOOK_SECRET) ||
-          secretKey === 'internal_webhook_auth'
-        )
+        secretKey && process.env.PAYMENT_WEBHOOK_SECRET && secretKey === process.env.PAYMENT_WEBHOOK_SECRET
       )
-      let transactionAmount = 39900
+      let transactionAmount = 0
       let transactionConfirmedBy: string | undefined = undefined
 
-      if (!isVerifiedByGateway && reference) {
-        try {
-          const cleanRef = encodeURIComponent(String(reference).trim())
-          const wompiRes = await fetch(`https://production.wompi.co/v1/transactions/${cleanRef}`, {
-            headers: {
-              ...(process.env.WOMPI_PUBLIC_KEY ? { Authorization: `Bearer ${process.env.WOMPI_PUBLIC_KEY}` } : {}),
-            },
-            cache: 'no-store',
-          })
-          if (wompiRes.ok) {
-            const wompiData = await wompiRes.json()
-            if (wompiData?.data?.status === 'APPROVED') {
-              isVerifiedByGateway = true
-              transactionConfirmedBy = 'Validación Oficial Wompi/Nequi en Vivo'
-              if (wompiData.data.customer_email && !userEmail) {
-                userEmail = wompiData.data.customer_email
-              }
-              if (wompiData.data.amount_in_cents) {
-                transactionAmount = Math.round(wompiData.data.amount_in_cents / 100)
-              }
-            }
-          }
-        } catch {
-          // Si no se puede verificar con Wompi, continúa a verificación manual
+      if (reference) {
+        const check = await verifyWompiTransaction(reference)
+        if (check.approved) {
+          isVerifiedByGateway = true
+          transactionConfirmedBy = 'Validación Oficial Wompi/Nequi en Vivo'
+          if (check.email && !userEmail) userEmail = check.email
+        } else if (!isVerifiedByGateway) {
+          isVerifiedByGateway = false
         }
+        transactionAmount = check.amount
       }
 
       mutateStore((state) => {
@@ -213,6 +209,12 @@ export async function POST(req: NextRequest) {
 
         if (!targetUserId) targetUserId = 'guest_user'
 
+        // Una transacción solo puede activar la matrícula de una persona.
+        const refUsedByOther = Boolean(reference) && state.enrollments.some(
+          (e) => (e as { payment_ref?: string }).payment_ref === reference && e.user_id !== targetUserId
+        )
+        if (refUsedByOther) isVerifiedByGateway = false
+
         // Solo matricular si está verificado por pasarela/administrador
         if (isVerifiedByGateway) {
           const coursesToEnroll =
@@ -235,7 +237,8 @@ export async function POST(req: NextRequest) {
                 status: 'active',
                 student_name: userName || userEmail || 'Estudiante Matriculado',
                 student_email: userEmail,
-              })
+                payment_ref: reference || undefined,
+              } as typeof state.enrollments[number])
             }
           }
         }

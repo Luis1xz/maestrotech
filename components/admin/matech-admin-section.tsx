@@ -34,6 +34,21 @@ import {
 } from 'lucide-react'
 import { Course } from '@/types/database'
 import { AdminUserListItem } from '@/types/database'
+import { getSupabase, isSupabaseConfigured } from '@/lib/supabase/client'
+
+/** fetch con la sesión del administrador (las APIs de MaTech verifican el rol en el servidor). */
+async function authFetch(input: string, init: RequestInit = {}) {
+  let headers: Record<string, string> = { ...((init.headers as Record<string, string>) || {}) }
+  try {
+    if (isSupabaseConfigured()) {
+      const { data } = await getSupabase().auth.getSession()
+      if (data?.session?.access_token) headers = { ...headers, Authorization: `Bearer ${data.session.access_token}` }
+    }
+  } catch {
+    /* sin sesión */
+  }
+  return fetch(input, { ...init, headers })
+}
 import {
   MaTechDocument,
   MaTechTeacherPermission,
@@ -94,21 +109,21 @@ export default function MaTechAdminSection({ courses, users }: MaTechAdminSectio
     setIsLoading(true)
     try {
       // 1. Cargar documentos
-      const docsRes = await fetch('/api/matech/documents')
+      const docsRes = await authFetch('/api/matech/documents')
       if (docsRes.ok) {
         const docsData = await docsRes.json()
         setDocuments(docsData.documents || [])
       }
 
       // 2. Cargar permisos
-      const permRes = await fetch('/api/matech/permissions')
+      const permRes = await authFetch('/api/matech/permissions')
       if (permRes.ok) {
         const permData = await permRes.json()
         setPermissions(permData.permissions || [])
       }
 
       // 3. Cargar configuración, estadísticas y auditoría
-      const setRes = await fetch('/api/matech/settings?include_audit=true')
+      const setRes = await authFetch('/api/matech/settings?include_audit=true')
       if (setRes.ok) {
         const setData = await setRes.json()
         setSettings(setData.settings)
@@ -161,7 +176,7 @@ export default function MaTechAdminSection({ courses, users }: MaTechAdminSectio
     if (targetCourse) formData.append('course_title', targetCourse.title)
 
     try {
-      const res = await fetch('/api/matech/documents', {
+      const res = await authFetch('/api/matech/documents', {
         method: 'POST',
         body: formData,
       })
@@ -184,7 +199,7 @@ export default function MaTechAdminSection({ courses, users }: MaTechAdminSectio
   const handleTogglePublish = async (doc: MaTechDocument) => {
     const newAction = doc.status === 'published' ? 'unpublish' : 'publish'
     try {
-      const res = await fetch(`/api/matech/documents/${doc.id}`, {
+      const res = await authFetch(`/api/matech/documents/${doc.id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: newAction }),
@@ -204,7 +219,7 @@ export default function MaTechAdminSection({ courses, users }: MaTechAdminSectio
 
   const handleReprocess = async (doc: MaTechDocument) => {
     try {
-      const res = await fetch(`/api/matech/documents/${doc.id}`, {
+      const res = await authFetch(`/api/matech/documents/${doc.id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'reprocess' }),
@@ -224,7 +239,7 @@ export default function MaTechAdminSection({ courses, users }: MaTechAdminSectio
       return
     }
     try {
-      const res = await fetch(`/api/matech/documents/${doc.id}`, {
+      const res = await authFetch(`/api/matech/documents/${doc.id}`, {
         method: 'DELETE',
       })
       const data = await res.json()
@@ -252,7 +267,7 @@ export default function MaTechAdminSection({ courses, users }: MaTechAdminSectio
     const courseObj = courses.find((c) => c.id === selectedPermissionCourseId)
 
     try {
-      const res = await fetch('/api/matech/permissions', {
+      const res = await authFetch('/api/matech/permissions', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -285,7 +300,7 @@ export default function MaTechAdminSection({ courses, users }: MaTechAdminSectio
   const handleRevokePermission = async (perm: MaTechTeacherPermission) => {
     if (!confirm(`¿Revocar permisos de MaTech para este docente en este curso?`)) return
     try {
-      const res = await fetch('/api/matech/permissions', {
+      const res = await authFetch('/api/matech/permissions', {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -311,7 +326,7 @@ export default function MaTechAdminSection({ courses, users }: MaTechAdminSectio
     if (!settings) return
     setIsSavingSettings(true)
     try {
-      const res = await fetch('/api/matech/settings', {
+      const res = await authFetch('/api/matech/settings', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

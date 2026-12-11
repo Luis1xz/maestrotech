@@ -1,20 +1,82 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { readStore, writeStore, hydrateStore, flushStore } from '@/lib/platform-store-server'
+import { getRequestUser, isStaff, RequestUser } from '@/lib/supabase/request-user'
+import type { PlatformStateData } from '@/lib/platform-store'
 
-export async function GET() {
+// ── Permisos por acción ──
+// Contenido del curso: equipo docente (admin o instructor).
+const STAFF_ACTIONS = new Set([
+  'upsert_course', 'delete_course', 'upsert_module', 'delete_module', 'upsert_lesson', 'delete_lesson',
+  'upsert_material', 'delete_material', 'upsert_exam_question', 'delete_exam_question',
+])
+// Matrículas y cuentas de otras personas: solo administradores.
+const ADMIN_ACTIONS = new Set(['upsert_enrollment', 'update_user_role', 'delete_user'])
+// Datos propios del estudiante: solo sobre su propio user_id.
+const SELF_ACTIONS = new Set(['upsert_progress', 'upsert_lesson_progress', 'upsert_candidate_profile', 'upsert_certificate', 'upsert_user'])
+
+/** Quita contraseñas y, para quien no es del equipo, deja solo sus propios datos personales. */
+function sanitizeFor(state: PlatformStateData, me: RequestUser | null): PlatformStateData {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const users = (state.users || []).map(({ password, ...u }) => u)
+  if (isStaff(me)) return { ...state, users }
+  const mine = <T extends { user_id?: string }>(arr?: T[]) => (me ? (arr || []).filter((x) => x.user_id === me.id) : [])
+  return {
+    ...state,
+    users: me ? users.filter((u) => u.id === me.id) : [],
+    enrollments: mine(state.enrollments),
+    lesson_progress: mine(state.lesson_progress),
+    certificates: mine(state.certificates),
+    candidate_profiles: mine(state.candidate_profiles),
+  }
+}
+
+function json(data: unknown, status = 200) {
+  return NextResponse.json(data, { status, headers: { 'Cache-Control': 'no-store, max-age=0' } })
+}
+
+export async function GET(request: NextRequest) {
   await hydrateStore()
+  const me = await getRequestUser(request.headers.get('authorization'))
   const state = readStore()
   await flushStore()
-    return NextResponse.json(state, {
-    headers: { 'Cache-Control': 'no-store, max-age=0' },
-  })
+  return json(sanitizeFor(state, me))
 }
 
 export async function POST(request: NextRequest) {
   await hydrateStore()
   try {
     const body = await request.json()
-    const { action, payload } = body
+    const { action } = body
+    let { payload } = body
+    const me = await getRequestUser(request.headers.get('authorization'))
+
+    if (STAFF_ACTIONS.has(action) && !isStaff(me)) {
+      return json({ error: 'Solo el equipo docente puede modificar el contenido del curso.' }, 403)
+    }
+    if (ADMIN_ACTIONS.has(action) && me?.role !== 'admin') {
+      return json({ error: 'Solo un administrador puede hacer este cambio.' }, 403)
+    }
+    if (SELF_ACTIONS.has(action) && me?.role !== 'admin') {
+      if (!me) return json({ error: 'Inicie sesión para guardar sus datos.' }, 401)
+      const ownerId = action === 'upsert_user' ? payload?.id : payload?.user_id
+      if (ownerId !== me.id) return json({ error: 'Solo puede modificar sus propios datos.' }, 403)
+      if (action === 'upsert_user') {
+        // El rol nunca lo decide el navegador; el correo es el de la sesión.
+        const existing = readStore().users.find((u) => u.id === me.id)
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        const { password, role, role_updated_at, ...rest } = payload || {}
+        payload = { ...rest, id: me.id, email: me.email, role: existing?.role || me.role, role_updated_at: existing?.role_updated_at }
+      }
+    }
+    if (!STAFF_ACTIONS.has(action) && !ADMIN_ACTIONS.has(action) && !SELF_ACTIONS.has(action)) {
+      return json({ error: `Acción desconocida: ${action}` }, 400)
+    }
+    if (payload && typeof payload === 'object' && 'password' in payload) {
+      // Las contraseñas viven solo en Supabase Auth, nunca en el estado de la plataforma.
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      const { password, ...clean } = payload
+      payload = clean
+    }
     const state = readStore()
 
     switch (action) {
@@ -271,7 +333,7 @@ export async function POST(request: NextRequest) {
 
     writeStore(state)
     await flushStore()
-    return NextResponse.json({ success: true, state })
+    return json({ success: true, state: sanitizeFor(state, me) })
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : 'Error al actualizar estado'
     await flushStore()

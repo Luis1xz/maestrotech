@@ -175,6 +175,7 @@ async function uploadViaServerFallback(
       regForm.append('category', category)
 
       await fetch('/api/storage/upload', {
+        headers: await uploadAuthHeaders(),
         method: 'POST',
         body: regForm,
       }).catch(() => null)
@@ -203,6 +204,7 @@ async function uploadViaServerFallback(
       formData.append('totalChunks', String(totalChunks))
 
       const res = await fetch('/api/storage/upload', {
+        headers: await uploadAuthHeaders(),
         method: 'POST',
         body: formData,
       })
@@ -384,4 +386,15 @@ export async function uploadCourseThumbnail(
 
   const fallback = await uploadViaServerFallback(file, courseId, undefined, 'thumbnails')
   return { url: fallback.path, error: fallback.error }
+}
+
+/** Token de la sesión para que /api/storage/upload verifique que quien sube es del equipo docente. */
+async function uploadAuthHeaders(): Promise<Record<string, string>> {
+  try {
+    const { data } = await getSupabase().auth.getSession()
+    const token = data?.session?.access_token
+    return token ? { Authorization: `Bearer ${token}` } : {}
+  } catch {
+    return {}
+  }
 }
