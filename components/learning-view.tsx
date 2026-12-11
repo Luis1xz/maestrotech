@@ -770,7 +770,9 @@ export default function LearningView({
                   </span>
                   <ChevronRight className="w-3 h-3 text-[#64748B]" />
                   <span className="text-xs text-[#0038DF] font-bold">
-                    Paso {activeLesson?.order_index || 1} · {STEP_LABELS[stepType]}
+                    {/^paso\s+\d+/i.test(activeLesson?.title || '')
+                      ? STEP_LABELS[stepType]
+                      : `Paso ${activeLesson?.order_index || 1} · ${STEP_LABELS[stepType]}`}
                   </span>
                 </div>
                 <h1 className="font-display font-extrabold text-2xl text-[#0038DF]">
