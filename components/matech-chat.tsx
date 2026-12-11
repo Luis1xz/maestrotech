@@ -74,6 +74,19 @@ export default function MaTechChat({
   ])
 
   const [inputQuery, setInputQuery] = useState('')
+
+  // Pregunta escrita en el cuadro rápido del aula virtual: llega lista para enviar.
+  useEffect(() => {
+    try {
+      const pending = sessionStorage.getItem('matech_pending_question')
+      if (pending) {
+        setInputQuery(pending)
+        sessionStorage.removeItem('matech_pending_question')
+      }
+    } catch {
+      /* sin almacenamiento */
+    }
+  }, [])
   const [isGenerating, setIsGenerating] = useState(false)
   const [cooldownRemaining, setCooldownRemaining] = useState(0)
   const [remainingDaily, setRemainingDaily] = useState<number | null>(null)

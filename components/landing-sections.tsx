@@ -242,80 +242,68 @@ export function ExamPreviewSection({ onNavigate }: { onNavigate: (v: string) => 
 }
 
 /* =====================
-   TESTIMONIALS
+   LA RUTA DE CADA MÓDULO (reemplaza testimonios de ejemplo)
    ===================== */
-const TESTIMONIALS = [
+const ROUTE_STEPS = [
   {
-    name: 'María Fernanda López',
-    role: 'Docente de Matemáticas · Bogotá',
-    content: 'Pasé de 58 a 89 puntos en el simulacro. El simulador de Legado Docente es idéntico a las preguntas del concurso. Aprobé el concurso de méritos con nombramiento en propiedad.',
-    rating: 5,
-    avatar: 'MF',
-    avatarBg: 'bg-[#0038DF]',
+    title: 'Simulacro de entrada',
+    what: 'Diez preguntas tipo CNSC para saber de dónde parte. No suma a la nota.',
+    time: '25 min',
   },
   {
-    name: 'Carlos Eduardo Martínez',
-    role: 'Directivo Docente · Medellín',
-    content: 'El módulo de gestión y liderazgo transformó mi visión institucional. El rigor pedagógico y la calidad de las clases me permitieron ascender en el escalafón.',
-    rating: 5,
-    avatar: 'CE',
-    avatarBg: 'bg-[#1E293B]',
+    title: 'Videos interactivos',
+    what: 'Patricia, Carolina y Alberto explican la norma con casos del colegio. Usted responde en las pausas.',
+    time: '3 videos',
   },
   {
-    name: 'Diana Patricia Rueda',
-    role: 'Docente de Humanidades · Cali',
-    content: 'La retroalimentación formativa y las pistas del mentor me enseñaron a analizar cada caso situacional. La plataforma te motiva en todo momento a seguir superándote.',
-    rating: 5,
-    avatar: 'DP',
-    avatarBg: 'bg-gold-metallic text-[#1A1A1A]',
+    title: 'Lectura de fuentes oficiales',
+    what: 'Decretos, leyes y acuerdos en su propia letra, con una ficha para llevar al taller.',
+    time: '40 min o más',
+  },
+  {
+    title: 'Taller en vivo',
+    what: 'Dos horas con su grupo: revisión entre pares, un caso real y su plan de estudio.',
+    time: 'Sábado',
+  },
+  {
+    title: 'Simulacro de salida',
+    what: 'Quince preguntas y su ganancia de aprendizaje frente a la entrada.',
+    time: '40 min',
   },
 ]
 
 export function TestimonialsSection() {
   return (
-    <section className="relative py-28 px-6 bg-[#F8FAFC]">
+    <section className="relative py-24 px-6 bg-[#F4F7FC]" aria-labelledby="ruta-titulo">
       <div className="max-w-7xl mx-auto">
-        <FadeIn className="text-center mb-20">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#E2E8F0] text-[#0038DF] text-xs sm:text-sm font-semibold mb-6 shadow-2xs">
-            <Star className="w-4 h-4 text-[#C99E32] fill-[#C99E32]" />
-            Testimonios de docentes
-          </div>
-          <h2 className="title-h1 font-extrabold text-4xl md:text-6xl text-[#0038DF] text-balance mb-4">
-            Colegas que lograron
-            <br />
-            <span className="text-[#9C7316]">su nombramiento y ascenso</span>
+        <div className="max-w-2xl mb-14">
+          <h2 id="ruta-titulo" className="title-h1 font-extrabold text-4xl md:text-5xl text-[#0038DF] text-balance">
+            Así avanza cada módulo
           </h2>
-          <div className="gold-divider mx-auto mb-6" />
-        </FadeIn>
-
-        <div className="grid md:grid-cols-3 gap-6">
-          {TESTIMONIALS.map(({ name, role, content, rating, avatar, avatarBg }, i) => (
-            <FadeIn key={name} delay={i * 0.1}>
-              <div className="p-8 rounded-3xl bg-white border border-[#E2E8F0] hover:border-[#C99E32] transition-all duration-300 shadow-xs hover:shadow-lg card-lift h-full flex flex-col">
-                {/* Stars */}
-                <div className="flex gap-1 mb-6">
-                  {Array.from({ length: rating }).map((_, j) => (
-                    <Star key={j} className="w-4 h-4 text-[#C99E32] fill-[#C99E32]" />
-                  ))}
-                </div>
-
-                <p className="text-sm text-[#1E293B] leading-relaxed flex-1 mb-6 font-medium">
-                  &ldquo;{content}&rdquo;
-                </p>
-
-                <div className="flex items-center gap-3 pt-4 border-t border-[#E2E8F0]">
-                  <div className={`w-10 h-10 rounded-xl ${avatarBg} text-white flex items-center justify-center text-xs font-bold shrink-0`}>
-                    {avatar}
-                  </div>
-                  <div>
-                    <p className="text-sm font-bold text-[#1E293B]">{name}</p>
-                    <p className="text-xs text-[#64748B]">{role}</p>
-                  </div>
-                </div>
-              </div>
-            </FadeIn>
-          ))}
+          <p className="mt-4 text-base text-[#475569] leading-relaxed">
+            Los trece módulos siguen la misma ruta de cinco pasos. Siempre sabe qué sigue y para qué sirve.
+          </p>
         </div>
+
+        <ol className="grid gap-4 md:grid-cols-5">
+          {ROUTE_STEPS.map(({ title, what, time }, i) => (
+            <li key={title} className="relative flex md:flex-col gap-4 md:gap-0">
+              <div className="flex md:items-center md:mb-5 shrink-0">
+                <span className="w-11 h-11 rounded-full bg-[#0038DF] text-white font-extrabold grid place-items-center shadow-sm">
+                  {i + 1}
+                </span>
+                {i < ROUTE_STEPS.length - 1 && (
+                  <span className="hidden md:block flex-1 h-1 ml-3 rounded-full bg-gradient-to-r from-[#C99E32] to-[#E6C565]" aria-hidden="true" />
+                )}
+              </div>
+              <div className="pb-2">
+                <h3 className="font-extrabold text-lg text-[#1E293B] leading-snug">{title}</h3>
+                <p className="mt-1.5 text-sm text-[#475569] leading-relaxed">{what}</p>
+                <p className="mt-2 text-sm font-bold text-[#9C7316]">{time}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   )
@@ -332,7 +320,7 @@ const PATHS = [
     tags: ['Decreto 1278', 'Pedagogía', 'Juicio Situacional'],
     stripeColor: 'bg-[#0038DF]',
     iconColor: 'bg-[#0038DF]/10 text-[#0038DF]',
-    students: '18,200+',
+    students: 'Disponible',
   },
   {
     icon: TrendingUp,
@@ -341,7 +329,7 @@ const PATHS = [
     tags: ['Evaluación MEN', 'Desempeño', 'Ascenso'],
     stripeColor: 'bg-[#9C7316]',
     iconColor: 'bg-[#9C7316]/10 text-[#9C7316]',
-    students: '12,400+',
+    students: 'En preparación',
   },
   {
     icon: Globe,
@@ -350,7 +338,7 @@ const PATHS = [
     tags: ['Normativa', 'Procesos', 'Ponderación'],
     stripeColor: 'bg-[#1E293B]',
     iconColor: 'bg-[#1E293B]/10 text-[#1E293B]',
-    students: '7,600+',
+    students: 'En preparación',
   },
   {
     icon: Flame,
@@ -359,7 +347,7 @@ const PATHS = [
     tags: ['Decreto 1421', 'DUA', 'Inclusión'],
     stripeColor: 'bg-gold-metallic',
     iconColor: 'bg-[#C99E32]/15 text-[#9C7316]',
-    students: '9,800+',
+    students: 'En preparación',
   },
 ]
 
@@ -396,7 +384,7 @@ export function PathsSection({ onNavigate }: { onNavigate: (v: string) => void }
                     <Icon className="w-6 h-6" strokeWidth={2} />
                   </div>
                   <span className="text-xs text-[#64748B] font-semibold bg-[#F8FAFC] px-3 py-1 rounded-full border border-[#E2E8F0]">
-                    {students} docentes
+                    {students}
                   </span>
                 </div>
                 <h3 className="title-h1 font-bold text-xl text-[#0038DF] mb-3">{title}</h3>
@@ -409,7 +397,7 @@ export function PathsSection({ onNavigate }: { onNavigate: (v: string) => void }
                   ))}
                 </div>
                 <div className="flex items-center gap-1.5 mt-5 text-[#0038DF] text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
-                  Explorar ruta completa <ArrowRight className="w-4 h-4" />
+                  {students === 'Disponible' ? 'Ver el curso' : 'Próximamente'} <ArrowRight className="w-4 h-4" />
                 </div>
               </div>
             </FadeIn>

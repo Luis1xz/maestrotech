@@ -34,7 +34,7 @@ export async function getProfile(
 
     if (dbProfile || stateUser || cleanEmail === 'luisalfonso1818@gmail.com') {
       const isKnownAdmin =
-        cleanEmail === 'luisalfonso1818@gmail.com' || cleanEmail === 'patriciajhon@gmail.com'
+        ['luisalfonso1818@gmail.com', 'patriciajhon@gmail.com', 'patriciajohnt@gmail.com'].includes(cleanEmail)
 
       const resolvedRole: UserRole = isKnownAdmin
         ? 'admin'
@@ -161,7 +161,7 @@ export async function ensureProfile(
     )
 
     let resolvedRole: UserRole = stateUser?.role || initialData.role || 'student'
-    if (cleanEmail === 'luisalfonso1818@gmail.com' || cleanEmail === 'patriciajhon@gmail.com') {
+    if (['luisalfonso1818@gmail.com', 'patriciajhon@gmail.com', 'patriciajohnt@gmail.com'].includes(cleanEmail)) {
       resolvedRole = 'admin'
     }
 
@@ -182,7 +182,7 @@ export async function ensureProfile(
 
         if (existing) {
           resolvedRole =
-            cleanEmail === 'luisalfonso1818@gmail.com' || cleanEmail === 'patriciajhon@gmail.com'
+            ['luisalfonso1818@gmail.com', 'patriciajhon@gmail.com', 'patriciajohnt@gmail.com'].includes(cleanEmail)
               ? 'admin'
               : existing.role || 'student'
 

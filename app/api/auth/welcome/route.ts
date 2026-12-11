@@ -1,10 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { sendTransactionalEmail } from '@/lib/email/transactional';
+import { getRequestUser } from '@/lib/supabase/request-user';
 
 export async function POST(req: NextRequest) {
   try {
+    // Solo se envía a la cuenta que tiene la sesión abierta (evita usar el formulario para enviar spam).
+    const me = await getRequestUser(req.headers.get('authorization'));
+    if (!me) {
+      return NextResponse.json({ success: false, error: 'Sesión requerida' }, { status: 401 });
+    }
     const body = await req.json();
-    const { userId, email, name } = body || {};
+    const { name } = body || {};
+    const userId = me.id;
+    const email = me.email;
 
     if (!email) {
       return NextResponse.json({ success: false, error: 'Email requerido' }, { status: 400 });

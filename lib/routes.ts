@@ -123,8 +123,17 @@ export function buildPath(route: AppRoute): string {
 export const PAGE_TITLES: Record<AppView, string> = {
   home: 'Legado Docente — «Aprende, comparte, deja huella»',
   courses: 'Cursos · Legado Docente',
-  learning: 'Curso · Legado Docente',
+  learning: 'Ingreso a la carrera docente (140 h) · Legado Docente',
   exam: 'Simulador CNSC · Legado Docente',
   pricing: 'Planes y pagos · Legado Docente',
   dashboard: 'Aula virtual · Legado Docente',
+}
+
+export const PAGE_DESCRIPTIONS: Record<AppView, string> = {
+  home: 'Prepárese para el concurso docente con método, fuentes oficiales y simulacros tipo CNSC. Curso de 140 horas para el ingreso a la carrera docente (Decreto Ley 1278).',
+  courses: 'Cursos de Legado Docente para el concurso de méritos: ingreso a la carrera docente, con videos, lecturas oficiales, talleres en vivo y simulacros.',
+  learning: 'Curso de preparación para el ingreso a la carrera docente: 13 módulos, simulacros de entrada y salida, videos interactivos, lecturas oficiales y talleres en vivo.',
+  exam: 'Simulador de preguntas tipo CNSC con explicación de cada respuesta para el concurso docente.',
+  pricing: 'Planes y pagos de Legado Docente. Pago seguro con Nequi y Wompi.',
+  dashboard: 'Aula virtual de Legado Docente.',
 }

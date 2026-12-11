@@ -195,22 +195,18 @@ export default function Dashboard({
     }
   }
 
+  // El cuadro de preguntas rápidas abre el Mentor Pedagógico real (MaTech), no respuestas fijas.
   const sendMessage = () => {
     if (!aiMessage.trim()) return
-    const q = aiMessage.toLowerCase()
-    let reply =
-      'Excelente planteamiento. El Decreto 1278 evalúa cuatro ejes fundamentales: competencias pedagógicas, disciplinares, comportamentales y psicotécnicas. ¿Deseas abrir un simulacro cronometrado?'
-    if (q.includes('piaget') || q.includes('vygotsky')) {
-      reply =
-        'Recuerda: Piaget enfatiza las etapas del desarrollo cognitivo individual (asimilación/acomodación), mientras que Vygotsky destaca la mediación sociocultural y la Zona de Desarrollo Próximo (ZDP).'
-    } else if (q.includes('1290') || q.includes('evaluación')) {
-      reply =
-        'El Decreto 1290 de 2009 reglamenta el Sistema Institucional de Evaluación de Estudiantes (SIEE), exigiendo que la evaluación sea formativa, integral, continua y con planes de apoyo oportunos.'
+    try {
+      sessionStorage.setItem('matech_pending_question', aiMessage.trim())
+    } catch {
+      /* sin almacenamiento */
     }
-
-    setAiHistory([...aiHistory, { role: 'user', text: aiMessage }, { role: 'ai', text: reply }])
     setAiMessage('')
+    navigate('ai')
   }
+
 
   const displayName =
     profile?.full_name || (user?.email ? user.email.split('@')[0] : 'Docente Legado Docente')

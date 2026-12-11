@@ -100,7 +100,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
           const isKnownAdmin =
             emailHint.toLowerCase() === 'luisalfonso1818@gmail.com' ||
-            emailHint.toLowerCase() === 'patriciajhon@gmail.com'
+            emailHint.toLowerCase() === 'patriciajhon@gmail.com' ||
+            emailHint.toLowerCase() === 'patriciajohnt@gmail.com'
 
           const targetRole: UserRole = isKnownAdmin
             ? 'admin'
@@ -121,7 +122,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         } else {
           const isKnownAdmin =
             emailHint.toLowerCase() === 'luisalfonso1818@gmail.com' ||
-            emailHint.toLowerCase() === 'patriciajhon@gmail.com'
+            emailHint.toLowerCase() === 'patriciajhon@gmail.com' ||
+            emailHint.toLowerCase() === 'patriciajohnt@gmail.com'
 
           const metaRole: UserRole = isKnownAdmin
             ? 'admin'

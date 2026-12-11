@@ -200,11 +200,19 @@ function AuthCallbackContent() {
 
         // Enviar correo oficial de bienvenida automático tras confirmar la cuenta
         if (!isRecovery) {
-          fetch('/api/auth/welcome', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ userId: user.id, email, name: fullName }),
-          }).catch((err) => console.warn('[auth/callback] Falló envío de bienvenida:', err))
+          getSupabase()
+            .auth.getSession()
+            .then(({ data }) =>
+              fetch('/api/auth/welcome', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  ...(data?.session?.access_token ? { Authorization: `Bearer ${data.session.access_token}` } : {}),
+                },
+                body: JSON.stringify({ name: fullName }),
+              })
+            )
+            .catch((err) => console.warn('[auth/callback] Falló envío de bienvenida:', err))
         }
 
         // Determinar destino:

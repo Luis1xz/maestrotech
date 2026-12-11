@@ -9,8 +9,8 @@ import { UserRole, canAccessAdmin, canAccessTeacher } from '@/types/database'
 const STATS = [
   { value: '140h', label: 'Formación Certificada', color: 'text-[#0038DF]' },
   { value: '13', label: 'Módulos Temáticos', color: 'text-[#9C7316]' },
-  { value: '100%', label: 'Alineado CNSC / MEN', color: 'text-[#0038DF]' },
-  { value: '32', label: 'Departamentos', color: 'text-[#1E293B]' },
+  { value: '5', label: 'Pasos por módulo', color: 'text-[#0038DF]' },
+  { value: 'A, B, C', label: 'Simulacros tipo CNSC', color: 'text-[#1E293B]' },
 ]
 
 interface HeroProps {
@@ -159,73 +159,40 @@ export default function HeroSection({ onNavigate, onOpenAuth, isAuthenticated, r
             ======================================================== */}
         <div className="w-full lg:w-[32%] xl:w-[30%] bg-royal-depth p-8 lg:p-12 relative overflow-hidden flex flex-col justify-between text-white shrink-0 min-h-[380px] lg:min-h-full">
           
-          {/* Aros geométricos dorados grandes con suave flotación continua */}
+          {/* Un solo arco dorado: eco del isotipo */}
           <div
-            className="absolute -top-24 -right-24 w-80 h-80 rounded-full pointer-events-none float"
-            style={{ border: '12px solid #C99E32', opacity: 0.95 }}
-          />
-          <div
-            className="absolute -bottom-28 -left-28 w-96 h-96 rounded-full pointer-events-none float-slow"
+            className="absolute -top-28 -right-28 w-80 h-80 rounded-full pointer-events-none"
             style={{ border: '12px solid #C99E32', opacity: 0.9 }}
+            aria-hidden="true"
           />
 
-          {/* Contenido destacado de la columna azul */}
-          <div className="relative z-10 space-y-4">
-            <span className="eyebrow-blue block flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#E6C565] animate-sparkle" />
-              ESTRUCTURA OFICIAL
-            </span>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight tracking-tight">
-              140 Horas Certificables
+          <div className="relative z-10">
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight tracking-tight text-balance">
+              Patricia, Carolina y Alberto estudian con usted
             </h3>
-            <p className="text-sm text-white/85 leading-relaxed">
-              Basado en las directrices de la CNSC y el Decreto Ley 1278. 3 núcleos fundamentales para tu éxito:
+            <p className="mt-3 text-sm text-white/85 leading-relaxed max-w-xs">
+              En cada video viven los casos reales del concurso: la OPEC, el periodo de prueba, la escuela rural.
             </p>
           </div>
 
-          {/* Tarjeta contenedora blanca con borde dorado de 2px y sombra profunda */}
-          <div className="relative z-10 card-gold-on-blue p-6 my-6 text-[#1E293B]">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-xl bg-gold-metallic flex items-center justify-center text-[#1A1A1A] font-extrabold shadow-sm">
-                <Award className="w-5 h-5 text-[#1A1A1A]" />
-              </div>
-              <div>
-                <h4 className="font-extrabold text-sm text-[#0038DF] uppercase tracking-wide">
-                  Programa Insignia
-                </h4>
-                <p className="text-xs text-[#64748B]">Ingreso a la Carrera Docente</p>
-              </div>
-            </div>
+          <figure className="relative z-10 my-6 flex justify-center">
+            <img
+              src="/brand/personajes.webp"
+              alt="Carolina, Patricia y Alberto, los docentes que acompañan el curso"
+              width={430}
+              height={484}
+              className="w-full max-w-[340px] h-auto drop-shadow-[0_18px_30px_rgba(0,20,90,0.45)]"
+              loading="eager"
+            />
+          </figure>
 
-            <ul className="space-y-2 text-xs font-semibold text-[#1E293B] mb-5">
-              <li className="flex items-start gap-2">
-                <div className="w-4 h-4 rounded-full bg-[#0038DF] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
-                  <Check className="w-2.5 h-2.5" strokeWidth={3} />
-                </div>
-                <span>Núcleo Común: Aptitudes y Pedagógico</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <div className="w-4 h-4 rounded-full bg-[#0038DF] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
-                  <Check className="w-2.5 h-2.5" strokeWidth={3} />
-                </div>
-                <span>Simulacros Oficiales con Casos CNSC</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <div className="w-4 h-4 rounded-full bg-[#0038DF] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
-                  <Check className="w-2.5 h-2.5" strokeWidth={3} />
-                </div>
-                <span>Componente Disciplinar Especializado</span>
-              </li>
-            </ul>
-
-            <button
-              onClick={() => onNavigate('courses')}
-              className="w-full py-2.5 px-4 rounded-xl btn-royal-cta text-white text-xs font-bold flex items-center justify-center gap-2 cursor-pointer shadow-md"
-            >
-              <span>Ver Plan de Estudio</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
+          <button
+            onClick={() => onNavigate('courses')}
+            className="relative z-10 w-full py-3 px-4 rounded-xl bg-white text-[#002299] hover:bg-[#FFF7E0] text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer shadow-md transition-colors"
+          >
+            <span>Ver el plan de estudio</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
 
           {/* Slogan en cursiva dorada */}
           <div className="relative z-10 pt-2 border-t border-white/15 text-center lg:text-left">

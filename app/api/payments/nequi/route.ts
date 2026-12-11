@@ -23,45 +23,13 @@ export interface NequiPaymentRecord {
   notes?: string
 }
 
-// In-memory / server cache fallback
-let memoryNequiPayments: NequiPaymentRecord[] = [
-  {
-    id: 'neq_demo_001',
-    userId: 'b5ccdb90-a6c0-4b99-add5-c93fac47ee84',
-    userEmail: 'estudiante@legadodocente.co',
-    userName: 'Carlos Andrés Gómez',
-    courseId: '2aac8ece-e71b-4c7c-99be-9b4fe37879da',
-    courseTitle: 'Preparación Integral Concurso Docente CNSC y Decreto 1278',
-    planName: 'Docente Pro (Anual)',
-    amount: 39900,
-    currency: 'COP',
-    nequiPhone: '315 489 2011',
-    nequiReference: 'M839201',
-    provider: 'nequi',
-    status: 'pending',
-    createdAt: new Date(Date.now() - 1000 * 60 * 45).toISOString(),
-    notes: 'Pago realizado vía enlace Nequi Negocio',
-  },
-  {
-    id: 'neq_demo_002',
-    userId: 'a1b2c3d4-0000-4000-8000-000000000001',
-    userEmail: 'docente.aspirante@correo.com',
-    userName: 'María Fernanda Ruiz',
-    courseId: 'e2b4f9e1-2b4a-4a6c-9c3f-7e8a9b0c1d2e',
-    courseTitle: 'Pedagogía Crítica, Constructivismo y Modelos Pedagógicos',
-    planName: 'Docente Pro (Mensual)',
-    amount: 49900,
-    currency: 'COP',
-    nequiPhone: '320 918 3400',
-    nequiReference: 'M710924',
-    provider: 'nequi',
-    status: 'completed',
-    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24).toISOString(),
-    confirmedAt: new Date(Date.now() - 1000 * 60 * 60 * 22).toISOString(),
-    confirmedBy: 'Superusuario Legado Docente',
-    notes: 'Confirmado y matriculado automáticamente',
-  },
-]
+// Los pagos se guardan en el estado de la plataforma (persistido en Supabase), no en memoria.
+type StoreWithPayments = { nequi_payments?: NequiPaymentRecord[] }
+function paymentsOf(state: unknown): NequiPaymentRecord[] {
+  const st = state as StoreWithPayments
+  if (!st.nequi_payments) st.nequi_payments = []
+  return st.nequi_payments
+}
 
 export async function GET(req: NextRequest) {
   await hydrateStore()
@@ -73,7 +41,7 @@ export async function GET(req: NextRequest) {
   await flushStore()
     return NextResponse.json({
     success: true,
-    data: memoryNequiPayments,
+    data: paymentsOf(readStore()),
   })
 }
 
@@ -102,7 +70,9 @@ export async function POST(req: NextRequest) {
         notes: payload.notes || 'Registrado por usuario vía Nequi Negocio',
       }
 
-      memoryNequiPayments.unshift(newPayment)
+      mutateStore((state) => {
+        paymentsOf(state).unshift(newPayment)
+      })
 
       await flushStore()
     return NextResponse.json({
@@ -118,19 +88,20 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ success: false, error: 'Solo un administrador puede confirmar pagos' }, { status: 403 })
       }
       const { paymentId, confirmedBy } = payload
-      const idx = memoryNequiPayments.findIndex((p) => p.id === paymentId)
+      const list = paymentsOf(readStore())
+      const idx = list.findIndex((p) => p.id === paymentId)
 
       if (idx === -1) {
         await flushStore()
     return NextResponse.json({ success: false, error: 'Pago no encontrado' }, { status: 404 })
       }
 
-      memoryNequiPayments[idx].status = 'completed'
-      memoryNequiPayments[idx].confirmedAt = new Date().toISOString()
-      memoryNequiPayments[idx].confirmedBy = confirmedBy || 'Superusuario Legado Docente'
+      list[idx].status = 'completed'
+      list[idx].confirmedAt = new Date().toISOString()
+      list[idx].confirmedBy = confirmedBy || 'Superusuario Legado Docente'
 
       // Also activate enrollment in platform store
-      const payment = memoryNequiPayments[idx]
+      const payment = list[idx]
       mutateStore((state) => {
         const existingEnroll = state.enrollments.find(
           (e) => e.user_id === payment.userId && e.course_id === payment.courseId
@@ -153,7 +124,7 @@ export async function POST(req: NextRequest) {
       await flushStore()
     return NextResponse.json({
         success: true,
-        data: memoryNequiPayments[idx],
+        data: list[idx],
         message: 'Pago confirmado y estudiante matriculado con éxito',
       })
     }
@@ -267,7 +238,7 @@ export async function POST(req: NextRequest) {
             ? (transactionConfirmedBy || 'Confirmado automáticamente por Wompi')
             : 'Comprobante reportado vía redirección. Requiere confirmación del Superusuario.',
         }
-        memoryNequiPayments.unshift(paymentRecord)
+        paymentsOf(state).unshift(paymentRecord)
       })
 
       await flushStore()
