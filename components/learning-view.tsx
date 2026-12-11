@@ -420,7 +420,7 @@ export default function LearningView({
             {course.title}
           </h2>
           <p className="text-xs text-[#64748B] mb-4 font-medium">
-            {course.modules.length} módulos · {totalLessons} clases · {allCourseMaterials.length}{' '}
+            {course.modules.length} módulos · {totalLessons} pasos · {allCourseMaterials.length}{' '}
             recursos oficiales
           </p>
 
@@ -433,7 +433,7 @@ export default function LearningView({
           </div>
           <div className="flex items-center justify-between mt-2">
             <p className="text-xs text-[#64748B] font-semibold">
-              {completedLessons} de {totalLessons} clases · {percentComplete}%
+              {completedLessons} de {totalLessons} pasos · {percentComplete}%
             </p>
             {isEnrolled && (
               <button
@@ -507,7 +507,7 @@ export default function LearningView({
                           hasActiveLesson ? 'text-[#0038DF]' : 'text-[#64748B]'
                         }`}
                       >
-                        Módulo {mod.order_index || modIdx + 1}
+                        Módulo {(mod.title.match(/m[oó]dulo\s+(\d+)/i) || [])[1] ?? mod.order_index ?? modIdx}
                       </span>
                       {completedCount > 0 && (
                         <span className="inline-flex items-center gap-0.5 text-[9px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded-full border border-emerald-200">
@@ -517,14 +517,20 @@ export default function LearningView({
                       )}
                     </div>
                     <p className="text-xs font-bold text-[#1E293B] truncate max-w-[210px] mt-0.5 group-hover:text-[#0038DF] transition-colors">
-                      {mod.title}
+                      {mod.title.replace(/^m[oó]dulo\s+\d+\s*[:·.-]\s*/i, '')}
                     </p>
                   </div>
 
                   <div className="flex items-center gap-2 shrink-0">
-                    <span className="text-[10px] text-[#64748B] font-mono">
-                      {mod.lessons.length} {mod.lessons.length === 1 ? 'clase' : 'clases'}
-                    </span>
+                    {mod.lessons.length > 0 ? (
+                      <span className="text-[10px] text-[#64748B] font-mono">
+                        {mod.lessons.length} {mod.lessons.length === 1 ? 'paso' : 'pasos'}
+                      </span>
+                    ) : (
+                      <span className="text-[9px] font-bold text-[#9C7316] bg-[#C99E32]/10 px-1.5 py-0.5 rounded-full border border-[#C99E32]/25">
+                        Próximamente
+                      </span>
+                    )}
                     <div
                       className={`w-6 h-6 rounded-lg flex items-center justify-center bg-white border border-[#E2E8F0] text-[#1E293B] transition-transform duration-200 ${
                         isExpanded ? 'rotate-180 text-[#0038DF] border-[#0038DF]/40 shadow-xs' : ''
