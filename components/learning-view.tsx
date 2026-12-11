@@ -30,6 +30,7 @@ import { updateLessonProgress, markLessonCompleted } from '@/services/progress'
 import { getMaterialAccess } from '@/services/materials'
 import { issueCourseCertificate, CertificateWithCourse } from '@/services/certificates'
 import VideoPlayer from '@/components/video-player'
+import LessonExam, { examNameFor } from '@/components/lesson-exam'
 import { Material } from '@/types/database'
 import MaTechChat from '@/components/matech-chat'
 
@@ -616,6 +617,13 @@ export default function LearningView({
                 </div>
               )}
             </div>
+          ) : examNameFor(activeLesson?.title, activeModule?.title) ? (
+            <LessonExam
+              key={activeLesson?.id}
+              examName={examNameFor(activeLesson?.title, activeModule?.title)!}
+              userKey={user?.id || user?.email || null}
+              onFinished={handleMarkComplete}
+            />
           ) : (
             <VideoPlayer
               videoProvider={activeLesson?.video_provider}

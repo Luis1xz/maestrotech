@@ -1,14 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { readStore, writeStore } from '@/lib/platform-store-server'
+import { readStore, writeStore, hydrateStore, flushStore } from '@/lib/platform-store-server'
 
 export async function GET() {
+  await hydrateStore()
   const state = readStore()
-  return NextResponse.json(state, {
+  await flushStore()
+    return NextResponse.json(state, {
     headers: { 'Cache-Control': 'no-store, max-age=0' },
   })
 }
 
 export async function POST(request: NextRequest) {
+  await hydrateStore()
   try {
     const body = await request.json()
     const { action, payload } = body
@@ -262,13 +265,16 @@ export async function POST(request: NextRequest) {
       }
 
       default:
-        return NextResponse.json({ error: `Acción desconocida: ${action}` }, { status: 400 })
+        await flushStore()
+    return NextResponse.json({ error: `Acción desconocida: ${action}` }, { status: 400 })
     }
 
     writeStore(state)
+    await flushStore()
     return NextResponse.json({ success: true, state })
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : 'Error al actualizar estado'
+    await flushStore()
     return NextResponse.json({ error: msg }, { status: 500 })
   }
 }

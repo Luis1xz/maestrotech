@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { readStore, mutateStore } from '@/lib/platform-store-server'
+import { readStore, mutateStore, hydrateStore, flushStore } from '@/lib/platform-store-server'
 
 export interface NequiPaymentRecord {
   id: string
@@ -62,13 +62,16 @@ let memoryNequiPayments: NequiPaymentRecord[] = [
 ]
 
 export async function GET() {
-  return NextResponse.json({
+  await hydrateStore()
+  await flushStore()
+    return NextResponse.json({
     success: true,
     data: memoryNequiPayments,
   })
 }
 
 export async function POST(req: NextRequest) {
+  await hydrateStore()
   try {
     const body = await req.json()
     const { action, payload } = body
@@ -94,7 +97,8 @@ export async function POST(req: NextRequest) {
 
       memoryNequiPayments.unshift(newPayment)
 
-      return NextResponse.json({
+      await flushStore()
+    return NextResponse.json({
         success: true,
         data: newPayment,
       })
@@ -105,7 +109,8 @@ export async function POST(req: NextRequest) {
       const idx = memoryNequiPayments.findIndex((p) => p.id === paymentId)
 
       if (idx === -1) {
-        return NextResponse.json({ success: false, error: 'Pago no encontrado' }, { status: 404 })
+        await flushStore()
+    return NextResponse.json({ success: false, error: 'Pago no encontrado' }, { status: 404 })
       }
 
       memoryNequiPayments[idx].status = 'completed'
@@ -133,7 +138,8 @@ export async function POST(req: NextRequest) {
         }
       })
 
-      return NextResponse.json({
+      await flushStore()
+    return NextResponse.json({
         success: true,
         data: memoryNequiPayments[idx],
         message: 'Pago confirmado y estudiante matriculado con éxito',
@@ -261,7 +267,8 @@ export async function POST(req: NextRequest) {
         memoryNequiPayments.unshift(paymentRecord)
       })
 
-      return NextResponse.json({
+      await flushStore()
+    return NextResponse.json({
         success: true,
         verified: isVerifiedByGateway,
         message: isVerifiedByGateway
@@ -270,9 +277,11 @@ export async function POST(req: NextRequest) {
       })
     }
 
+    await flushStore()
     return NextResponse.json({ success: false, error: 'Acción no soportada' }, { status: 400 })
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : 'Error al procesar pago Nequi'
+    await flushStore()
     return NextResponse.json({ success: false, error: msg }, { status: 500 })
   }
 }

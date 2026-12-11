@@ -1,23 +1,26 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { mutateStore } from '@/lib/platform-store-server'
+import { mutateStore, hydrateStore, flushStore } from '@/lib/platform-store-server'
 import { sendTransactionalEmail } from '@/lib/email/transactional'
 import crypto from 'crypto'
 
 export async function POST(req: NextRequest) {
+  await hydrateStore()
   try {
     const rawBody = await req.text()
     let body: any
     try {
       body = JSON.parse(rawBody)
     } catch {
-      return NextResponse.json({ success: false, error: 'JSON inválido' }, { status: 400 })
+      await flushStore()
+    return NextResponse.json({ success: false, error: 'JSON inválido' }, { status: 400 })
     }
 
     // Wompi envía eventos con formato: { event: "transaction.updated", data: { transaction: { ... } } }
     const transaction = body?.data?.transaction
 
     if (!transaction) {
-      return NextResponse.json({ success: true, message: 'Evento recibido sin datos de transacción' })
+      await flushStore()
+    return NextResponse.json({ success: true, message: 'Evento recibido sin datos de transacción' })
     }
 
     const { id, status, reference, customer_email, amount_in_cents } = transaction
@@ -39,7 +42,8 @@ export async function POST(req: NextRequest) {
 
       const calculatedChecksum = crypto.createHash('sha256').update(concatValues).digest('hex')
       if (calculatedChecksum.toLowerCase() !== body.signature.checksum.toLowerCase()) {
-        return NextResponse.json({ success: false, error: 'Firma de evento inválida' }, { status: 401 })
+        await flushStore()
+    return NextResponse.json({ success: false, error: 'Firma de evento inválida' }, { status: 401 })
       }
     }
 
@@ -134,9 +138,11 @@ export async function POST(req: NextRequest) {
       }
     }
 
+    await flushStore()
     return NextResponse.json({ status: 'success', message: 'Evento procesado correctamente' })
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : 'Error procesando webhook'
+    await flushStore()
     return NextResponse.json({ status: 'error', message: msg }, { status: 500 })
   }
 }

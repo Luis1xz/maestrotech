@@ -1,6 +1,6 @@
 import { createClient, SupabaseClient } from '@supabase/supabase-js'
 import { Profile } from '@/types/database'
-import { readStore, mutateStore } from '@/lib/platform-store-server'
+import { readStore, mutateStore, hydrateStore, flushStore } from '@/lib/platform-store-server'
 
 /**
  * Correos de superusuarios del sistema con privilegios administrativos garantizados
@@ -77,7 +77,8 @@ export async function verifyAdminRequest(authHeader: string | null): Promise<{
 
   // 1. Manejo de sesiones de desarrollo o locales
   if (token.startsWith('custom-session:')) {
-    const store = readStore()
+    await hydrateStore()
+  const store = readStore()
     const customUser = store.users.find((u) => u.role === 'admin')
     if (customUser) {
       return {
@@ -124,6 +125,7 @@ export async function verifyAdminRequest(authHeader: string | null): Promise<{
   const isMetadataAdmin =
     user.app_metadata?.role === 'admin' || user.user_metadata?.role === 'admin'
 
+  await hydrateStore()
   const store = readStore()
   const storeUser = store.users.find(
     (u) =>
@@ -218,6 +220,7 @@ export async function verifyAdminRequest(authHeader: string | null): Promise<{
         })
       }
     })
+    await flushStore()
 
     return {
       authorized: true,

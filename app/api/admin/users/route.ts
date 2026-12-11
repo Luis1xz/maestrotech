@@ -2,16 +2,18 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { getSupabaseAdminClient, verifyAdminRequest } from '@/lib/supabase/server'
 import { CreateUserPayload, AdminUserListItem } from '@/types/database'
-import { readStore, mutateStore } from '@/lib/platform-store-server'
+import { readStore, mutateStore, hydrateStore, flushStore } from '@/lib/platform-store-server'
 import crypto from 'crypto'
 
 export async function GET(request: NextRequest) {
+  await hydrateStore()
   try {
     const authHeader = request.headers.get('authorization')
     const authVerification = await verifyAdminRequest(authHeader)
 
     if (!authVerification.authorized) {
-      return NextResponse.json(
+      await flushStore()
+    return NextResponse.json(
         { error: authVerification.error || 'No autorizado' },
         { status: 403 }
       )
@@ -127,6 +129,7 @@ export async function GET(request: NextRequest) {
     const deletedSet = new Set(store.deletedUserIds || [])
     const filteredUsers = Array.from(userMap.values()).filter((u) => !deletedSet.has(u.id))
 
+    await flushStore()
     return NextResponse.json({
       users: filteredUsers,
       total: filteredUsers.length,
@@ -134,17 +137,20 @@ export async function GET(request: NextRequest) {
     })
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : 'Error interno del servidor'
+    await flushStore()
     return NextResponse.json({ error: message }, { status: 500 })
   }
 }
 
 export async function POST(request: NextRequest) {
+  await hydrateStore()
   try {
     const authHeader = request.headers.get('authorization')
     const authVerification = await verifyAdminRequest(authHeader)
 
     if (!authVerification.authorized) {
-      return NextResponse.json(
+      await flushStore()
+    return NextResponse.json(
         { error: authVerification.error || 'Acceso no autorizado' },
         { status: 403 }
       )
@@ -154,14 +160,16 @@ export async function POST(request: NextRequest) {
     const { firstName, lastName, email, temporaryPassword, role } = body
 
     if (!email || !temporaryPassword || !firstName || !lastName || !role) {
-      return NextResponse.json(
+      await flushStore()
+    return NextResponse.json(
         { error: 'Todos los campos son obligatorios (nombre, apellido, email, contraseña, rol).' },
         { status: 400 }
       )
     }
 
     if (!['student', 'instructor', 'admin'].includes(role)) {
-      return NextResponse.json({ error: 'El rol especificado no es válido.' }, { status: 400 })
+      await flushStore()
+    return NextResponse.json({ error: 'El rol especificado no es válido.' }, { status: 400 })
     }
 
     const cleanEmail = email.trim().toLowerCase()
@@ -221,13 +229,15 @@ export async function POST(request: NextRequest) {
               { onConflict: 'id' }
             )
           } else {
-            return NextResponse.json(
+            await flushStore()
+    return NextResponse.json(
               { error: `Error creando usuario en Supabase Auth: ${createAuthErr.message}` },
               { status: 400 }
             )
           }
         } else {
-          return NextResponse.json(
+          await flushStore()
+    return NextResponse.json(
             { error: `Error creando usuario en Supabase Auth: ${createAuthErr.message}` },
             { status: 400 }
           )
@@ -247,7 +257,8 @@ export async function POST(request: NextRequest) {
         )
       }
     } else {
-      return NextResponse.json(
+      await flushStore()
+    return NextResponse.json(
         {
           error:
             'Para que los usuarios creados se registren directamente en la pestaña Users de Supabase, es necesario configurar SUPABASE_SERVICE_ROLE_KEY en el archivo .env.local. Encuéntrala en tu proyecto de Supabase > Project Settings > API > service_role (secret).',
@@ -278,6 +289,7 @@ export async function POST(request: NextRequest) {
       }
     })
 
+    await flushStore()
     return NextResponse.json({
       success: true,
       message: `Usuario ${fullName} (${cleanEmail}) habilitado exitosamente con rol ${role}.`,
@@ -290,17 +302,20 @@ export async function POST(request: NextRequest) {
     })
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : 'Error inesperado al crear usuario'
+    await flushStore()
     return NextResponse.json({ error: message }, { status: 500 })
   }
 }
 
 export async function PATCH(request: NextRequest) {
+  await hydrateStore()
   try {
     const authHeader = request.headers.get('authorization')
     const authVerification = await verifyAdminRequest(authHeader)
 
     if (!authVerification.authorized) {
-      return NextResponse.json(
+      await flushStore()
+    return NextResponse.json(
         { error: authVerification.error || 'No autorizado para cambiar roles' },
         { status: 403 }
       )
@@ -320,14 +335,16 @@ export async function PATCH(request: NextRequest) {
     } = body
 
     if (!id && !email) {
-      return NextResponse.json(
+      await flushStore()
+    return NextResponse.json(
         { error: 'Se requiere ID o correo electrónico del usuario.' },
         { status: 400 }
       )
     }
 
     if (!['student', 'instructor', 'admin'].includes(role)) {
-      return NextResponse.json({ error: 'Rol no válido.' }, { status: 400 })
+      await flushStore()
+    return NextResponse.json({ error: 'Rol no válido.' }, { status: 400 })
     }
 
     const cleanEmail = (email || '').trim().toLowerCase()
@@ -415,6 +432,7 @@ export async function PATCH(request: NextRequest) {
       }
     })
 
+    await flushStore()
     return NextResponse.json({
       success: true,
       role,
@@ -422,17 +440,20 @@ export async function PATCH(request: NextRequest) {
     })
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : 'Error al actualizar el rol'
+    await flushStore()
     return NextResponse.json({ error: message }, { status: 500 })
   }
 }
 
 export async function DELETE(request: NextRequest) {
+  await hydrateStore()
   try {
     const authHeader = request.headers.get('authorization')
     const authVerification = await verifyAdminRequest(authHeader)
 
     if (!authVerification.authorized) {
-      return NextResponse.json(
+      await flushStore()
+    return NextResponse.json(
         { error: authVerification.error || 'No autorizado para eliminar usuarios' },
         { status: 403 }
       )
@@ -489,7 +510,8 @@ export async function DELETE(request: NextRequest) {
         }
       }
 
-      return NextResponse.json({
+      await flushStore()
+    return NextResponse.json({
         success: true,
         cleanedCount,
         message: `Se limpiaron ${cleanedCount} cuentas huérfanas de Supabase Auth.`,
@@ -507,7 +529,8 @@ export async function DELETE(request: NextRequest) {
     }
 
     if (!id && !email) {
-      return NextResponse.json(
+      await flushStore()
+    return NextResponse.json(
         { error: 'Se requiere ID o correo del usuario a eliminar.' },
         { status: 400 }
       )
@@ -515,7 +538,8 @@ export async function DELETE(request: NextRequest) {
 
     // Proteger contra auto-eliminación accidental del superadmin en sesión activa
     if (authVerification.userId && id && authVerification.userId === id) {
-      return NextResponse.json(
+      await flushStore()
+    return NextResponse.json(
         { error: 'No puedes eliminar tu propia cuenta de superusuario en sesión activa.' },
         { status: 400 }
       )
@@ -591,12 +615,14 @@ export async function DELETE(request: NextRequest) {
       }
     })
 
+    await flushStore()
     return NextResponse.json({
       success: true,
       message: 'Usuario eliminado exitosamente del sistema.',
     })
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : 'Error al eliminar usuario'
+    await flushStore()
     return NextResponse.json({ error: message }, { status: 500 })
   }
 }

@@ -15,6 +15,10 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  // El contenido real del curso viaja con las funciones del servidor como respaldo.
+  outputFileTracingIncludes: {
+    '/api/**/*': ['./data/platform-store.json'],
+  },
 }
 
 export default nextConfig
