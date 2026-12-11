@@ -215,7 +215,7 @@ export function ExamPreviewSection({ onNavigate }: { onNavigate: (v: string) => 
 
               {/* Competencies */}
               <div className="space-y-3 pt-2 border-t border-[#E2E8F0]">
-                <p className="text-xs text-[#64748B] font-bold uppercase tracking-wider">Dominio por competencia</p>
+                <p className="text-xs text-[#64748B] font-bold">Dominio por competencia (ejemplo de reporte)</p>
                 {EXAM_QUESTIONS.map(({ competency, progress, color }) => (
                   <div key={competency}>
                     <div className="flex justify-between items-center mb-1">

@@ -97,7 +97,7 @@ export default function HeroSection({ onNavigate, onOpenAuth, isAuthenticated, r
               >
                 <Sparkles className="w-4 h-4 text-[#C99E32] group-hover:rotate-12 group-hover:scale-125 transition-transform duration-300" />
                 <span className="underline decoration-[#C99E32] decoration-2 underline-offset-4 group-hover:decoration-[#0038DF] transition-colors">
-                  Diagnóstico gratis · enlace en la biografía
+                  Pruebe el simulador gratis
                 </span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform duration-300" />
               </button>
@@ -161,8 +161,8 @@ export default function HeroSection({ onNavigate, onOpenAuth, isAuthenticated, r
           
           {/* Un solo arco dorado: eco del isotipo */}
           <div
-            className="absolute -top-28 -right-28 w-80 h-80 rounded-full pointer-events-none"
-            style={{ border: '12px solid #C99E32', opacity: 0.9 }}
+            className="absolute -bottom-32 -right-32 w-96 h-96 rounded-full pointer-events-none"
+            style={{ border: '12px solid #C99E32', opacity: 0.85 }}
             aria-hidden="true"
           />
 
