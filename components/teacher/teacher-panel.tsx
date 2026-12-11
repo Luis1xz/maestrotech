@@ -733,7 +733,7 @@ export default function TeacherPanel() {
         <div className="pt-6 border-t border-[#E5EDF5] space-y-2">
           {role === 'admin' && (
             <Link
-              href="/admin"
+              href="/superusuario"
               className="w-full flex items-center justify-between p-2.5 rounded-xl bg-[#142D49]/5 border border-[#142D49]/15 text-[#142D49] text-xs font-semibold hover:bg-[#142D49]/10 transition-colors"
             >
               <span className="flex items-center gap-2">

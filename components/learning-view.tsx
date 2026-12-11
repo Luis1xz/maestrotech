@@ -23,6 +23,12 @@ import {
   Save,
   X,
   Printer,
+  ClipboardCheck,
+  Users,
+  Calendar,
+  ArrowRight,
+  Eye,
+  Target,
 } from 'lucide-react'
 import { useAuth } from '@/hooks/use-auth'
 import { useCourse } from '@/hooks/use-course'
@@ -31,6 +37,8 @@ import { getMaterialAccess } from '@/services/materials'
 import { issueCourseCertificate, CertificateWithCourse } from '@/services/certificates'
 import VideoPlayer from '@/components/video-player'
 import LessonExam, { examNameFor } from '@/components/lesson-exam'
+import PdfViewerModal, { PdfPages } from '@/components/pdf-viewer'
+import { stepTypeOf, stepGuideFor, STEP_LABELS, lessonThumbnail, StepType } from '@/lib/lesson-steps'
 import { Material } from '@/types/database'
 import MaTechChat from '@/components/matech-chat'
 
@@ -38,6 +46,8 @@ interface LearningProps {
   onNavigate: (view: string) => void
   courseSlug?: string
   onOpenAuth?: () => void
+  initialLessonId?: string
+  onLessonChange?: (lessonId: string) => void
 }
 
 const AI_SUGGESTIONS = [
@@ -66,8 +76,10 @@ function buildContextualAIResponse(question: string, lessonTitle?: string, cours
 
 export default function LearningView({
   onNavigate,
-  courseSlug = 'pedagogia-critica-y-constructivismo',
+  courseSlug = 'curso-preparacion-ingreso-carrera-docente-140h',
   onOpenAuth,
+  initialLessonId,
+  onLessonChange,
 }: LearningProps) {
   const { user, profile, isAuthenticated, role } = useAuth()
   const { course, loading, error, isEnrolled, refetch } = useCourse(
@@ -91,6 +103,8 @@ export default function LearningView({
   const [noteSaved, setNoteSaved] = useState(false)
   const [downloadingMatId, setDownloadingMatId] = useState<string | null>(null)
   const [materialError, setMaterialError] = useState<string | null>(null)
+  const [viewer, setViewer] = useState<{ url: string; title: string } | null>(null)
+  const [readingUrl, setReadingUrl] = useState<string | null>(null)
 
   // Certificado modal
   const [certModalOpen, setCertModalOpen] = useState(false)
@@ -145,6 +159,14 @@ export default function LearningView({
   // Seleccionar primer módulo y primera lección disponible al cambiar de curso
   useEffect(() => {
     if (course && course.modules.length > 0) {
+      const wanted = initialLessonId
+        ? course.modules.find((m) => m.lessons.some((l) => l.id === initialLessonId))
+        : null
+      if (wanted) {
+        setActiveModuleId(wanted.id)
+        setActiveLessonId(initialLessonId!)
+        return
+      }
       const firstMod = course.modules[0]
       setActiveModuleId((prev) =>
         course.modules.some((m) => m.id === prev) ? prev : firstMod.id
@@ -172,6 +194,45 @@ export default function LearningView({
       null
     )
   }, [activeModule, activeLessonId])
+
+  // Tipo de paso (simulacro, video, lectura, taller) y su guía
+  const stepType: StepType = stepTypeOf(activeLesson)
+  const stepGuide = stepGuideFor(activeLesson)
+  const examName = examNameFor(activeLesson?.title, activeModule?.title)
+  const orderedLessons = useMemo(
+    () => (course ? course.modules.flatMap((m) => m.lessons.map((l) => ({ lesson: l, moduleId: m.id }))) : []),
+    [course]
+  )
+  const nextStep = useMemo(() => {
+    const i = orderedLessons.findIndex((x) => x.lesson.id === activeLesson?.id)
+    return i >= 0 ? orderedLessons[i + 1] || null : null
+  }, [orderedLessons, activeLesson])
+
+  const goToLesson = (moduleId: string, lessonId: string) => {
+    setActiveModuleId(moduleId)
+    setActiveLessonId(lessonId)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  // La URL sigue a la lección abierta (/cursos/pilcd/m0-v1)
+  useEffect(() => {
+    if (activeLesson?.id) onLessonChange?.(activeLesson.id)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeLesson?.id])
+
+  // En los pasos de lectura, el PDF se muestra directamente en la página
+  useEffect(() => {
+    let alive = true
+    setReadingUrl(null)
+    const mat = activeLesson?.materials?.[0]
+    if (stepType === 'reading' && mat && hasCourseAccess) {
+      getMaterialAccess(mat, true).then(({ url }) => alive && setReadingUrl(url))
+    }
+    return () => {
+      alive = false
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeLesson?.id, stepType, hasCourseAccess])
 
   // Todos los materiales del curso (combinando la lección activa + el resto del curso para acceso total)
   const allCourseMaterials = useMemo(() => {
@@ -268,7 +329,7 @@ export default function LearningView({
       return
     }
 
-    window.open(url, '_blank', 'noopener,noreferrer')
+    setViewer({ url, title: mat.title })
   }
 
   const sendAI = (customPrompt?: string) => {
@@ -520,7 +581,14 @@ export default function LearningView({
                                 ) : isLocked ? (
                                   <Lock className="w-3.5 h-3.5 text-[#64748B]" />
                                 ) : (
-                                  <Play className="w-3 h-3 fill-current text-[#0038DF]" />
+                                  (() => {
+                                    const t = stepTypeOf(lesson)
+                                    const cls = `w-3.5 h-3.5 ${isCurrent ? 'text-white' : 'text-[#0038DF]'}`
+                                    if (t === 'exam') return <ClipboardCheck className={cls} />
+                                    if (t === 'reading') return <FileText className={cls} />
+                                    if (t === 'workshop') return <Users className={cls} />
+                                    return <Play className={`w-3 h-3 fill-current ${isCurrent ? 'text-white' : 'text-[#0038DF]'}`} />
+                                  })()
                                 )}
                               </div>
 
@@ -533,6 +601,7 @@ export default function LearningView({
                                   {lesson.title}
                                 </p>
                                 <div className="flex items-center gap-2 mt-0.5">
+                                  <span className="text-[10px] font-semibold text-[#9C7316]">{STEP_LABELS[stepTypeOf(lesson)]}</span>
                                   <span className="text-[10px] text-[#64748B]">
                                     {Math.round((lesson.duration_seconds || 1800) / 60)} min
                                   </span>
@@ -617,19 +686,64 @@ export default function LearningView({
                 </div>
               )}
             </div>
-          ) : examNameFor(activeLesson?.title, activeModule?.title) ? (
+          ) : examName ? (
             <LessonExam
               key={activeLesson?.id}
-              examName={examNameFor(activeLesson?.title, activeModule?.title)!}
+              examName={examName}
               userKey={user?.id || user?.email || null}
               onFinished={handleMarkComplete}
             />
+          ) : stepType === 'reading' ? (
+            <div className="rounded-2xl bg-white border border-[#E2E8F0] shadow-xs overflow-hidden">
+              <div className="flex items-center gap-3 px-5 py-4 border-b border-[#E2E8F0]">
+                <div className="w-10 h-10 rounded-xl bg-[#0038DF]/10 text-[#0038DF] flex items-center justify-center shrink-0">
+                  <FileText className="w-5 h-5" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#9C7316]">Lectura del paso</p>
+                  <p className="font-bold text-sm text-[#1E293B] truncate">
+                    {activeLesson?.materials?.[0]?.title || 'Material de lectura'}
+                  </p>
+                </div>
+              </div>
+              {readingUrl ? (
+                <PdfPages url={readingUrl} maxHeight="70vh" />
+              ) : (
+                <div className="p-10 text-center text-sm text-[#64748B]">
+                  {activeLesson?.materials?.length ? 'Abriendo la lectura…' : 'La lectura de este paso aún no está disponible.'}
+                </div>
+              )}
+            </div>
+          ) : stepType === 'workshop' ? (
+            <div className="rounded-2xl bg-gradient-to-br from-[#002299] to-[#0038DF] text-white p-6 sm:p-8 shadow-md">
+              <div className="flex items-center gap-2 text-[#E6C565] text-xs font-extrabold uppercase tracking-wider">
+                <Users className="w-4 h-4" /> Taller sincrónico · en vivo
+              </div>
+              <h2 className="font-display font-extrabold text-2xl sm:text-3xl mt-2">{activeLesson?.title}</h2>
+              {stepGuide.cuando && (
+                <p className="mt-4 flex items-start gap-2 text-sm text-white/90">
+                  <Calendar className="w-4 h-4 mt-0.5 shrink-0 text-[#E6C565]" />
+                  <span>{stepGuide.cuando}</span>
+                </p>
+              )}
+              <p className="mt-3 text-sm text-white/80">
+                El enlace de conexión se publicará en este paso antes del encuentro. Abra la guía del taller para prepararse.
+              </p>
+              {lessonMaterials[0] && (
+                <button
+                  onClick={() => handleDownloadMaterial(lessonMaterials[0])}
+                  className="mt-5 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-[#002299] text-sm font-extrabold hover:bg-[#FFF7E0] cursor-pointer"
+                >
+                  <Eye className="w-4 h-4" /> Ver la guía del taller
+                </button>
+              )}
+            </div>
           ) : (
             <VideoPlayer
               videoProvider={activeLesson?.video_provider}
               videoId={activeLesson?.video_id}
               title={activeLesson?.title}
-              thumbnailUrl={course.thumbnail_url}
+              thumbnailUrl={lessonThumbnail(activeLesson as any) || course.thumbnail_url}
               durationSeconds={activeLesson?.duration_seconds || 2400}
               initialPositionSeconds={activeLesson?.progress?.last_position_seconds || 0}
               onProgress={handleVideoProgress}
@@ -650,7 +764,7 @@ export default function LearningView({
                   </span>
                   <ChevronRight className="w-3 h-3 text-[#64748B]" />
                   <span className="text-xs text-[#0038DF] font-bold">
-                    Clase {activeLesson?.order_index || 1}
+                    Paso {activeLesson?.order_index || 1} · {STEP_LABELS[stepType]}
                   </span>
                 </div>
                 <h1 className="font-display font-extrabold text-2xl text-[#0038DF]">
@@ -660,10 +774,6 @@ export default function LearningView({
                   <span className="flex items-center gap-1.5 font-medium">
                     <Clock className="w-3.5 h-3.5 text-[#C99E32]" />
                     {Math.round((activeLesson?.duration_seconds || 1800) / 60)} min
-                  </span>
-                  <span className="flex items-center gap-1.5 font-medium">
-                    <Star className="w-3.5 h-3.5 text-[#C99E32] fill-[#C99E32]" />
-                    4.9 calificación
                   </span>
                   <span className="text-[#1E293B] font-bold">
                     Docente: {course.instructor_name || 'Comité Académico Legado Docente'}
@@ -725,95 +835,92 @@ export default function LearningView({
               )}
             </AnimatePresence>
 
-            {/* Materiales de estudio y descargas */}
-            <div className="p-6 rounded-2xl bg-white border border-[#E2E8F0] shadow-xs space-y-4">
-              <div className="flex items-center justify-between">
-                <h3 className="font-display font-extrabold text-sm text-[#0038DF] flex items-center gap-2">
-                  <FileText className="w-4 h-4 text-[#0038DF]" />
-                  Materiales de Estudio y Guías Descargables del Curso
-                </h3>
-                <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#0038DF]/10 text-[#0038DF] border border-[#0038DF]/20">
-                  {allCourseMaterials.length} recursos disponibles
-                </span>
-              </div>
-
-              {materialError && (
-                <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 text-xs">
-                  {materialError}
+            {/* Tarea de este paso */}
+            <div className="p-6 rounded-2xl bg-white border border-[#E2E8F0] border-l-4 border-l-[#C99E32] shadow-xs space-y-4">
+              <h3 className="font-display font-extrabold text-sm text-[#0038DF] flex items-center gap-2">
+                <Target className="w-4 h-4 text-[#C99E32]" />
+                Su tarea en este paso
+              </h3>
+              <p className="text-sm text-[#1E293B] leading-relaxed">
+                <strong>Objetivo:</strong> {stepGuide.objetivo}
+              </p>
+              <ol className="space-y-2">
+                {stepGuide.tareas.map((t, i) => (
+                  <li key={i} className="flex gap-3 text-sm text-[#1E293B] leading-relaxed">
+                    <span className="w-6 h-6 shrink-0 rounded-full bg-[#0038DF]/10 text-[#0038DF] text-xs font-extrabold grid place-items-center">
+                      {i + 1}
+                    </span>
+                    <span>{t}</span>
+                  </li>
+                ))}
+              </ol>
+              {(stepGuide.producto || (stepGuide.cuando && stepType !== 'workshop')) && (
+                <div className="grid sm:grid-cols-2 gap-3 pt-1">
+                  {stepGuide.producto && (
+                    <div className="p-3 rounded-xl bg-[#FFF7E0] border border-[#C99E32]/30 text-xs text-[#5B4511]">
+                      <p className="font-extrabold uppercase tracking-wider text-[10px] text-[#9C7316] mb-1">Producto</p>
+                      {stepGuide.producto}
+                    </div>
+                  )}
+                  {stepGuide.cuando && stepType !== 'workshop' && (
+                    <div className="p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs text-[#1E293B]">
+                      <p className="font-extrabold uppercase tracking-wider text-[10px] text-[#64748B] mb-1">Fechas</p>
+                      {stepGuide.cuando}
+                    </div>
+                  )}
                 </div>
-              )}
-
-              {allCourseMaterials.length > 0 ? (
-                <div className="space-y-2.5">
-                  {allCourseMaterials.map((mat) => {
-                    const isLocked = !hasCourseAccess
-                    const isFromCurrentLesson = lessonMaterials.some((m) => m.id === mat.id)
-                    return (
-                      <div
-                        key={mat.id}
-                        className={`flex items-center justify-between p-3.5 rounded-xl border text-xs transition-all ${
-                          isFromCurrentLesson
-                            ? 'bg-[#F8FAFC] border-2 border-[#C99E32]'
-                            : 'bg-white border-[#E2E8F0] hover:border-[#0038DF]/30'
-                        }`}
-                      >
-                        <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-9 h-9 rounded-lg bg-[#0038DF]/10 text-[#0038DF] flex items-center justify-center shrink-0">
-                            <FileText className="w-4 h-4" />
-                          </div>
-                          <div className="min-w-0">
-                            <div className="flex items-center gap-2">
-                              <p className="font-bold text-[#1E293B] truncate">{mat.title}</p>
-                              {isFromCurrentLesson && (
-                                <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-[#0038DF]/10 text-[#0038DF] shrink-0 border border-[#0038DF]/20">
-                                  Esta clase
-                                </span>
-                              )}
-                            </div>
-                            <span className="text-[10px] text-[#64748B] uppercase font-mono">
-                              {mat.file_type || 'PDF'} · {formatFileSize(mat.file_size)}
-                              {mat.lessonTitle ? ` · ${mat.lessonTitle}` : ''}
-                            </span>
-                          </div>
-                        </div>
-
-                        {isLocked ? (
-                          <div className="flex items-center gap-1.5 text-[11px] text-[#9C7316] px-3 py-1.5 rounded-lg bg-[#C99E32]/10 border border-[#C99E32]/25 font-bold">
-                            <Lock className="w-3.5 h-3.5" />
-                            <span>Solo matriculados</span>
-                          </div>
-                        ) : (
-                          <button
-                            onClick={() => handleDownloadMaterial(mat)}
-                            disabled={downloadingMatId === mat.id}
-                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#0038DF] hover:bg-[#002299] text-white text-xs font-bold transition-colors shrink-0 shadow-xs cursor-pointer"
-                          >
-                            <Download className="w-3.5 h-3.5" />
-                            <span>
-                              {downloadingMatId === mat.id ? 'Abriendo...' : 'Descargar PDF'}
-                            </span>
-                          </button>
-                        )}
-                      </div>
-                    )
-                  })}
-                </div>
-              ) : (
-                <p className="text-xs text-[#64748B]">
-                  Aún no hay materiales adjuntos en este curso.
-                </p>
               )}
             </div>
+
+            {/* Materiales de este paso (solo los de la lección activa; se ven en el navegador) */}
+            {lessonMaterials.length > 0 && stepType !== 'reading' && (
+              <div className="p-6 rounded-2xl bg-white border border-[#E2E8F0] shadow-xs space-y-3">
+                <h3 className="font-display font-extrabold text-sm text-[#0038DF] flex items-center gap-2">
+                  <FileText className="w-4 h-4 text-[#0038DF]" />
+                  Materiales de este paso
+                </h3>
+                {materialError && (
+                  <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 text-xs">{materialError}</div>
+                )}
+                {lessonMaterials.map((mat) => (
+                  <div key={mat.id} className="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-[#E2E8F0] text-xs">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-9 h-9 rounded-lg bg-[#0038DF]/10 text-[#0038DF] flex items-center justify-center shrink-0">
+                        <FileText className="w-4 h-4" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="font-bold text-[#1E293B] truncate">{mat.title}</p>
+                        <span className="text-[10px] text-[#64748B] uppercase">
+                          {mat.file_type || 'PDF'} · {formatFileSize(mat.file_size)}
+                        </span>
+                      </div>
+                    </div>
+                    {hasCourseAccess ? (
+                      <button
+                        onClick={() => handleDownloadMaterial(mat)}
+                        disabled={downloadingMatId === mat.id}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#0038DF] hover:bg-[#002299] text-white text-xs font-bold shrink-0 cursor-pointer"
+                      >
+                        <Eye className="w-3.5 h-3.5" />
+                        <span>{downloadingMatId === mat.id ? 'Abriendo…' : 'Ver documento'}</span>
+                      </button>
+                    ) : (
+                      <span className="flex items-center gap-1.5 text-[11px] text-[#9C7316] px-3 py-1.5 rounded-lg bg-[#C99E32]/10 border border-[#C99E32]/25 font-bold shrink-0">
+                        <Lock className="w-3.5 h-3.5" /> Solo matriculados
+                      </span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
 
             {/* Descripción de la lección */}
             <div className="p-6 rounded-2xl bg-white border border-[#E2E8F0] shadow-xs">
               <h3 className="font-display font-extrabold text-sm text-[#0038DF] mb-3">
-                Síntesis Pedagógica de la Clase
+                De qué trata este paso
               </h3>
               <p className="text-xs sm:text-sm text-[#1E293B] leading-relaxed">
-                {activeLesson?.description ||
-                  course.description ||
-                  'En esta sesión profundizarás en los conceptos pedagógicos esenciales para tu labor docente.'}
+                {activeLesson?.description || stepGuide.objetivo}
               </p>
             </div>
 
@@ -822,7 +929,7 @@ export default function LearningView({
               <div className="flex items-center justify-between">
                 <h3 className="font-display font-extrabold text-sm text-[#0038DF] flex items-center gap-2">
                   <PenTool className="w-4 h-4 text-[#0038DF]" />
-                  Mis Apuntes Personales de esta Clase
+                  Mis apuntes de este paso
                 </h3>
                 <button
                   type="button"
@@ -851,22 +958,34 @@ export default function LearningView({
                 <CheckCircle2 className="w-4 h-4" />
                 <span>
                   {activeLesson?.progress?.completed
-                    ? '✓ Lección Completada'
-                    : 'Marcar lección como completada'}
+                    ? '✓ Paso completado'
+                    : 'Marcar paso como completado'}
                 </span>
               </button>
 
-              <button
-                onClick={() => onNavigate('exam')}
-                className="w-full py-3.5 rounded-2xl bg-white border-2 border-[#E2E8F0] hover:border-[#C99E32] text-[#0038DF] hover:text-[#002299] text-xs sm:text-sm font-extrabold transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <BookOpen className="w-4 h-4 text-[#C99E32]" />
-                <span>Practicar en Simulador CNSC</span>
-              </button>
+              {nextStep ? (
+                <button
+                  onClick={() => goToLesson(nextStep.moduleId, nextStep.lesson.id)}
+                  className="w-full py-3.5 px-4 rounded-2xl bg-white border-2 border-[#E2E8F0] hover:border-[#C99E32] text-[#0038DF] hover:text-[#002299] text-xs sm:text-sm font-extrabold transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <span className="truncate">Siguiente: {nextStep.lesson.title}</span>
+                  <ArrowRight className="w-4 h-4 text-[#C99E32] shrink-0" />
+                </button>
+              ) : (
+                <button
+                  onClick={() => onNavigate('exam')}
+                  className="w-full py-3.5 rounded-2xl bg-white border-2 border-[#E2E8F0] hover:border-[#C99E32] text-[#0038DF] text-xs sm:text-sm font-extrabold transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <BookOpen className="w-4 h-4 text-[#C99E32]" />
+                  <span>Practicar en el Simulador CNSC</span>
+                </button>
+              )}
             </div>
           </div>
         </div>
       </main>
+
+      {viewer && <PdfViewerModal url={viewer.url} title={viewer.title} onClose={() => setViewer(null)} />}
 
       {/* Modal de Certificado Oficial */}
       <AnimatePresence>

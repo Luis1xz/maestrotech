@@ -63,6 +63,7 @@ interface DashboardProps {
   onNavigate: (view: string) => void
   onOpenAuth?: () => void
   onSelectCourse?: (slug: string) => void
+  onTabChange?: (tab: string) => void
   initialTab?: string
 }
 
@@ -85,12 +86,19 @@ export default function Dashboard({
   onNavigate,
   onOpenAuth,
   onSelectCourse,
+  onTabChange,
   initialTab = 'dashboard',
 }: DashboardProps) {
   const { user, profile, isAuthenticated, role, signOut } = useAuth()
   const { courses: availableCourses } = useCourses()
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [activeView, setActiveView] = useState(initialTab)
+
+  // Cada pestaña del aula virtual tiene su URL (/aulavirtual/cursos, /aulavirtual/mentor…)
+  useEffect(() => {
+    if (activeView) onTabChange?.(activeView)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeView])
   const [searchTerm, setSearchTerm] = useState('')
 
   useEffect(() => {
@@ -377,7 +385,7 @@ export default function Dashboard({
                 Gestión Académica
               </p>
               <Link
-                href="/teacher"
+                href="/panel-docente"
                 className="w-full flex items-center justify-between px-4 py-2.5 rounded-xl bg-[#0038DF]/10 text-[#0038DF] text-xs font-bold hover:bg-[#0038DF]/15 transition-colors"
               >
                 <span className="flex items-center gap-2">
@@ -387,7 +395,7 @@ export default function Dashboard({
               </Link>
               {role === 'admin' && (
                 <Link
-                  href="/admin"
+                  href="/superusuario"
                   className="w-full flex items-center justify-between px-4 py-2.5 rounded-xl bg-[#002299]/10 text-[#002299] text-xs font-bold hover:bg-[#002299]/15 transition-colors"
                 >
                   <span className="flex items-center gap-2">

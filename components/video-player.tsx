@@ -273,6 +273,7 @@ export default function VideoPlayer({
       onMouseEnter={() => setShowControls(true)}
       onMouseLeave={() => setShowControls(false)}
       className={`relative bg-[#142D49] aspect-video w-full overflow-hidden select-none group rounded-2xl border border-[#E5EDF5] shadow-xl ${className}`}
+      onContextMenu={(e) => e.preventDefault()}
     >
       {/* Elemento de video HTML5 real si hay URL resuelta */}
       {resolvedVideoUrl ? (
@@ -281,6 +282,12 @@ export default function VideoPlayer({
           src={resolvedVideoUrl}
           poster={thumbnailUrl || undefined}
           playsInline
+          // Sin descarga: sin menú contextual, sin «Guardar video», sin imagen en imagen ni transmisión remota
+          controlsList="nodownload noremoteplayback"
+          disablePictureInPicture
+          disableRemotePlayback
+          draggable={false}
+          onContextMenu={(e) => e.preventDefault()}
           onClick={togglePlay}
           onLoadedMetadata={(e) => {
             const vid = e.currentTarget

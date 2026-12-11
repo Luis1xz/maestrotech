@@ -379,7 +379,7 @@ export default function DashboardCoursesPanel({
                 <button
                   onClick={() => {
                     if (onNavigateToPricing) onNavigateToPricing()
-                    else window.location.href = '/?view=pricing'
+                    else window.location.href = '/pagos'
                   }}
                   className="btn-gold-cta btn-gold-pill px-8 py-3.5 text-sm font-extrabold flex items-center gap-3 group cursor-pointer shadow-lg"
                 >
@@ -659,7 +659,7 @@ export default function DashboardCoursesPanel({
                           if (flagshipCourse) onSelectCourse(flagshipCourse.slug)
                         } else {
                           if (onNavigateToPricing) onNavigateToPricing()
-                          else window.location.href = '/?view=pricing'
+                          else window.location.href = '/pagos'
                         }
                       }}
                       className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm cursor-pointer ${
@@ -719,7 +719,7 @@ export default function DashboardCoursesPanel({
               <button
                 onClick={() => {
                   if (onNavigateToPricing) onNavigateToPricing()
-                  else window.location.href = '/?view=pricing'
+                  else window.location.href = '/pagos'
                 }}
                 className="btn-gold-cta btn-gold-pill px-8 py-3.5 text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer shadow-md"
               >

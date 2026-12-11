@@ -249,7 +249,7 @@ export default function PrivacyPage() {
         <div className="mt-12 pt-8 border-t border-[#E5EDF5] flex flex-col sm:flex-row items-center justify-between text-xs text-[#536B83] gap-4">
           <p>© 2026 Legado Docente SAS. Bogotá, Colombia. Todos los derechos reservados.</p>
           <div className="flex gap-4">
-            <Link href="/terms" className="hover:text-[#142D49] transition-colors">
+            <Link href="/terminos" className="hover:text-[#142D49] transition-colors">
               Condiciones del Servicio
             </Link>
             <Link href="/" className="hover:text-[#142D49] transition-colors">

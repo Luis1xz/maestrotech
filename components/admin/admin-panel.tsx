@@ -506,7 +506,7 @@ export default function AdminPanel() {
         {/* Accesos rápidos inferiores */}
         <div className="pt-6 border-t border-[#E5EDF5] space-y-2">
           <Link
-            href="/teacher"
+            href="/panel-docente"
             className="w-full flex items-center justify-between p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold hover:bg-emerald-100 transition-colors"
           >
             <span className="flex items-center gap-2">
@@ -630,7 +630,7 @@ export default function AdminPanel() {
                     Como superusuario, tienes permisos plenos para ingresar a la vista de instructores y crear o actualizar programas pedagógicos sin restricciones.
                   </p>
                   <Link
-                    href="/teacher"
+                    href="/panel-docente"
                     className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#176FC1] hover:bg-[#142D49] text-white text-xs font-semibold shadow-xs transition-colors"
                   >
                     Abrir Panel Docente <ArrowRight className="w-4 h-4" />
@@ -1876,7 +1876,7 @@ export default function AdminPanel() {
                 Puedes diseñar y añadir contenidos directamente desde el Panel Docente o utilizar las funciones de administración masiva.
               </p>
               <Link
-                href="/teacher"
+                href="/panel-docente"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#176FC1] hover:bg-[#142D49] text-white text-xs font-semibold shadow-xs transition-colors"
               >
                 Abrir herramientas en Panel Docente

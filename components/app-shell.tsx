@@ -13,6 +13,7 @@ import { AlertCircle, CheckCircle2 } from 'lucide-react'
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase/client'
 
 import ParticleCanvas from '@/components/particle-canvas'
+import { AppRoute, AppView, buildPath, parsePath, PAGE_TITLES, DEFAULT_COURSE_SLUG } from '@/lib/routes'
 
 // Dynamic imports for view components
 const Dashboard = dynamic(() => import('@/components/dashboard'))
@@ -33,17 +34,73 @@ type View =
   | 'leadership'
   | 'onboarding'
 
-function MainApp() {
-  const [view, setView] = useState<View>('home')
-  const [selectedCourseSlug, setSelectedCourseSlug] = useState('curso-preparacion-ingreso-carrera-docente-140h')
+function MainApp({ initialRoute }: { initialRoute: AppRoute }) {
+  const [view, setViewState] = useState<View>(initialRoute.view as View)
+  const [selectedCourseSlug, setSelectedCourseSlug] = useState(initialRoute.courseSlug || DEFAULT_COURSE_SLUG)
+  const [selectedLessonId, setSelectedLessonId] = useState<string | undefined>(initialRoute.lessonId)
   const [authModalOpen, setAuthModalOpen] = useState(false)
   const [authModalMode, setAuthModalMode] = useState<'signin' | 'signup'>('signin')
   const [pendingViewAfterAuth, setPendingViewAfterAuth] = useState<View | null>(null)
-  const [dashboardTab, setDashboardTab] = useState<string>('dashboard')
+  const [dashboardTab, setDashboardTabState] = useState<string>(initialRoute.dashboardTab || 'dashboard')
   const [authErrorBanner, setAuthErrorBanner] = useState<string | null>(null)
   const [paymentNotice, setPaymentNotice] = useState<string | null>(null)
 
   const { user, profile, isAuthenticated, isDemo, role, isLoading } = useAuth()
+
+  // ── Rutas: cada vista tiene su URL (/cursos, /cursos/pilcd, /aulavirtual, /simulador, /pagos…) ──
+  const currentRoute = (): AppRoute => ({
+    view: view as AppView,
+    courseSlug: selectedCourseSlug,
+    lessonId: selectedLessonId,
+    dashboardTab,
+  })
+  const pushRoute = (route: AppRoute, replace = false) => {
+    if (typeof window === 'undefined') return
+    const path = buildPath(route)
+    if (window.location.pathname !== path) {
+      if (replace) window.history.replaceState(null, '', path)
+      else window.history.pushState(null, '', path)
+    }
+    document.title = PAGE_TITLES[route.view] || PAGE_TITLES.home
+  }
+  const applyRoute = (route: AppRoute) => {
+    setViewState(route.view as View)
+    if (route.courseSlug) setSelectedCourseSlug(route.courseSlug)
+    setSelectedLessonId(route.lessonId)
+    if (route.dashboardTab) setDashboardTabState(route.dashboardTab)
+  }
+  const setView = (v: View) => {
+    setViewState(v)
+    const known = ['home', 'dashboard', 'exam', 'learning', 'courses', 'pricing']
+    if (known.includes(v)) pushRoute({ ...currentRoute(), view: v as AppView, lessonId: v === 'learning' ? selectedLessonId : undefined })
+  }
+  const setDashboardTab = (tab: string) => {
+    setDashboardTabState(tab)
+  }
+  const handleDashboardTabChange = (tab: string) => {
+    setDashboardTabState(tab)
+    if (tab === 'exam') return
+    pushRoute({ view: 'dashboard', dashboardTab: tab })
+  }
+  const handleLessonChange = (lessonId: string) => {
+    setSelectedLessonId(lessonId)
+    pushRoute({ view: 'learning', courseSlug: selectedCourseSlug, lessonId }, true)
+  }
+
+  useEffect(() => {
+    document.title = PAGE_TITLES[view as AppView] || PAGE_TITLES.home
+    if (initialRoute.auth) {
+      setAuthModalMode(initialRoute.auth)
+      setAuthModalOpen(true)
+    }
+    const onPop = () => {
+      const r = parsePath(window.location.pathname)
+      if (r) applyRoute(r)
+    }
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   // Manejo de parámetros tras retorno de OAuth o errores
   useEffect(() => {
@@ -92,6 +149,8 @@ function MainApp() {
       setTimeout(() => {
         window.history.replaceState({}, document.title, window.location.pathname)
       }, 600)
+    } else if (viewParam === 'pricing' || viewParam === 'courses' || viewParam === 'exam') {
+      setView(viewParam as View)
     } else if (viewParam === 'dashboard') {
       setView('dashboard')
       setTimeout(() => {
@@ -119,8 +178,9 @@ function MainApp() {
     // Si el usuario ya está autenticado y pide ver cursos, no devolverlo al inicio público
     // sino abrir directamente el Panel de Cursos dentro de su sesión en el Dashboard
     if (v === 'courses' && isAuthenticated) {
-      setDashboardTab('courses')
-      setView('dashboard')
+      setDashboardTabState('courses')
+      setViewState('dashboard')
+      pushRoute({ view: 'dashboard', dashboardTab: 'courses' })
       window.scrollTo({ top: 0, behavior: 'smooth' })
       return
     }
@@ -131,8 +191,9 @@ function MainApp() {
         openAuth('signin', 'dashboard')
         return
       }
-      setDashboardTab('dashboard')
-      setView('dashboard')
+      setDashboardTabState('dashboard')
+      setViewState('dashboard')
+      pushRoute({ view: 'dashboard', dashboardTab: 'dashboard' })
       window.scrollTo({ top: 0, behavior: 'smooth' })
       return
     }
@@ -143,22 +204,26 @@ function MainApp() {
 
   const handleSelectCourse = (slug: string) => {
     setSelectedCourseSlug(slug)
-    setView('learning')
+    setSelectedLessonId(undefined)
+    setViewState('learning')
+    pushRoute({ view: 'learning', courseSlug: slug })
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   const handleAuthSuccess = () => {
     if (pendingViewAfterAuth) {
       if (pendingViewAfterAuth === 'courses') {
-        setDashboardTab('courses')
-        setView('dashboard')
+        setDashboardTabState('courses')
+        setViewState('dashboard')
+        pushRoute({ view: 'dashboard', dashboardTab: 'courses' })
       } else {
         setView(pendingViewAfterAuth)
       }
       setPendingViewAfterAuth(null)
     } else {
-      setDashboardTab('dashboard')
-      setView('dashboard')
+      setDashboardTabState('dashboard')
+      setViewState('dashboard')
+      pushRoute({ view: 'dashboard', dashboardTab: 'dashboard' })
     }
   }
 
@@ -179,6 +244,7 @@ function MainApp() {
       <div className="min-h-screen bg-background text-foreground">
         <Dashboard
           initialTab={dashboardTab}
+          onTabChange={handleDashboardTabChange}
           onNavigate={navigate}
           onOpenAuth={() => openAuth('signin')}
           onSelectCourse={handleSelectCourse}
@@ -215,6 +281,8 @@ function MainApp() {
       <div className="min-h-screen bg-background text-foreground">
         <LearningView
           courseSlug={selectedCourseSlug}
+          initialLessonId={selectedLessonId}
+          onLessonChange={handleLessonChange}
           onNavigate={navigate}
           onOpenAuth={() => openAuth('signin')}
         />
@@ -333,10 +401,10 @@ function MainApp() {
   )
 }
 
-export default function Page() {
+export default function AppShell({ initialRoute }: { initialRoute: AppRoute }) {
   return (
     <AuthProvider>
-      <MainApp />
+      <MainApp initialRoute={initialRoute} />
     </AuthProvider>
   )
 }

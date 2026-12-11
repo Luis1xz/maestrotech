@@ -115,7 +115,7 @@ export default function HeroSection({ onNavigate, onOpenAuth, isAuthenticated, r
                 </button>
                 {canAccessTeacher(role) && (
                   <Link
-                    href="/teacher"
+                    href="/panel-docente"
                     className="px-4 py-2 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#0038DF] text-[#0038DF] text-xs font-bold transition-colors flex items-center gap-1.5"
                   >
                     <BookOpen className="w-3.5 h-3.5" /> Panel Docente
@@ -123,7 +123,7 @@ export default function HeroSection({ onNavigate, onOpenAuth, isAuthenticated, r
                 )}
                 {canAccessAdmin(role) && (
                   <Link
-                    href="/admin"
+                    href="/superusuario"
                     className="px-4 py-2 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#1E293B] text-[#1E293B] text-xs font-bold transition-colors flex items-center gap-1.5"
                   >
                     <Shield className="w-3.5 h-3.5 text-[#0038DF]" /> Panel Superusuario

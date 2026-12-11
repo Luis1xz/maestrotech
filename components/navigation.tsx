@@ -18,7 +18,7 @@ const navLinks = [
   { label: 'Inicio', view: 'home' },
   { label: 'Cursos', view: 'courses' },
   { label: 'Simulador', view: 'exam' },
-  { label: 'Precios', view: 'pricing' },
+  { label: 'Planes', view: 'pricing' },
 ]
 
 export default function Navigation({ onNavigate, currentView, onOpenAuth }: NavProps) {
@@ -52,7 +52,7 @@ export default function Navigation({ onNavigate, currentView, onOpenAuth }: NavP
         { label: 'Inicio', view: 'home' },
         { label: 'Cursos', view: 'courses' },
         { label: 'Simulador', view: 'exam' },
-        { label: 'Precios', view: 'pricing' },
+        { label: 'Planes', view: 'pricing' },
       ]
     }
 
@@ -148,7 +148,7 @@ export default function Navigation({ onNavigate, currentView, onOpenAuth }: NavP
             {/* Accesos rápidos de rol para Docentes y Superusuarios */}
             {canAccessAdmin(role) && (
               <Link
-                href="/admin"
+                href="/superusuario"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0038DF]/10 hover:bg-[#0038DF]/15 text-[#0038DF] border border-[#0038DF]/20 text-xs font-bold transition-colors ml-1"
               >
                 <Shield className="w-3.5 h-3.5 text-[#0038DF]" />
@@ -158,7 +158,7 @@ export default function Navigation({ onNavigate, currentView, onOpenAuth }: NavP
 
             {canAccessTeacher(role) && (
               <Link
-                href="/teacher"
+                href="/panel-docente"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#9C7316]/10 hover:bg-[#9C7316]/15 text-[#9C7316] border border-[#9C7316]/20 text-xs font-bold transition-colors ml-1"
               >
                 <BookOpen className="w-3.5 h-3.5" />
@@ -215,7 +215,7 @@ export default function Navigation({ onNavigate, currentView, onOpenAuth }: NavP
                     >
                       {canAccessAdmin(role) && (
                         <Link
-                          href="/admin"
+                          href="/superusuario"
                           onClick={() => setUserDropdownOpen(false)}
                           className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left hover:bg-[#F8FAFC] text-[#0038DF] transition-colors font-semibold"
                         >
@@ -225,7 +225,7 @@ export default function Navigation({ onNavigate, currentView, onOpenAuth }: NavP
                       )}
                       {canAccessTeacher(role) && (
                         <Link
-                          href="/teacher"
+                          href="/panel-docente"
                           onClick={() => setUserDropdownOpen(false)}
                           className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left hover:bg-[#F8FAFC] text-[#9C7316] transition-colors font-semibold"
                         >
@@ -334,7 +334,7 @@ export default function Navigation({ onNavigate, currentView, onOpenAuth }: NavP
                   <>
                     {canAccessAdmin(role) && (
                       <Link
-                        href="/admin"
+                        href="/superusuario"
                         onClick={() => setMobileOpen(false)}
                         className="px-4 py-2.5 rounded-xl bg-[#0038DF]/10 text-[#0038DF] border border-[#0038DF]/20 text-xs font-bold text-center flex items-center justify-center gap-2"
                       >
@@ -343,7 +343,7 @@ export default function Navigation({ onNavigate, currentView, onOpenAuth }: NavP
                     )}
                     {canAccessTeacher(role) && (
                       <Link
-                        href="/teacher"
+                        href="/panel-docente"
                         onClick={() => setMobileOpen(false)}
                         className="px-4 py-2.5 rounded-xl bg-[#9C7316]/10 text-[#9C7316] border border-[#9C7316]/20 text-xs font-bold text-center flex items-center justify-center gap-2"
                       >

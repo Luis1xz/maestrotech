@@ -1,12 +1,24 @@
 'use client'
 
-import { Sparkles, Globe, Link, MessageSquare, Rss } from 'lucide-react'
+import { Sparkles } from 'lucide-react'
 
-const LINKS = {
-  Plataforma: ['Cursos', 'Simulador', 'Liderazgo', 'Comunidad', 'Blog'],
-  Preparación: ['Concurso de Méritos', 'Ascenso Salarial', 'Traslados', 'Desarrollo Continuo'],
-  Empresa: ['Sobre Legado Docente', 'Equipo', 'Carreras', 'Prensa', 'Contacto'],
-  Soporte: ['Centro de ayuda', 'Documentación', 'Estado del sistema', 'Privacidad', 'Términos'],
+const LINKS: Record<string, [string, string][]> = {
+  Plataforma: [
+    ['Cursos', '/cursos'],
+    ['Simulador CNSC', '/simulador'],
+    ['Planes y pagos', '/pagos'],
+    ['Aula virtual', '/aulavirtual'],
+  ],
+  Preparación: [['Ingreso a la carrera docente (140 h)', '/cursos/pilcd']],
+  Cuenta: [
+    ['Ingresar', '/ingresar'],
+    ['Crear cuenta', '/registro'],
+  ],
+  Soporte: [
+    ['Contacto: info@legadodocente.com', 'mailto:info@legadodocente.com'],
+    ['Privacidad', '/privacidad'],
+    ['Términos', '/terminos'],
+  ],
 }
 
 interface FooterProps {
@@ -59,18 +71,6 @@ export default function Footer({ onNavigate }: FooterProps) {
                 <span className="text-[10px] bg-[#F1F5F9] px-1.5 py-0.5 rounded-full font-mono text-[#0038DF] border border-[#E2E8F0]">PNG</span>
               </a>
             </div>
-            <div className="flex gap-2.5">
-              {[Globe, Link, MessageSquare, Rss].map((Icon, i) => (
-                <a
-                  key={i}
-                  href="#"
-                  className="w-9 h-9 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-center text-[#64748B] hover:text-[#0038DF] hover:border-[#C99E32] transition-all shadow-2xs"
-                  aria-label="Social link"
-                >
-                  <Icon className="w-4 h-4" />
-                </a>
-              ))}
-            </div>
           </div>
 
           {/* Links */}
@@ -78,16 +78,13 @@ export default function Footer({ onNavigate }: FooterProps) {
             <div key={cat}>
               <p className="text-xs font-extrabold text-[#0038DF] uppercase tracking-widest mb-4">{cat}</p>
               <ul className="space-y-2.5">
-                {links.map((link) => {
-                  const href = link === 'Privacidad' ? '/privacy' : link === 'Términos' ? '/terms' : '#'
-                  return (
-                    <li key={link}>
-                      <a href={href} className="text-sm text-[#1E293B]/80 hover:text-[#0038DF] transition-colors font-medium">
-                        {link}
-                      </a>
-                    </li>
-                  )
-                })}
+                {links.map(([label, href]) => (
+                  <li key={label}>
+                    <a href={href} className="text-sm text-[#1E293B]/80 hover:text-[#0038DF] transition-colors font-medium">
+                      {label}
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
           ))}
