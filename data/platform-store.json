@@ -189,8 +189,8 @@
    "order_index": 2,
    "published": true,
    "is_preview": false,
-   "video_id": "https://eklolnecteffjzbjbjmr.supabase.co/storage/v1/object/sign/course-materials/videos/2aac8ece-e71b-4c7c-99be-9b4fe37879da/les-m0-v1/m0-video-1-logo-oficial.mp4?token=eyJraWQiOiJkYWQ4MjA3Ni1hODk3LTQwNmMtOGQyOC1iYjY4OWU0NWNlZWIiLCJhbGciOiJIUzUxMiJ9.eyJ1cmwiOiJjb3Vyc2UtbWF0ZXJpYWxzL3ZpZGVvcy8yYWFjOGVjZS1lNzFiLTRjN2MtOTliZS05YjRmZTM3ODc5ZGEvbGVzLW0wLXYxL20wLXZpZGVvLTEtbG9nby1vZmljaWFsLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTY5MjE5NTUsImV4cCI6MjExMjI4MTk1NX0.yqVoplQPbJ6oRBvfCT_AWSfuEmOCOa8ejf1AC4lMuAC8Y8bI-YLUscW-CjY8XR-tZT28OX_4gSrexyOQWQcvWQ",
-   "video_provider": "custom",
+   "video_id": "videos/2aac8ece-e71b-4c7c-99be-9b4fe37879da/les-m0-v1/a5b2bab76d40-m0-video-1-logo-oficial.mp4",
+   "video_provider": "supabase",
    "created_at": "2026-12-10T07:15:00.000Z"
   },
   {
@@ -203,8 +203,8 @@
    "order_index": 3,
    "published": true,
    "is_preview": false,
-   "video_id": "https://eklolnecteffjzbjbjmr.supabase.co/storage/v1/object/sign/course-materials/videos/2aac8ece-e71b-4c7c-99be-9b4fe37879da/les-m0-v2/m0-video-2-concurso-paso-a-paso.mp4?token=eyJraWQiOiJkYWQ4MjA3Ni1hODk3LTQwNmMtOGQyOC1iYjY4OWU0NWNlZWIiLCJhbGciOiJIUzUxMiJ9.eyJ1cmwiOiJjb3Vyc2UtbWF0ZXJpYWxzL3ZpZGVvcy8yYWFjOGVjZS1lNzFiLTRjN2MtOTliZS05YjRmZTM3ODc5ZGEvbGVzLW0wLXYyL20wLXZpZGVvLTItY29uY3Vyc28tcGFzby1hLXBhc28ubXA0Iiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NjkyMzIxMiwiZXhwIjoyMTEyMjgzMjEyfQ.deGGq8qpQwSo74JVaLPlYDXyK-VCVbbtH6LHV1-LkUrBlHtucAvr8BQPEHm_KlDzvyavog4XSG0kysbqndscqA",
-   "video_provider": "custom",
+   "video_id": "videos/2aac8ece-e71b-4c7c-99be-9b4fe37879da/les-m0-v2/23f916136dfe-m0-video-2-concurso-paso-a-paso.mp4",
+   "video_provider": "supabase",
    "created_at": "2026-12-10T07:15:00.000Z"
   },
   {
@@ -217,8 +217,8 @@
    "order_index": 4,
    "published": true,
    "is_preview": false,
-   "video_id": "https://eklolnecteffjzbjbjmr.supabase.co/storage/v1/object/sign/course-materials/videos/2aac8ece-e71b-4c7c-99be-9b4fe37879da/les-m0-v3/m0-video-3-diagnostico-y-ruta.mp4?token=eyJraWQiOiJkYWQ4MjA3Ni1hODk3LTQwNmMtOGQyOC1iYjY4OWU0NWNlZWIiLCJhbGciOiJIUzUxMiJ9.eyJ1cmwiOiJjb3Vyc2UtbWF0ZXJpYWxzL3ZpZGVvcy8yYWFjOGVjZS1lNzFiLTRjN2MtOTliZS05YjRmZTM3ODc5ZGEvbGVzLW0wLXYzL20wLXZpZGVvLTMtZGlhZ25vc3RpY28teS1ydXRhLm1wNCIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTY5MjM4OTYsImV4cCI6MjExMjI4Mzg5Nn0.icheQg43Kmdweh5IzsDnJ-kWpnoX1NB2BxGJx0M20A9vzagp7RrNx5QKRnatbe-2ERu96_lUiMpt4salPbMxzQ",
-   "video_provider": "custom",
+   "video_id": "videos/2aac8ece-e71b-4c7c-99be-9b4fe37879da/les-m0-v3/dc7d2a925bff-m0-video-3-diagnostico-y-ruta.mp4",
+   "video_provider": "supabase",
    "created_at": "2026-12-10T07:15:00.000Z"
   },
   {
