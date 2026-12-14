@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page('/cursos/pilcd', 0.9),
     page('/simulador', 0.8),
     page('/pagos', 0.8),
+    page('/quienes-somos', 0.7, 'monthly'),
     page('/privacidad', 0.3, 'monthly'),
     page('/terminos', 0.3, 'monthly'),
   ]

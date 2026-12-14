@@ -10,12 +10,12 @@ import { EMAIL_ASSETS, FONT_STACK, COLORS } from './components/constants';
 
 /**
  * PLANTILLA 4: Cambio de Correo Electrónico
- * Banner: «Tu identidad, siempre protegida»
+ * Banner: «Su identidad, siempre protegida»
  * Botón: «Confirmar nuevo correo» ({{ .ConfirmationURL }})
  */
 export default function ChangeEmail() {
   return (
-    <EmailLayout preview="Confirma tu nueva dirección de correo en Legado Docente">
+    <EmailLayout preview="Confirme su nueva dirección de correo en Legado Docente">
       <EmailHero
         src={EMAIL_ASSETS.banners.changeEmail}
         alt="Tu identidad, siempre protegida. Confirma tu nueva dirección de correo y mantén segura tu cuenta."
@@ -27,7 +27,7 @@ export default function ChangeEmail() {
           label="CAMBIO DE CORREO"
         />
 
-        <EmailHeading normalText="Confirma tu nuevo" highlightText="correo." />
+        <EmailHeading normalText="Confirme su nuevo" highlightText="correo." />
 
         <Text
           style={{
@@ -40,8 +40,8 @@ export default function ChangeEmail() {
             textAlign: 'left',
           }}
         >
-          Recibimos una solicitud para cambiar la dirección de correo asociada a tu
-          cuenta. Verifica el cambio para mantener tu acceso actualizado.
+          Recibimos una solicitud para cambiar la dirección de correo asociada a su
+          cuenta. Verifique el cambio para mantener su acceso actualizado.
         </Text>
 
         <EmailButton href="{{ .ConfirmationURL }}">
@@ -52,8 +52,8 @@ export default function ChangeEmail() {
 
         <EmailInfoCard
           iconSrc={EMAIL_ASSETS.icons.infoShield}
-          title="Protección de tu identidad"
-          description="Este proceso verifica que el cambio de correo fue solicitado por ti. Así mantenemos tu cuenta segura, tu información protegida y tu acceso siempre actualizado."
+          title="Protección de su identidad"
+          description="Este proceso verifica que el cambio de correo fue solicitado por usted. Así mantenemos su cuenta segura, su información protegida y su acceso siempre actualizado."
         />
       </Section>
     </EmailLayout>

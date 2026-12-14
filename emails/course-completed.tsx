@@ -18,7 +18,7 @@ interface CourseCompletedProps {
 
 /**
  * PLANTILLA 8: Curso Finalizado
- * Banner: «Tu esfuerzo se convierte en legado»
+ * Banner: «Su esfuerzo se convierte en legado»
  * Botón: «Ver mis logros»
  */
 export default function CourseCompleted({
@@ -28,7 +28,7 @@ export default function CourseCompleted({
   achievementsUrl = BRAND.dashboardUrl,
 }: CourseCompletedProps) {
   return (
-    <EmailLayout preview="¡Felicidades por finalizar tu curso en Legado Docente!">
+    <EmailLayout preview="¡Felicidades por finalizar su curso en Legado Docente!">
       <EmailHero
         src={EMAIL_ASSETS.banners.courseCompleted}
         alt="Tu esfuerzo se convierte en legado. Has finalizado tu curso y alcanzado un nuevo logro académico."
@@ -58,11 +58,11 @@ export default function CourseCompleted({
               Hola, {userName}:
             </span>
           )}
-          Completaste exitosamente tu formación en{' '}
+          Completó exitosamente su formación en{' '}
           <strong style={{ color: COLORS.textDark, fontWeight: 700 }}>
             Legado Docente.
           </strong>{' '}
-          Revisa tus logros, comparte tu avance y continúa creciendo con nuevos
+          Revise sus logros, comparta su avance y continúe creciendo con nuevos
           retos.
         </Text>
 
@@ -83,8 +83,8 @@ export default function CourseCompleted({
 
         <EmailInfoCard
           iconSrc={EMAIL_ASSETS.icons.infoAward}
-          title="Un paso más en tu trayectoria"
-          description="Celebra este logro: es el resultado de tu dedicación, constancia y compromiso con tu desarrollo profesional. Sigue aprendiendo, compartiendo y dejando huella en la educación."
+          title="Un paso más en su trayectoria"
+          description="Celebre este logro: es el resultado de su dedicación, constancia y compromiso con su desarrollo profesional. Siga aprendiendo, compartiendo y dejando huella en la educación."
         />
       </Section>
     </EmailLayout>

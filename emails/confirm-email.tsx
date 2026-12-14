@@ -15,7 +15,7 @@ import { EMAIL_ASSETS, FONT_STACK, COLORS } from './components/constants';
  */
 export default function ConfirmEmail() {
   return (
-    <EmailLayout preview="Confirma tu cuenta y activa tu acceso a Legado Docente">
+    <EmailLayout preview="Confirme su cuenta y active su acceso a Legado Docente">
       <EmailHero
         src={EMAIL_ASSETS.banners.confirmEmail}
         alt="Estás a un paso de dejar huella. Confirma tu cuenta y activa tu acceso a la plataforma."
@@ -27,7 +27,7 @@ export default function ConfirmEmail() {
           label="CONFIRMACIÓN DE CUENTA"
         />
 
-        <EmailHeading normalText="Confirma tu" highlightText="cuenta." />
+        <EmailHeading normalText="Confirme su" highlightText="cuenta." />
 
         <Text
           style={{
@@ -44,8 +44,8 @@ export default function ConfirmEmail() {
           <strong style={{ color: COLORS.textDark, fontWeight: 700 }}>
             Legado Docente.
           </strong>{' '}
-          Haz clic en el siguiente botón para verificar tu correo electrónico y
-          comenzar tu experiencia de aprendizaje.
+          Haga clic en el siguiente botón para verificar su correo electrónico y
+          comenzar su experiencia de aprendizaje.
         </Text>
 
         <EmailButton href="{{ .ConfirmationURL }}">
@@ -56,8 +56,8 @@ export default function ConfirmEmail() {
 
         <EmailInfoCard
           iconSrc={EMAIL_ASSETS.icons.infoShield}
-          title="Tu registro está listo"
-          description="Este enlace es personal y seguro. Te permite verificar tu correo electrónico y activar tu acceso a Legado Docente."
+          title="Su registro está listo"
+          description="Este enlace es personal y seguro. Le permite verificar su correo electrónico y activar su acceso a Legado Docente."
         />
       </Section>
     </EmailLayout>

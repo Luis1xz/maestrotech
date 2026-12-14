@@ -15,7 +15,7 @@ const FEATURES = [
   {
     icon: Brain,
     title: 'IA Adaptativa MaTech',
-    description: 'Tu tutor pedagógico personal estudia tus patrones y resuelve dudas contextuales alineadas al Decreto 1278.',
+    description: 'Su tutor pedagógico personal estudia sus patrones y resuelve dudas contextuales alineadas al Decreto 1278.',
     iconBg: 'bg-[#0038DF]/10 text-[#0038DF]',
   },
   {
@@ -27,13 +27,13 @@ const FEATURES = [
   {
     icon: BarChart3,
     title: 'Analítica Profunda',
-    description: 'Mapas de conocimiento, radares de competencias y diagnósticos que revelan exactamente qué ejes debes reforzar.',
+    description: 'Mapas de conocimiento, radares de competencias y diagnósticos que revelan exactamente qué ejes debe reforzar.',
     iconBg: 'bg-[#0038DF]/10 text-[#0038DF]',
   },
   {
     icon: Users,
     title: 'Comunidad Docente Activa',
-    description: 'Conecta con docentes y aspirantes de todo el país. Casuística pedagógica, debates y acompañamiento reflexivo.',
+    description: 'Conéctese con docentes y aspirantes de todo el país. Casuística pedagógica, debates y acompañamiento reflexivo.',
     iconBg: 'bg-[#0038DF]/10 text-[#0038DF]',
   },
   {
@@ -315,36 +315,36 @@ export function TestimonialsSection() {
 const PATHS = [
   {
     icon: FileText,
-    title: 'Concurso de Méritos CNSC',
-    description: 'Prepárate para las pruebas de ingreso al escalafón 1278 con simulacros semanales y casos de juicio situacional.',
-    tags: ['Decreto 1278', 'Pedagogía', 'Juicio Situacional'],
+    title: 'Ingreso',
+    description: 'Para licenciados, normalistas, profesionales y docentes provisionales: preparación integral para el concurso de méritos docente.',
+    tags: ['Núcleo común', 'Saberes específicos', 'Entrevista'],
     stripeColor: 'bg-[#0038DF]',
     iconColor: 'bg-[#0038DF]/10 text-[#0038DF]',
     students: 'Disponible',
   },
   {
     icon: TrendingUp,
-    title: 'Ascenso y Reubicación Salarial',
-    description: 'Domina las competencias evaluadas en la prueba de valoración de carácter diagnóstico formativa (SDF).',
-    tags: ['Evaluación MEN', 'Desempeño', 'Ascenso'],
+    title: 'Reubicación y ascenso',
+    description: 'Para docentes nombrados bajo el Decreto Ley 1278 de 2002: preparación de la evaluación para avanzar en el escalafón.',
+    tags: ['Decreto Ley 1278', 'Escalafón', 'Evaluación'],
     stripeColor: 'bg-[#9C7316]',
     iconColor: 'bg-[#9C7316]/10 text-[#9C7316]',
     students: 'En preparación',
   },
   {
     icon: Globe,
-    title: 'Traslados y Reubicaciones',
-    description: 'Normativa vigente, criterios de ponderación y preparación documental para procesos de traslado ordinario y extraordinario.',
-    tags: ['Normativa', 'Procesos', 'Ponderación'],
+    title: 'Directivos',
+    description: 'Para rectores, coordinadores y directores rurales: gestión escolar, liderazgo pedagógico y convivencia.',
+    tags: ['Gestión escolar', 'Liderazgo', 'Convivencia'],
     stripeColor: 'bg-[#1E293B]',
     iconColor: 'bg-[#1E293B]/10 text-[#1E293B]',
     students: 'En preparación',
   },
   {
     icon: Flame,
-    title: 'Desarrollo Profesional Continuo',
-    description: 'Cursos actualizados en neuroeducación, inclusión educativa (Decreto 1421), TIC y evaluación formativa.',
-    tags: ['Decreto 1421', 'DUA', 'Inclusión'],
+    title: 'Práctica',
+    description: 'Para docentes del sector oficial y privado: didácticas, evaluación, inclusión e inteligencia artificial en el aula.',
+    tags: ['Didácticas', 'Inclusión', 'IA en el aula'],
     stripeColor: 'bg-gold-metallic',
     iconColor: 'bg-[#C99E32]/15 text-[#9C7316]',
     students: 'En preparación',
@@ -358,16 +358,16 @@ export function PathsSection({ onNavigate }: { onNavigate: (v: string) => void }
         <FadeIn className="text-center mb-20">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] text-[#0038DF] text-xs sm:text-sm font-semibold mb-6 shadow-2xs">
             <BookOpen className="w-4 h-4 text-[#0038DF]" />
-            Rutas pedagógicas estructuradas
+            Líneas de formación
           </div>
           <h2 className="title-h1 font-extrabold text-4xl md:text-6xl text-[#0038DF] text-balance mb-4">
-            Tu meta docente,
+            Cuatro rutas
             <br />
-            <span className="text-[#9C7316]">tu ruta estructurada.</span>
+            <span className="text-[#9C7316]">para toda la carrera.</span>
           </h2>
           <div className="gold-divider mx-auto mb-6" />
           <p className="text-base sm:text-lg text-[#64748B] max-w-2xl mx-auto">
-            Elige la ruta que corresponde a tu objetivo profesional y avanza con un plan pedagógico validado.
+            Elija la ruta que corresponde a su etapa profesional. Hoy está abierta la Ruta Ingreso; las demás se lanzan en 2028.
           </p>
         </FadeIn>
 
@@ -434,7 +434,7 @@ export function CTASection({ onNavigate }: { onNavigate: (v: string) => void }) 
           </div>
 
           <h2 className="title-h1 text-4xl sm:text-5xl md:text-6xl font-extrabold text-white text-balance mb-4">
-            Tu vocación docente
+            Su vocación docente
             <br />
             <span className="text-[#E6C565]">merece el máximo prestigio.</span>
           </h2>
@@ -442,7 +442,7 @@ export function CTASection({ onNavigate }: { onNavigate: (v: string) => void }) 
           <div className="gold-divider mx-auto mb-8" />
 
           <p className="text-base sm:text-xl text-white/90 max-w-2xl mx-auto leading-relaxed mb-10 text-pretty">
-            Únete a Legado Docente y prepárate con el programa oficial de 140 horas, simulacros ilimitados de juicio situacional y acompañamiento permanente.
+            Únase a Legado Docente y prepárese con el curso de 140 horas, simulacros de juicio situacional y acompañamiento permanente.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-5">

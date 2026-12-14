@@ -54,7 +54,7 @@ const AI_SUGGESTIONS = [
   'Explícame la diferencia entre Piaget y Vygotsky',
   '¿Cómo se evalúa el Decreto 1278 en la prueba CNSC?',
   '¿Cómo aplico la pedagogía crítica en mi clase?',
-  'Crea un quiz rápido sobre esta lección',
+  'Cree un quiz rápido sobre esta lección',
 ]
 
 function buildContextualAIResponse(question: string, lessonTitle?: string, courseTitle?: string): string {
@@ -63,7 +63,7 @@ function buildContextualAIResponse(question: string, lessonTitle?: string, cours
     return 'En las pruebas CNSC/ICFES, la diferencia clave radica en el origen del aprendizaje: para Jean Piaget (Constructivismo Psicogenético), el desarrollo cognitivo ocurre de adentro hacia afuera por etapas evolutivas mediante asimilación y acomodación. En cambio, para Lev Vygotsky (Constructivismo Social), el aprendizaje precede al desarrollo a través de la interacción social y el andamiaje en la Zona de Desarrollo Próximo (ZDP).'
   }
   if (q.includes('1278') || q.includes('decreto') || q.includes('escalafón') || q.includes('cnsc')) {
-    return 'El Decreto Ley 1278 de 2002 rige el Estatuto de Profesionalización Docente. En el concurso CNSC se evalúa mediante casos situacionales donde debes priorizar: 1) El debido proceso pedagógico (Ley 115 y Decreto 1290), 2) La evaluación formativa continua, y 3) La articulación con el PEI y el Gobierno Escolar.'
+    return 'El Decreto Ley 1278 de 2002 rige el Estatuto de Profesionalización Docente. En el concurso CNSC se evalúa mediante casos situacionales en los que se debe priorizar: 1) El debido proceso pedagógico (Ley 115 y Decreto 1290), 2) La evaluación formativa continua, y 3) La articulación con el PEI y el Gobierno Escolar.'
   }
   if (q.includes('crítica') || q.includes('freire') || q.includes('clase')) {
     return 'Desde la Pedagogía Crítica de Paulo Freire, aplicar este enfoque en el aula implica reemplazar la "educación bancaria" (memorística y unidireccional) por una educación problematizadora y dialógica, vinculando los contenidos curriculares con las problemáticas reales de la comunidad educativa.'
@@ -71,7 +71,7 @@ function buildContextualAIResponse(question: string, lessonTitle?: string, cours
   if (q.includes('quiz') || q.includes('pregunta')) {
     return `¡Claro! Pregunta de entrenamiento sobre "${lessonTitle || 'esta unidad'}": Si un estudiante presenta dificultades persistentes para alcanzar un desempeño básico, según el Decreto 1290 la acción pedagógica correcta del docente es: A) Reprobarlo inmediatamente, B) Diseñar e implementar planes de apoyo y superación continua durante el periodo, C) Reducir la exigencia curricular. Respuesta correcta: B (evaluación formativa y continua).`
   }
-  return `Sobre "${lessonTitle || courseTitle || 'esta sesión'}": En el marco de competencias del Ministerio de Educación Nacional (MEN), recuerda analizar siempre el contexto institucional (PEI), privilegiar la mediación pedagógica dialógica y garantizar el enfoque inclusivo (DUA - Decreto 1421). ¿Deseas profundizar en algún caso situacional o descargar la guía PDF de apoyo?`
+  return `Sobre "${lessonTitle || courseTitle || 'esta sesión'}": En el marco de competencias del Ministerio de Educación Nacional (MEN), recuerde analizar siempre el contexto institucional (PEI), privilegiar la mediación pedagógica dialógica y garantizar el enfoque inclusivo (DUA - Decreto 1421). ¿Desea profundizar en algún caso situacional o descargar la guía PDF de apoyo?`
 }
 
 export default function LearningView({
@@ -96,7 +96,7 @@ export default function LearningView({
   const [aiChat, setAiChat] = useState([
     {
       role: 'ai',
-      text: '¡Hola profe! Soy MaTech, tu Tutor IA pedagógico de Legado Docente. Estoy conectado al contenido de esta lección y a las guías oficiales del curso. ¿Qué duda pedagógica o normativa deseas resolver?',
+      text: '¡Hola profe! Soy MaTech, su tutor IA pedagógico de Legado Docente. Estoy conectado al contenido de esta lección y a las guías oficiales del curso. ¿Qué duda pedagógica o normativa desea resolver?',
     },
   ])
   const [note, setNote] = useState('')
@@ -315,7 +315,7 @@ export default function LearningView({
     setMaterialError(null)
     if (!hasCourseAccess) {
       setMaterialError(
-        'Acceso restringido: Un administrador debe activar tu matrícula manualmente para descargar los recursos de este curso.'
+        'Acceso restringido: Un administrador debe activar su matrícula manualmente para descargar los recursos de este curso.'
       )
       return
     }
@@ -325,7 +325,7 @@ export default function LearningView({
     setDownloadingMatId(null)
 
     if (err || !url) {
-      setMaterialError(err?.message || 'No tienes permisos para descargar este archivo')
+      setMaterialError(err?.message || 'No tiene permisos para abrir este archivo')
       return
     }
 
@@ -639,7 +639,7 @@ export default function LearningView({
             <div className="flex items-center gap-2 text-[#1E293B] font-medium">
               <Lock className="w-4 h-4 text-[#C99E32] shrink-0" />
               <span>
-                Acceso exclusivo para estudiantes matriculados. La inscripción a este curso es gestionada conforme a tu postulación.
+                Acceso exclusivo para estudiantes matriculados. La inscripción a este curso es gestionada conforme a su postulación.
               </span>
             </div>
             {!isAuthenticated ? (
@@ -952,7 +952,7 @@ export default function LearningView({
                 rows={3}
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
-                placeholder="Escribe aquí tus ideas clave, artículos normativos o recordatorios para el concurso..."
+                placeholder="Escriba aquí sus ideas clave, artículos normativos o recordatorios para el concurso..."
                 className="w-full p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#0038DF] text-xs text-[#1E293B] outline-none resize-none leading-relaxed placeholder-[#64748B]"
               />
             </div>

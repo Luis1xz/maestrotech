@@ -1,5 +1,5 @@
 /**
- * Script para enviar una o todas las plantillas de correo directamente a tu bandeja de entrada vía Resend
+ * Script para enviar una o todas las plantillas de correo directamente a su bandeja de entrada vía Resend
  * Uso:
  *   npx tsx emails/test-send.ts <correo_destino> [plantilla_o_todas]
  * Ejemplo:
@@ -26,15 +26,15 @@ const resendApiKey = process.env.RESEND_API_KEY || '';
 const resend = new Resend(resendApiKey);
 
 const templates = [
-  { id: 'confirm-email', name: '1. Confirmación de cuenta', component: ConfirmEmail, subject: 'Confirma tu cuenta en Legado Docente' },
+  { id: 'confirm-email', name: '1. Confirmación de cuenta', component: ConfirmEmail, subject: 'Confirme su cuenta en Legado Docente' },
   { id: 'welcome', name: '2. Bienvenida a Legado Docente', component: Welcome, subject: '¡Bienvenido a Legado Docente!' },
-  { id: 'reset-password', name: '3. Recuperación de contraseña', component: ResetPassword, subject: 'Restablece tu contraseña de Legado Docente' },
-  { id: 'password-changed', name: '4. Contraseña cambiada', component: PasswordChanged, subject: 'Tu contraseña ha sido cambiada — Legado Docente' },
-  { id: 'change-email', name: '5. Cambio de correo', component: ChangeEmail, subject: 'Confirma tu nueva dirección de correo en Legado Docente' },
-  { id: 'payment-approved', name: '6. Pago aprobado', component: PaymentApproved, subject: 'Tu pago ha sido confirmado — Legado Docente' },
-  { id: 'enrollment-success', name: '7. Matrícula exitosa', component: EnrollmentSuccess, subject: '¡Matrícula activa! Ya puedes acceder a tu curso' },
-  { id: 'certificate-available', name: '8. Certificado disponible', component: CertificateAvailable, subject: 'Tu certificado oficial está listo para descargar' },
-  { id: 'course-completed', name: '9. Curso finalizado', component: CourseCompleted, subject: '¡Felicitaciones por finalizar tu curso en Legado Docente!' },
+  { id: 'reset-password', name: '3. Recuperación de contraseña', component: ResetPassword, subject: 'Restablezca su contraseña de Legado Docente' },
+  { id: 'password-changed', name: '4. Contraseña cambiada', component: PasswordChanged, subject: 'Su contraseña ha sido cambiada — Legado Docente' },
+  { id: 'change-email', name: '5. Cambio de correo', component: ChangeEmail, subject: 'Confirme su nueva dirección de correo en Legado Docente' },
+  { id: 'payment-approved', name: '6. Pago aprobado', component: PaymentApproved, subject: 'Su pago ha sido confirmado — Legado Docente' },
+  { id: 'enrollment-success', name: '7. Matrícula exitosa', component: EnrollmentSuccess, subject: '¡Matrícula activa! Ya puede acceder a su curso' },
+  { id: 'certificate-available', name: '8. Certificado disponible', component: CertificateAvailable, subject: 'Su certificado oficial está listo para descargar' },
+  { id: 'course-completed', name: '9. Curso finalizado', component: CourseCompleted, subject: '¡Felicitaciones por finalizar su curso en Legado Docente!' },
   { id: 'new-course-launch', name: '10. Lanzamiento de nuevo curso', component: NewCourseLaunch, subject: 'Nuevo programa formativo en Legado Docente' },
 ];
 

@@ -20,7 +20,7 @@ interface PaymentApprovedProps {
 
 /**
  * PLANTILLA 5: Pago Aprobado
- * Banner: «Has invertido en tu futuro»
+ * Banner: «Has invertido en su futuro»
  * Botón: «Ver mi compra»
  */
 export default function PaymentApproved({
@@ -32,7 +32,7 @@ export default function PaymentApproved({
   currency = 'COP',
 }: PaymentApprovedProps) {
   return (
-    <EmailLayout preview="Tu pago ha sido aprobado exitosamente en Legado Docente">
+    <EmailLayout preview="Su pago ha sido aprobado exitosamente en Legado Docente">
       <EmailHero
         src={EMAIL_ASSETS.banners.paymentApproved}
         alt="Has invertido en tu futuro. Tu pago fue aprobado y tu experiencia continúa avanzando."
@@ -44,7 +44,7 @@ export default function PaymentApproved({
           label="PAGO APROBADO"
         />
 
-        <EmailHeading normalText="Tu pago fue" highlightText="confirmado." />
+        <EmailHeading normalText="Su pago fue" highlightText="confirmado." />
 
         <Text
           style={{
@@ -62,7 +62,7 @@ export default function PaymentApproved({
               Hola, {userName}:
             </span>
           )}
-          Hemos recibido tu pago correctamente. Ya puedes revisar tu compra y
+          Hemos recibido su pago correctamente. Ya puede revisar su compra y
           continuar con tranquilidad dentro de Legado Docente.
         </Text>
 
@@ -86,7 +86,7 @@ export default function PaymentApproved({
         <EmailInfoCard
           iconSrc={EMAIL_ASSETS.icons.infoCard}
           title="Pago recibido con éxito"
-          description="Tu transacción ha sido registrada correctamente y de forma segura en nuestra plataforma. Puedes consultar los detalles de tu compra desde tu cuenta en Legado Docente."
+          description="Su transacción ha sido registrada correctamente y de forma segura en nuestra plataforma. Puede consultar los detalles de su compra desde su cuenta en Legado Docente."
         />
       </Section>
     </EmailLayout>

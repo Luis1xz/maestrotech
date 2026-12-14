@@ -158,11 +158,11 @@ export default function MaTechAdminSection({ courses, users }: MaTechAdminSectio
   const handleUploadSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!uploadFile) {
-      setFeedback({ type: 'error', message: 'Selecciona un archivo PDF, DOCX, TXT, PPTX o XLSX.' })
+      setFeedback({ type: 'error', message: 'Seleccione un archivo PDF, DOCX, TXT, PPTX o XLSX.' })
       return
     }
     if (!uploadCourseId) {
-      setFeedback({ type: 'error', message: 'Selecciona el curso al que pertenece el documento.' })
+      setFeedback({ type: 'error', message: 'Seleccione el curso al que pertenece el documento.' })
       return
     }
 
@@ -258,7 +258,7 @@ export default function MaTechAdminSection({ courses, users }: MaTechAdminSectio
   const handleSavePermission = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!selectedTeacherId || !selectedPermissionCourseId) {
-      setFeedback({ type: 'error', message: 'Selecciona un docente y un curso.' })
+      setFeedback({ type: 'error', message: 'Seleccione un docente y un curso.' })
       return
     }
 
@@ -699,7 +699,7 @@ export default function MaTechAdminSection({ courses, users }: MaTechAdminSectio
                   className="w-full px-3 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#176FC1]"
                   required
                 >
-                  <option value="">Selecciona un docente...</option>
+                  <option value="">Seleccione un docente...</option>
                   {teachers.map((t) => (
                     <option key={t.id} value={t.id}>
                       {t.full_name || t.email} ({t.role})
@@ -718,7 +718,7 @@ export default function MaTechAdminSection({ courses, users }: MaTechAdminSectio
                   className="w-full px-3 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#176FC1]"
                   required
                 >
-                  <option value="">Selecciona un curso...</option>
+                  <option value="">Seleccione un curso...</option>
                   {courses.map((c) => (
                     <option key={c.id} value={c.id}>
                       {c.title}
@@ -1167,7 +1167,7 @@ export default function MaTechAdminSection({ courses, users }: MaTechAdminSectio
                     className="w-full px-3 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#176FC1]"
                     required
                   >
-                    <option value="">Selecciona el curso...</option>
+                    <option value="">Seleccione el curso...</option>
                     {courses.map((c) => (
                       <option key={c.id} value={c.id}>
                         {c.title}
@@ -1285,7 +1285,7 @@ export default function MaTechAdminSection({ courses, users }: MaTechAdminSectio
                   {errorModalDoc.error_message || 'Error desconocido durante la extracción de texto.'}
                 </div>
                 <p className="text-slate-500 text-[11px]">
-                  Puedes corregir el archivo y volver a intentar con el botón "Reprocesar" o eliminar el documento.
+                  Puede corregir el archivo y volver a intentar con el botón "Reprocesar" o eliminar el documento.
                 </p>
 
                 <div className="flex justify-end pt-2">

@@ -24,8 +24,8 @@ interface WelcomeCaseModalProps {
 
 const WELCOME_CASE = {
   id: 'case_bienvenida_1',
-  eyebrow: 'PON A PRUEBA LO QUE SABES',
-  title: '¿Cuánto sabes del concurso docente?',
+  eyebrow: 'PONGA A PRUEBA LO QUE SABE',
+  title: '¿Cuánto sabe del concurso docente?',
   cardEyebrow: 'PREGUNTA 1 DE 10',
   question: '¿Por dónde se publican oficialmente las citaciones y resultados del concurso?',
   options: [
@@ -137,11 +137,11 @@ export default function WelcomeCaseModal({
 
         {/* Aros geométricos dorados grandes de fondo (border: 12px solid #C99E32) */}
         <div
-          className="absolute -top-20 -right-20 w-72 h-72 rounded-full pointer-events-none"
+          className="absolute -top-44 -right-44 w-72 h-72 rounded-full pointer-events-none"
           style={{ border: '12px solid #C99E32', opacity: 0.85 }}
         />
         <div
-          className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full pointer-events-none"
+          className="absolute -bottom-52 -left-52 w-80 h-80 rounded-full pointer-events-none"
           style={{ border: '12px solid #C99E32', opacity: 0.75 }}
         />
 
@@ -265,7 +265,7 @@ export default function WelcomeCaseModal({
 
           {/* Subtítulo bajo la tarjeta en blanco */}
           <p className="text-sm font-medium text-white/95 mb-4">
-            Responde las 10 en nuestro diagnóstico gratuito
+            Responda las 10 en nuestro diagnóstico gratuito
           </p>
 
           {/* Botón CTA Oro Metálico en Píldora (border-radius: 9999px) */}
@@ -273,7 +273,7 @@ export default function WelcomeCaseModal({
             onClick={handleFinish}
             className="btn-gold-cta btn-gold-pill px-8 py-3.5 text-sm sm:text-base font-bold text-[#1A1A1A] cursor-pointer inline-flex items-center justify-center gap-2 mb-4"
           >
-            <span>Toca el enlace</span>
+            <span>Hacer el diagnóstico</span>
             <ArrowRight className="w-4 h-4" />
           </button>
 

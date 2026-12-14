@@ -112,11 +112,11 @@ export default function TeacherMaTechSection({ courses }: TeacherMaTechSectionPr
   const handleUploadSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!uploadFile) {
-      setFeedback({ type: 'error', message: 'Selecciona un archivo académico.' })
+      setFeedback({ type: 'error', message: 'Seleccione un archivo académico.' })
       return
     }
     if (!selectedCourseId) {
-      setFeedback({ type: 'error', message: 'Selecciona un curso autorizado.' })
+      setFeedback({ type: 'error', message: 'Seleccione un curso autorizado.' })
       return
     }
 
@@ -156,7 +156,7 @@ export default function TeacherMaTechSection({ courses }: TeacherMaTechSectionPr
   // Cambiar publicación
   const handleTogglePublish = async (doc: MaTechDocument) => {
     if (!activePermission.can_publish) {
-      setFeedback({ type: 'error', message: 'No tienes privilegios para publicar documentos en este curso.' })
+      setFeedback({ type: 'error', message: 'No tiene privilegios para publicar documentos en este curso.' })
       return
     }
 
@@ -187,7 +187,7 @@ export default function TeacherMaTechSection({ courses }: TeacherMaTechSectionPr
   // Eliminar
   const handleDeleteDoc = async (doc: MaTechDocument) => {
     if (!activePermission.can_delete) {
-      setFeedback({ type: 'error', message: 'No tienes privilegios para eliminar documentos en este curso.' })
+      setFeedback({ type: 'error', message: 'No tiene privilegios para eliminar documentos en este curso.' })
       return
     }
 
@@ -218,7 +218,7 @@ export default function TeacherMaTechSection({ courses }: TeacherMaTechSectionPr
           Alimentar Conocimiento de MaTech
         </h3>
         <p className="text-xs text-[#536B83] leading-relaxed">
-          Actualmente no tienes cursos autorizados para alimentar el cerebro del asistente inteligente MaTech.
+          Actualmente no tiene cursos autorizados para alimentar el cerebro del asistente inteligente MaTech.
           Los Superusuarios de Legado Docente pueden habilitarte permisos específicos para los cursos que impartes.
         </p>
         <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-[11px] text-slate-600">
@@ -243,8 +243,8 @@ export default function TeacherMaTechSection({ courses }: TeacherMaTechSectionPr
               Alimentar el Cerebro de MaTech
             </h2>
             <p className="text-xs text-slate-300 max-w-xl">
-              Sube guías, normativas, lecturas y talleres para que MaTech responda con precisión pedagógica
-              a tus estudiantes en este curso.
+              Suba guías, normativas, lecturas y talleres para que MaTech responda con precisión pedagógica
+              a sus estudiantes en este curso.
             </p>
           </div>
 
@@ -301,7 +301,7 @@ export default function TeacherMaTechSection({ courses }: TeacherMaTechSectionPr
 
         {/* Privilegios en el curso */}
         <div className="flex items-center gap-2 text-[11px] text-slate-600 font-medium">
-          <span>Tus permisos:</span>
+          <span>Sus permisos:</span>
           <span
             className={`px-2 py-0.5 rounded-full font-bold ${
               activePermission.can_upload ? 'bg-blue-50 text-blue-700' : 'bg-slate-100 text-slate-400'
@@ -364,8 +364,8 @@ export default function TeacherMaTechSection({ courses }: TeacherMaTechSectionPr
                     <p className="font-semibold text-slate-600">No hay documentos en este curso.</p>
                     <p className="text-[11px] mt-1">
                       {activePermission.can_upload
-                        ? 'Haz clic en "Subir Documento" para enriquecer las respuestas de MaTech.'
-                        : 'No tienes permiso para subir documentos a este curso.'}
+                        ? 'Haga clic en "Subir Documento" para enriquecer las respuestas de MaTech.'
+                        : 'No tiene permiso para subir documentos a este curso.'}
                     </p>
                   </td>
                 </tr>

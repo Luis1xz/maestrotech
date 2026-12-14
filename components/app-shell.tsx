@@ -20,6 +20,7 @@ const Dashboard = dynamic(() => import('@/components/dashboard'))
 const ExamSimulator = dynamic(() => import('@/components/exam-simulator'))
 const LearningView = dynamic(() => import('@/components/learning-view'))
 const PricingView = dynamic(() => import('@/components/pricing-view'))
+const AboutView = dynamic(() => import('@/components/about-view'))
 const CoursesView = dynamic(() => import('@/components/courses-view'))
 
 type View =
@@ -29,6 +30,7 @@ type View =
   | 'learning'
   | 'courses'
   | 'pricing'
+  | 'about'
   | 'login'
   | 'teachers'
   | 'leadership'
@@ -71,7 +73,7 @@ function MainApp({ initialRoute }: { initialRoute: AppRoute }) {
   }
   const setView = (v: View) => {
     setViewState(v)
-    const known = ['home', 'dashboard', 'exam', 'learning', 'courses', 'pricing']
+    const known = ['home', 'dashboard', 'exam', 'learning', 'courses', 'pricing', 'about']
     if (known.includes(v)) pushRoute({ ...currentRoute(), view: v as AppView, lessonId: v === 'learning' ? selectedLessonId : undefined })
   }
   const setDashboardTab = (tab: string) => {
@@ -114,7 +116,7 @@ function MainApp({ initialRoute }: { initialRoute: AppRoute }) {
 
     if (paymentSuccess) {
       setPaymentNotice(
-        `¡Pago recibido! Tu comprobante (${refParam || 'Referencia de pago'}) ha sido registrado. Tu cuenta se activará de inmediato.`
+        `¡Pago recibido! Su comprobante (${refParam || 'Referencia de pago'}) quedó registrado. Su cuenta se activará en breve.`
       )
       window.history.replaceState({}, document.title, window.location.pathname)
     } else if (authError) {
@@ -273,7 +275,7 @@ function MainApp({ initialRoute }: { initialRoute: AppRoute }) {
           onClose={() => setAuthModalOpen(false)}
           onSuccess={handleAuthSuccess}
         />
-        <WelcomeCaseModal onContinue={() => navigate('courses')} />
+        <WelcomeCaseModal onContinue={() => navigate('exam')} />
       </div>
     )
   }
@@ -354,6 +356,25 @@ function MainApp({ initialRoute }: { initialRoute: AppRoute }) {
     )
   }
 
+  // Quiénes somos
+  if (view === 'about') {
+    return (
+      <>
+        <Navigation onNavigate={navigate} currentView={view} onOpenAuth={openAuth} />
+        <main className="pt-16">
+          <AboutView />
+        </main>
+        <Footer onNavigate={navigate} />
+        <AuthModal
+          isOpen={authModalOpen}
+          initialMode={authModalMode}
+          onClose={() => setAuthModalOpen(false)}
+          onSuccess={handleAuthSuccess}
+        />
+      </>
+    )
+  }
+
   // Home / Landing page
   return (
     <>
@@ -414,7 +435,7 @@ function MainApp({ initialRoute }: { initialRoute: AppRoute }) {
         onClose={() => setAuthModalOpen(false)}
         onSuccess={handleAuthSuccess}
       />
-      <WelcomeCaseModal onContinue={() => navigate('courses')} />
+      <WelcomeCaseModal onContinue={() => navigate('exam')} />
     </>
   )
 }

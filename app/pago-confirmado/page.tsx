@@ -130,7 +130,7 @@ function PagoConfirmadoContent() {
               No se detectó transacción activa
             </h1>
             <p className="text-[#536B83] text-xs sm:text-sm leading-relaxed max-w-md mx-auto">
-              Para proteger la seguridad de la plataforma, el acceso a los cursos oficiales no se activa ingresando directamente a este enlace. Si acabas de realizar tu pago en línea, ingresa tu número de comprobante a continuación:
+              Para proteger la seguridad de la plataforma, el acceso a los cursos oficiales no se activa ingresando directamente a este enlace. Si acaba de realizar su pago en línea, ingrese el número de comprobante a continuación:
             </p>
           </div>
 
@@ -159,7 +159,7 @@ function PagoConfirmadoContent() {
                   required
                   value={emailInput}
                   onChange={(e) => setEmailInput(e.target.value)}
-                  placeholder="tu.correo@ejemplo.com"
+                  placeholder="su.correo@ejemplo.com"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E5EDF5] text-xs text-[#142D49] outline-none focus:border-[#176FC1] focus:ring-1 focus:ring-[#176FC1]"
                 />
               </div>
@@ -214,24 +214,24 @@ function PagoConfirmadoContent() {
           variant="card"
           message={
             isVerified
-              ? `¡Extraordinaria noticia, colega docente! Tu pago en línea ha sido verificado satisfactoriamente. Todos tus cursos, videoclases y simulacros CNSC están desbloqueados.`
-              : `¡Hemos recibido el registro de tu pago con referencia ${reference}! Por seguridad contra fraudes, el Administrador confirma la transacción con la entidad bancaria para activar tu acceso definitivo.`
+              ? `¡Extraordinaria noticia, colega docente! Su pago en línea fue verificado. Todos sus cursos, videoclases y simulacros están desbloqueados.`
+              : `Recibimos el registro de su pago con referencia ${reference}. Por seguridad, el administrador confirma la transacción con la entidad bancaria antes de activar su acceso.`
           }
           hint={
             isVerified
-              ? 'Puedes ingresar de inmediato a tu Aula Virtual desde el Dashboard.'
-              : 'Para activación inmediata en menos de 2 minutos, también puedes enviar la captura de tu comprobante a nuestro canal de soporte.'
+              ? 'Puede ingresar de inmediato a su aula virtual.'
+              : 'Para acelerar la activación, también puede enviar la captura del comprobante a nuestro canal de soporte.'
           }
         />
 
         <div className="space-y-2">
           <h1 className="font-display font-bold text-2xl sm:text-3xl text-[#142D49]">
-            {isVerified ? '¡Tu Matrícula ha Sido Activada!' : 'Comprobante Registrado con Éxito'}
+            {isVerified ? '¡Su matrícula está activa!' : 'Comprobante Registrado con Éxito'}
           </h1>
           <p className="text-[#536B83] text-xs sm:text-sm max-w-lg mx-auto leading-relaxed">
             {isVerified
-              ? 'Hemos validado tu pago seguro. Tu cuenta ahora cuenta con acceso completo a los programas oficiales de Legado Docente.'
-              : 'Tu referencia se encuentra en cola de aprobación. Puedes notificar al Administrador para habilitar tus cursos sin esperas.'}
+              ? 'Validamos su pago. Su cuenta tiene acceso completo a los programas de Legado Docente.'
+              : 'Su referencia está en cola de aprobación. Puede avisar al administrador para habilitar sus cursos sin esperas.'}
           </p>
         </div>
 
@@ -258,7 +258,7 @@ function PagoConfirmadoContent() {
           <div className="flex flex-wrap items-center justify-between text-xs gap-2">
             <span className="text-[#536B83]">Cuenta del Docente:</span>
             <span className="font-medium text-[#142D49]">
-              {user?.email || (emailInput ? emailInput : 'Tu cuenta registrada')}
+              {user?.email || (emailInput ? emailInput : 'Su cuenta registrada')}
             </span>
           </div>
         </div>

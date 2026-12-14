@@ -19,7 +19,7 @@ interface CertificateAvailableProps {
 
 /**
  * PLANTILLA 7: Certificado Disponible
- * Banner: «Tu esfuerzo merece ser reconocido»
+ * Banner: «Su esfuerzo merece ser reconocido»
  * Botón: «Ver mi certificado»
  */
 export default function CertificateAvailable({
@@ -30,7 +30,7 @@ export default function CertificateAvailable({
   certificateUrl = BRAND.dashboardUrl,
 }: CertificateAvailableProps) {
   return (
-    <EmailLayout preview="¡Felicidades! Tu certificado oficial está disponible en Legado Docente">
+    <EmailLayout preview="¡Felicidades! Su certificado oficial está disponible en Legado Docente">
       <EmailHero
         src={EMAIL_ASSETS.banners.certificateAvailable}
         alt="Tu esfuerzo merece ser reconocido. Tu certificado ya está disponible para que lo descargues y compartas."
@@ -42,7 +42,7 @@ export default function CertificateAvailable({
           label="CERTIFICADO DISPONIBLE"
         />
 
-        <EmailHeading normalText="Tu certificado está" highlightText="listo." />
+        <EmailHeading normalText="Su certificado está" highlightText="listo." />
 
         <Text
           style={{
@@ -60,8 +60,8 @@ export default function CertificateAvailable({
               Hola, {userName}:
             </span>
           )}
-          Has alcanzado una nueva meta en Legado Docente. Descarga tu certificado y
-          conserva este logro como parte de tu crecimiento profesional.
+          Ha alcanzado una nueva meta en Legado Docente. Descargue su certificado y
+          conserve este logro como parte de su crecimiento profesional.
         </Text>
 
         <EmailDetails
@@ -83,7 +83,7 @@ export default function CertificateAvailable({
         <EmailInfoCard
           iconSrc={EMAIL_ASSETS.icons.infoAward}
           title="Un logro para recordar"
-          description="¡Felicidades! Este certificado reconoce tu dedicación, constancia y compromiso con tu desarrollo profesional. Compártelo con tu comunidad y sigue construyendo tu legado en la educación."
+          description="¡Felicidades! Este certificado reconoce su dedicación, constancia y compromiso con su desarrollo profesional. Compártalo con su comunidad y siga construyendo su legado en la educación."
         />
       </Section>
     </EmailLayout>

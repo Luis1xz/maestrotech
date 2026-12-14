@@ -10,12 +10,12 @@ import { EMAIL_ASSETS, FONT_STACK, COLORS } from './components/constants';
 
 /**
  * PLANTILLA 3: Recuperación de Contraseña
- * Banner: «Tu futuro sigue intacto»
+ * Banner: «Su futuro sigue intacto»
  * Botón: «Crear nueva contraseña» ({{ .ConfirmationURL }})
  */
 export default function ResetPassword() {
   return (
-    <EmailLayout preview="Restablece tu contraseña de Legado Docente">
+    <EmailLayout preview="Restablezca su contraseña de Legado Docente">
       <EmailHero
         src={EMAIL_ASSETS.banners.resetPassword}
         alt="Seguridad de tu cuenta — Tu futuro sigue intacto. Recupera tu acceso y continúa dejando huella."
@@ -27,7 +27,7 @@ export default function ResetPassword() {
           label="RECUPERACIÓN DE CONTRASEÑA"
         />
 
-        <EmailHeading normalText="Restablece tu" highlightText="contraseña." />
+        <EmailHeading normalText="Restablezca su" highlightText="contraseña." />
 
         <Text
           style={{
@@ -40,12 +40,12 @@ export default function ResetPassword() {
             textAlign: 'left',
           }}
         >
-          Recibimos una solicitud para restablecer la contraseña de tu cuenta en{' '}
+          Recibimos una solicitud para restablecer la contraseña de su cuenta en{' '}
           <strong style={{ color: COLORS.textDark, fontWeight: 700 }}>
             Legado Docente.
           </strong>{' '}
-          Haz clic en el siguiente botón para crear una nueva contraseña y recuperar
-          el acceso a tu plataforma.
+          Haga clic en el siguiente botón para crear una nueva contraseña y recuperar
+          el acceso a su plataforma.
         </Text>
 
         <EmailButton href="{{ .ConfirmationURL }}">
@@ -56,8 +56,8 @@ export default function ResetPassword() {
 
         <EmailInfoCard
           iconSrc={EMAIL_ASSETS.icons.infoShield}
-          title="Tu cuenta está segura"
-          description="Este enlace es personal y tiene un tiempo limitado de validez. Si no solicitaste el cambio de contraseña, puedes ignorar este mensaje de forma segura; tu cuenta seguirá protegida."
+          title="Su cuenta está segura"
+          description="Este enlace es personal y tiene un tiempo limitado de validez. Si no solicitó el cambio de contraseña, puede ignorar este mensaje de forma segura; su cuenta seguirá protegida."
         />
       </Section>
     </EmailLayout>

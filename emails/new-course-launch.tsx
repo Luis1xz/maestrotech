@@ -21,13 +21,13 @@ interface NewCourseLaunchProps {
 
 /**
  * PLANTILLA 9: Lanzamiento de Nuevo Curso
- * Banner: «Nunca dejes de aprender»
+ * Banner: «Nunca deje de aprender»
  * Botón: «Descubrir el programa»
  */
 export default function NewCourseLaunch({
   userName = 'Docente',
   courseName = 'Simulacro Intensivo de Prueba Pedagógica 2026',
-  description = 'Prepárate con casos prácticos reales, metodología oficial CNSC y retroalimentación personalizada.',
+  description = 'Prepárese con casos prácticos reales, metodología oficial CNSC y retroalimentación personalizada.',
   duration = '40 horas prácticas',
   price = '$149.000 COP',
   courseUrl = BRAND.coursesUrl,
@@ -64,11 +64,11 @@ export default function NewCourseLaunch({
               Hola, {userName}:
             </span>
           )}
-          Explora una nueva oportunidad de formación en{' '}
+          Explore una nueva oportunidad de formación en{' '}
           <strong style={{ color: COLORS.textDark, fontWeight: 700 }}>
             Legado Docente.
           </strong>{' '}
-          Accede a más contenidos, herramientas y experiencias para seguir dejando
+          Acceda a más contenidos, herramientas y experiencias para seguir dejando
           huella.
         </Text>
 
@@ -91,7 +91,7 @@ export default function NewCourseLaunch({
         <EmailInfoCard
           iconSrc={EMAIL_ASSETS.icons.infoCap}
           title="Una nueva oportunidad te espera"
-          description="Sigue fortaleciendo tus conocimientos, desarrolla nuevas competencias y amplía tu impacto como docente. Es el momento de seguir aprendiendo, creciendo y dejando huella."
+          description="Siga fortaleciendo sus conocimientos, desarrolle nuevas competencias y amplíe su impacto como docente. Es el momento de seguir aprendiendo, creciendo y dejando huella."
         />
 
         {/* Unsubscribe link for commercial / marketing compliance */}
@@ -115,7 +115,7 @@ export default function NewCourseLaunch({
                     lineHeight: '1.5',
                   }}
                 >
-                  Recibes esta comunicación porque eres miembro de Legado Docente. Si prefieres no recibir avisos de nuevos cursos, puedes{' '}
+                  Recibe esta comunicación porque es miembro de Legado Docente. Si prefiere no recibir avisos de nuevos cursos, puede{' '}
                   <Link
                     href={unsubscribeUrl}
                     style={{
@@ -123,7 +123,7 @@ export default function NewCourseLaunch({
                       textDecoration: 'underline',
                     }}
                   >
-                    administrar tus preferencias aquí
+                    administrar sus preferencias aquí
                   </Link>
                   .
                 </Text>

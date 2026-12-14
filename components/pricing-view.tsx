@@ -10,7 +10,7 @@ const PLANS = [
   {
     name: 'Explorador',
     price: { monthly: 0, annual: 0 },
-    description: 'Empieza tu caracterización y diagnóstico sin costo.',
+    description: 'Empiece su caracterización y diagnóstico sin costo.',
     features: [
       'Diagnóstico inteligente (5 etapas)',
       'Módulo 0: Inducción concurso docente',
@@ -103,7 +103,7 @@ export default function PricingView({ onNavigate }: PricingProps) {
           <div className="mb-4">
             <span className="eyebrow-white-pill shadow-xs">
               <Sparkles className="w-4 h-4 text-[#C99E32]" />
-              Inversión en tu Futuro y Nombramiento
+              Inversión en su futuro y nombramiento
             </span>
           </div>
           <h1 className="title-h1 text-4xl sm:text-5xl md:text-6xl font-extrabold text-[#0038DF] mb-3">
@@ -111,7 +111,7 @@ export default function PricingView({ onNavigate }: PricingProps) {
           </h1>
           <div className="gold-divider mx-auto mb-6" />
           <p className="text-base sm:text-lg text-[#1E293B] max-w-2xl mx-auto mb-8 leading-relaxed">
-            Prepárate con rigor metodológico, 140 horas de formación oficial y simulacros situacionales ilimitados tipo CNSC.
+            Prepárese con rigor metodológico, 140 horas de formación oficial y simulacros situacionales ilimitados tipo CNSC.
           </p>
 
           {/* Toggle */}
@@ -184,7 +184,7 @@ export default function PricingView({ onNavigate }: PricingProps) {
                 </div>
                 {annual && price.monthly !== null && price.monthly > 0 && (
                   <p className="text-xs text-[#9C7316] mt-1 font-bold">
-                    Facturado anualmente · Ahorra ${((price.monthly - price.annual!) * 12 / 1000).toFixed(0)}K COP
+                    Facturado anualmente · Ahorre ${((price.monthly - price.annual!) * 12 / 1000).toFixed(0)}K COP
                   </p>
                 )}
               </div>

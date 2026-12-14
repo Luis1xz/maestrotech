@@ -205,11 +205,11 @@ export default function AdminPanel() {
   // Manejar eliminación de usuario
   const handleDeleteUser = async (targetUser: AdminUserListItem) => {
     if (user?.id === targetUser.id) {
-      alert('No puedes eliminar tu propia cuenta de superusuario en sesión activa.')
+      alert('No puede eliminar su propia cuenta de superusuario en sesión activa.')
       return
     }
     const confirmDelete = window.confirm(
-      `¿Estás seguro de que deseas eliminar permanentemente al usuario "${targetUser.full_name || targetUser.email}"?\n\nEsta acción revocará su acceso a la plataforma y removerá sus matrículas activas.`
+      `¿Está seguro de que desea eliminar permanentemente al usuario "${targetUser.full_name || targetUser.email}"?\n\nEsta acción revocará su acceso a la plataforma y removerá sus matrículas activas.`
     )
     if (!confirmDelete) return
 
@@ -272,7 +272,7 @@ export default function AdminPanel() {
     if (!selectedStudentId || !selectedCourseId) {
       setEnrollFeedback({
         type: 'error',
-        text: 'Selecciona el estudiante y el curso para activar la matrícula.',
+        text: 'Seleccione el estudiante y el curso para activar la matrícula.',
       })
       return
     }
@@ -627,7 +627,7 @@ export default function AdminPanel() {
                 <div className="p-6 rounded-3xl bg-white border border-[#E5EDF5] shadow-xs space-y-4">
                   <h3 className="font-display font-bold text-base text-[#142D49]">Acceso Directo a Docencia</h3>
                   <p className="text-xs text-[#536B83] leading-relaxed">
-                    Como superusuario, tienes permisos plenos para ingresar a la vista de instructores y crear o actualizar programas pedagógicos sin restricciones.
+                    Como superusuario, usted tiene permisos plenos para ingresar a la vista de instructores y crear o actualizar programas pedagógicos sin restricciones.
                   </p>
                   <Link
                     href="/panel-docente"
@@ -1271,7 +1271,7 @@ export default function AdminPanel() {
                       Registro de Órdenes de Pago
                     </h3>
                     <p className="text-xs text-[#536B83]">
-                      Revisa los comprobantes reportados y confirma para activar la matrícula de inmediato.
+                      Revise los comprobantes reportados y confírmelos para activar la matrícula de inmediato.
                     </p>
                   </div>
                   <button
@@ -1396,7 +1396,7 @@ export default function AdminPanel() {
                         Matricular Estudiante Manualmente en un Curso
                       </h3>
                       <p className="text-xs text-[#536B83]">
-                        Los estudiantes nuevos no pueden auto-matricularse. Selecciona aquí al estudiante y el programa para habilitar su acceso a videoclases y recursos PDF.
+                        Los estudiantes nuevos no pueden auto-matricularse. Seleccione aquí al estudiante y el programa para habilitar su acceso a videoclases y recursos PDF.
                       </p>
                     </div>
                   </div>
@@ -1620,7 +1620,7 @@ export default function AdminPanel() {
                                   disabled={deletingUserId === u.id || user?.id === u.id}
                                   onClick={() => handleDeleteUser(u)}
                                   className="p-1.5 rounded-lg text-[#536B83] hover:text-rose-600 hover:bg-rose-50 transition-colors disabled:opacity-30 disabled:pointer-events-none"
-                                  title={user?.id === u.id ? 'No puedes auto-eliminar tu cuenta activa' : 'Eliminar usuario del sistema'}
+                                  title={user?.id === u.id ? 'No puede eliminar su propia cuenta activa' : 'Eliminar usuario del sistema'}
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
                                 </button>
@@ -1787,7 +1787,7 @@ export default function AdminPanel() {
                                 disabled={deletingUserId === u.id || user?.id === u.id}
                                 onClick={() => handleDeleteUser(u)}
                                 className="p-1.5 rounded-lg text-[#536B83] hover:text-rose-600 hover:bg-rose-50 transition-colors disabled:opacity-30 disabled:pointer-events-none"
-                                title={user?.id === u.id ? 'No puedes auto-eliminar tu cuenta activa' : 'Eliminar usuario del sistema'}
+                                title={user?.id === u.id ? 'No puede eliminar su propia cuenta activa' : 'Eliminar usuario del sistema'}
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                               </button>
@@ -1873,7 +1873,7 @@ export default function AdminPanel() {
                 Gestión Centralizada de {activeSection === 'modules' ? 'Módulos' : 'Evaluaciones'}
               </h3>
               <p className="text-xs text-[#536B83] leading-relaxed">
-                Puedes diseñar y añadir contenidos directamente desde el Panel Docente o utilizar las funciones de administración masiva.
+                Puede diseñar y añadir contenidos directamente desde el Panel Docente o utilizar las funciones de administración masiva.
               </p>
               <Link
                 href="/panel-docente"

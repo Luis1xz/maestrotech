@@ -361,7 +361,7 @@ export default function ExamSimulator({ onNavigate }: ExamProps) {
               Entrenamiento para el Concurso Docente
             </h1>
             <p className="text-xs sm:text-sm text-[#64748B] font-medium leading-relaxed">
-              Elige entre la prueba diagnóstica de entrada gratuita para medir tu nivel o el simulacro oficial completo con cronómetro de alta exigencia.
+              Elija entre la prueba diagnóstica gratuita para medir su nivel o el simulacro completo con cronómetro de alta exigencia.
             </p>
           </div>
 
@@ -385,7 +385,7 @@ export default function ExamSimulator({ onNavigate }: ExamProps) {
                     Prueba Diagnóstica Gratuita
                   </h3>
                   <p className="text-xs text-[#64748B] mt-2 leading-relaxed">
-                    5 preguntas situacionales representativas para evaluar tu nivel en las 5 competencias del Decreto 1278 y calibrar tu radar de fortalezas y debilidades.
+                    5 preguntas situacionales representativas para evaluar su nivel en las 5 competencias del Decreto 1278 y calibrar su radar de fortalezas y debilidades.
                   </p>
                 </div>
 
@@ -407,7 +407,7 @@ export default function ExamSimulator({ onNavigate }: ExamProps) {
                 <div className="space-y-1.5 text-xs text-[#1E293B]">
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <span>Calcula tu Radar de Competencias real</span>
+                    <span>Calcule su radar de competencias</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
@@ -594,13 +594,13 @@ export default function ExamSimulator({ onNavigate }: ExamProps) {
             variant="card"
             message={
               passed
-                ? `¡Extraordinario desempeño, colega! Obtuviste un ${pct}%. Tu criterio para abordar situaciones de aula, evaluación y convivencia refleja un sólido dominio del marco pedagógico y normativo del MEN.`
-                : `¡Muy buen esfuerzo! Lograste un ${pct}%. Recuerda que en pedagogía no hay respuestas fallidas, sino hipótesis de aprendizaje. Revisa los ejes recomendados para afianzar tus competencias.`
+                ? `¡Extraordinario desempeño, colega! Obtuvo un ${pct}%. Su criterio para abordar situaciones de aula, evaluación y convivencia refleja un sólido dominio del marco pedagógico y normativo del MEN.`
+                : `¡Muy buen esfuerzo! Logró un ${pct}%. Recuerde que en pedagogía no hay respuestas fallidas, sino hipótesis de aprendizaje. Revise los ejes recomendados para afianzar sus competencias.`
             }
             hint={
               passed
                 ? 'Consejo pedagógico: Profundiza ahora en los modelos de gestión directiva y liderazgo comunitario.'
-                : 'Pista pedagógica: Recuerda que el Decreto 1290 prioriza la autorregulación formativa y la flexibilización curricular.'
+                : 'Pista pedagógica: recuerde que el Decreto 1290 prioriza la autorregulación formativa y la flexibilización curricular.'
             }
           />
 
@@ -671,7 +671,7 @@ export default function ExamSimulator({ onNavigate }: ExamProps) {
                 </h4>
               </div>
               <p className="text-[11px] text-[#64748B] leading-relaxed">
-                Tus respuestas evidencian gran solvencia y comprensión pedagógica en:
+                Sus respuestas evidencian gran solvencia y comprensión pedagógica en:
               </p>
               <div className="space-y-2">
                 {gamification.strengths.map((str: TopicPerformance) => (
@@ -692,7 +692,7 @@ export default function ExamSimulator({ onNavigate }: ExamProps) {
                 </h4>
               </div>
               <p className="text-[11px] text-[#64748B] leading-relaxed">
-                Recomendaciones personalizadas para elevar tu puntaje en el concurso:
+                Recomendaciones personalizadas para elevar su puntaje en el concurso:
               </p>
               <div className="space-y-2">
                 {gamification.improvementAreas.map((imp: TopicPerformance) => (
@@ -751,7 +751,7 @@ export default function ExamSimulator({ onNavigate }: ExamProps) {
                   Desbloquea el Curso Completo de 140 Horas y los 100 Casos Oficiales
                 </h4>
                 <p className="text-xs text-[#64748B] max-w-lg mx-auto mt-1 leading-relaxed">
-                  Has completado tu diagnóstico inicial. Para profundizar en tus ejes por reforzar, acceder a los 13 módulos certificados y al Mentor Pedagógico IA, matricúlate hoy mismo.
+                  Completó su diagnóstico inicial. Para profundizar en los ejes por reforzar y acceder a los 13 módulos y al Mentor Pedagógico IA, matricúlese en el curso.
                 </p>
               </div>
               <button
@@ -852,13 +852,13 @@ export default function ExamSimulator({ onNavigate }: ExamProps) {
             message={
               !answered
                 ? retriedQuestions[current]
-                  ? '¡Gran actitud! Revisa las opciones con calma teniendo presente la pista pedagógica.'
+                  ? '¡Gran actitud! Revise las opciones con calma teniendo presente la pista pedagógica.'
                   : 'Analiza la situación contextual. ¿Cuál opción prioriza el aprendizaje activo y la convivencia armónica?'
                 : sel === q.correct
                   ? retriedQuestions[current]
-                    ? '¡Bravo! Lograste la respuesta correcta en tu segundo intento. ¡Eso demuestra tu capacidad reflexiva y resiliencia pedagógica!'
-                    : '¡Magistral! Tu análisis es acertado y se alinea plenamente con los lineamientos del MEN.'
-                  : '¡Tranquilo(a), no pasa nada! Equivocarse es el punto de partida del aprendizaje significativo. Lee la retroalimentación y reintenta.'
+                    ? '¡Bravo! Logró la respuesta correcta en el segundo intento. ¡Eso demuestra su capacidad reflexiva y resiliencia pedagógica!'
+                    : '¡Magistral! Su análisis es acertado y se alinea plenamente con los lineamientos del MEN.'
+                  : '¡Tranquilo(a), no pasa nada! Equivocarse es el punto de partida del aprendizaje significativo. Lea la retroalimentación e intente de nuevo.'
             }
           />
         </div>
@@ -1030,7 +1030,7 @@ export default function ExamSimulator({ onNavigate }: ExamProps) {
                           Ver pista y reintentar pregunta
                         </button>
                         <span className="text-[11px] text-[#64748B]">
-                          Aprender de los errores fortalece tu memoria a largo plazo.
+                          Aprender de los errores fortalece la memoria a largo plazo.
                         </span>
                       </div>
                     </div>

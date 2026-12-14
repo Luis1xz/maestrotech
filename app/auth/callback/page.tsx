@@ -305,7 +305,7 @@ function AuthCallbackContent() {
               Verificando acceso
             </h2>
             <p className="text-xs text-[#64748B] leading-relaxed">
-              Validando tus credenciales oficiales de acceso a la plataforma...
+              Validando sus credenciales de acceso a la plataforma...
             </p>
           </div>
         )}
@@ -317,7 +317,7 @@ function AuthCallbackContent() {
             </div>
             <div className="text-center space-y-1">
               <h2 className="title-h1 text-xl font-extrabold text-[#0038DF]">
-                Crea tu nueva contraseña
+                Cree su nueva contraseña
               </h2>
               {recoveryEmail && (
                 <p className="text-xs text-[#64748B]">
@@ -365,7 +365,7 @@ function AuthCallbackContent() {
                 type={showPassword ? 'text' : 'password'}
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                placeholder="Repite tu nueva contraseña"
+                placeholder="Repita su nueva contraseña"
                 required
                 minLength={6}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-sm text-[#1E293B] focus:outline-none focus:border-[#0038DF]"
@@ -392,7 +392,7 @@ function AuthCallbackContent() {
               ¡Contraseña actualizada!
             </h2>
             <p className="text-xs text-[#1E293B] font-semibold">
-              Ingresando a tu Aula Virtual de Legado Docente...
+              Ingresando a su aula virtual de Legado Docente...
             </p>
           </div>
         )}
@@ -406,7 +406,7 @@ function AuthCallbackContent() {
               ¡Inicio de Sesión Exitoso!
             </h2>
             <p className="text-xs text-[#1E293B] font-semibold">
-              Ingresando a tu Aula Virtual de Legado Docente...
+              Ingresando a su aula virtual de Legado Docente...
             </p>
           </div>
         )}
@@ -423,7 +423,7 @@ function AuthCallbackContent() {
               {errorMessage || 'Ocurrió un error al procesar el retorno de la autenticación.'}
             </div>
             <p className="text-[11px] text-[#64748B] text-center">
-              Puedes intentar ingresar nuevamente o iniciar sesión con tu correo y contraseña.
+              Puede intentar ingresar nuevamente o iniciar sesión con su correo y contraseña.
             </p>
             <div className="pt-2 flex flex-col gap-2">
               <button

@@ -29,7 +29,7 @@ export default function PasswordChanged({
     });
 
   return (
-    <EmailLayout preview="Tu contraseña de Legado Docente ha sido cambiada exitosamente.">
+    <EmailLayout preview="Su contraseña de Legado Docente ha sido cambiada exitosamente.">
       {/* 1. Hero Banner 4K */}
       <EmailHero
         src={EMAIL_ASSETS.banners.passwordChanged}
@@ -46,7 +46,7 @@ export default function PasswordChanged({
 
         {/* Contundente Heading */}
         <EmailHeading
-          normalText="Tu contraseña ha sido"
+          normalText="Su contraseña ha sido"
           highlightText="actualizada."
         />
 
@@ -61,9 +61,9 @@ export default function PasswordChanged({
             textAlign: 'left',
           }}
         >
-          Hola <strong style={{ color: COLORS.textDark, fontWeight: 700 }}>{studentName}</strong>, te confirmamos que la contraseña de tu cuenta en{' '}
+          Hola <strong style={{ color: COLORS.textDark, fontWeight: 700 }}>{studentName}</strong>, le confirmamos que la contraseña de su cuenta en{' '}
           <strong style={{ color: COLORS.textDark, fontWeight: 700 }}>{BRAND.name}</strong> ha sido modificada correctamente el{' '}
-          <strong style={{ color: COLORS.textDark, fontWeight: 700 }}>{displayDate}</strong>. Tu nueva clave ya se encuentra activa para iniciar sesión.
+          <strong style={{ color: COLORS.textDark, fontWeight: 700 }}>{displayDate}</strong>. Su nueva clave ya se encuentra activa para iniciar sesión.
         </Text>
 
         {/* Botón principal */}
@@ -78,7 +78,7 @@ export default function PasswordChanged({
         <EmailInfoCard
           iconSrc={EMAIL_ASSETS.icons.infoShield}
           title="¿No realizaste este cambio?"
-          description="Si tú no solicitaste este cambio, te recomendamos restablecer tu contraseña de inmediato desde el login o comunicarte con nuestro equipo de soporte para proteger el acceso a tu cuenta."
+          description="Si usted no solicitó este cambio, le recomendamos restablecer su contraseña de inmediato desde el login o comunicarse con nuestro equipo de soporte para proteger el acceso a su cuenta."
         />
       </Section>
     </EmailLayout>

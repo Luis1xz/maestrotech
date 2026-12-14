@@ -104,7 +104,7 @@ export default function FileUploader({
             <Upload className="w-6 h-6 text-[#176FC1]" />
           </div>
           <p className="text-xs font-semibold text-[#142D49] mb-1">
-            Haz clic para seleccionar o arrastra tu archivo aquí
+            Haga clic para seleccionar o arrastre su archivo aquí
           </p>
           <p className="text-[11px] text-[#536B83]">
             {helperText ||

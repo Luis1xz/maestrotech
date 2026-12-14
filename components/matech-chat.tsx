@@ -68,7 +68,7 @@ export default function MaTechChat({
     {
       id: 'welcome',
       role: 'assistant',
-      content: `¡Hola, **${effectiveStudentName}**! Soy **MaTech**, tu Mentor Pedagógico Inteligente en **Legado Docente**.\n\nEstoy conectado a las guías oficiales, normativas (Ley 115, Decreto 1278, Decreto 1290) y documentos publicados de **${courseTitle}**.\n\n¿Qué concepto pedagógico, normativa o ejercicio deseas que analicemos paso a paso hoy?`,
+      content: `¡Hola, **${effectiveStudentName}**! Soy **MaTech**, su Mentor Pedagógico Inteligente en **Legado Docente**.\n\nEstoy conectado a las guías oficiales, normativas (Ley 115, Decreto 1278, Decreto 1290) y documentos publicados de **${courseTitle}**.\n\n¿Qué concepto pedagógico, normativa o ejercicio desea que analicemos paso a paso hoy?`,
       createdAt: new Date().toISOString(),
     },
   ])
@@ -185,7 +185,7 @@ export default function MaTechChat({
       const errorMsg: Message = {
         id: `err-${Date.now()}`,
         role: 'assistant',
-        content: `Lo siento, ocurrió un inconveniente temporal: ${err.message || 'No pude procesar tu consulta'}. Por favor intenta de nuevo en unos instantes.`,
+        content: `Lo siento, ocurrió un inconveniente temporal: ${err.message || 'No pude procesar su consulta'}. Por favor, intente de nuevo en unos instantes.`,
         createdAt: new Date().toISOString(),
         error: true,
       }
@@ -436,7 +436,7 @@ export default function MaTechChat({
               placeholder={
                 cooldownRemaining > 0
                   ? `Espera ${cooldownRemaining}s antes de la siguiente pregunta...`
-                  : 'Pregunta a MaTech sobre un concepto, normativa o caso de este curso...'
+                  : 'Pregúntele a MaTech sobre un concepto, normativa o caso de este curso...'
               }
               disabled={isGenerating || cooldownRemaining > 0}
               maxLength={2000}

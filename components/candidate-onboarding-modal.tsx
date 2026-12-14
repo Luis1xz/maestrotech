@@ -243,11 +243,11 @@ export default function CandidateOnboardingModal({
     setErrorMsg(null)
     if (step === 1) {
       if (!firstName.trim() || !lastName.trim()) {
-        setErrorMsg('Por favor ingresa tus nombres y apellidos completos.')
+        setErrorMsg('Por favor, ingrese sus nombres y apellidos completos.')
         return false
       }
       if (!email.trim() || !email.includes('@')) {
-        setErrorMsg('Ingresa un correo electrónico válido.')
+        setErrorMsg('Ingrese un correo electrónico válido.')
         return false
       }
       if (!user && password.length < 6) {
@@ -259,7 +259,7 @@ export default function CandidateOnboardingModal({
         return false
       }
       if (!dataConsent) {
-        setErrorMsg('Debes aceptar el tratamiento de datos personales bajo la Ley 1581.')
+        setErrorMsg('Debe aceptar el tratamiento de datos personales bajo la Ley 1581.')
         return false
       }
       return true
@@ -267,7 +267,7 @@ export default function CandidateOnboardingModal({
 
     if (step === 3) {
       if (!professionalTitle.trim()) {
-        setErrorMsg('Por favor ingresa tu título académico o programa.')
+        setErrorMsg('Por favor, ingrese su título académico o programa.')
         return false
       }
       return true
@@ -300,14 +300,14 @@ export default function CandidateOnboardingModal({
             const loginRes = await signIn({ email: email.trim().toLowerCase(), password })
             if (loginRes.error) {
               setErrorMsg(
-                'Este correo ya se encuentra registrado en el sistema. Inicia sesión con tu contraseña o haz clic en "Ya tengo cuenta".'
+                'Este correo ya se encuentra registrado en el sistema. Inicie sesión con su contraseña o haga clic en «Ya tengo cuenta».'
               )
               setLoading(false)
               return
             }
           } else if (isRateLim) {
             setErrorMsg(
-              'Supabase ha alcanzado el límite de correos del plan gratuito ("email rate limit exceeded"). Para permitir registros directos ilimitados, desactiva "Confirm email" en tu panel de Supabase (Authentication > Providers > Email).'
+              'Supabase ha alcanzado el límite de correos del plan gratuito ("email rate limit exceeded"). Para permitir registros directos ilimitados, desactive "Confirm email" en su panel de Supabase (Authentication > Providers > Email).'
             )
             setLoading(false)
             return
@@ -560,10 +560,10 @@ export default function CandidateOnboardingModal({
             <motion.div initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} className="space-y-4">
               <div>
                 <h2 className="font-display font-bold text-xl sm:text-2xl text-[#142D49]">
-                  Crea tu cuenta de aspirante
+                  Cree su cuenta de aspirante
                 </h2>
                 <p className="text-xs sm:text-sm text-[#536B83] mt-1">
-                  Ingresa tus datos personales y de contacto para asociar tu expediente y diagnóstico pedagógico.
+                  Ingrese sus datos personales y de contacto para asociar su expediente y su diagnóstico pedagógico.
                 </p>
               </div>
 
@@ -621,7 +621,7 @@ export default function CandidateOnboardingModal({
                   <div className="relative flex items-center justify-center my-2">
                     <div className="border-t border-[#E2E8F0] w-full" />
                     <span className="bg-white px-3 text-[10px] font-semibold text-[#64748B] uppercase tracking-wider shrink-0">
-                      o completa tu registro con contraseña
+                      o complete su registro con contraseña
                     </span>
                     <div className="border-t border-[#E2E8F0] w-full" />
                   </div>
@@ -715,7 +715,7 @@ export default function CandidateOnboardingModal({
                     <input
                       type="password"
                       required
-                      placeholder="Repite tu contraseña"
+                      placeholder="Repita su contraseña"
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E5EDF5] text-xs text-[#142D49] outline-none focus:border-[#0045E6] focus:ring-1 focus:ring-[#0045E6]"
@@ -776,13 +776,13 @@ export default function CandidateOnboardingModal({
 
               {onSwitchToLogin && (
                 <p className="text-center text-xs text-[#536B83] pt-2">
-                  ¿Ya tienes cuenta?{' '}
+                  ¿Ya tiene cuenta?{' '}
                   <button
                     type="button"
                     onClick={onSwitchToLogin}
                     className="text-[#0045E6] font-bold hover:underline"
                   >
-                    Inicia sesión aquí
+                    Inicie sesión aquí
                   </button>
                 </p>
               )}
@@ -799,7 +799,7 @@ export default function CandidateOnboardingModal({
                   ¿A qué cargo deseas aspirar en el concurso docente?
                 </h2>
                 <p className="text-xs sm:text-sm text-[#536B83] mt-1">
-                  Selecciona el cargo objetivo para adaptar las pruebas diagnósticas y temarios oficiales de la CNSC.
+                  Seleccione el cargo objetivo para adaptar las pruebas diagnósticas y temarios oficiales de la CNSC.
                 </p>
               </div>
 
@@ -1010,7 +1010,7 @@ export default function CandidateOnboardingModal({
                   Formación académica y pedagógica
                 </h2>
                 <p className="text-xs sm:text-sm text-[#536B83] mt-1">
-                  Registra tu nivel de estudios más alto y si cuentas con formación pedagógica reconocida.
+                  Registre su nivel de estudios más alto y si cuenta con formación pedagógica reconocida.
                 </p>
               </div>
 
@@ -1090,7 +1090,7 @@ export default function CandidateOnboardingModal({
               {/* Formación pedagógica */}
               <div className="p-4 rounded-2xl bg-[#F3F8FD] border border-[#E5EDF5] space-y-3">
                 <label className="block text-xs font-bold text-[#142D49]">
-                  ¿Tienes formación pedagógica formal?
+                  ¿Tiene formación pedagógica formal?
                 </label>
                 <div className="flex flex-wrap gap-2">
                   {[
@@ -1351,7 +1351,7 @@ export default function CandidateOnboardingModal({
 
                     <div>
                       <label className="block text-[11px] font-semibold text-[#142D49] mb-1.5">
-                        Niveles educativos que has enseñado:
+                        Niveles educativos en los que ha enseñado:
                       </label>
                       <div className="flex flex-wrap gap-2">
                         {['Preescolar', 'Básica primaria', 'Básica secundaria', 'Educación media', 'Superior'].map(
@@ -1438,7 +1438,7 @@ export default function CandidateOnboardingModal({
                   Diagnóstico y preferencias de estudio
                 </h2>
                 <p className="text-xs sm:text-sm text-[#536B83] mt-1">
-                  Personalizamos tu ruta pedagógica según tu tiempo disponible y tus áreas de refuerzo prioritarias.
+                  Personalizamos su ruta pedagógica según su tiempo disponible y sus áreas de refuerzo prioritarias.
                 </p>
               </div>
 
@@ -1473,7 +1473,7 @@ export default function CandidateOnboardingModal({
               {/* Dificultades / Temas a reforzar (Múltiple) */}
               <div>
                 <label className="block text-xs font-bold text-[#142D49] mb-1.5">
-                  ¿Cuáles son tus principales temas o dificultades a reforzar? (Selecciona las que apliquen)
+                  ¿Cuáles son sus principales temas o dificultades a reforzar? (Seleccione las que apliquen)
                 </label>
                 <div className="flex flex-wrap gap-2">
                   {[
@@ -1512,7 +1512,7 @@ export default function CandidateOnboardingModal({
                 {/* Tiempo disponible */}
                 <div>
                   <label className="block text-xs font-bold text-[#142D49] mb-1">
-                    ¿Cuánto tiempo puedes dedicar a estudiar?
+                    ¿Cuánto tiempo puede dedicar a estudiar?
                   </label>
                   <select
                     value={studyTime}
@@ -1530,7 +1530,7 @@ export default function CandidateOnboardingModal({
                 {/* Objetivo */}
                 <div>
                   <label className="block text-xs font-bold text-[#142D49] mb-1">
-                    ¿Cuál es tu principal objetivo?
+                    ¿Cuál es su principal objetivo?
                   </label>
                   <select
                     value={preparationGoal}
@@ -1559,10 +1559,10 @@ export default function CandidateOnboardingModal({
                   <ShieldCheck className="w-7 h-7" />
                 </div>
                 <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#142D49]">
-                  ¡Tu perfil de aspirante está listo!
+                  ¡Su perfil de aspirante está listo!
                 </h2>
                 <p className="text-xs sm:text-sm text-[#536B83] max-w-md mx-auto">
-                  Hemos clasificado tu perfil conforme a la normativa oficial para el Concurso de Méritos Docente en Colombia.
+                  Clasificamos su perfil conforme a la normativa oficial para el Concurso de Méritos Docente en Colombia.
                 </p>
               </div>
 
@@ -1626,7 +1626,7 @@ export default function CandidateOnboardingModal({
               <div className="p-6 rounded-3xl bg-royal-depth text-white shadow-xl space-y-4 border-2 border-[#C99E32]">
                 <div className="flex items-center gap-2">
                   <span className="px-3 py-1 rounded-full bg-gold-metallic text-[#1A1A1A] text-xs font-extrabold uppercase tracking-wider shadow-sm">
-                    Tu Ruta de Preparación Recomendada
+                    Su ruta de preparación recomendada
                   </span>
                 </div>
                 <div>
@@ -1634,7 +1634,7 @@ export default function CandidateOnboardingModal({
                     CURSO DE PREPARACIÓN INGRESO A LA CARRERA DOCENTE — 140 HORAS
                   </h3>
                   <p className="text-xs text-white/90 mt-1.5 leading-relaxed">
-                    Legado Docente «Aprende, comparte, deja huella». 13 módulos completos (Módulo 0 al Módulo 12), simulacros tipo CNSC y fortalecimiento en tus áreas prioritarias.
+                    Legado Docente «Aprende, comparte, deja huella». 13 módulos completos (Módulo 0 al Módulo 12), simulacros tipo CNSC y fortalecimiento en sus áreas prioritarias.
                   </p>
                 </div>
                 <div className="pt-2 flex flex-col sm:flex-row gap-3">

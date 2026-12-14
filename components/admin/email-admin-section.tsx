@@ -216,7 +216,7 @@ export default function EmailAdminSection() {
           {/* Templates list (col-span-5) */}
           <div className="lg:col-span-5 space-y-3">
             <p className="text-xs font-bold text-[#64748B] uppercase tracking-wider">
-              Selecciona una plantilla para previsualizar
+              Seleccione una plantilla para previsualizar
             </p>
             <div className="space-y-2.5 max-h-[750px] overflow-y-auto pr-1">
               {templates.map((tpl) => {

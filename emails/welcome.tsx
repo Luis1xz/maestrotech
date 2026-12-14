@@ -19,7 +19,7 @@ interface WelcomeProps {
  */
 export default function Welcome({ userName = 'Docente' }: WelcomeProps) {
   return (
-    <EmailLayout preview="¡Bienvenido a Legado Docente! Tu aula virtual está lista.">
+    <EmailLayout preview="¡Bienvenido a Legado Docente! Su aula virtual está lista.">
       <EmailHero
         src={EMAIL_ASSETS.banners.welcome}
         alt="Los grandes docentes dejan huella. Bienvenido a una comunidad creada para aprender, compartir y crecer."
@@ -31,7 +31,7 @@ export default function Welcome({ userName = 'Docente' }: WelcomeProps) {
           label="BIENVENIDO A LEGADO DOCENTE"
         />
 
-        <EmailHeading normalText="Bienvenido a tu" highlightText="aula." />
+        <EmailHeading normalText="Bienvenido a su" highlightText="aula." />
 
         <Text
           style={{
@@ -49,8 +49,8 @@ export default function Welcome({ userName = 'Docente' }: WelcomeProps) {
               Hola, {userName}:
             </span>
           )}
-          Tu cuenta ya está activa. Explora tus cursos, descubre nuevos recursos y
-          comienza hoy mismo tu camino de formación.
+          Su cuenta ya está activa. Explore sus cursos, descubra nuevos recursos y
+          comience hoy mismo su camino de formación.
         </Text>
 
         <EmailButton href={BRAND.dashboardUrl}>
@@ -61,8 +61,8 @@ export default function Welcome({ userName = 'Docente' }: WelcomeProps) {
 
         <EmailInfoCard
           iconSrc={EMAIL_ASSETS.icons.infoCap}
-          title="Tu camino empieza hoy"
-          description="Aprovecha al máximo tu experiencia en Legado Docente. Sigue aprendiendo, comparte tus conocimientos y sigue creciendo como docente. Tu labor inspira y deja huella."
+          title="Su camino empieza hoy"
+          description="Aproveche al máximo su experiencia en Legado Docente. Siga aprendiendo, comparta sus conocimientos y siga creciendo como docente. Su labor inspira y deja huella."
         />
       </Section>
     </EmailLayout>

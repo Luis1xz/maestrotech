@@ -278,7 +278,7 @@ export default function TeacherPanel() {
 
   // Eliminar curso
   const handleDeleteCourse = async (course: Course) => {
-    if (!confirm(`¿Estás seguro de eliminar el curso "${course.title}"?`)) return
+    if (!confirm(`¿Está seguro de eliminar el curso "${course.title}"?`)) return
     setDeletingCourseId(course.id)
     const { success } = await deleteCourse(course.id)
     setDeletingCourseId(null)
@@ -493,7 +493,7 @@ export default function TeacherPanel() {
   }
 
   const handleDeleteMaterial = async (material: Material) => {
-    if (!confirm(`¿Estás seguro de que deseas eliminar "${material.title}"?`)) return
+    if (!confirm(`¿Está seguro de que desea eliminar "${material.title}"?`)) return
     setDeletingMaterialId(material.id)
     try {
       const res = await deleteMaterial(material.id, material.file_url)
@@ -511,7 +511,7 @@ export default function TeacherPanel() {
   const handleCreateExamQuestion = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!qText.trim() || !qOptA.trim() || !qOptB.trim() || !qOptC.trim() || !qOptD.trim()) {
-      setExamFeedback({ type: 'error', text: 'Completa el enunciado y las 4 opciones.' })
+      setExamFeedback({ type: 'error', text: 'Complete el enunciado y las 4 opciones.' })
       return
     }
 
@@ -611,7 +611,7 @@ export default function TeacherPanel() {
           </h2>
           <p className="text-xs text-[#536B83] mb-6 leading-relaxed">
             Esta sección es de uso exclusivo para docentes e instructores autorizados de Legado Docente.
-            Si eres superusuario o docente, por favor inicia sesión con tu cuenta con permisos.
+            Si es superusuario o docente, por favor inicie sesión con su cuenta con permisos.
           </p>
           <Link
             href="/"
@@ -795,7 +795,7 @@ export default function TeacherPanel() {
                     Aún no hay cursos creados
                   </h3>
                   <p className="text-xs text-[#536B83] mb-4">
-                    Comienza creando tu primer curso formativo.
+                    Empiece creando su primer curso.
                   </p>
                   <button
                     onClick={() => setActiveTab('create-course')}
@@ -1088,7 +1088,7 @@ export default function TeacherPanel() {
                     Curso en Edición Curricular
                   </label>
                   <p className="text-[11px] text-[#536B83]">
-                    Crea módulos, sube clases en video a Supabase Storage o vincula enlaces de YouTube / MP4.
+                    Cree módulos, suba clases en video o vincule enlaces de YouTube o MP4.
                   </p>
                 </div>
                 <select
@@ -1200,7 +1200,7 @@ export default function TeacherPanel() {
                     ) : courseModules.length === 0 ? (
                       <div className="p-8 rounded-2xl border border-dashed border-[#E5EDF5] text-center bg-[#F3F8FD]">
                         <p className="text-xs text-[#536B83]">
-                          Este curso aún no tiene módulos. Crea el primero arriba.
+                          Este curso aún no tiene módulos. Cree el primero arriba.
                         </p>
                       </div>
                     ) : (
@@ -1291,7 +1291,7 @@ export default function TeacherPanel() {
                         2. Agregar Clase y Guardar Video en Supabase
                       </h3>
                       <p className="text-[11px] text-[#536B83]">
-                        Sube archivos de video (.mp4, .webm) o vincula clases de YouTube.
+                        Suba archivos de video (.mp4, .webm) o vincule clases de YouTube.
                       </p>
                     </div>
                   </div>
@@ -1471,7 +1471,7 @@ export default function TeacherPanel() {
                     Primero crea un curso
                   </h3>
                   <p className="text-xs text-[#536B83] mb-4">
-                    Para subir documentos y material de clase necesitas al menos un curso registrado.
+                    Para subir documentos y material de clase necesita al menos un curso registrado.
                   </p>
                   <button
                     onClick={() => setActiveTab('create-course')}
@@ -1633,7 +1633,7 @@ export default function TeacherPanel() {
                             Aún no hay materiales en este curso
                           </p>
                           <p className="text-[11px] text-[#536B83]">
-                            Arrastra y suelta tus guías, PDFs o presentaciones en el panel de la izquierda para publicarlos.
+                            Arrastre y suelte sus guías, PDF o presentaciones en el panel de la izquierda para publicarlos.
                           </p>
                         </div>
                       ) : (

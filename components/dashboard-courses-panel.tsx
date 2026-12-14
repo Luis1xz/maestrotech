@@ -713,7 +713,7 @@ export default function DashboardCoursesPanel({
                   Matrícula Pendiente de Pago
                 </h3>
                 <p className="text-xs sm:text-sm text-[#1E293B] max-w-lg mx-auto leading-relaxed">
-                  Aún no tienes cursos matriculados. El acceso completo a las 140 horas de clases grabadas, materiales pedagógicos y simulacros CNSC se activa automáticamente una vez tu comprobante de pago es confirmado por el área administrativa.
+                  Aún no tiene cursos matriculados. El acceso completo a las 140 horas de clases grabadas, materiales pedagógicos y simulacros CNSC se activa automáticamente una vez su comprobante de pago es confirmado por el área administrativa.
                 </p>
               </div>
               <button

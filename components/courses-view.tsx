@@ -111,7 +111,7 @@ export default function CoursesView({ onSelectCourse, onNavigate }: CoursesViewP
               No hay cursos disponibles todavía
             </h3>
             <p className="text-xs text-[#64748B] mb-6 leading-relaxed">
-              Actualmente no se han publicado cursos en esta categoría. Puedes consultar los simulacros o volver más tarde.
+              Actualmente no se han publicado cursos en esta categoría. Puede consultar los simulacros o volver más tarde.
             </p>
             <button
               onClick={() => onNavigate('exam')}

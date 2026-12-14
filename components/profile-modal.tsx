@@ -126,7 +126,7 @@ export default function ProfileModal({
       if (error) throw error
       setFeedback({
         type: 'success',
-        text: `Enlace de restablecimiento enviado a ${user.email}. Revisa tu bandeja de entrada.`,
+        text: `Enlace de restablecimiento enviado a ${user.email}. Revise su bandeja de entrada.`,
       })
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'No se pudo enviar el correo de recuperación'
@@ -170,7 +170,7 @@ export default function ProfileModal({
                   Mi Perfil Docente
                 </h3>
                 <p className="text-xs text-[#64748B]">
-                  Visualiza y gestiona tu información personal en Legado Docente
+                  Consulte y gestione su información personal en Legado Docente
                 </p>
               </div>
             </div>
@@ -255,7 +255,7 @@ export default function ProfileModal({
             <div className="space-y-2">
               <label className="text-xs font-bold text-[#1E293B] flex items-center gap-1.5">
                 <Camera className="w-3.5 h-3.5 text-[#0038DF]" />
-                Foto de Perfil (Elige un avatar o pega una URL)
+                Foto de Perfil (elija un avatar o pegue una URL)
               </label>
               <div className="flex items-center gap-2 overflow-x-auto pb-1">
                 {PRESET_AVATARS.map((url, i) => (
@@ -286,7 +286,7 @@ export default function ProfileModal({
                 type="url"
                 value={avatarUrl}
                 onChange={(e) => setAvatarUrl(e.target.value)}
-                placeholder="https://ejemplo.com/tu-foto.jpg"
+                placeholder="https://ejemplo.com/su-foto.jpg"
                 className="w-full px-3.5 py-2 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#0038DF] focus:bg-white focus:outline-none text-xs text-[#1E293B] transition-all"
               />
             </div>
@@ -368,7 +368,7 @@ export default function ProfileModal({
                   Seguridad y Contraseña
                 </p>
                 <p className="text-[11px] text-[#64748B]">
-                  Envía un enlace seguro a tu correo para cambiar tu clave de acceso
+                  Envía un enlace seguro a su correo para cambiar su clave de acceso
                 </p>
               </div>
               <button

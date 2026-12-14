@@ -17,7 +17,7 @@ interface EnrollmentSuccessProps {
 
 /**
  * PLANTILLA 6: Matrícula Exitosa
- * Banner: «Tu próximo capítulo comienza hoy»
+ * Banner: «Su próximo capítulo comienza hoy»
  * Botón: «Comenzar mi formación»
  */
 export default function EnrollmentSuccess({
@@ -26,7 +26,7 @@ export default function EnrollmentSuccess({
   enrollmentDate = '25 de noviembre de 2026',
 }: EnrollmentSuccessProps) {
   return (
-    <EmailLayout preview="¡Tu matrícula ha sido activada! Comienza tu formación en Legado Docente">
+    <EmailLayout preview="¡Su matrícula ha sido activada! Comience su formación en Legado Docente">
       <EmailHero
         src={EMAIL_ASSETS.banners.enrollmentSuccess}
         alt="Tu próximo capítulo comienza hoy. Tu matrícula fue activada y tu formación ya está lista para comenzar."
@@ -38,7 +38,7 @@ export default function EnrollmentSuccess({
           label="MATRÍCULA EXITOSA"
         />
 
-        <EmailHeading normalText="Tu acceso ya está" highlightText="activo." />
+        <EmailHeading normalText="Su acceso ya está" highlightText="activo." />
 
         <Text
           style={{
@@ -56,8 +56,8 @@ export default function EnrollmentSuccess({
               Hola, {userName}:
             </span>
           )}
-          Tu matrícula ha sido procesada exitosamente. Ya puedes ingresar al aula
-          virtual y empezar tu proceso de aprendizaje.
+          Su matrícula ha sido procesada exitosamente. Ya puede ingresar al aula
+          virtual y empezar su proceso de aprendizaje.
         </Text>
 
         <EmailDetails
@@ -78,7 +78,7 @@ export default function EnrollmentSuccess({
         <EmailInfoCard
           iconSrc={EMAIL_ASSETS.icons.infoCap}
           title="Todo listo para iniciar"
-          description="Es momento de dar el siguiente paso en tu desarrollo profesional. Explora tus cursos, organiza tu ruta de aprendizaje y aprovecha al máximo todos los recursos de tu formación."
+          description="Es momento de dar el siguiente paso en su desarrollo profesional. Explore sus cursos, organice su ruta de aprendizaje y aproveche al máximo todos los recursos de su formación."
         />
       </Section>
     </EmailLayout>

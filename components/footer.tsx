@@ -8,6 +8,7 @@ const LINKS: Record<string, [string, string][]> = {
     ['Simulador CNSC', '/simulador'],
     ['Planes y pagos', '/pagos'],
     ['Aula virtual', '/aulavirtual'],
+    ['Quiénes somos', '/quienes-somos'],
   ],
   Preparación: [['Ingreso a la carrera docente (140 h)', '/cursos/pilcd']],
   Cuenta: [

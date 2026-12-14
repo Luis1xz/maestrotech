@@ -60,7 +60,7 @@ export const OFFICIAL_TEMPLATES: Record<EmailTemplateId, TemplateMetadata> = {
     bannerTitle: 'Tu futuro sigue intacto',
     buttonLabel: 'Crear nueva contraseña',
     handler: 'supabase',
-    defaultSubject: 'Restablece tu contraseña de Legado Docente',
+    defaultSubject: 'Restablezca su contraseña de Legado Docente',
     sampleData: {},
   },
   'password-changed': {
@@ -70,7 +70,7 @@ export const OFFICIAL_TEMPLATES: Record<EmailTemplateId, TemplateMetadata> = {
     bannerTitle: 'Tu contraseña ha sido cambiada',
     buttonLabel: 'Iniciar sesión en mi cuenta',
     handler: 'resend',
-    defaultSubject: 'Tu contraseña ha sido cambiada — Legado Docente',
+    defaultSubject: 'Su contraseña ha sido cambiada — Legado Docente',
     sampleData: {
       studentName: 'Docente Carlos Mendoza',
     },
@@ -82,7 +82,7 @@ export const OFFICIAL_TEMPLATES: Record<EmailTemplateId, TemplateMetadata> = {
     bannerTitle: 'Estás a un paso de dejar huella',
     buttonLabel: 'Confirmar mi cuenta',
     handler: 'supabase',
-    defaultSubject: 'Confirma tu cuenta en Legado Docente',
+    defaultSubject: 'Confirme su cuenta en Legado Docente',
     sampleData: {},
   },
   'welcome': {
@@ -102,7 +102,7 @@ export const OFFICIAL_TEMPLATES: Record<EmailTemplateId, TemplateMetadata> = {
     bannerTitle: 'Has invertido en tu futuro',
     buttonLabel: 'Ver mi compra',
     handler: 'resend',
-    defaultSubject: 'Tu pago ha sido confirmado — Legado Docente',
+    defaultSubject: 'Su pago ha sido confirmado — Legado Docente',
     sampleData: {
       userName: 'Docente Carlos Mendoza',
       courseName: 'Curso Integral Concurso Docente 140h',
@@ -119,7 +119,7 @@ export const OFFICIAL_TEMPLATES: Record<EmailTemplateId, TemplateMetadata> = {
     bannerTitle: 'Tu próximo capítulo comienza hoy',
     buttonLabel: 'Comenzar mi formación',
     handler: 'resend',
-    defaultSubject: '¡Matrícula activa! Ya puedes acceder a tu curso',
+    defaultSubject: '¡Matrícula activa! Ya puede acceder a su curso',
     sampleData: {
       userName: 'Docente Carlos Mendoza',
       courseName: 'Curso Integral Concurso Docente 140h',
@@ -133,7 +133,7 @@ export const OFFICIAL_TEMPLATES: Record<EmailTemplateId, TemplateMetadata> = {
     bannerTitle: 'Tu esfuerzo merece ser reconocido',
     buttonLabel: 'Ver mi certificado',
     handler: 'resend',
-    defaultSubject: 'Tu certificado oficial está listo para descargar',
+    defaultSubject: 'Su certificado oficial está listo para descargar',
     sampleData: {
       userName: 'Docente Carlos Mendoza',
       courseName: 'Curso Integral Concurso Docente 140h',
@@ -149,7 +149,7 @@ export const OFFICIAL_TEMPLATES: Record<EmailTemplateId, TemplateMetadata> = {
     bannerTitle: 'Tu esfuerzo se convierte en legado',
     buttonLabel: 'Ver mis logros',
     handler: 'resend',
-    defaultSubject: '¡Felicitaciones por finalizar tu curso en Legado Docente!',
+    defaultSubject: '¡Felicitaciones por finalizar su curso en Legado Docente!',
     sampleData: {
       userName: 'Docente Carlos Mendoza',
       courseName: 'Curso Integral Concurso Docente 140h',
@@ -163,7 +163,7 @@ export const OFFICIAL_TEMPLATES: Record<EmailTemplateId, TemplateMetadata> = {
     bannerTitle: 'Tu identidad, siempre protegida',
     buttonLabel: 'Confirmar nuevo correo',
     handler: 'supabase',
-    defaultSubject: 'Confirma tu nueva dirección de correo en Legado Docente',
+    defaultSubject: 'Confirme su nueva dirección de correo en Legado Docente',
     sampleData: {},
   },
   'new-course-launch': {

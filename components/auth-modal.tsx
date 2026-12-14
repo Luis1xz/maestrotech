@@ -75,7 +75,7 @@ export default function AuthModal({
 
     const res = await signIn({ email, password })
     if (res.error) {
-      setErrorMsg(res.error.message || 'Error al iniciar sesión. Revisa tus credenciales.')
+      setErrorMsg(res.error.message || 'Error al iniciar sesión. Revise sus credenciales.')
       setLoading(false)
       return
     }
@@ -118,10 +118,10 @@ export default function AuthModal({
           </div>
 
           <h2 className="title-h1 font-extrabold text-2xl text-[#0038DF] mb-1">
-            Bienvenido a tu Aula Virtual
+            Bienvenido a su aula virtual
           </h2>
           <p className="text-xs text-[#1E293B]/80 mb-4">
-            Ingresa tus credenciales para acceder a tus cursos y simulacros de concurso.
+            Ingrese sus credenciales para acceder a sus cursos y simulacros.
           </p>
 
           {/* Tabs */}

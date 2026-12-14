@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: 'Legado Docente — «Aprende, comparte, deja huella»',
-    description: 'Prepárate con método, fuentes oficiales y una comunidad de colegas. Curso oficial de 140 horas.',
+    description: 'Prepárese con método, fuentes oficiales y una comunidad de colegas. Curso de 140 horas.',
     type: 'website',
     url: 'https://legadodocente.com',
     siteName: 'Legado Docente',

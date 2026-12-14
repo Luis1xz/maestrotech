@@ -7,6 +7,7 @@
  *   /cursos/pilcd/m0-v1        Curso abierto en una lección
  *   /simulador                 Simulador CNSC
  *   /pagos                     Planes y pagos
+ *   /quienes-somos             Quiénes somos
  *   /aulavirtual               Aula virtual del estudiante
  *   /aulavirtual/cursos        Mis cursos y módulos
  *   /aulavirtual/mentor        Mentor pedagógico IA
@@ -15,7 +16,7 @@
  *   /ingresar  /registro       Abren el formulario de acceso
  */
 
-export type AppView = 'home' | 'dashboard' | 'exam' | 'learning' | 'courses' | 'pricing'
+export type AppView = 'home' | 'dashboard' | 'exam' | 'learning' | 'courses' | 'pricing' | 'about'
 
 export interface AppRoute {
   view: AppView
@@ -67,7 +68,7 @@ export function resolveLessonId(urlId: string): string {
 }
 
 /** Primeros segmentos válidos (el resto de rutas devuelve 404). */
-export const KNOWN_FIRST_SEGMENTS = ['cursos', 'simulador', 'pagos', 'planes', 'aulavirtual', 'ingresar', 'registro']
+export const KNOWN_FIRST_SEGMENTS = ['cursos', 'simulador', 'pagos', 'planes', 'quienes-somos', 'aulavirtual', 'ingresar', 'registro']
 
 export function parsePath(pathname: string): AppRoute | null {
   const parts = pathname
@@ -86,6 +87,8 @@ export function parsePath(pathname: string): AppRoute | null {
     case 'pagos':
     case 'planes':
       return { view: 'pricing' }
+    case 'quienes-somos':
+      return second ? null : { view: 'about' }
     case 'aulavirtual':
       if (!second) return { view: 'dashboard', dashboardTab: 'dashboard' }
       if (SEGMENT_TO_TAB[second]) return { view: 'dashboard', dashboardTab: SEGMENT_TO_TAB[second] }
@@ -113,6 +116,8 @@ export function buildPath(route: AppRoute): string {
       return '/simulador'
     case 'pricing':
       return '/pagos'
+    case 'about':
+      return '/quienes-somos'
     case 'dashboard': {
       const seg = TAB_TO_SEGMENT[route.dashboardTab || 'dashboard'] ?? ''
       return seg ? `/aulavirtual/${seg}` : '/aulavirtual'
@@ -127,6 +132,7 @@ export const PAGE_TITLES: Record<AppView, string> = {
   exam: 'Simulador CNSC · Legado Docente',
   pricing: 'Planes y pagos · Legado Docente',
   dashboard: 'Aula virtual · Legado Docente',
+  about: 'Quiénes somos · Legado Docente',
 }
 
 export const PAGE_DESCRIPTIONS: Record<AppView, string> = {
@@ -136,4 +142,5 @@ export const PAGE_DESCRIPTIONS: Record<AppView, string> = {
   exam: 'Simulador de preguntas tipo CNSC con explicación de cada respuesta para el concurso docente.',
   pricing: 'Planes y pagos de Legado Docente. Pago seguro con Nequi y Wompi.',
   dashboard: 'Aula virtual de Legado Docente.',
+  about: 'Misión, visión, principios, política de calidad académica y hoja de ruta 2027–2031 de Legado Docente, la plataforma de desarrollo profesional para educadores colombianos.',
 }

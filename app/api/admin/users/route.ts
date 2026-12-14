@@ -540,7 +540,7 @@ export async function DELETE(request: NextRequest) {
     if (authVerification.userId && id && authVerification.userId === id) {
       await flushStore()
     return NextResponse.json(
-        { error: 'No puedes eliminar tu propia cuenta de superusuario en sesión activa.' },
+        { error: 'No puede eliminar su propia cuenta de superusuario en sesión activa.' },
         { status: 400 }
       )
     }

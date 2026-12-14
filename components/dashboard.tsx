@@ -137,7 +137,7 @@ export default function Dashboard({
   const [aiHistory, setAiHistory] = useState([
     {
       role: 'ai',
-      text: '¡Hola! Hoy es un excelente día para repasar el Decreto 1278, Evaluación por Competencias y Pedagogía Crítica. ¿En qué tema quieres profundizar?',
+      text: '¡Hola! Hoy es un excelente día para repasar el Decreto 1278, Evaluación por Competencias y Pedagogía Crítica. ¿En qué tema quiere profundizar?',
     },
   ])
 
@@ -322,7 +322,7 @@ export default function Dashboard({
           ) : (
             <div className="text-center py-2">
               <p className="text-xs text-[#64748B] mb-3">
-                Inicia sesión para ver tus cursos matriculados
+                Inicie sesión para ver sus cursos matriculados
               </p>
               <button
                 onClick={onOpenAuth}
@@ -667,7 +667,7 @@ export default function Dashboard({
                       <div>
                         <span className="eyebrow-white-pill mb-2">RECONOCIMIENTO OFICIAL</span>
                         <h2 className="title-h1 text-2xl font-extrabold text-[#0038DF]">
-                          Tus Certificados y Reconocimientos
+                          Sus certificados y reconocimientos
                         </h2>
                         <p className="text-xs text-[#64748B] font-medium">
                           Certificaciones verificables emitidas con código de registro único de Legado Docente
@@ -682,10 +682,10 @@ export default function Dashboard({
                       <div className="text-center py-12 px-6 rounded-2xl bg-[#F8FAFC] border border-dashed border-[#E2E8F0] space-y-3">
                         <Award className="w-12 h-12 text-[#C99E32] mx-auto" />
                         <h4 className="font-extrabold text-[#0038DF] text-base">
-                          Aún no has emitido certificados
+                          Aún no tiene certificados emitidos
                         </h4>
                         <p className="text-xs text-[#1E293B] max-w-md mx-auto">
-                          Completa el 100% de las lecciones del curso de 140 horas o supera un simulacro oficial para generar tu diploma oficial verificable.
+                          Completa el 100% de las lecciones del curso de 140 horas o supera un simulacro oficial para generar su diploma verificable.
                         </p>
                         <button
                           onClick={() => setActiveView('courses')}
@@ -789,7 +789,7 @@ export default function Dashboard({
                           </div>
                           <p className="text-sm font-extrabold text-[#0038DF]">Sin actividad de estudio registrada</p>
                           <p className="text-xs text-[#64748B] max-w-sm mt-1 leading-relaxed">
-                            Tus horas de estudio y puntajes en simulacros se registrarán automáticamente a medida que completes lecciones o presentes tu prueba diagnóstica.
+                            Sus horas de estudio y puntajes en simulacros se registrarán automáticamente a medida que complete lecciones o presente su prueba diagnóstica.
                           </p>
                           <button
                             onClick={() => onNavigate('exam')}
@@ -855,7 +855,7 @@ export default function Dashboard({
                           </div>
                           <p className="text-sm font-extrabold text-[#0038DF]">Diagnóstico Pedagógico Pendiente</p>
                           <p className="text-xs text-[#64748B] max-w-xs mt-1 leading-relaxed">
-                            Presenta la prueba de 5 preguntas del Decreto 1278 para calcular tu radar de competencias en tiempo real.
+                            Presente la prueba de 5 preguntas del Decreto 1278 para calcular su radar de competencias en tiempo real.
                           </p>
                           <button
                             onClick={() => onNavigate('exam')}
@@ -956,13 +956,13 @@ export default function Dashboard({
                     variant="card"
                     message={
                       gamification.streakDays > 0
-                        ? `¡Hola de nuevo, ${displayName}! Tu preparación para el concurso docente avanza con gran rigor. Hoy tienes activa tu racha de estudio de ${gamification.streakDays} días consecutivos.`
-                        : `¡Te damos la bienvenida a tu Aula Virtual de Legado Docente, ${displayName}! Comienza presentando la Prueba Diagnóstica Gratuita para evaluar tu nivel en las competencias del Decreto 1278.`
+                        ? `¡Hola de nuevo, ${displayName}! Su preparación para el concurso docente avanza con rigor. Hoy tiene activa una racha de estudio de ${gamification.streakDays} días consecutivos.`
+                        : `¡Bienvenido a su aula virtual de Legado Docente, ${displayName}! Empiece con la prueba diagnóstica gratuita para evaluar su nivel en las competencias del Decreto 1278.`
                     }
                     hint={
                       gamification.streakDays > 0
                         ? 'Consejo clave: En las preguntas de juicio situacional docente, prioriza siempre el debido proceso formativo (Decreto 1290), el diálogo reflexivo y la corresponsabilidad con el PEI.'
-                        : 'Pista pedagógica: La prueba oficial de la CNSC evalúa tu capacidad para resolver dilemas pedagógicos y de convivencia con apego a la norma y a los derechos de los estudiantes.'
+                        : 'Pista pedagógica: La prueba oficial de la CNSC evalúa su capacidad para resolver dilemas pedagógicos y de convivencia con apego a la norma y a los derechos de los estudiantes.'
                     }
                   />
 
@@ -1074,7 +1074,7 @@ export default function Dashboard({
                         </p>
                         {gamification.unlockedBadges.length === 0 ? (
                           <p className="text-[11px] text-[#64748B] italic">
-                            Presenta la prueba diagnóstica o completa clases para desbloquear insignias.
+                            Presente la prueba diagnóstica o complete clases para desbloquear insignias.
                           </p>
                         ) : (
                           <div className="flex flex-wrap gap-2">
@@ -1102,7 +1102,7 @@ export default function Dashboard({
                               Diagnóstico Cognitivo y Recomendaciones
                             </h3>
                             <p className="text-xs text-[#64748B]">
-                              Análisis de tus respuestas según los ejes del Estatuto Docente 1278
+                              Análisis de sus respuestas según los ejes del Estatuto Docente 1278
                             </p>
                           </div>
                           <button
@@ -1117,10 +1117,10 @@ export default function Dashboard({
                           <div className="p-6 rounded-2xl bg-[#F8FAFC] border border-dashed border-[#E2E8F0] text-center space-y-2">
                             <Sparkles className="w-8 h-8 text-[#C99E32] mx-auto mb-1" />
                             <h4 className="font-extrabold text-[#0038DF] text-sm">
-                              Aún no has presentado tu Prueba Diagnóstica
+                              Aún no ha presentado su prueba diagnóstica
                             </h4>
                             <p className="text-xs text-[#64748B] max-w-md mx-auto">
-                              Responde las 5 preguntas del examen diagnóstico para identificar automáticamente tus fortalezas y las normas educativas (Decreto 1278, Ley 1620, Decreto 1290) que debes reforzar.
+                              Responda las 5 preguntas del examen diagnóstico para identificar sus fortalezas y las normas educativas (Decreto 1278, Ley 1620, Decreto 1290) que debe reforzar.
                             </p>
                             <button
                               onClick={() => onNavigate('exam')}
@@ -1139,7 +1139,7 @@ export default function Dashboard({
                               </span>
                               {gamification.strengths.length === 0 ? (
                                 <p className="text-xs text-[#64748B] italic p-3 rounded-xl bg-[#F8FAFC]">
-                                  Continúa practicando para consolidar tus temas fuertes.
+                                  Siga practicando para consolidar sus temas fuertes.
                                 </p>
                               ) : (
                                 gamification.strengths.map((str: TopicPerformance) => (
@@ -1158,7 +1158,7 @@ export default function Dashboard({
                               </span>
                               {gamification.improvementAreas.length === 0 ? (
                                 <p className="text-xs text-[#64748B] italic p-3 rounded-xl bg-emerald-50/50 border border-emerald-100 text-emerald-800">
-                                  ¡Excelente! Por el momento no tienes ejes críticos detectados.
+                                  ¡Excelente! Por el momento no tiene ejes críticos detectados.
                                 </p>
                               ) : (
                                 gamification.improvementAreas.map((imp: TopicPerformance) => (
@@ -1198,7 +1198,7 @@ export default function Dashboard({
                               Mis Cursos y Acceso a Clases
                             </h3>
                             <p className="text-xs text-[#64748B]">
-                              Accede al contenido, lecciones en video y material complementario
+                              Acceda al contenido, las lecciones en video y el material complementario
                             </p>
                           </div>
                           <button
@@ -1211,7 +1211,7 @@ export default function Dashboard({
 
                         {loading ? (
                           <div className="py-8 text-center text-xs text-[#64748B]">
-                            Cargando tus cursos...
+                            Cargando sus cursos...
                           </div>
                         ) : filteredEnrollments.length === 0 ? (
                           <div className="text-center py-8 px-4 rounded-2xl bg-amber-50/60 border-2 border-dashed border-amber-300/80 space-y-3">
@@ -1223,7 +1223,7 @@ export default function Dashboard({
                                 Sin matrícula activa actualmente
                               </p>
                               <p className="text-xs text-[#64748B] max-w-md mx-auto leading-relaxed">
-                                Tu cuenta está registrada como <strong>Aspirante</strong>. El acceso a las 140 horas de clases, grabaciones y bancos oficiales se habilita tras confirmar tu pago.
+                                Su cuenta está registrada como <strong>Aspirante</strong>. El acceso a las 140 horas de clases, grabaciones y bancos oficiales se habilita al confirmar su pago.
                               </p>
                             </div>
                             <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
@@ -1353,7 +1353,7 @@ export default function Dashboard({
                               onKeyDown={(e) => {
                                 if (e.key === 'Enter') sendMessage()
                               }}
-                              placeholder="Pregunta sobre Piaget, Decreto 1278 o 1290..."
+                              placeholder="Pregunte sobre Piaget, Decreto 1278 o 1290..."
                               className="flex-1 px-4 py-2 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#0038DF] focus:bg-white focus:outline-none text-xs text-[#1E293B] placeholder-[#94A3B8] transition-all"
                             />
                             <button
@@ -1394,7 +1394,7 @@ export default function Dashboard({
                           </div>
                           <p className="text-xs font-bold text-[#0038DF]">Sin actividad de estudio aún</p>
                           <p className="text-[11px] text-[#64748B] max-w-xs mt-0.5">
-                            Tus horas y puntajes se registrarán al avanzar lecciones o presentar tu prueba diagnóstica.
+                            Sus horas y puntajes se registrarán al avanzar en las lecciones o presentar su prueba diagnóstica.
                           </p>
                         </div>
                       ) : (
@@ -1453,7 +1453,7 @@ export default function Dashboard({
                           </div>
                           <p className="text-xs font-bold text-[#0038DF]">Diagnóstico Pendiente</p>
                           <p className="text-[11px] text-[#64748B] max-w-xs mt-0.5">
-                            Presenta la prueba de 5 preguntas para calcular tus puntajes reales por competencia.
+                            Presente la prueba de 5 preguntas para calcular sus puntajes reales por competencia.
                           </p>
                           <button
                             onClick={() => onNavigate('exam')}
