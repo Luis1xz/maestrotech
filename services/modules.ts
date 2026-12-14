@@ -105,3 +105,24 @@ export async function deleteModule(
     return { success: false, error: new Error(msg) }
   }
 }
+
+/** Edita un módulo existente (título, descripción u orden). */
+export async function updateModule(
+  moduleId: string,
+  updates: Partial<Pick<Module, 'title' | 'description' | 'order_index'>>
+): Promise<{ success: boolean; error: Error | null }> {
+  try {
+    if (isSupabaseConfigured()) {
+      try {
+        await getSupabase().from('modules').update(updates).eq('id', moduleId)
+      } catch {
+        // el estado de la plataforma es la fuente principal
+      }
+    }
+    await mutatePlatformState('upsert_module', { id: moduleId, ...updates })
+    return { success: true, error: null }
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : 'Error al editar el módulo'
+    return { success: false, error: new Error(msg) }
+  }
+}

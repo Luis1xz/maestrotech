@@ -26,6 +26,7 @@ import {
   UserPlus,
   GraduationCap,
   Brain,
+  Pencil,
 } from 'lucide-react'
 import { useAuth } from '@/hooks/use-auth'
 import { canAccessTeacher, Material, Course, Module, Lesson } from '@/types/database'
@@ -56,6 +57,7 @@ import { ExamQuestionRecord } from '@/lib/platform-store'
 import FileUploader from '@/components/file-uploader'
 import Link from 'next/link'
 import TeacherMaTechSection from '@/components/teacher/teacher-matech-section'
+import CourseEditor from '@/components/teacher/course-editor'
 
 type TeacherTab =
   | 'courses'
@@ -73,6 +75,7 @@ export default function TeacherPanel() {
   const [loadingCourses, setLoadingCourses] = useState(true)
   const [togglingCourseId, setTogglingCourseId] = useState<string | null>(null)
   const [deletingCourseId, setDeletingCourseId] = useState<string | null>(null)
+  const [editingCourse, setEditingCourse] = useState<Course | null>(null)
 
   // Estados para creación de curso
   const [newTitle, setNewTitle] = useState('')
@@ -680,6 +683,13 @@ export default function TeacherPanel() {
 
   return (
     <div className="min-h-screen bg-[#F3F8FD] text-[#142D49] flex flex-col md:flex-row">
+      {editingCourse && (
+        <CourseEditor
+          course={editingCourse}
+          onClose={() => setEditingCourse(null)}
+          onSaved={() => loadAllCourses()}
+        />
+      )}
       {/* Sidebar Docente */}
       <aside className="w-full md:w-64 border-b md:border-b-0 md:border-r border-[#E5EDF5] bg-white shrink-0 p-6 flex flex-col justify-between shadow-xs">
         <div>
@@ -853,6 +863,13 @@ export default function TeacherPanel() {
                         </div>
 
                         {/* Acciones rápidas del curso */}
+                        <button
+                          type="button"
+                          onClick={() => setEditingCourse(c)}
+                          className="w-full py-2 rounded-xl bg-[#142D49] hover:bg-[#0038DF] text-white text-[11px] font-bold flex items-center justify-center gap-1.5 transition-colors"
+                        >
+                          <Pencil className="w-3.5 h-3.5" /> Editar curso: nombre, precio, imagen, módulos y lecciones
+                        </button>
                         <div className="grid grid-cols-2 gap-2">
                           <button
                             type="button"
