@@ -14,6 +14,7 @@ import { getSupabase, isSupabaseConfigured } from '@/lib/supabase/client'
 
 import ParticleCanvas from '@/components/particle-canvas'
 import { AppRoute, AppView, buildPath, parsePath, PAGE_TITLES, DEFAULT_COURSE_SLUG } from '@/lib/routes'
+import { afterAuthView } from '@/lib/after-auth'
 
 // Dynamic imports for view components
 const Dashboard = dynamic(() => import('@/components/dashboard'))
@@ -231,6 +232,13 @@ function MainApp({ initialRoute }: { initialRoute: AppRoute }) {
   }
 
   const handleAuthSuccess = () => {
+    const resume = afterAuthView()
+    if (resume) {
+      // El simulador o la página de planes retoman solos lo que la persona quería hacer.
+      setPendingViewAfterAuth(null)
+      if (view !== resume) setView(resume)
+      return
+    }
     if (pendingViewAfterAuth) {
       if (pendingViewAfterAuth === 'courses') {
         setDashboardTabState('courses')

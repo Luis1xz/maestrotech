@@ -1,10 +1,11 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { CheckCircle2, Zap, Shield, Star, ArrowRight, Sparkles } from 'lucide-react'
 import { useAuth } from '@/hooks/use-auth'
 import { PAYMENT_CONFIG } from '@/services/payments'
+import { setAfterAuth, peekAfterAuth, takeAfterAuth } from '@/lib/after-auth'
 
 const PLANS = [
   {
@@ -77,8 +78,22 @@ export default function PricingView({ onNavigate }: PricingProps) {
     return `$${(n / 1000).toFixed(0)}K`
   }
 
+  // Quien vuelve del registro con un plan elegido sigue directo al pago.
+  useEffect(() => {
+    if (user && peekAfterAuth() === 'buy_pro') {
+      takeAfterAuth()
+      window.location.href = PAYMENT_CONFIG.paymentUrl
+    }
+  }, [user])
+
   const handlePlanClick = (planName: string) => {
     if (planName === 'Docente Pro') {
+      // Primero el registro: así el pago queda asociado a su cuenta y la matrícula se activa sola.
+      if (!user) {
+        setAfterAuth('buy_pro')
+        onNavigate('onboarding')
+        return
+      }
       window.open(PAYMENT_CONFIG.paymentUrl, '_blank')
     } else if (planName === 'Institucional') {
       window.open(
@@ -86,7 +101,7 @@ export default function PricingView({ onNavigate }: PricingProps) {
         '_blank'
       )
     } else {
-      onNavigate('dashboard')
+      onNavigate(user ? 'dashboard' : 'onboarding')
     }
   }
 

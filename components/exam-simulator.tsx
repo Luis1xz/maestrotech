@@ -37,6 +37,7 @@ import {
   TopicPerformance,
 } from '@/types/gamification'
 import { useAuth } from '@/context/auth-context'
+import { setAfterAuth, peekAfterAuth, takeAfterAuth } from '@/lib/after-auth'
 import { getUserEnrollments } from '@/services/enrollments'
 
 interface ExamProps {
@@ -181,6 +182,24 @@ export default function ExamSimulator({ onNavigate }: ExamProps) {
 
   useEffect(() => {
     setGamification(getUserGamification(user?.id))
+  }, [user?.id])
+
+  // Sin sesión, el diagnóstico pide primero el registro y luego arranca solo.
+  const requestDiagnostic = () => {
+    if (!user) {
+      setAfterAuth('diagnostic')
+      onNavigate('onboarding')
+      return
+    }
+    startDiagnosticExam()
+  }
+
+  useEffect(() => {
+    if (user && peekAfterAuth() === 'diagnostic') {
+      takeAfterAuth()
+      startDiagnosticExam()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user?.id])
 
   const startDiagnosticExam = () => {
@@ -422,7 +441,7 @@ export default function ExamSimulator({ onNavigate }: ExamProps) {
 
               <div className="pt-6">
                 <button
-                  onClick={startDiagnosticExam}
+                  onClick={requestDiagnostic}
                   className="btn-gold-cta btn-gold-pill w-full py-3.5 text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer shadow-md"
                 >
                   <span>Comenzar Prueba Diagnóstica</span>

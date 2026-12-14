@@ -1,5 +1,6 @@
 'use client'
 
+import { afterAuthView } from '@/lib/after-auth'
 import { useEffect, useState, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { getSupabase } from '@/lib/supabase/client'
@@ -229,6 +230,10 @@ function AuthCallbackContent() {
             // Continuar con destinationView
           }
         }
+
+        // Si se registró para hacer el diagnóstico o comprar un plan, vuelve allí.
+        const resume = !isRecovery ? afterAuthView() : null
+        if (resume) destinationView = resume
 
         setStatus('success')
 

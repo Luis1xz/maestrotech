@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   X,
@@ -36,6 +36,11 @@ export default function AuthModal({
   const [loadingGoogle, setLoadingGoogle] = useState(false)
 
   const { signIn, signInWithGoogle } = useAuth()
+
+  // Cada vez que se abre, muestra la pestaña pedida (registro o ingreso).
+  useEffect(() => {
+    if (isOpen) setMode(initialMode)
+  }, [isOpen, initialMode])
 
   if (!isOpen) return null
 
@@ -268,7 +273,7 @@ export default function AuthModal({
 
           {/* Banner para nuevo aspirante */}
           <div className="mt-4 p-3 rounded-2xl bg-[#E5A83B]/10 border border-[#E5A83B]/30 text-center space-y-1">
-            <p className="text-[11px] font-bold text-[#142D49]">¿Aún no te has registrado?</p>
+            <p className="text-[11px] font-bold text-[#142D49]">¿Aún no se ha registrado?</p>
             <button
               type="button"
               onClick={() => setMode('signup')}
