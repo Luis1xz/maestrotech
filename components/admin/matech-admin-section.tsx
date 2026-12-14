@@ -235,7 +235,7 @@ export default function MaTechAdminSection({ courses, users }: MaTechAdminSectio
   }
 
   const handleDeleteDoc = async (doc: MaTechDocument) => {
-    if (!confirm(`¿Eliminar definitivamente "${doc.title}" y todos sus fragmentos vectoriales?`)) {
+    if (!confirm(`¿Eliminar definitivamente "${doc.title}" de la memoria de MaTech?`)) {
       return
     }
     try {
@@ -379,14 +379,14 @@ export default function MaTechAdminSection({ courses, users }: MaTechAdminSectio
           <div className="space-y-2 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E78B24]/20 border border-[#E78B24]/40 text-[#F5B563] text-xs font-semibold">
               <Sparkles className="w-3.5 h-3.5 text-[#E78B24]" />
-              <span>Mentor Pedagógico Inteligente • RAG Vectorial</span>
+              <span>Mentor pedagógico inteligente</span>
             </div>
             <h1 className="text-2xl lg:text-3xl font-extrabold tracking-tight">
               Cerebro de MaTech <span className="text-[#E78B24] font-normal">| Administración</span>
             </h1>
             <p className="text-sm text-slate-300 leading-relaxed">
               Control central del conocimiento académico, asignación de permisos a docentes,
-              límites de consumo y auditoría. Cada curso cuenta con una base vectorial 100% aislada.
+              límites de consumo y auditoría. Cada curso tiene su propia biblioteca de documentos, separada de los demás.
             </p>
           </div>
 
@@ -424,7 +424,7 @@ export default function MaTechAdminSection({ courses, users }: MaTechAdminSectio
             <p className="text-xl font-bold text-[#34D399] mt-0.5">{stats?.dailyQuestions || 0}</p>
           </div>
           <div className="bg-white/5 rounded-xl p-3 border border-white/5">
-            <p className="text-[11px] text-slate-400 font-medium">Presupuesto Tokens</p>
+            <p className="text-[11px] text-slate-400 font-medium">Consumo del mes</p>
             <p className="text-xl font-bold text-sky-300 mt-0.5">{usagePercent}%</p>
           </div>
         </div>
@@ -540,7 +540,7 @@ export default function MaTechAdminSection({ courses, users }: MaTechAdminSectio
                     <th className="py-3 px-4">Documento</th>
                     <th className="py-3 px-4">Curso Asignado</th>
                     <th className="py-3 px-4">Estado</th>
-                    <th className="py-3 px-4">Fragmentos / Tokens</th>
+                    <th className="py-3 px-4">Tamaño</th>
                     <th className="py-3 px-4">Subido Por</th>
                     <th className="py-3 px-4">Fecha</th>
                     <th className="py-3 px-4 text-right">Acciones</th>
@@ -616,9 +616,9 @@ export default function MaTechAdminSection({ courses, users }: MaTechAdminSectio
                           </td>
                           <td className="py-3.5 px-4 text-slate-600">
                             <div className="text-xs">
-                              <span className="font-bold text-slate-800">{doc.total_chunks}</span> chunks
+                              <span className="font-bold text-slate-800">{doc.total_chunks}</span> partes
                               <span className="text-slate-400 mx-1">•</span>
-                              <span className="text-[11px] text-slate-500 font-mono">{doc.total_tokens} tok</span>
+                              <span className="text-[11px] text-slate-500 font-mono">{doc.total_tokens} palabras aprox.</span>
                             </div>
                           </td>
                           <td className="py-3.5 px-4 text-slate-600">
@@ -658,7 +658,7 @@ export default function MaTechAdminSection({ courses, users }: MaTechAdminSectio
                               {/* Eliminar */}
                               <button
                                 onClick={() => handleDeleteDoc(doc)}
-                                title="Eliminar documento y embeddings"
+                                title="Eliminar documento"
                                 className="p-1.5 rounded-lg bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-100 transition-colors"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
@@ -747,7 +747,7 @@ export default function MaTechAdminSection({ courses, users }: MaTechAdminSectio
                     onChange={(e) => setCanPublish(e.target.checked)}
                     className="rounded text-[#176FC1] focus:ring-[#176FC1]"
                   />
-                  <span className="text-slate-700">Puede publicar documentos (Activar RAG)</span>
+                  <span className="text-slate-700">Puede publicar documentos para MaTech</span>
                 </label>
 
                 <label className="flex items-center gap-2 cursor-pointer">
@@ -869,7 +869,7 @@ export default function MaTechAdminSection({ courses, users }: MaTechAdminSectio
                 <div className="flex justify-between text-xs">
                   <span className="text-slate-600 font-semibold">Presupuesto Mensual</span>
                   <span className="font-bold text-slate-800">
-                    {usedTokens.toLocaleString()} / {budget.toLocaleString()} tokens
+                    {usedTokens.toLocaleString()} / {budget.toLocaleString()} unidades de consumo
                   </span>
                 </div>
                 <div className="h-2.5 w-full bg-slate-100 rounded-full overflow-hidden">
@@ -1019,7 +1019,7 @@ export default function MaTechAdminSection({ courses, users }: MaTechAdminSectio
 
                 <div>
                   <label className="block text-slate-700 font-semibold mb-1">
-                    Presupuesto mensual global (Tokens):
+                    Límite de consumo mensual de MaTech:
                   </label>
                   <input
                     type="number"
@@ -1037,7 +1037,7 @@ export default function MaTechAdminSection({ courses, users }: MaTechAdminSectio
 
                 <div>
                   <label className="block text-slate-700 font-semibold mb-1">
-                    Fragmentos RAG por respuesta:
+                    Pasajes que consulta MaTech por respuesta:
                   </label>
                   <input
                     type="number"
@@ -1238,7 +1238,7 @@ export default function MaTechAdminSection({ courses, users }: MaTechAdminSectio
                     {isUploading ? (
                       <>
                         <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                        <span>Procesando RAG...</span>
+                        <span>Leyendo el documento…</span>
                       </>
                     ) : (
                       <>

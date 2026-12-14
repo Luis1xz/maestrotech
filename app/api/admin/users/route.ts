@@ -231,14 +231,14 @@ export async function POST(request: NextRequest) {
           } else {
             await flushStore()
     return NextResponse.json(
-              { error: `Error creando usuario en Supabase Auth: ${createAuthErr.message}` },
+              { error: `No se pudo crear la cuenta: ${createAuthErr.message}` },
               { status: 400 }
             )
           }
         } else {
           await flushStore()
     return NextResponse.json(
-            { error: `Error creando usuario en Supabase Auth: ${createAuthErr.message}` },
+            { error: `No se pudo crear la cuenta: ${createAuthErr.message}` },
             { status: 400 }
           )
         }
@@ -261,7 +261,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
         {
           error:
-            'Para que los usuarios creados se registren directamente en la pestaña Users de Supabase, es necesario configurar SUPABASE_SERVICE_ROLE_KEY en el archivo .env.local. Encuéntrala en tu proyecto de Supabase > Project Settings > API > service_role (secret).',
+            'En este momento no se pueden crear cuentas desde el panel. Avise al equipo técnico.',
         },
         { status: 400 }
       )
@@ -514,7 +514,7 @@ export async function DELETE(request: NextRequest) {
     return NextResponse.json({
         success: true,
         cleanedCount,
-        message: `Se limpiaron ${cleanedCount} cuentas huérfanas de Supabase Auth.`,
+        message: `Se terminaron de borrar ${cleanedCount} cuentas eliminadas.`,
       })
     }
 

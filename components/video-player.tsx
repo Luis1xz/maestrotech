@@ -362,7 +362,7 @@ export default function VideoPlayer({
         </div>
         <span className="text-xs px-2.5 py-0.5 rounded-full bg-white/15 text-white font-mono">
           {videoProvider === 'supabase'
-            ? 'Supabase Video Stream'
+            ? 'Video del curso'
             : resolvedVideoUrl
             ? 'HD Video Legado Docente'
             : 'Reproductor Legado Docente'}

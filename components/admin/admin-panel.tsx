@@ -243,14 +243,14 @@ export default function AdminPanel() {
         type: 'success',
         text:
           res.count && res.count > 0
-            ? `Se eliminaron exitosamente ${res.count} cuentas huérfanas de Supabase Auth.`
-            : 'Supabase Auth está sincronizado: no se encontraron usuarios huérfanos pendientes.',
+            ? `Se eliminaron exitosamente ${res.count} cuentas que ya habían sido eliminadas.`
+            : 'Todo está al día: no había cuentas pendientes por limpiar.',
       })
       loadAll()
     } else {
       setRoleFeedback({
         type: 'error',
-        text: res.error?.message || 'Error al sincronizar Supabase Auth.',
+        text: res.error?.message || 'No se pudo completar la limpieza de cuentas.',
       })
     }
   }
@@ -496,7 +496,7 @@ export default function AdminPanel() {
                   }`}
                 >
                   <Brain className={`w-4 h-4 shrink-0 ${activeSection === 'matech' ? 'text-[#E78B24]' : 'text-[#E78B24]'}`} />
-                  <span>Cerebro MaTech (RAG)</span>
+                  <span>Documentos de MaTech</span>
                 </button>
               </div>
             </div>
@@ -544,7 +544,7 @@ export default function AdminPanel() {
                 {activeSection === 'courses' && 'Catálogo y Publicación de Cursos'}
                 {activeSection === 'modules' && 'Módulos Curriculares y Clases'}
                 {activeSection === 'exams' && 'Banco Oficial de Preguntas y Simulacros'}
-                {activeSection === 'matech' && 'Cerebro de MaTech (RAG Documental y Permisos)'}
+                {activeSection === 'matech' && 'Documentos y permisos de MaTech'}
                 {activeSection === 'emails' && 'Centro de Comunicaciones y Plantillas Oficiales'}
               </h1>
             </div>
@@ -1526,10 +1526,10 @@ export default function AdminPanel() {
                       onClick={handleCleanupOrphaned}
                       disabled={isCleaningOrphaned}
                       className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white border border-[#E5EDF5] text-[#142D49] hover:bg-[#F3F8FD] hover:text-[#176FC1] shadow-xs transition-all disabled:opacity-50"
-                      title="Elimina de auth.users en Supabase las cuentas que ya fueron eliminadas pero siguen en la pestaña Users"
+                      title="Termina de borrar las cuentas que ya se eliminaron del panel"
                     >
                       <RefreshCw className={`w-3.5 h-3.5 ${isCleaningOrphaned ? 'animate-spin text-[#176FC1]' : 'text-[#E78B24]'}`} />
-                      <span>{isCleaningOrphaned ? 'Sincronizando...' : 'Sincronizar Supabase Auth'}</span>
+                      <span>{isCleaningOrphaned ? 'Sincronizando...' : 'Limpiar cuentas eliminadas'}</span>
                     </button>
                   </div>
                 )}
@@ -1995,7 +1995,7 @@ export default function AdminPanel() {
                     disabled={creatingUser}
                     className="flex-1 py-2.5 rounded-xl bg-[#176FC1] hover:bg-[#142D49] text-white text-xs font-bold shadow-xs transition-colors disabled:opacity-50"
                   >
-                    {creatingUser ? 'Creando en servidor...' : 'Crear Usuario'}
+                    {creatingUser ? 'Creando la cuenta…' : 'Crear Usuario'}
                   </button>
                   <button
                     type="button"

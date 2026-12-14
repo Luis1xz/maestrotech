@@ -154,7 +154,7 @@ function AuthCallbackContent() {
         // 7. Si después de los reintentos no hay código ni sesión activa
         if (!processed && isMounted) {
           setStatus('error')
-          setErrorMessage('No se encontró una sesión o token de autenticación válido.')
+          setErrorMessage('El enlace de acceso no es válido o ya venció. Vuelva a iniciar sesión.')
         }
       } catch (err: unknown) {
         authListener.subscription.unsubscribe()

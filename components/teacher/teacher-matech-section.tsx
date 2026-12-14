@@ -237,7 +237,7 @@ export default function TeacherMaTechSection({ courses }: TeacherMaTechSectionPr
           <div className="space-y-1.5">
             <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-[#E78B24]/20 border border-[#E78B24]/40 text-[#F5B563] text-[11px] font-semibold">
               <Sparkles className="w-3.5 h-3.5 text-[#E78B24]" />
-              <span>Gestión de Contenido Académico RAG</span>
+              <span>Documentos que estudia MaTech</span>
             </div>
             <h2 className="text-xl lg:text-2xl font-extrabold tracking-tight">
               Alimentar el Cerebro de MaTech
@@ -507,7 +507,7 @@ export default function TeacherMaTechSection({ courses }: TeacherMaTechSectionPr
                     required
                   />
                   <span className="text-[10px] text-slate-400">
-                    Extracción inteligente de texto y generación vectorial con Gemini.
+                    MaTech lee el documento y lo usa para responder a los estudiantes.
                   </span>
                 </div>
 

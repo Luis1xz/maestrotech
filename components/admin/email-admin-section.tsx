@@ -98,7 +98,7 @@ export default function EmailAdminSection() {
         setTestFeedback({
           type: 'success',
           text: isSimulated
-            ? `Prueba simulada registrada exitosamente para ${result.recipient}. (Para entrega real por bandeja de entrada, añade RESEND_API_KEY en Vercel/.env.local).`
+            ? `Prueba simulada registrada exitosamente para ${result.recipient}. (El envío real está desactivado: falta configurar el servicio de correo.).`
             : `Correo de prueba enviado exitosamente a ${result.recipient}.`,
         });
         fetchEmailData();
@@ -242,7 +242,7 @@ export default function EmailAdminSection() {
                             : 'bg-blue-50 text-[#0038DF] border border-blue-200'
                         }`}
                       >
-                        {tpl.handler === 'supabase' ? 'Supabase Auth' : 'Backend Resend'}
+                        {tpl.handler === 'supabase' ? 'Cuenta y seguridad' : 'Plataforma'}
                       </span>
                     </div>
 
@@ -477,33 +477,25 @@ export default function EmailAdminSection() {
             <div className="p-4 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] space-y-2">
               <h4 className="text-xs font-bold text-[#0038DF] uppercase tracking-wider flex items-center gap-1.5">
                 <Shield className="w-4 h-4" />
-                <span>Supabase Auth (3 plantillas + seguridad)</span>
+                <span>Cuenta y seguridad (3 plantillas)</span>
               </h4>
               <p className="text-xs text-[#64748B] leading-relaxed">
-                Gestionadas nativamente por Supabase Go Templates. Las plantillas HTML se encuentran en{' '}
-                <code className="text-[#0038DF] bg-white px-1.5 py-0.5 rounded border border-[#E2E8F0]">
-                  docs/supabase-templates/
-                </code>
-                .
+                Se envían solas cuando alguien crea su cuenta, recupera su contraseña o cambia su correo.
               </p>
               <ul className="text-xs text-[#1E293B] space-y-1 list-disc list-inside">
-                <li>Confirmación de cuenta (Confirm signup)</li>
-                <li>Recuperación de contraseña (Reset password)</li>
-                <li>Cambio de correo electrónico (Change Email Address)</li>
+                <li>Confirmación de cuenta</li>
+                <li>Recuperación de contraseña</li>
+                <li>Cambio de correo electrónico</li>
               </ul>
             </div>
 
             <div className="p-4 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] space-y-2">
               <h4 className="text-xs font-bold text-[#0038DF] uppercase tracking-wider flex items-center gap-1.5">
                 <Sparkles className="w-4 h-4" />
-                <span>Backend Transaccional / Resend (7 plantillas)</span>
+                <span>Avisos de la plataforma (7 plantillas)</span>
               </h4>
               <p className="text-xs text-[#64748B] leading-relaxed">
-                Gestionadas por la capa centralizada en{' '}
-                <code className="text-[#0038DF] bg-white px-1.5 py-0.5 rounded border border-[#E2E8F0]">
-                  lib/email/transactional.ts
-                </code>
-                . Validadas con idempotencia y listas para producción.
+                Se envían solas cuando ocurre cada situación, desde info@legadodocente.com, y nunca se repiten.
               </p>
               <ul className="text-xs text-[#1E293B] space-y-1 list-disc list-inside">
                 <li>Bienvenida a Legado Docente</li>

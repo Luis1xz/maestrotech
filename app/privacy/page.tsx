@@ -113,7 +113,7 @@ export default function PrivacyPage() {
                   <li><strong>Identificador único de Google (Google ID):</strong> Para reconocer de forma unívoca la cuenta del usuario.</li>
                   <li><strong>Dirección de correo electrónico (email):</strong> Para asociar la cuenta, verificar la identidad y enviar notificaciones del servicio.</li>
                   <li><strong>Nombre de perfil (profile name):</strong> Para mostrar el nombre del docente en su panel de estudio y certificaciones.</li>
-                  <li><strong>Fotografía de perfil (avatar URL):</strong> Para personalizar la interfaz del usuario.</li>
+                  <li><strong>Fotografía de perfil:</strong> Para personalizar la interfaz del usuario.</li>
                 </ul>
               </div>
 
@@ -188,12 +188,12 @@ export default function PrivacyPage() {
               5. Almacenamiento, Conservación y Medidas de Seguridad
             </h2>
             <p>
-              Los datos se almacenan en servidores seguros con arquitectura Supabase PostgreSQL, protegidos con los siguientes estándares:
+              Los datos se guardan en servidores seguros, protegidos con los siguientes estándares:
             </p>
             <ul className="list-disc pl-5 mt-2 space-y-1.5 text-xs sm:text-sm">
-              <li><strong>Cifrado en tránsito:</strong> Toda la comunicación web utiliza HTTPS con protocolos TLS 1.3.</li>
-              <li><strong>Cifrado en reposo:</strong> Las bases de datos se encuentran cifradas bajo el estándar AES-256.</li>
-              <li><strong>Aislamiento de datos (Row Level Security):</strong> Cada usuario solo puede consultar y modificar sus propios datos mediante políticas RLS estrictas a nivel de motor de base de datos.</li>
+              <li><strong>Cifrado en tránsito:</strong> toda la comunicación con la plataforma viaja cifrada.</li>
+              <li><strong>Cifrado en reposo:</strong> la información guardada está cifrada.</li>
+              <li><strong>Datos separados por persona:</strong> cada usuario solo puede consultar y modificar sus propios datos.</li>
             </ul>
             <p className="mt-3 text-xs sm:text-sm">
               <strong>Periodo de conservación:</strong> Los datos se conservan únicamente mientras el usuario mantenga su cuenta activa en Legado Docente, o hasta que solicite la supresión de la misma.

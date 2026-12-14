@@ -102,7 +102,7 @@ export default function TermsPage() {
               4. Cuentas de Usuario y Responsabilidad
             </h2>
             <p>
-              Para acceder a ciertas funcionalidades se requiere la creación de una cuenta personal (mediante correo electrónico o Google OAuth). El usuario es el único responsable de mantener la confidencialidad de sus credenciales y de todas las actividades realizadas bajo su cuenta.
+              Para acceder a ciertas funcionalidades se requiere la creación de una cuenta personal (con correo electrónico o con su cuenta de Google). El usuario es el único responsable de mantener la confidencialidad de sus credenciales y de todas las actividades realizadas bajo su cuenta.
             </p>
             <p className="mt-2">
               Queda estrictamente prohibido compartir el acceso a cuentas de pago con terceros o comercializar credenciales de acceso.

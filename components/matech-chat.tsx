@@ -224,7 +224,7 @@ export default function MaTechChat({
                 MaTech
                 <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-gradient-to-r from-[#7C3AED]/40 to-[#E78B24]/40 text-[#F5B563] border border-[#F5B563]/40 flex items-center gap-1 animate-sparkle">
                   <Sparkles className="w-2.5 h-2.5 text-[#F5B563]" />
-                  Tutor RAG
+                  Mentor del curso
                 </span>
               </h3>
             </div>

@@ -307,12 +307,12 @@ export default function CandidateOnboardingModal({
             }
           } else if (isRateLim) {
             setErrorMsg(
-              'Supabase ha alcanzado el límite de correos del plan gratuito ("email rate limit exceeded"). Para permitir registros directos ilimitados, desactive "Confirm email" en su panel de Supabase (Authentication > Providers > Email).'
+              'En este momento hay muchos registros al mismo tiempo. Espere unos minutos e intente de nuevo, o regístrese con Google.'
             )
             setLoading(false)
             return
           } else {
-            setErrorMsg(authRes.error.message || 'Error al registrar usuario en Supabase.')
+            setErrorMsg(authRes.error.message || 'No se pudo crear la cuenta. Intente de nuevo.')
             setLoading(false)
             return
           }
@@ -373,7 +373,7 @@ export default function CandidateOnboardingModal({
         })
 
         if (authRes.error) {
-          setErrorMsg(authRes.error.message || 'Error al crear la cuenta en Supabase.')
+          setErrorMsg(authRes.error.message || 'No se pudo crear la cuenta. Intente de nuevo.')
           setLoading(false)
           return
         }
@@ -388,7 +388,7 @@ export default function CandidateOnboardingModal({
       }
 
       if (!userId) {
-        setErrorMsg('No se pudo verificar la sesión del usuario en Supabase. Por favor intenta de nuevo.')
+        setErrorMsg('No se pudo iniciar su sesión. Por favor, intente de nuevo.')
         setLoading(false)
         return
       }

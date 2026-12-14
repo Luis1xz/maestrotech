@@ -255,7 +255,7 @@ export default function ProfileModal({
             <div className="space-y-2">
               <label className="text-xs font-bold text-[#1E293B] flex items-center gap-1.5">
                 <Camera className="w-3.5 h-3.5 text-[#0038DF]" />
-                Foto de Perfil (elija un avatar o pegue una URL)
+                Foto de Perfil (elija un avatar o pegue el enlace de una imagen)
               </label>
               <div className="flex items-center gap-2 overflow-x-auto pb-1">
                 {PRESET_AVATARS.map((url, i) => (

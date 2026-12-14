@@ -770,7 +770,7 @@ export default function TeacherPanel() {
               <h1 className="font-display font-bold text-2xl md:text-3xl text-[#142D49]">
                 {activeTab === 'courses' && 'Gestión de Cursos y Publicación'}
                 {activeTab === 'create-course' && 'Crear Nuevo Curso Docente'}
-                {activeTab === 'content' && 'Módulos, Lecciones y Videos (Supabase)'}
+                {activeTab === 'content' && 'Módulos, lecciones y videos'}
                 {activeTab === 'materials' && 'Repositorio de Materiales y Guías PDF'}
                 {activeTab === 'exams' && 'Diseñador de Simulacros CNSC / MEN'}
                 {activeTab === 'students' && 'Estudiantes Matriculados y Asignación'}
@@ -868,7 +868,7 @@ export default function TeacherPanel() {
                           onClick={() => setEditingCourse(c)}
                           className="w-full py-2 rounded-xl bg-[#142D49] hover:bg-[#0038DF] text-white text-[11px] font-bold flex items-center justify-center gap-1.5 transition-colors"
                         >
-                          <Pencil className="w-3.5 h-3.5" /> Editar curso: nombre, precio, imagen, módulos y lecciones
+                          <Pencil className="w-3.5 h-3.5" /> Editar curso
                         </button>
                         <div className="grid grid-cols-2 gap-2">
                           <button
@@ -1268,7 +1268,7 @@ export default function TeacherPanel() {
                                           <p className="text-[10px] text-[#536B83]">
                                             {Math.round((les.duration_seconds || 600) / 60)} min •{' '}
                                             {les.video_provider === 'supabase'
-                                              ? 'Video en Supabase'
+                                              ? 'Video subido'
                                               : les.video_provider === 'youtube'
                                                 ? 'YouTube'
                                                 : les.video_id
@@ -1305,7 +1305,7 @@ export default function TeacherPanel() {
                     </div>
                     <div>
                       <h3 className="font-display font-bold text-sm text-[#142D49]">
-                        2. Agregar Clase y Guardar Video en Supabase
+                        2. Agregar la clase y guardar el video
                       </h3>
                       <p className="text-[11px] text-[#536B83]">
                         Suba archivos de video (.mp4, .webm) o vincule clases de YouTube.
@@ -1414,7 +1414,7 @@ export default function TeacherPanel() {
                               : 'text-[#536B83] hover:text-[#142D49]'
                           }`}
                         >
-                          YouTube URL/ID
+                          Enlace de YouTube
                         </button>
                         <button
                           type="button"
@@ -1425,7 +1425,7 @@ export default function TeacherPanel() {
                               : 'text-[#536B83] hover:text-[#142D49]'
                           }`}
                         >
-                          URL Directa MP4
+                          Enlace directo al video
                         </button>
                       </div>
 
@@ -1433,12 +1433,12 @@ export default function TeacherPanel() {
                         <FileUploader
                           accept=".mp4,.webm,.mov,video/mp4,video/webm"
                           maxSizeMB={500}
-                          helperText="Archivos de video .MP4, .WebM o .MOV (hasta 500 MB) — se guardan en Supabase Storage"
+                          helperText="Videos en formato MP4, WebM o MOV (hasta 500 MB)"
                           onFileSelect={(file) => setSelectedVideoFile(file)}
                           onClear={() => setSelectedVideoFile(null)}
                           selectedFile={selectedVideoFile}
                           uploading={creatingLesson}
-                          progressText="Subiendo video a Supabase Storage..."
+                          progressText="Subiendo el video…"
                         />
                       ) : (
                         <input
@@ -1534,7 +1534,7 @@ export default function TeacherPanel() {
                             Subir Documento, Guía PDF o Recurso
                           </h3>
                           <p className="text-[11px] text-[#536B83]">
-                            Almacenamiento sincronizado con Supabase Storage y aula virtual.
+                            Los archivos quedan guardados y visibles en el aula virtual.
                           </p>
                         </div>
                       </div>
@@ -1611,7 +1611,7 @@ export default function TeacherPanel() {
                           {isUploadingMaterial ? (
                             <>
                               <Loader2 className="w-4 h-4 animate-spin" />
-                              Subiendo al servidor...
+                              Subiendo el archivo…
                             </>
                           ) : (
                             <>

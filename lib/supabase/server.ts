@@ -99,7 +99,7 @@ export async function verifyAdminRequest(authHeader: string | null): Promise<{
   }
 
   if (!url || !anonKey) {
-    return { authorized: false, error: 'Supabase no está configurado en el servidor' }
+    return { authorized: false, error: 'El servicio de cuentas no está disponible en este momento' }
   }
 
   // 2. Validar el token JWT con la API de Supabase Auth

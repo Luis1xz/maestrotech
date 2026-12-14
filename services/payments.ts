@@ -105,7 +105,7 @@ export async function createPaymentOrder(params: {
   providerPaymentId?: string
 }): Promise<{ data: Payment | null; error: Error | null }> {
   if (!isSupabaseConfigured()) {
-    return { data: null, error: new Error('Supabase no está configurado') }
+    return { data: null, error: new Error('El servicio no está disponible en este momento') }
   }
 
   try {

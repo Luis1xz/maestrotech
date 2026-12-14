@@ -37,7 +37,7 @@ import { getMaterialAccess } from '@/services/materials'
 import { issueCourseCertificate, CertificateWithCourse } from '@/services/certificates'
 import VideoPlayer from '@/components/video-player'
 import LessonExam, { examNameFor } from '@/components/lesson-exam'
-import PdfViewerModal, { PdfPages } from '@/components/pdf-viewer'
+import PdfViewerModal, { PdfPages, downloadPdf } from '@/components/pdf-viewer'
 import { stepTypeOf, stepGuideFor, STEP_LABELS, lessonThumbnail, StepType } from '@/lib/lesson-steps'
 import { Material } from '@/types/database'
 import MaTechChat from '@/components/matech-chat'
@@ -670,7 +670,12 @@ export default function LearningView({
                 </div>
               </div>
               {readingUrl ? (
-                <PdfPages url={readingUrl} maxHeight="70vh" />
+                <PdfPages
+                  url={readingUrl}
+                  title={activeLesson?.materials?.[0]?.title}
+                  maxHeight="75vh"
+                  onFullscreen={() => setViewer({ url: readingUrl, title: activeLesson?.materials?.[0]?.title || 'Material de lectura' })}
+                />
               ) : (
                 <div className="p-10 text-center text-sm text-[#64748B]">
                   {activeLesson?.materials?.length ? 'Abriendo la lectura…' : 'La lectura de este paso aún no está disponible.'}
@@ -861,14 +866,27 @@ export default function LearningView({
                       </div>
                     </div>
                     {hasCourseAccess ? (
-                      <button
-                        onClick={() => handleDownloadMaterial(mat)}
-                        disabled={downloadingMatId === mat.id}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#0038DF] hover:bg-[#002299] text-white text-xs font-bold shrink-0 cursor-pointer"
-                      >
-                        <Eye className="w-3.5 h-3.5" />
-                        <span>{downloadingMatId === mat.id ? 'Abriendo…' : 'Ver documento'}</span>
-                      </button>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <button
+                          onClick={() => handleDownloadMaterial(mat)}
+                          disabled={downloadingMatId === mat.id}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#0038DF] hover:bg-[#002299] text-white text-xs font-bold cursor-pointer"
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                          <span>{downloadingMatId === mat.id ? 'Abriendo…' : 'Ver documento'}</span>
+                        </button>
+                        <button
+                          onClick={async () => {
+                            const { url } = await getMaterialAccess(mat, true)
+                            if (url) await downloadPdf(url, mat.title)
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#0038DF]/30 text-[#0038DF] hover:bg-[#0038DF]/5 text-xs font-bold cursor-pointer"
+                          title="Descargar PDF"
+                        >
+                          <Download className="w-3.5 h-3.5" />
+                          <span className="hidden sm:inline">Descargar</span>
+                        </button>
+                      </div>
                     ) : (
                       <span className="flex items-center gap-1.5 text-[11px] text-[#9C7316] px-3 py-1.5 rounded-lg bg-[#C99E32]/10 border border-[#C99E32]/25 font-bold shrink-0">
                         <Lock className="w-3.5 h-3.5" /> Solo matriculados
