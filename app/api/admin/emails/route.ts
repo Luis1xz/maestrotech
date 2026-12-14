@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyAdminRequest } from '@/lib/supabase/server';
+import { hydrateStore } from '@/lib/platform-store-server';
 import {
   OFFICIAL_TEMPLATES,
   EmailTemplateId,
@@ -37,6 +38,7 @@ export async function GET(request: NextRequest) {
 
     // Default: return templates metadata and recent send logs
     const templates = Object.values(OFFICIAL_TEMPLATES);
+    await hydrateStore();
     const logs = getEmailLogs();
     const hasResend = Boolean(
       process.env.RESEND_API_KEY && !process.env.RESEND_API_KEY.startsWith('placeholder')

@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { mutateStore, hydrateStore, flushStore } from '@/lib/platform-store-server'
-import { sendTransactionalEmail } from '@/lib/email/transactional'
 import { verifyWompiTransaction } from '@/lib/payments/wompi'
 import crypto from 'crypto'
 
@@ -111,38 +110,7 @@ export async function POST(req: NextRequest) {
         }),
       }).catch(() => {})
 
-      // Enviar correos transaccionales automáticos vía Resend
-      try {
-        const formattedAmount = amount_in_cents ? `$${Math.round(amount_in_cents / 100).toLocaleString('es-CO')} COP` : '$189.000 COP'
-        const dateStr = new Date().toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' })
-        const studentName = email.split('@')[0] || 'Docente'
-
-        await sendTransactionalEmail({
-          templateId: 'payment-approved',
-          to: email,
-          data: {
-            userName: studentName,
-            courseName: 'Membresía Integral Legado Docente',
-            amount: formattedAmount,
-            paymentDate: dateStr,
-            reference: String(id || reference || `REF-${Date.now()}`),
-          },
-          idempotencyKey: `pay_${id || reference}`,
-        })
-
-        await sendTransactionalEmail({
-          templateId: 'enrollment-success',
-          to: email,
-          data: {
-            userName: studentName,
-            courseName: 'Membresía Integral Legado Docente',
-            enrollmentDate: dateStr,
-          },
-          idempotencyKey: `enr_${id || reference}`,
-        })
-      } catch (emailErr) {
-        console.warn('[webhook] Error enviando correos automáticos de pago:', emailErr)
-      }
+      // Los correos de pago aprobado y matrícula activa los envía /api/payments/nequi (auto_enroll_payment).
     }
 
     await flushStore()

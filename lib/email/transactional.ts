@@ -4,6 +4,7 @@ import { Resend } from 'resend';
 import path from 'path';
 import fs from 'fs';
 import os from 'os';
+import { hydrateStore, flushStore, mutateStore, readStore } from '@/lib/platform-store-server';
 
 import ConfirmEmail from '@/emails/confirm-email';
 import Welcome from '@/emails/welcome';
@@ -188,7 +189,15 @@ export const OFFICIAL_TEMPLATES: Record<EmailTemplateId, TemplateMetadata> = {
 // Logs persistence file
 const LOGS_FILE = path.join(os.tmpdir(), 'legadodocente-email-logs.json');
 
+type WithEmailLogs = { email_logs?: EmailLogEntry[] };
+
 export function getEmailLogs(): EmailLogEntry[] {
+  try {
+    const stored = (readStore() as unknown as WithEmailLogs).email_logs;
+    if (Array.isArray(stored) && stored.length > 0) return stored;
+  } catch {
+    // sin almacén: se usa el archivo temporal
+  }
   try {
     if (fs.existsSync(LOGS_FILE)) {
       const raw = fs.readFileSync(LOGS_FILE, 'utf8');
@@ -206,7 +215,15 @@ export function saveEmailLog(entry: EmailLogEntry) {
     logs.unshift(entry);
     // Keep last 150 logs
     const trimmed = logs.slice(0, 150);
-    fs.writeFileSync(LOGS_FILE, JSON.stringify(trimmed, null, 2), 'utf8');
+    // Persistente (Supabase · platform_state.email_logs), sin los datos de la plantilla
+    mutateStore((state) => {
+      (state as unknown as WithEmailLogs).email_logs = trimmed.map(({ data, ...rest }) => rest as EmailLogEntry);
+    });
+    try {
+      fs.writeFileSync(LOGS_FILE, JSON.stringify(trimmed, null, 2), 'utf8');
+    } catch {
+      // el archivo temporal es opcional
+    }
   } catch (err) {
     console.error('[saveEmailLog] Error saving log:', err);
   }
@@ -303,6 +320,7 @@ export async function sendTransactionalEmail(opts: SendEmailOptions): Promise<{
 }> {
   const { templateId, to, data = {}, idempotencyKey, isTest = false } = opts;
   const tpl = OFFICIAL_TEMPLATES[templateId];
+  await hydrateStore();
 
   // 1. Email validation
   const cleanEmail = to.trim().toLowerCase();
@@ -366,6 +384,7 @@ export async function sendTransactionalEmail(opts: SendEmailOptions): Promise<{
         createdAt: new Date().toISOString(),
       });
 
+      await flushStore();
       return { success: true, status: 'sent', logId };
     } else {
       // Development / test simulation mode (Resend key not yet added to .env)
@@ -385,6 +404,7 @@ export async function sendTransactionalEmail(opts: SendEmailOptions): Promise<{
         createdAt: new Date().toISOString(),
       });
 
+      await flushStore();
       return { success: true, status: 'simulated', logId };
     }
   } catch (err: unknown) {
@@ -404,6 +424,7 @@ export async function sendTransactionalEmail(opts: SendEmailOptions): Promise<{
       createdAt: new Date().toISOString(),
     });
 
+    await flushStore();
     return {
       success: false,
       status: 'failed',

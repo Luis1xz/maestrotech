@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { notifyEnrollmentActive } from '@/lib/email/notify'
 import { readStore, writeStore, hydrateStore, flushStore } from '@/lib/platform-store-server'
 import { getRequestUser, isStaff, RequestUser } from '@/lib/supabase/request-user'
 import type { PlatformStateData } from '@/lib/platform-store'
@@ -20,7 +21,7 @@ function sanitizeFor(state: PlatformStateData, me: RequestUser | null): Platform
   const users = (state.users || []).map(({ password, ...u }) => u)
   // Los pagos solo los ve un administrador (se consultan por /api/payments/nequi).
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const { nequi_payments, matech_usage, ...rest } = state as PlatformStateData & { nequi_payments?: unknown; matech_usage?: unknown }
+  const { nequi_payments, matech_usage, email_logs, ...rest } = state as PlatformStateData & { nequi_payments?: unknown; matech_usage?: unknown; email_logs?: unknown }
   state = rest as PlatformStateData
   if (me?.role === 'admin') return { ...state, users }
   if (isStaff(me)) return { ...state, users }
@@ -83,6 +84,13 @@ export async function POST(request: NextRequest) {
       payload = clean
     }
     const state = readStore()
+    // Para avisar por correo cuando un administrador activa una matrícula
+    const prevEnrollmentStatus =
+      action === 'upsert_enrollment'
+        ? state.enrollments.find(
+            (e) => e.id === payload?.id || (e.user_id === payload?.user_id && e.course_id === payload?.course_id)
+          )?.status || null
+        : null
 
     switch (action) {
       case 'upsert_course': {
@@ -338,6 +346,17 @@ export async function POST(request: NextRequest) {
 
     writeStore(state)
     await flushStore()
+    if (action === 'upsert_enrollment' && payload?.status === 'active' && prevEnrollmentStatus !== 'active') {
+      const course = state.courses.find((c) => c.id === payload.course_id)
+      const user = state.users.find((u) => u.id === payload.user_id)
+      await notifyEnrollmentActive({
+        userId: payload.user_id,
+        email: payload.student_email || user?.email,
+        name: payload.student_name || user?.full_name,
+        courseName: course?.title,
+        reference: `manual_${payload.user_id}_${payload.course_id}`,
+      })
+    }
     return json({ success: true, state: sanitizeFor(state, me) })
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : 'Error al actualizar estado'

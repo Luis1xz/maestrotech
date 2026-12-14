@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { readStore, mutateStore, hydrateStore, flushStore } from '@/lib/platform-store-server'
 import { getRequestUser } from '@/lib/supabase/request-user'
 import { verifyWompiTransaction } from '@/lib/payments/wompi'
+import { notifyEnrollmentActive } from '@/lib/email/notify'
 
 export interface NequiPaymentRecord {
   id: string
@@ -122,7 +123,15 @@ export async function POST(req: NextRequest) {
       })
 
       await flushStore()
-    return NextResponse.json({
+      await notifyEnrollmentActive({
+        userId: payment.userId,
+        email: payment.userEmail,
+        name: payment.userName,
+        courseName: payment.courseTitle,
+        amount: payment.amount,
+        reference: payment.nequiReference || payment.id,
+      })
+      return NextResponse.json({
         success: true,
         data: list[idx],
         message: 'Pago confirmado y estudiante matriculado con éxito',
@@ -242,7 +251,16 @@ export async function POST(req: NextRequest) {
       })
 
       await flushStore()
-    return NextResponse.json({
+      if (isVerifiedByGateway) {
+        await notifyEnrollmentActive({
+          userId: userId || undefined,
+          email: userEmail,
+          name: userName,
+          amount: transactionAmount,
+          reference: reference || undefined,
+        })
+      }
+      return NextResponse.json({
         success: true,
         verified: isVerifiedByGateway,
         message: isVerifiedByGateway
