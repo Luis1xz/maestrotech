@@ -35,7 +35,7 @@ export default function PaymentApproved({
     <EmailLayout preview="Su pago ha sido aprobado exitosamente en Legado Docente">
       <EmailHero
         src={EMAIL_ASSETS.banners.paymentApproved}
-        alt="Has invertido en tu futuro. Tu pago fue aprobado y tu experiencia continúa avanzando."
+        alt="Invirtió en su futuro. Su pago fue aprobado y su proceso sigue avanzando."
       />
 
       <Section className="body-pad" style={{ padding: '36px 36px 36px 36px' }}>

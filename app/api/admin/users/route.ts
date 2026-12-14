@@ -406,8 +406,8 @@ export async function PATCH(request: NextRequest) {
             ...u,
             role,
             role_updated_at: updatedAt,
-            email: u.email || cleanEmail || 'usuario@legadodocente.co',
-            full_name: u.full_name || full_name || 'Docente Legado Docente',
+            email: u.email || cleanEmail || '',
+            full_name: u.full_name || full_name || 'Docente',
             first_name: u.first_name ?? first_name ?? null,
             last_name: u.last_name ?? last_name ?? null,
             avatar_url: u.avatar_url ?? avatar_url ?? null,
@@ -420,8 +420,8 @@ export async function PATCH(request: NextRequest) {
         const resolvedId = id || crypto.randomUUID()
         state.users.unshift({
           id: resolvedId,
-          email: cleanEmail || 'usuario@legadodocente.co',
-          full_name: full_name || cleanEmail.split('@')[0] || 'Docente Legado Docente',
+          email: cleanEmail || '',
+          full_name: full_name || cleanEmail.split('@')[0] || 'Docente',
           first_name: first_name ?? null,
           last_name: last_name ?? null,
           role,

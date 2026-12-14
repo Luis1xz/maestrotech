@@ -167,7 +167,7 @@ export async function updateUserRole(
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${authToken || 'custom-session:a1b2c3d4-0000-4000-8000-000000000001'}`,
+          Authorization: `Bearer ${authToken || ''}`,
         },
         body: JSON.stringify({
           id: userId,
@@ -224,7 +224,7 @@ export async function deleteAdminUser(
     const res = await fetch(`/api/admin/users?${q.toString()}`, {
       method: 'DELETE',
       headers: {
-        Authorization: `Bearer ${authToken || 'custom-session:a1b2c3d4-0000-4000-8000-000000000001'}`,
+        Authorization: `Bearer ${authToken || ''}`,
       },
     })
 

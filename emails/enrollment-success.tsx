@@ -29,7 +29,7 @@ export default function EnrollmentSuccess({
     <EmailLayout preview="¡Su matrícula ha sido activada! Comience su formación en Legado Docente">
       <EmailHero
         src={EMAIL_ASSETS.banners.enrollmentSuccess}
-        alt="Tu próximo capítulo comienza hoy. Tu matrícula fue activada y tu formación ya está lista para comenzar."
+        alt="Su próximo capítulo comienza hoy. Su matrícula está activa y su formación ya puede comenzar."
       />
 
       <Section className="body-pad" style={{ padding: '36px 36px 36px 36px' }}>

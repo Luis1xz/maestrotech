@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://legadodocente.com'),
   title: 'Legado Docente — «Aprende, comparte, deja huella»',
   description:
-    'Legado Docente es la plataforma oficial de preparación para el Concurso de Méritos Docente en Colombia. Curso integral de 140 horas, simulacros oficiales y caracterización inteligente.',
+    'Legado Docente es una plataforma de preparación para el concurso de méritos docente en Colombia: curso de 140 horas, lecturas de fuentes oficiales y simulacros con explicación de cada respuesta.',
   keywords: [
     'Legado Docente',
     'Aprende comparte deja huella',

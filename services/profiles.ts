@@ -42,7 +42,7 @@ export async function getProfile(
 
       const merged: Profile = {
         id: userId,
-        full_name: dbProfile?.full_name || stateUser?.full_name || 'Docente Legado Docente',
+        full_name: dbProfile?.full_name || stateUser?.full_name || 'Docente',
         first_name: dbProfile?.first_name || stateUser?.first_name || null,
         last_name: dbProfile?.last_name || stateUser?.last_name || null,
         role: resolvedRole,
@@ -67,7 +67,7 @@ export async function getProfile(
       if (!stateUser || (cleanEmail && stateUser.email !== cleanEmail) || stateUser.role !== resolvedRole) {
         await mutatePlatformState('upsert_user', {
           ...merged,
-          email: cleanEmail || stateUser?.email || 'usuario@legadodocente.co',
+          email: cleanEmail || stateUser?.email || '',
           role_updated_at: stateUser?.role_updated_at,
         })
       }
@@ -112,7 +112,7 @@ export async function updateProfile(
 
     const updatedUser = {
       id: userId,
-      email: existing?.email || 'usuario@legadodocente.co',
+      email: existing?.email || '',
       full_name: updates.full_name || existing?.full_name || dbUpdated?.full_name || 'Usuario',
       first_name: updates.first_name ?? existing?.first_name ?? null,
       last_name: updates.last_name ?? existing?.last_name ?? null,
@@ -169,7 +169,7 @@ export async function ensureProfile(
       stateUser?.full_name ||
       initialData.full_name ||
       `${initialData.first_name || ''} ${initialData.last_name || ''}`.trim() ||
-      'Docente Legado Docente'
+      'Docente'
 
     if (isSupabaseConfigured()) {
       try {
@@ -209,7 +209,7 @@ export async function ensureProfile(
 
     const userRecord = {
       id: userId,
-      email: cleanEmail || stateUser?.email || 'usuario@legadodocente.co',
+      email: cleanEmail || stateUser?.email || '',
       full_name: fullName,
       first_name: initialData.first_name || stateUser?.first_name || null,
       last_name: initialData.last_name || stateUser?.last_name || null,

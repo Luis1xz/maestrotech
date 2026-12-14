@@ -384,8 +384,8 @@ function applyMutationToState(state: PlatformStateData, action: string, payload:
             ...u,
             role,
             role_updated_at: updatedAt,
-            email: u.email || email || 'usuario@legadodocente.co',
-            full_name: u.full_name || full_name || 'Docente Legado Docente',
+            email: u.email || email || '',
+            full_name: u.full_name || full_name || 'Docente',
             first_name: u.first_name ?? first_name ?? null,
             last_name: u.last_name ?? last_name ?? null,
             avatar_url: u.avatar_url ?? avatar_url ?? null,
@@ -397,8 +397,8 @@ function applyMutationToState(state: PlatformStateData, action: string, payload:
       if (!matched && id) {
         state.users.unshift({
           id,
-          email: email || 'usuario@legadodocente.co',
-          full_name: full_name || 'Docente Legado Docente',
+          email: email || '',
+          full_name: full_name || 'Docente',
           first_name: first_name ?? null,
           last_name: last_name ?? null,
           role,

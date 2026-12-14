@@ -18,7 +18,7 @@ export default function ResetPassword() {
     <EmailLayout preview="Restablezca su contraseña de Legado Docente">
       <EmailHero
         src={EMAIL_ASSETS.banners.resetPassword}
-        alt="Seguridad de tu cuenta — Tu futuro sigue intacto. Recupera tu acceso y continúa dejando huella."
+        alt="Su futuro sigue intacto. Recupere su acceso y siga dejando huella."
       />
 
       <Section className="body-pad" style={{ padding: '36px 36px 36px 36px' }}>

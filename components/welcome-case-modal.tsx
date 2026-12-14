@@ -26,7 +26,7 @@ const WELCOME_CASE = {
   id: 'case_bienvenida_1',
   eyebrow: 'PONGA A PRUEBA LO QUE SABE',
   title: '¿Cuánto sabe del concurso docente?',
-  cardEyebrow: 'PREGUNTA 1 DE 10',
+  cardEyebrow: 'PREGUNTA DE MUESTRA',
   question: '¿Por dónde se publican oficialmente las citaciones y resultados del concurso?',
   options: [
     {
@@ -265,7 +265,7 @@ export default function WelcomeCaseModal({
 
           {/* Subtítulo bajo la tarjeta en blanco */}
           <p className="text-sm font-medium text-white/95 mb-4">
-            Responda las 10 en nuestro diagnóstico gratuito
+            Responda las 5 preguntas de nuestro diagnóstico gratuito
           </p>
 
           {/* Botón CTA Oro Metálico en Píldora (border-radius: 9999px) */}

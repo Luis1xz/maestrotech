@@ -30,6 +30,7 @@ import CelebrationParticles from '@/components/celebration-particles'
 import {
   recordQuestionAnswer,
   getUserGamification,
+  syncGamificationFromServer,
 } from '@/services/gamification'
 import {
   UserGamificationState,
@@ -179,6 +180,10 @@ export default function ExamSimulator({ onNavigate }: ExamProps) {
       }
     })
   }, [user?.id, role])
+
+  useEffect(() => {
+    if (user?.id) syncGamificationFromServer(user.id).then(setGamification)
+  }, [user?.id])
 
   useEffect(() => {
     setGamification(getUserGamification(user?.id))
@@ -479,19 +484,19 @@ export default function ExamSimulator({ onNavigate }: ExamProps) {
 
                 <div>
                   <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#9C7316]">
-                    Simulación Oficial Cronometrada
+                    Práctica con tiempo
                   </span>
                   <h3 className="text-xl font-extrabold text-[#1E293B] mt-1">
-                    Simulacro Oficial CNSC (100 Preguntas)
+                    Simulacro de práctica del curso
                   </h3>
                   <p className="text-xs text-[#64748B] mt-2 leading-relaxed">
-                    Experiencia de inmersión idéntica a la prueba escrita de la CNSC. Banco completo de preguntas situacionales, cronómetro de alta exigencia y análisis psicométrico.
+                    Practique con el banco de preguntas de los simulacros del curso, con tiempo límite y la explicación de cada respuesta. Exclusivo para estudiantes matriculados.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-3 gap-2 py-3 border-y border-[#E2E8F0] text-center">
                   <div>
-                    <p className="text-sm font-extrabold text-[#0038DF]">100</p>
+                    <p className="text-sm font-extrabold text-[#0038DF]">Banco</p>
                     <p className="text-[10px] text-[#64748B] font-semibold">Preguntas</p>
                   </div>
                   <div>
@@ -507,7 +512,7 @@ export default function ExamSimulator({ onNavigate }: ExamProps) {
                 <div className="space-y-1.5 text-xs text-[#1E293B]">
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <span>Simulación cronometrada oficial sin pausas</span>
+                    <span>Con tiempo límite y sin pausas</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
@@ -526,7 +531,7 @@ export default function ExamSimulator({ onNavigate }: ExamProps) {
                     onClick={startOfficialExam}
                     className="w-full py-3.5 rounded-full bg-[#0038DF] hover:bg-[#002299] text-white text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer shadow-md transition-all"
                   >
-                    <span>Iniciar Simulacro Oficial</span>
+                    <span>Iniciar simulacro de práctica</span>
                     <ChevronRight className="w-4 h-4" />
                   </button>
                 ) : (
@@ -783,7 +788,7 @@ export default function ExamSimulator({ onNavigate }: ExamProps) {
               </div>
               <div>
                 <h4 className="font-extrabold text-[#0038DF] text-base">
-                  Desbloquea el Curso Completo de 140 Horas y los 100 Casos Oficiales
+                  Matricúlese para acceder al curso completo de 140 horas y a sus simulacros
                 </h4>
                 <p className="text-xs text-[#64748B] max-w-lg mx-auto mt-1 leading-relaxed">
                   Completó su diagnóstico inicial. Para profundizar en los ejes por reforzar y acceder a los 13 módulos y al Mentor Pedagógico IA, matricúlese en el curso.

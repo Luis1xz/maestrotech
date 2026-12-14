@@ -17,7 +17,7 @@ interface PasswordChangedProps {
 
 export default function PasswordChanged({
   studentName = 'Docente',
-  loginUrl = `${BRAND.siteUrl}/?view=login`,
+  loginUrl = `${BRAND.siteUrl}/ingresar`,
   date,
 }: PasswordChangedProps) {
   const displayDate =
@@ -33,7 +33,7 @@ export default function PasswordChanged({
       {/* 1. Hero Banner 4K */}
       <EmailHero
         src={EMAIL_ASSETS.banners.passwordChanged}
-        alt="Tu contraseña ha sido cambiada. Tu nueva contraseña ya está activa."
+        alt="Su contraseña fue cambiada. Su cuenta sigue protegida."
       />
 
       {/* 2. Body Container */}

@@ -33,7 +33,7 @@ export default function CertificateAvailable({
     <EmailLayout preview="¡Felicidades! Su certificado oficial está disponible en Legado Docente">
       <EmailHero
         src={EMAIL_ASSETS.banners.certificateAvailable}
-        alt="Tu esfuerzo merece ser reconocido. Tu certificado ya está disponible para que lo descargues y compartas."
+        alt="Su esfuerzo merece ser reconocido. Su certificado ya está disponible para descargarlo y compartirlo."
       />
 
       <Section className="body-pad" style={{ padding: '36px 36px 36px 36px' }}>

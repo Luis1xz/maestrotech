@@ -11,13 +11,11 @@ const PLANS = [
   {
     name: 'Explorador',
     price: { monthly: 0, annual: 0 },
-    description: 'Empiece su caracterización y diagnóstico sin costo.',
+    description: 'Conozca la plataforma y mida su punto de partida.',
     features: [
-      'Diagnóstico inteligente (5 etapas)',
-      'Módulo 0: Inducción concurso docente',
-      '5 simulacros de prueba al mes',
-      'Asistente IA (5 consultas/día)',
-      'Ruta de aprendizaje recomendada',
+      'Diagnóstico gratuito de 5 preguntas',
+      'Explicación de cada respuesta del diagnóstico',
+      'Plan de estudio de los 13 módulos',
     ],
     cta: 'Comenzar gratis',
     iconBg: 'bg-[#F3F8FD] text-[#536B83]',
@@ -27,40 +25,33 @@ const PLANS = [
   {
     name: 'Docente Pro',
     price: { monthly: 49900, annual: 39900 },
-    description: 'La opción más elegida por aspirantes y docentes activos.',
+    description: 'El curso completo de preparación para el ingreso a la carrera docente.',
     features: [
-      'Curso Completo de 140 Horas (13 módulos)',
-      'Simulacros ilimitados de examen CNSC',
-      'Aptitudes básicas, pedagógicas y disciplinares',
-      'Asistente IA sin límites',
-      'Analíticas profundas y radar de competencias',
-      'Comunidad Legado Docente',
-      'Certificados verificables de 140 horas',
-      'Soporte prioritario',
+      'Curso de 140 horas en 13 módulos',
+      'Simulacros de entrada y salida en cada módulo, con la explicación de cada respuesta',
+      'Videos, lecturas de fuentes oficiales y talleres en vivo',
+      'Mentor pedagógico MaTech (hasta 25 consultas al día)',
+      'Resultados por competencia y ganancia de aprendizaje',
+      'Certificado al terminar el curso, con código de verificación',
     ],
     cta: 'Pagar',
     iconBg: 'bg-[#176FC1] text-white',
     popular: true,
-    badge: 'Más popular',
+    badge: 'Curso completo',
   },
   {
     name: 'Institucional',
     price: { monthly: null, annual: null },
-    description: 'Para colegios y secretarías de educación.',
+    description: 'Convenios para secretarías de educación, colegios, escuelas normales y universidades.',
     features: [
-      'Todo lo de Docente Pro',
-      'Dashboard institucional',
-      'Licencias para todo el equipo',
-      'Reportes ejecutivos',
-      'Integración con SIE',
-      'Onboarding dedicado',
-      'Gerente de cuenta',
-      'SLA garantizado',
+      'Matrícula de grupos de docentes',
+      'Acompañamiento para organizar la ruta del equipo',
+      'Condiciones según el convenio',
     ],
-    cta: 'Hablar con ventas',
+    cta: 'Hablar con el equipo',
     iconBg: 'bg-[#142D49] text-white',
     popular: false,
-    badge: 'Colegios',
+    badge: 'Convenios',
   },
 ]
 
@@ -125,7 +116,7 @@ export default function PricingView({ onNavigate }: PricingProps) {
           </h1>
           <div className="gold-divider mx-auto mb-6" />
           <p className="text-base sm:text-lg text-[#1E293B] max-w-2xl mx-auto mb-8 leading-relaxed">
-            Prepárese con rigor metodológico, 140 horas de formación oficial y simulacros situacionales ilimitados tipo CNSC.
+            Prepárese con método: 140 horas de formación, lecturas de fuentes oficiales y simulacros con la explicación de cada respuesta.
           </p>
 
           {/* Toggle */}

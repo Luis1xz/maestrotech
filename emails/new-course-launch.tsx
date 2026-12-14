@@ -37,7 +37,7 @@ export default function NewCourseLaunch({
     <EmailLayout preview={`Nuevo programa disponible en Legado Docente: ${courseName}`}>
       <EmailHero
         src={EMAIL_ASSETS.banners.newCourseLaunch}
-        alt="Nunca dejes de aprender. Hemos preparado un nuevo programa para seguir impulsando tu crecimiento."
+        alt="Nunca deje de aprender. Preparamos un nuevo programa para seguir impulsando su crecimiento."
       />
 
       <Section className="body-pad" style={{ padding: '36px 36px 36px 36px' }}>

@@ -18,7 +18,7 @@ export default function ConfirmEmail() {
     <EmailLayout preview="Confirme su cuenta y active su acceso a Legado Docente">
       <EmailHero
         src={EMAIL_ASSETS.banners.confirmEmail}
-        alt="Estás a un paso de dejar huella. Confirma tu cuenta y activa tu acceso a la plataforma."
+        alt="Está a un paso de dejar huella. Confirme su cuenta y active su acceso a la plataforma."
       />
 
       <Section className="body-pad" style={{ padding: '36px 36px 36px 36px' }}>

@@ -278,6 +278,20 @@ function AuthCallbackContent() {
         return
       }
       setStatus('password_updated')
+      // Aviso de seguridad por correo
+      try {
+        const { data } = await client.auth.getSession()
+        const token = data?.session?.access_token
+        if (token) {
+          await fetch('/api/auth/password-changed', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+            body: JSON.stringify({ name: data.session?.user?.user_metadata?.full_name }),
+          })
+        }
+      } catch {
+        // el cambio de contraseña ya quedó hecho
+      }
       setTimeout(() => {
         window.location.href = '/?view=dashboard'
       }, 1500)

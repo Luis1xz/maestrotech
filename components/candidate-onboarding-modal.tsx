@@ -799,7 +799,7 @@ export default function CandidateOnboardingModal({
                   ¿A qué cargo deseas aspirar en el concurso docente?
                 </h2>
                 <p className="text-xs sm:text-sm text-[#536B83] mt-1">
-                  Seleccione el cargo objetivo para adaptar las pruebas diagnósticas y temarios oficiales de la CNSC.
+                  Seleccione el cargo objetivo para adaptar su diagnóstico y su ruta de estudio.
                 </p>
               </div>
 
@@ -1562,7 +1562,7 @@ export default function CandidateOnboardingModal({
                   ¡Su perfil de aspirante está listo!
                 </h2>
                 <p className="text-xs sm:text-sm text-[#536B83] max-w-md mx-auto">
-                  Clasificamos su perfil conforme a la normativa oficial para el Concurso de Méritos Docente en Colombia.
+                  Clasificamos su perfil según la normativa del concurso de méritos docente en Colombia.
                 </p>
               </div>
 

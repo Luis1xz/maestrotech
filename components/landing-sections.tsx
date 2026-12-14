@@ -14,38 +14,38 @@ import {
 const FEATURES = [
   {
     icon: Brain,
-    title: 'IA Adaptativa MaTech',
-    description: 'Su tutor pedagógico personal estudia sus patrones y resuelve dudas contextuales alineadas al Decreto 1278.',
+    title: 'Mentor pedagógico MaTech',
+    description: 'Resuelve sus dudas con base en las lecturas y los videos del curso, y le indica la fuente.',
     iconBg: 'bg-[#0038DF]/10 text-[#0038DF]',
   },
   {
     icon: Target,
-    title: 'Simulador Situacional',
-    description: 'Simulacros idénticos a las pruebas reales del MEN y CNSC. Banco de preguntas situacionales actualizadas por expertos.',
+    title: 'Simulacros con explicación',
+    description: 'Simulacros de entrada y salida en cada módulo, con preguntas tipo CNSC y la explicación de cada opción.',
     iconBg: 'bg-[#9C7316]/10 text-[#9C7316]',
   },
   {
     icon: BarChart3,
-    title: 'Analítica Profunda',
-    description: 'Mapas de conocimiento, radares de competencias y diagnósticos que revelan exactamente qué ejes debe reforzar.',
+    title: 'Resultados por competencia',
+    description: 'Vea su resultado en cada competencia y su ganancia de aprendizaje entre el simulacro de entrada y el de salida.',
     iconBg: 'bg-[#0038DF]/10 text-[#0038DF]',
   },
   {
     icon: Users,
-    title: 'Comunidad Docente Activa',
-    description: 'Conéctese con docentes y aspirantes de todo el país. Casuística pedagógica, debates y acompañamiento reflexivo.',
+    title: 'Talleres en vivo',
+    description: 'En cada módulo, un encuentro sincrónico para resolver casos escolares con otros aspirantes y un tutor.',
     iconBg: 'bg-[#0038DF]/10 text-[#0038DF]',
   },
   {
     icon: Award,
-    title: 'Logros y Certificaciones',
-    description: 'Sistema de reconocimiento con certificaciones verificables de 140 horas, insignias de maestría y niveles de logro.',
+    title: 'Certificado verificable',
+    description: 'Al terminar el curso recibe un certificado de 140 horas con un código que cualquiera puede verificar.',
     iconBg: 'bg-gold-metallic text-[#1A1A1A]',
   },
   {
     icon: Layers,
-    title: 'Estructura Curricular 140h',
-    description: '13 módulos oficiales alineados con la CNSC, Aptitudes Básicas, Componente Pedagógico y Disciplinar.',
+    title: 'Ruta de 140 horas',
+    description: '13 módulos con la misma ruta: diagnóstico, videos, lectura de la fuente oficial, taller y simulacro de salida.',
     iconBg: 'bg-[#9C7316]/10 text-[#9C7316]',
   },
 ]
@@ -74,7 +74,7 @@ export function FeaturesSection() {
           <div className="mb-4">
             <span className="eyebrow-white-pill shadow-xs">
               <Lightbulb className="w-4 h-4 text-[#C99E32]" />
-              Diseñado para el Docente Colombiano
+              Pensado para el docente colombiano
             </span>
           </div>
           <h2 className="title-h1 text-4xl md:text-5xl lg:text-6xl text-[#0038DF] text-balance mb-3">
@@ -82,7 +82,7 @@ export function FeaturesSection() {
           </h2>
           <div className="gold-divider mx-auto mb-6" />
           <p className="text-base sm:text-lg text-[#1E293B] max-w-2xl mx-auto leading-relaxed">
-            Un ecosistema formativo premium construido específicamente bajo el marco del Decreto 1278, la CNSC y las directrices del Ministerio de Educación Nacional.
+            Formación construida sobre el Decreto Ley 1278 y las normas que evalúa el concurso, siempre con la fuente oficial citada.
           </p>
         </FadeIn>
 
@@ -131,11 +131,11 @@ export function ExamPreviewSection({ onNavigate }: { onNavigate: (v: string) => 
               </span>
             </div>
             <h2 className="title-h1 text-4xl md:text-5xl font-extrabold text-[#0038DF] text-balance mb-3">
-              Entrena con casos reales idénticos a la prueba.
+              Practique con casos del estilo de la prueba.
             </h2>
             <div className="gold-divider mb-6" />
             <p className="text-base sm:text-lg text-[#1E293B] leading-relaxed mb-8">
-              Preguntas de juicio situacional con temporizador oficial, retroalimentación formativa inmediata y orientación pedagógica guiada.
+              Preguntas de juicio situacional con tiempo límite y la explicación de cada opción.
             </p>
             <ul className="space-y-3 mb-10">
               {[
@@ -429,7 +429,7 @@ export function CTASection({ onNavigate }: { onNavigate: (v: string) => void }) 
           <div className="mb-4">
             <span className="eyebrow-blue inline-flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-[#E6C565]" />
-              Preparación Oficial para la Carrera Docente
+              Preparación para la carrera docente
             </span>
           </div>
 

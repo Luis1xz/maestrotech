@@ -54,7 +54,7 @@ export async function POST(req: NextRequest) {
     // Nunca confiar solo en el cuerpo del evento: se consulta la transacción en Wompi.
     const check = status === 'APPROVED' ? await verifyWompiTransaction(id) : { approved: false, amount: 0 }
     if (status === 'APPROVED' && check.approved) {
-      const email = check.email || customer_email || 'estudiante@legadodocente.co'
+      const email = check.email || customer_email || ''
 
       // Registrar y activar directamente en el store de la plataforma
       mutateStore((state) => {

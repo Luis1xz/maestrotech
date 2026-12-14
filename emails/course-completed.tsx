@@ -31,7 +31,7 @@ export default function CourseCompleted({
     <EmailLayout preview="¡Felicidades por finalizar su curso en Legado Docente!">
       <EmailHero
         src={EMAIL_ASSETS.banners.courseCompleted}
-        alt="Tu esfuerzo se convierte en legado. Has finalizado tu curso y alcanzado un nuevo logro académico."
+        alt="Su esfuerzo se convierte en legado. Terminó su curso y alcanzó un nuevo logro académico."
       />
 
       <Section className="body-pad" style={{ padding: '36px 36px 36px 36px' }}>

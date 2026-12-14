@@ -179,7 +179,7 @@ export const OFFICIAL_140H_MODULES: OfficialModuleItem[] = [
   {
     id: 'mod-simulacros',
     moduleNumber: 'Simulacros',
-    title: 'Simulacros oficiales con casos de juicio situacional',
+    title: 'Simulacros con casos de juicio situacional',
     hours: 8,
     nucleus: 'Simulacros',
     description:
@@ -336,10 +336,10 @@ export default function DashboardCoursesPanel({
             <div className="flex flex-wrap items-center gap-3">
               <span className="eyebrow-blue bg-white/10 px-3.5 py-1 rounded-full border border-[#E6C565]/40 inline-flex items-center gap-2">
                 <Sparkles className="w-3.5 h-3.5 text-[#E6C565]" />
-                PROGRAMA DE FORMACIÓN OFICIAL
+                PROGRAMA DE FORMACIÓN
               </span>
               <span className="px-3 py-1 rounded-full bg-white/15 text-[#E6C565] text-xs font-bold font-mono">
-                140 HORAS CERTIFICADAS
+                140 HORAS
               </span>
               {isEnrolledInFlagship ? (
                 <span className="px-3 py-1 rounded-full bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 text-xs font-bold inline-flex items-center gap-1.5">
@@ -415,7 +415,7 @@ export default function DashboardCoursesPanel({
                 <span className="font-extrabold text-[#E6C565]">98 Horas</span>
               </div>
               <div className="flex items-center justify-between pb-2 border-b border-white/15">
-                <span className="text-white/80">Simulacros Oficiales</span>
+                <span className="text-white/80">Simulacros</span>
                 <span className="font-extrabold text-white">8 Horas</span>
               </div>
               <div className="flex items-center justify-between">
@@ -499,7 +499,7 @@ export default function DashboardCoursesPanel({
               { id: 'Todos', label: 'Todos (140h)' },
               { id: 'Aptitudes', label: '1. Aptitudes Básicas (12h)' },
               { id: 'Pedagógicos', label: '2. Conocimientos Pedagógicos (98h)' },
-              { id: 'Simulacros', label: 'Simulacros Oficiales (8h)' },
+              { id: 'Simulacros', label: 'Simulacros (8h)' },
               { id: 'Disciplinares', label: '3. Disciplinares (22h)' },
             ].map(({ id, label }) => (
               <button
@@ -526,7 +526,7 @@ export default function DashboardCoursesPanel({
           {/* Barra de control para desplegar o plegar todos los módulos */}
           <div className="flex items-center justify-between px-2 py-1 text-xs">
             <span className="text-xs font-bold text-[#64748B]">
-              Estructura Curricular ({filteredModules.length} Módulos Oficiales)
+              Estructura Curricular ({filteredModules.length} módulos)
             </span>
             <div className="flex items-center gap-2">
               <button
@@ -758,7 +758,7 @@ export default function DashboardCoursesPanel({
                       <div className="p-3 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-2 mb-4">
                         <div className="flex justify-between text-xs font-bold text-[#1E293B]">
                           <span>Progreso del Curso</span>
-                          <span className="text-[#0038DF]">100% de Contenidos Disponibles</span>
+                          <span className="text-[#0038DF]">Los módulos se publican a medida que avanza el curso</span>
                         </div>
                         <div className="h-2 rounded-full bg-[#E2E8F0] overflow-hidden">
                           <div className="h-full bg-gradient-to-r from-[#0038DF] to-[#C99E32] rounded-full w-2/5" />

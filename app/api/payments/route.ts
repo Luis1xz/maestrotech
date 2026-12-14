@@ -55,7 +55,7 @@ export async function POST(req: NextRequest) {
       const newPayment: PaymentRecord = {
         id: `pay_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
         userId: payload.userId || 'guest_user',
-        userEmail: payload.userEmail || 'usuario@legadodocente.co',
+        userEmail: payload.userEmail || '',
         userName: payload.userName || 'Docente Aspirante',
         courseId: payload.courseId || 'plan_pro',
         courseTitle: payload.courseTitle || 'Plan Docente Pro Legado Docente',
@@ -224,7 +224,7 @@ export async function POST(req: NextRequest) {
         const paymentRecord: PaymentRecord = {
           id: `pay_${Date.now()}`,
           userId: targetUserId,
-          userEmail: userEmail || 'estudiante@legadodocente.co',
+          userEmail: userEmail || '',
           userName: userName || 'Docente Aspirante',
           courseId: courseId || 'plan_pro',
           courseTitle: 'Plan Docente Pro',

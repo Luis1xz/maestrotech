@@ -158,7 +158,7 @@ export default function TeacherPanel() {
     { id: string; full_name: string; email: string }[]
   >([])
   const [loadingStudents, setLoadingStudents] = useState(false)
-  const [enrollStudentId, setEnrollStudentId] = useState('b5ccdb90-a6c0-4b99-add5-c93fac47ee84')
+  const [enrollStudentId, setEnrollStudentId] = useState('')
   const [enrollCourseId, setEnrollCourseId] = useState('')
   const [submittingEnroll, setSubmittingEnroll] = useState(false)
   const [studentFeedback, setStudentFeedback] = useState<{
@@ -254,7 +254,7 @@ export default function TeacherPanel() {
     const users = (usersRes.data || []).map((u) => ({
       id: u.id,
       full_name: u.full_name || 'Estudiante',
-      email: u.email || 'estudiante@legadodocente.co',
+      email: u.email || '',
     }))
     setPlatformStudents(users)
     setLoadingStudents(false)
@@ -650,7 +650,7 @@ export default function TeacherPanel() {
       featured: true,
       thumbnail_url: null,
       instructor_id: user?.id || null,
-      instructor_name: profile?.full_name || 'Dra. Elena Restrepo',
+      instructor_name: profile?.full_name || 'Equipo Legado Docente',
       instructor_role:
         role === 'admin' ? 'Superusuario / Director Pedagógico' : 'Formadora Senior MEN / CNSC',
     })

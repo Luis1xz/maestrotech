@@ -2,6 +2,9 @@
    LEGADO DOCENTE — Official Email Design System Constants
    ============================================================ */
 
+/** Encabezados en «usted», servidos desde la web */
+export const SITE_ASSETS = 'https://www.legadodocente.com/email';
+
 export const ASSETS_BASE =
   'https://eklolnecteffjzbjbjmr.supabase.co/storage/v1/object/public/email-assets';
 
@@ -10,16 +13,16 @@ export const EMAIL_ASSETS = {
     logo: `${ASSETS_BASE}/branding/legado-logo.png`,
   },
   banners: {
-    confirmEmail: `${ASSETS_BASE}/banners/banner-confirm-email.jpg`,
+    confirmEmail: `${SITE_ASSETS}/banners/banner-confirm-email.jpg`,
     welcome: `${ASSETS_BASE}/banners/banner-welcome.jpg`,
-    resetPassword: `${ASSETS_BASE}/banners/banner-reset-password.jpg`,
-    passwordChanged: `${ASSETS_BASE}/banners/banner-password-changed.jpg`,
-    changeEmail: `${ASSETS_BASE}/banners/banner-change-email.jpg`,
-    paymentApproved: `${ASSETS_BASE}/banners/banner-payment-approved.jpg`,
-    enrollmentSuccess: `${ASSETS_BASE}/banners/banner-enrollment-success.jpg`,
-    certificateAvailable: `${ASSETS_BASE}/banners/banner-certificate-available.jpg`,
-    courseCompleted: `${ASSETS_BASE}/banners/banner-course-completed.jpg`,
-    newCourseLaunch: `${ASSETS_BASE}/banners/banner-new-course-launch.jpg`,
+    resetPassword: `${SITE_ASSETS}/banners/banner-reset-password.jpg`,
+    passwordChanged: `${SITE_ASSETS}/banners/banner-password-changed.jpg`,
+    changeEmail: `${SITE_ASSETS}/banners/banner-change-email.jpg`,
+    paymentApproved: `${SITE_ASSETS}/banners/banner-payment-approved.jpg`,
+    enrollmentSuccess: `${SITE_ASSETS}/banners/banner-enrollment-success.jpg`,
+    certificateAvailable: `${SITE_ASSETS}/banners/banner-certificate-available.jpg`,
+    courseCompleted: `${SITE_ASSETS}/banners/banner-course-completed.jpg`,
+    newCourseLaunch: `${SITE_ASSETS}/banners/banner-new-course-launch.jpg`,
     footer: `${ASSETS_BASE}/banners/banner-footer.jpg`,
   },
   icons: {

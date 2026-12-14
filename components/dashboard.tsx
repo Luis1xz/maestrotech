@@ -55,6 +55,7 @@ import {
   getUserGamification,
   getCompetencyRadarData,
   getUserProgressCurve,
+  syncGamificationFromServer,
 } from '@/services/gamification'
 import { Badge, TopicPerformance, UserGamificationState } from '@/types/gamification'
 import Link from 'next/link'
@@ -116,6 +117,10 @@ export default function Dashboard({
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [gamification, setGamification] = useState<UserGamificationState>(() => getUserGamification())
+
+  useEffect(() => {
+    if (user?.id) syncGamificationFromServer(user.id).then(setGamification)
+  }, [user?.id])
 
   useEffect(() => {
     setGamification(getUserGamification(user?.id))
@@ -209,7 +214,7 @@ export default function Dashboard({
 
 
   const displayName =
-    profile?.full_name || (user?.email ? user.email.split('@')[0] : 'Docente Legado Docente')
+    profile?.full_name || (user?.email ? user.email.split('@')[0] : 'Docente')
   const userInitials =
     displayName
       .split(' ')
@@ -315,7 +320,7 @@ export default function Dashboard({
                   className="w-full mt-2.5 py-1.5 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-[11px] font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
                 >
                   <Lock className="w-3 h-3 text-amber-700" />
-                  <span>Activar Matrícula Oficial</span>
+                  <span>Activar matrícula</span>
                 </button>
               )}
             </>
@@ -444,7 +449,7 @@ export default function Dashboard({
               <span className="px-3.5 py-1.5 rounded-full bg-[#0038DF]/10 border border-[#0038DF]/20 text-[#0038DF] text-xs font-bold uppercase tracking-wider hidden sm:inline-flex items-center gap-1.5 shadow-2xs">
                 <Sparkles className="w-3.5 h-3.5 text-[#C99E32]" />
                 {activeView === 'courses'
-                  ? 'Catálogo y Módulos Oficiales (140 Horas)'
+                  ? 'Catálogo y módulos (140 horas)'
                   : activeView === 'ai'
                   ? 'Mentor Pedagógico IA (Decreto 1278)'
                   : activeView === 'achievements'
@@ -581,7 +586,7 @@ export default function Dashboard({
                           <Award className="w-5 h-5 text-[#9C7316] mb-2" />
                           <h4 className="text-xs font-bold text-[#0038DF]">Estrategias de Descarte</h4>
                           <p className="text-[11px] text-[#64748B] mt-1">
-                            Técnicas para identificar opciones distractoras en las pruebas oficiales.
+                            Técnicas para identificar opciones distractoras en preguntas tipo CNSC.
                           </p>
                         </div>
                       </div>
@@ -665,7 +670,7 @@ export default function Dashboard({
                   <div className="p-8 rounded-3xl bg-white border-2 border-[#C99E32] shadow-xl space-y-6">
                     <div className="flex items-center justify-between pb-6 border-b border-[#E2E8F0]">
                       <div>
-                        <span className="eyebrow-white-pill mb-2">RECONOCIMIENTO OFICIAL</span>
+                        <span className="eyebrow-white-pill mb-2">CERTIFICADOS</span>
                         <h2 className="title-h1 text-2xl font-extrabold text-[#0038DF]">
                           Sus certificados y reconocimientos
                         </h2>
@@ -912,7 +917,7 @@ export default function Dashboard({
                       <p className="text-[#1E293B] mt-1 text-xs sm:text-sm font-medium">
                         {isEnrolled ? (
                           <>
-                            Tienes acceso completo al <strong className="text-[#0038DF]">Curso Oficial de 140 Horas</strong>, simulacros cronometrados y guías pedagógicas descargables.
+                            Tiene acceso al <strong className="text-[#0038DF]">curso de 140 horas</strong>: videos, lecturas, talleres y simulacros de cada módulo.
                           </>
                         ) : (
                           <>
@@ -980,9 +985,9 @@ export default function Dashboard({
                     {[
                       {
                         icon: BookOpen,
-                        label: 'Programa Oficial',
+                        label: 'Programa',
                         value: '140 Horas',
-                        sub: '13 módulos certificados',
+                        sub: '13 módulos',
                         color: 'text-[#0038DF] bg-[#0038DF]/10',
                       },
                       {
@@ -1223,7 +1228,7 @@ export default function Dashboard({
                                 Sin matrícula activa actualmente
                               </p>
                               <p className="text-xs text-[#64748B] max-w-md mx-auto leading-relaxed">
-                                Su cuenta está registrada como <strong>Aspirante</strong>. El acceso a las 140 horas de clases, grabaciones y bancos oficiales se habilita al confirmar su pago.
+                                Su cuenta está registrada como <strong>Aspirante</strong>. El acceso a las 140 horas de clases, grabaciones y simulacros se habilita al confirmar su pago.
                               </p>
                             </div>
                             <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
@@ -1528,7 +1533,7 @@ export default function Dashboard({
                   Por haber cursado el programa de cualificación docente:
                 </p>
                 <p className="font-display font-bold text-base text-foreground">
-                  {selectedCert.course?.title || 'Programa Oficial Legado Docente'}
+                  {selectedCert.course?.title || 'Curso Legado Docente'}
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-4 pt-2 text-[11px] text-muted-foreground font-mono">
                   <span>Código: {selectedCert.certificate_number}</span>

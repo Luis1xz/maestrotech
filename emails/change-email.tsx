@@ -18,7 +18,7 @@ export default function ChangeEmail() {
     <EmailLayout preview="Confirme su nueva dirección de correo en Legado Docente">
       <EmailHero
         src={EMAIL_ASSETS.banners.changeEmail}
-        alt="Tu identidad, siempre protegida. Confirma tu nueva dirección de correo y mantén segura tu cuenta."
+        alt="Su identidad, siempre protegida. Confirme su nueva dirección de correo y mantenga segura su cuenta."
       />
 
       <Section className="body-pad" style={{ padding: '36px 36px 36px 36px' }}>

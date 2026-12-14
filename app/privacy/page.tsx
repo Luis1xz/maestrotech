@@ -42,8 +42,8 @@ export default function PrivacyPage() {
           </h1>
           <p className="text-sm text-[#536B83]">
             <strong>Aplicación:</strong> Legado Docente (URL oficial:{' '}
-            <a href="https://legadodocente.co" className="text-[#176FC1] hover:underline">
-              https://legadodocente.co
+            <a href="https://www.legadodocente.com" className="text-[#176FC1] hover:underline">
+              https://www.legadodocente.com
             </a>
             ) · <strong>Última actualización:</strong> Octubre 2026 · Cumplimiento de la Ley 1581 de 2012 (Colombia) y de la{' '}
             <em>Google API Services User Data Policy</em>.
@@ -58,7 +58,7 @@ export default function PrivacyPage() {
           </div>
           <p className="leading-relaxed text-[#536B83]">
             This Privacy Policy applies to the web application <strong>Legado Docente</strong> located at{' '}
-            <code className="bg-white border border-[#E5EDF5] px-1.5 py-0.5 rounded text-[#142D49]">https://legadodocente.co</code>. Legado Docente accesses user data through Google OAuth exclusively for identity authentication and account creation (specifically scopes: <code className="bg-white border border-[#E5EDF5] px-1.5 py-0.5 rounded text-[#142D49]">email</code>, <code className="bg-white border border-[#E5EDF5] px-1.5 py-0.5 rounded text-[#142D49]">profile</code>, and <code className="bg-white border border-[#E5EDF5] px-1.5 py-0.5 rounded text-[#142D49]">openid</code>). We collect only the user&apos;s email address, public profile name, and avatar image to identify them on the platform. <strong>We do not sell, rent, transfer, or share Google user data with any third parties or advertisers. We do not use Google user data to train generalized AI models.</strong> Users can request complete deletion of their account and data at any time by contacting <code className="text-[#176FC1] font-medium">soporte@legadodocente.co</code>.
+            <code className="bg-white border border-[#E5EDF5] px-1.5 py-0.5 rounded text-[#142D49]">https://www.legadodocente.com</code>. Legado Docente accesses user data through Google OAuth exclusively for identity authentication and account creation (specifically scopes: <code className="bg-white border border-[#E5EDF5] px-1.5 py-0.5 rounded text-[#142D49]">email</code>, <code className="bg-white border border-[#E5EDF5] px-1.5 py-0.5 rounded text-[#142D49]">profile</code>, and <code className="bg-white border border-[#E5EDF5] px-1.5 py-0.5 rounded text-[#142D49]">openid</code>). We collect only the user&apos;s email address, public profile name, and avatar image to identify them on the platform. <strong>We do not sell, rent, transfer, or share Google user data with any third parties or advertisers. We do not use Google user data to train generalized AI models.</strong> Users can request complete deletion of their account and data at any time by contacting <code className="text-[#176FC1] font-medium">info@legadodocente.com</code>.
           </p>
         </section>
 
@@ -72,16 +72,16 @@ export default function PrivacyPage() {
               1. Responsable del Tratamiento de los Datos
             </h2>
             <p>
-              El responsable del tratamiento de los datos personales recopilados a través de la plataforma web <strong>Legado Docente</strong> (disponible en <code className="text-xs bg-[#F3F8FD] px-1.5 py-0.5 rounded text-[#142D49] border border-[#E5EDF5]">https://legadodocente.co</code>) es <strong>Legado Docente SAS</strong>, sociedad comercial constituida bajo las leyes de la República de Colombia, con domicilio principal en Bogotá D.C., Colombia.
+              El responsable del tratamiento de los datos personales recopilados a través de la plataforma web <strong>Legado Docente</strong> (disponible en <code className="text-xs bg-[#F3F8FD] px-1.5 py-0.5 rounded text-[#142D49] border border-[#E5EDF5]">https://www.legadodocente.com</code>) es <strong>Legado Docente SAS</strong>, sociedad comercial constituida bajo las leyes de la República de Colombia, con domicilio principal en Bogotá D.C., Colombia.
             </p>
             <div className="mt-3 text-xs sm:text-sm space-y-1">
               <p><strong>Razón social:</strong> Legado Docente SAS</p>
               <p><strong>Nombre comercial y de la aplicación:</strong> Legado Docente</p>
-              <p><strong>Sitio web principal:</strong> https://legadodocente.co</p>
+              <p><strong>Sitio web principal:</strong> https://www.legadodocente.com</p>
               <p>
                 <strong>Correo electrónico oficial de contacto y privacidad:</strong>{' '}
-                <a href="mailto:soporte@legadodocente.co" className="text-[#176FC1] hover:underline">
-                  soporte@legadodocente.co
+                <a href="mailto:info@legadodocente.com" className="text-[#176FC1] hover:underline">
+                  info@legadodocente.com
                 </a>
               </p>
             </div>
@@ -215,8 +215,8 @@ export default function PrivacyPage() {
               </p>
               <p className="text-xs sm:text-sm">
                 Envíe un correo electrónico desde la cuenta registrada a:{' '}
-                <a href="mailto:soporte@legadodocente.co" className="text-[#176FC1] font-bold hover:underline">
-                  soporte@legadodocente.co
+                <a href="mailto:info@legadodocente.com" className="text-[#176FC1] font-bold hover:underline">
+                  info@legadodocente.com
                 </a>
               </p>
               <p className="text-xs text-[#536B83] mt-1">
@@ -237,8 +237,8 @@ export default function PrivacyPage() {
             </p>
             <p className="mt-2 text-sm font-medium text-[#142D49]">
               Correo de contacto oficial:{' '}
-              <a href="mailto:soporte@legadodocente.co" className="text-[#176FC1] hover:underline">
-                soporte@legadodocente.co
+              <a href="mailto:info@legadodocente.com" className="text-[#176FC1] hover:underline">
+                info@legadodocente.com
               </a>
             </p>
           </section>

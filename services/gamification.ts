@@ -51,14 +51,49 @@ export function getUserGamification(userId?: string): UserGamificationState {
   return initial
 }
 
+const syncTimers: Record<string, ReturnType<typeof setTimeout>> = {}
+
 export function saveUserGamification(state: UserGamificationState, userId?: string): void {
   if (typeof window === 'undefined') return
   try {
     const key = userId ? `${STORAGE_KEY}_${userId}` : STORAGE_KEY
-    localStorage.setItem(key, JSON.stringify(state))
+    localStorage.setItem(key, JSON.stringify({ ...state, updatedAt: new Date().toISOString() }))
   } catch {
     // ignore quota
   }
+  // Se guarda también en la cuenta, para no perder puntos ni rachas al cambiar de dispositivo
+  if (userId) {
+    clearTimeout(syncTimers[userId])
+    syncTimers[userId] = setTimeout(async () => {
+      try {
+        const { mutatePlatformState } = await import('@/lib/platform-state-client')
+        await mutatePlatformState('upsert_gamification', {
+          user_id: userId,
+          data: { ...state, updatedAt: new Date().toISOString() },
+        })
+      } catch {
+        // se reintenta en el próximo cambio
+      }
+    }, 1500)
+  }
+}
+
+/** Trae los puntos guardados en la cuenta y conserva el registro más avanzado. */
+export async function syncGamificationFromServer(userId: string): Promise<UserGamificationState> {
+  const local = getUserGamification(userId) as UserGamificationState & { updatedAt?: string }
+  try {
+    const { fetchPlatformState } = await import('@/lib/platform-state-client')
+    const st = (await fetchPlatformState()) as unknown as { gamification?: { user_id: string; data: UserGamificationState & { updatedAt?: string } }[] }
+    const remote = (st.gamification || []).find((g) => g.user_id === userId)?.data
+    if (remote && ((remote.xp || 0) > (local.xp || 0) || (remote.updatedAt || '') > (local.updatedAt || ''))) {
+      localStorage.setItem(`${STORAGE_KEY}_${userId}`, JSON.stringify(remote))
+      return getUserGamification(userId)
+    }
+    if (!remote && (local.xp || 0) > 0) saveUserGamification(local, userId)
+  } catch {
+    // sin conexión: se usa lo guardado en el dispositivo
+  }
+  return getUserGamification(userId)
 }
 
 export function getLevelInfo(xp: number): MasteryLevel {

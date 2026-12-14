@@ -53,7 +53,8 @@ function sanitizeFor(state: PlatformStateData, me: RequestUser | null): Platform
     lesson_progress: mine(state.lesson_progress),
     certificates: mine(state.certificates),
     candidate_profiles: mine(state.candidate_profiles),
-  }
+    gamification: mine((state as unknown as { gamification?: { user_id: string }[] }).gamification),
+  } as PlatformStateData
 }
 
 function json(data: unknown, status = 200) {
@@ -273,8 +274,8 @@ export async function POST(request: NextRequest) {
               ...u,
               role,
               role_updated_at: updatedAt,
-              email: u.email || email || 'usuario@legadodocente.co',
-              full_name: u.full_name || full_name || 'Docente Legado Docente',
+              email: u.email || email || '',
+              full_name: u.full_name || full_name || 'Docente',
               first_name: u.first_name ?? first_name ?? null,
               last_name: u.last_name ?? last_name ?? null,
               avatar_url: u.avatar_url ?? avatar_url ?? null,
@@ -286,8 +287,8 @@ export async function POST(request: NextRequest) {
         if (!matched && id) {
           state.users.unshift({
             id,
-            email: email || 'usuario@legadodocente.co',
-            full_name: full_name || 'Docente Legado Docente',
+            email: email || '',
+            full_name: full_name || 'Docente',
             first_name: first_name ?? null,
             last_name: last_name ?? null,
             role,
@@ -345,6 +346,16 @@ export async function POST(request: NextRequest) {
         } else {
           state.candidate_profiles.unshift(candidate)
         }
+        break
+      }
+
+      case 'upsert_gamification': {
+        const st = state as unknown as { gamification?: { user_id: string; data: unknown; updated_at: string }[] }
+        st.gamification = st.gamification || []
+        const row = { user_id: payload.user_id, data: payload.data, updated_at: new Date().toISOString() }
+        const idx = st.gamification.findIndex((g) => g.user_id === payload.user_id)
+        if (idx >= 0) st.gamification[idx] = row
+        else st.gamification.push(row)
         break
       }
 

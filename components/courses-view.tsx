@@ -32,7 +32,7 @@ export default function CoursesView({ onSelectCourse, onNavigate }: CoursesViewP
           <div className="mb-4">
             <span className="eyebrow-white-pill shadow-xs">
               <Sparkles className="w-3.5 h-3.5 text-[#C99E32]" />
-              Catálogo Oficial de Formación Docente
+              Catálogo de formación docente
             </span>
           </div>
           <h1 className="title-h1 text-4xl sm:text-5xl md:text-6xl font-extrabold text-[#0038DF] mb-3">

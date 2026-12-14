@@ -110,7 +110,7 @@ export const INITIAL_PLATFORM_STATE: PlatformStateData = {
       featured: true,
       level: 'Avanzado',
       category: 'Concurso Docente CNSC',
-      instructor_id: INSTRUCTOR_TEST_USER_ID,
+      instructor_id: null,
       instructor_name: 'Equipo Pedagógico Legado Docente',
       instructor_role: 'Especialistas en Méritos Docentes CNSC y Decreto Ley 1278',
       duration_hours: 140,

@@ -55,7 +55,7 @@ export default function TermsPage() {
               1. Aceptación de los Términos
             </h2>
             <p>
-              Al acceder, registrarse o utilizar los servicios del sitio web <code className="text-xs bg-[#F3F8FD] px-1.5 py-0.5 rounded text-[#142D49] border border-[#E5EDF5]">https://legadodocente.co</code> (en adelante, &quot;Legado Docente&quot; o &quot;la Plataforma&quot;), usted acepta quedar legalmente vinculado por las presentes Condiciones del Servicio y por nuestra Política de Privacidad. Si no está de acuerdo con alguna parte de estos términos, debe abstenerse de utilizar el servicio.
+              Al acceder, registrarse o utilizar los servicios del sitio web <code className="text-xs bg-[#F3F8FD] px-1.5 py-0.5 rounded text-[#142D49] border border-[#E5EDF5]">https://www.legadodocente.com</code> (en adelante, &quot;Legado Docente&quot; o &quot;la Plataforma&quot;), usted acepta quedar legalmente vinculado por las presentes Condiciones del Servicio y por nuestra Política de Privacidad. Si no está de acuerdo con alguna parte de estos términos, debe abstenerse de utilizar el servicio.
             </p>
           </section>
 
@@ -142,8 +142,8 @@ export default function TermsPage() {
             </p>
             <p className="mt-3">
               Para notificaciones y soporte legal:{' '}
-              <a href="mailto:soporte@legadodocente.co" className="text-[#176FC1] hover:underline font-medium">
-                soporte@legadodocente.co
+              <a href="mailto:info@legadodocente.com" className="text-[#176FC1] hover:underline font-medium">
+                info@legadodocente.com
               </a>
             </p>
           </section>
