@@ -49,15 +49,6 @@ const CALIDAD = [
   ['Accesibilidad', 'Subtítulos, transcripciones, materiales descargables y ajustes razonables para personas con discapacidad.'],
 ]
 
-const HOJA_DE_RUTA = [
-  ['2027', 'Consolidar la Ruta Ingreso como la preparación más rigurosa para el concurso docente.'],
-  ['2027–2028', 'Que quienes se preparan para el ingreso continúen con nosotros en la Membresía Legado.'],
-  ['2028', 'Lanzar las rutas de Reubicación y ascenso, Directivos y Práctica.'],
-  ['2027–2031', 'Llegar a las regiones rurales y a los territorios con menor oferta formativa.'],
-  ['2027–2031', 'Establecer alianzas con secretarías de educación, escuelas normales, universidades y colegios.'],
-  ['2029–2031', 'Construir una red de mentores y de recursos creados por la comunidad.'],
-]
-
 export default function AboutView() {
   return (
     <div className="bg-white text-[#1E293B]">
@@ -162,25 +153,6 @@ export default function AboutView() {
                   <p className="font-bold text-lg">{t}</p>
                   <p className="mt-1 text-white/80 leading-relaxed">{d}</p>
                 </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* Hoja de ruta 2027–2031 */}
-      <section className="px-6 py-20">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#0038DF]">Hoja de ruta 2027–2031</h2>
-          <p className="mt-3 text-base text-[#475569] max-w-2xl">
-            Las metas numéricas se fijarán con los datos de la primera cohorte.
-          </p>
-          <ol className="mt-12 border-l-2 border-[#E2E8F0] ml-2">
-            {HOJA_DE_RUTA.map(([anio, objetivo]) => (
-              <li key={objetivo} className="relative pl-8 pb-9 last:pb-0">
-                <span className="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-white border-[3px] border-[#C99E32]" />
-                <p className="font-display font-extrabold text-sm text-[#9C7316] tabular-nums">{anio}</p>
-                <p className="mt-1 text-lg text-[#1E293B] leading-snug max-w-2xl">{objetivo}</p>
               </li>
             ))}
           </ol>

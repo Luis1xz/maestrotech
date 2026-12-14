@@ -142,5 +142,5 @@ export const PAGE_DESCRIPTIONS: Record<AppView, string> = {
   exam: 'Simulador de preguntas tipo CNSC con explicación de cada respuesta para el concurso docente.',
   pricing: 'Planes y pagos de Legado Docente. Pago seguro con Nequi y Wompi.',
   dashboard: 'Aula virtual de Legado Docente.',
-  about: 'Misión, visión, principios, política de calidad académica y hoja de ruta 2027–2031 de Legado Docente, la plataforma de desarrollo profesional para educadores colombianos.',
+  about: 'Misión, visión, principios y política de calidad académica de Legado Docente, la plataforma de desarrollo profesional para educadores colombianos.',
 }

@@ -367,7 +367,7 @@ export function PathsSection({ onNavigate }: { onNavigate: (v: string) => void }
           </h2>
           <div className="gold-divider mx-auto mb-6" />
           <p className="text-base sm:text-lg text-[#64748B] max-w-2xl mx-auto">
-            Elija la ruta que corresponde a su etapa profesional. Hoy está abierta la Ruta Ingreso; las demás se lanzan en 2028.
+            Elija la ruta que corresponde a su etapa profesional. Hoy está abierta la Ruta Ingreso; las demás están en preparación.
           </p>
         </FadeIn>
 
