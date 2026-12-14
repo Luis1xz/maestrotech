@@ -4,7 +4,7 @@
  * de bibliotecas que puedan quedar obsoletas o requerir configuraciones adicionales.
  */
 
-const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash'
+const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite'
 const DEFAULT_EMBEDDING_MODEL = 'text-embedding-004'
 
 export function getGeminiApiKey(): string | null {
@@ -142,41 +142,58 @@ export async function generateMaTechResponse(params: {
     excerpt: c.content.slice(0, 180) + '...',
   }))
 
-  // 1. Gemini directo (clave GEMINI_API_KEY)
+  // 1. Gemini directo (clave GEMINI_API_KEY). Google retira modelos con frecuencia:
+  //    se prueba una lista y, si uno responde 404, se pasa al siguiente.
   const apiKey = getGeminiApiKey()
-  const model = params.customModel && !params.customModel.includes('1.5') ? params.customModel : DEFAULT_GEMINI_MODEL
   if (apiKey) {
-    try {
-      const contents = [
-        ...history.map((h) => ({ role: h.role === 'user' ? 'user' : 'model', parts: [{ text: h.text }] })),
-        { role: 'user', parts: [{ text: userTurn }] },
-      ]
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: systemInstruction }] },
-          contents,
-          generationConfig: { temperature: 0.3, maxOutputTokens: 1200, topP: 0.95 },
-        }),
-        signal: AbortSignal.timeout(25000),
-      })
-      if (res.ok) {
-        const data = await res.json()
-        const replyText = data?.candidates?.[0]?.content?.parts?.map((p: any) => p.text || '').join('').trim()
-        if (replyText) {
-          return {
-            replyText,
-            tokensUsed: data?.usageMetadata?.totalTokenCount || Math.round((userTurn.length + replyText.length) / 4),
-            modelUsed: model,
-            sourcesUsed,
+    const candidates = Array.from(
+      new Set(
+        [process.env.MATECH_GEMINI_MODEL, 'gemini-3.5-flash', 'gemini-flash-latest', 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest'].filter(
+          Boolean
+        ) as string[]
+      )
+    )
+    const contents = [
+      ...history.map((h) => ({ role: h.role === 'user' ? 'user' : 'model', parts: [{ text: h.text }] })),
+      { role: 'user', parts: [{ text: userTurn }] },
+    ]
+    for (const model of candidates) {
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemInstruction }] },
+            contents,
+            generationConfig: { temperature: 0.3, maxOutputTokens: 1500, topP: 0.95 },
+          }),
+          signal: AbortSignal.timeout(25000),
+        })
+        if (res.ok) {
+          const data = await res.json()
+          const replyText = data?.candidates?.[0]?.content?.parts
+            ?.filter((p: any) => !p.thought)
+            .map((p: any) => p.text || '')
+            .join('')
+            .trim()
+          if (replyText) {
+            return {
+              replyText,
+              tokensUsed: data?.usageMetadata?.totalTokenCount || Math.round((userTurn.length + replyText.length) / 4),
+              modelUsed: model,
+              sourcesUsed,
+            }
           }
+          console.warn(`[MaTech Gemini] ${model} respondió sin texto`)
+          continue
         }
-      } else {
-        console.warn(`[MaTech Gemini] Error HTTP ${res.status}:`, (await res.text()).slice(0, 300))
+        const errText = (await res.text()).slice(0, 300)
+        console.warn(`[MaTech Gemini] ${model} HTTP ${res.status}:`, errText)
+        if (res.status !== 404 && res.status !== 400) break
+      } catch (err) {
+        console.warn(`[MaTech Gemini] ${model} excepción:`, err)
+        break
       }
-    } catch (err) {
-      console.warn('[MaTech Gemini] Excepción:', err)
     }
   }
 
