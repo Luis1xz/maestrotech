@@ -115,9 +115,8 @@ export interface MaTechGenerationResult {
  * con los fragmentos del curso recuperados.
  *
  * Orden de proveedores:
- *   1. Vercel AI Gateway (en producción se autentica solo con el token OIDC del
- *      despliegue; en local, con AI_GATEWAY_API_KEY). Modelo: MATECH_MODEL.
- *   2. Gemini directo, si existe GEMINI_API_KEY.
+ *   1. Gemini directo, si existe GEMINI_API_KEY.
+ *   2. Vercel AI Gateway (token OIDC del despliegue o AI_GATEWAY_API_KEY). Modelo: MATECH_MODEL.
  *   3. Respuesta local que cita los pasajes del curso encontrados.
  */
 export async function generateMaTechResponse(params: {
@@ -143,37 +142,7 @@ export async function generateMaTechResponse(params: {
     excerpt: c.content.slice(0, 180) + '...',
   }))
 
-  // 1. Vercel AI Gateway
-  const gatewayAvailable = Boolean(process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN || process.env.VERCEL)
-  if (gatewayAvailable && process.env.MATECH_DISABLE_GATEWAY !== '1') {
-    const gatewayModel = process.env.MATECH_MODEL || 'google/gemini-2.5-flash'
-    try {
-      const { generateText } = await import('ai')
-      const result = await generateText({
-        model: gatewayModel,
-        system: systemInstruction,
-        messages: [
-          ...history.map((h) => ({ role: h.role, content: h.text }) as const),
-          { role: 'user' as const, content: userTurn },
-        ],
-        temperature: 0.3,
-        maxOutputTokens: 1200,
-        abortSignal: AbortSignal.timeout(25000),
-      })
-      if (result.text?.trim()) {
-        return {
-          replyText: result.text.trim(),
-          tokensUsed: result.usage?.totalTokens || Math.round((userTurn.length + result.text.length) / 4),
-          modelUsed: gatewayModel,
-          sourcesUsed,
-        }
-      }
-    } catch (err: any) {
-      console.warn('[MaTech AI Gateway] Falló la generación:', err?.message || err)
-    }
-  }
-
-  // 2. Gemini directo
+  // 1. Gemini directo (clave GEMINI_API_KEY)
   const apiKey = getGeminiApiKey()
   const model = params.customModel && !params.customModel.includes('1.5') ? params.customModel : DEFAULT_GEMINI_MODEL
   if (apiKey) {
@@ -208,6 +177,36 @@ export async function generateMaTechResponse(params: {
       }
     } catch (err) {
       console.warn('[MaTech Gemini] Excepción:', err)
+    }
+  }
+
+  // 2. Vercel AI Gateway (si no hay clave de Gemini o esta falla)
+  const gatewayAvailable = Boolean(process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN || process.env.VERCEL)
+  if (gatewayAvailable && process.env.MATECH_DISABLE_GATEWAY !== '1') {
+    const gatewayModel = process.env.MATECH_MODEL || 'google/gemini-2.5-flash'
+    try {
+      const { generateText } = await import('ai')
+      const result = await generateText({
+        model: gatewayModel,
+        system: systemInstruction,
+        messages: [
+          ...history.map((h) => ({ role: h.role, content: h.text }) as const),
+          { role: 'user' as const, content: userTurn },
+        ],
+        temperature: 0.3,
+        maxOutputTokens: 1200,
+        abortSignal: AbortSignal.timeout(25000),
+      })
+      if (result.text?.trim()) {
+        return {
+          replyText: result.text.trim(),
+          tokensUsed: result.usage?.totalTokens || Math.round((userTurn.length + result.text.length) / 4),
+          modelUsed: gatewayModel,
+          sourcesUsed,
+        }
+      }
+    } catch (err: any) {
+      console.warn('[MaTech AI Gateway] Falló la generación:', err?.message || err)
     }
   }
 
