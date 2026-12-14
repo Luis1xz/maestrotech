@@ -20,7 +20,7 @@ function sanitizeFor(state: PlatformStateData, me: RequestUser | null): Platform
   const users = (state.users || []).map(({ password, ...u }) => u)
   // Los pagos solo los ve un administrador (se consultan por /api/payments/nequi).
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const { nequi_payments, ...rest } = state as PlatformStateData & { nequi_payments?: unknown }
+  const { nequi_payments, matech_usage, ...rest } = state as PlatformStateData & { nequi_payments?: unknown; matech_usage?: unknown }
   state = rest as PlatformStateData
   if (me?.role === 'admin') return { ...state, users }
   if (isStaff(me)) return { ...state, users }

@@ -1,7 +1,7 @@
 import { INITIAL_PLATFORM_STATE, PlatformStateData } from './platform-store'
 
 /** Token de la sesión de Supabase para que el servidor sepa quién hace la petición. */
-async function authHeaders(): Promise<Record<string, string>> {
+export async function authHeaders(): Promise<Record<string, string>> {
   try {
     const { getSupabase, isSupabaseConfigured } = await import('@/lib/supabase/client')
     if (!isSupabaseConfigured()) return {}

@@ -50,30 +50,6 @@ interface LearningProps {
   onLessonChange?: (lessonId: string) => void
 }
 
-const AI_SUGGESTIONS = [
-  'Explícame la diferencia entre Piaget y Vygotsky',
-  '¿Cómo se evalúa el Decreto 1278 en la prueba CNSC?',
-  '¿Cómo aplico la pedagogía crítica en mi clase?',
-  'Cree un quiz rápido sobre esta lección',
-]
-
-function buildContextualAIResponse(question: string, lessonTitle?: string, courseTitle?: string): string {
-  const q = question.toLowerCase()
-  if (q.includes('piaget') || q.includes('vygotsky')) {
-    return 'En las pruebas CNSC/ICFES, la diferencia clave radica en el origen del aprendizaje: para Jean Piaget (Constructivismo Psicogenético), el desarrollo cognitivo ocurre de adentro hacia afuera por etapas evolutivas mediante asimilación y acomodación. En cambio, para Lev Vygotsky (Constructivismo Social), el aprendizaje precede al desarrollo a través de la interacción social y el andamiaje en la Zona de Desarrollo Próximo (ZDP).'
-  }
-  if (q.includes('1278') || q.includes('decreto') || q.includes('escalafón') || q.includes('cnsc')) {
-    return 'El Decreto Ley 1278 de 2002 rige el Estatuto de Profesionalización Docente. En el concurso CNSC se evalúa mediante casos situacionales en los que se debe priorizar: 1) El debido proceso pedagógico (Ley 115 y Decreto 1290), 2) La evaluación formativa continua, y 3) La articulación con el PEI y el Gobierno Escolar.'
-  }
-  if (q.includes('crítica') || q.includes('freire') || q.includes('clase')) {
-    return 'Desde la Pedagogía Crítica de Paulo Freire, aplicar este enfoque en el aula implica reemplazar la "educación bancaria" (memorística y unidireccional) por una educación problematizadora y dialógica, vinculando los contenidos curriculares con las problemáticas reales de la comunidad educativa.'
-  }
-  if (q.includes('quiz') || q.includes('pregunta')) {
-    return `¡Claro! Pregunta de entrenamiento sobre "${lessonTitle || 'esta unidad'}": Si un estudiante presenta dificultades persistentes para alcanzar un desempeño básico, según el Decreto 1290 la acción pedagógica correcta del docente es: A) Reprobarlo inmediatamente, B) Diseñar e implementar planes de apoyo y superación continua durante el periodo, C) Reducir la exigencia curricular. Respuesta correcta: B (evaluación formativa y continua).`
-  }
-  return `Sobre "${lessonTitle || courseTitle || 'esta sesión'}": En el marco de competencias del Ministerio de Educación Nacional (MEN), recuerde analizar siempre el contexto institucional (PEI), privilegiar la mediación pedagógica dialógica y garantizar el enfoque inclusivo (DUA - Decreto 1421). ¿Desea profundizar en algún caso situacional o descargar la guía PDF de apoyo?`
-}
-
 export default function LearningView({
   onNavigate,
   courseSlug = 'curso-preparacion-ingreso-carrera-docente-140h',
@@ -92,13 +68,6 @@ export default function LearningView({
   const [activeModuleId, setActiveModuleId] = useState<string | null>(null)
   const [activeLessonId, setActiveLessonId] = useState<string | null>(null)
   const [showAI, setShowAI] = useState(false)
-  const [aiInput, setAiInput] = useState('')
-  const [aiChat, setAiChat] = useState([
-    {
-      role: 'ai',
-      text: '¡Hola profe! Soy MaTech, su tutor IA pedagógico de Legado Docente. Estoy conectado al contenido de esta lección y a las guías oficiales del curso. ¿Qué duda pedagógica o normativa desea resolver?',
-    },
-  ])
   const [note, setNote] = useState('')
   const [noteSaved, setNoteSaved] = useState(false)
   const [downloadingMatId, setDownloadingMatId] = useState<string | null>(null)
@@ -330,18 +299,6 @@ export default function LearningView({
     }
 
     setViewer({ url, title: mat.title })
-  }
-
-  const sendAI = (customPrompt?: string) => {
-    const textToSend = (customPrompt ?? aiInput).trim()
-    if (!textToSend) return
-    const reply = buildContextualAIResponse(textToSend, activeLesson?.title, course?.title)
-    setAiChat((prev) => [
-      ...prev,
-      { role: 'user', text: textToSend },
-      { role: 'ai', text: reply },
-    ])
-    setAiInput('')
   }
 
   const formatFileSize = (bytes?: number) => {

@@ -23,6 +23,7 @@ import {
 } from 'lucide-react'
 import { MaTechSourceCitation } from '@/types/matech'
 import { useAuth } from '@/hooks/use-auth'
+import { authHeaders } from '@/lib/platform-state-client'
 
 interface Message {
   id: string
@@ -148,6 +149,7 @@ export default function MaTechChat({
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          ...(await authHeaders()),
         },
         body: JSON.stringify({
           courseId,
@@ -155,7 +157,7 @@ export default function MaTechChat({
           question: queryToSend,
           studentName: effectiveStudentName,
           chatHistory,
-          userId: user?.id,
+          lessonContext,
         }),
       })
 
@@ -178,8 +180,8 @@ export default function MaTechChat({
         setRemainingDaily(data.remainingDaily)
       }
 
-      // Activar cooldown de 10 segundos
-      setCooldownRemaining(10)
+      // Pausa breve entre preguntas
+      setCooldownRemaining(5)
     } catch (err: any) {
       console.error('[MaTech Chat] Error:', err)
       const errorMsg: Message = {
