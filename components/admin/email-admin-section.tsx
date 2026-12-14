@@ -508,7 +508,7 @@ export default function EmailAdminSection() {
               <ul className="text-xs text-[#1E293B] space-y-1 list-disc list-inside">
                 <li>Bienvenida a Legado Docente</li>
                 <li>Contraseña cambiada (alerta de seguridad)</li>
-                <li>Pago aprobado (integrable con Wompi/Nequi)</li>
+                <li>Pago aprobado (automático con Wompi)</li>
                 <li>Matrícula exitosa</li>
                 <li>Certificado disponible</li>
                 <li>Curso finalizado</li>

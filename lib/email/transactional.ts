@@ -99,7 +99,7 @@ export const OFFICIAL_TEMPLATES: Record<EmailTemplateId, TemplateMetadata> = {
   'payment-approved': {
     id: 'payment-approved',
     name: 'Pago aprobado',
-    triggerEvent: 'Transacción verificada y aprobada por pasarela (Wompi / Nequi)',
+    triggerEvent: 'Transacción verificada y aprobada por pasarela (Wompi)',
     bannerTitle: 'Has invertido en tu futuro',
     buttonLabel: 'Ver mi compra',
     handler: 'resend',
@@ -140,7 +140,7 @@ export const OFFICIAL_TEMPLATES: Record<EmailTemplateId, TemplateMetadata> = {
       courseName: 'Curso Integral Concurso Docente 140h',
       duration: '140 horas académicas',
       certificateCode: 'CERT-LD-2026-00456',
-      certificateUrl: 'https://legadodocente.com/?view=dashboard',
+      certificateUrl: 'https://www.legadodocente.com/aulavirtual/certificados',
     },
   },
   'course-completed': {
@@ -181,7 +181,7 @@ export const OFFICIAL_TEMPLATES: Record<EmailTemplateId, TemplateMetadata> = {
       description: 'Entrenamiento intensivo en resolución de casos y competencias pedagógicas.',
       duration: '40 horas prácticas',
       price: '$149.000 COP',
-      courseUrl: 'https://legadodocente.com/?view=courses',
+      courseUrl: 'https://www.legadodocente.com/cursos',
     },
   },
 };

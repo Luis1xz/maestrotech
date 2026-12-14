@@ -45,7 +45,7 @@ function PagoConfirmadoContent() {
 
       setIsReporting(true)
       try {
-        const res = await fetch('/api/payments/nequi', {
+        const res = await fetch('/api/payments', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -83,7 +83,7 @@ function PagoConfirmadoContent() {
     setReference(cleanRef)
 
     try {
-      const res = await fetch('/api/payments/nequi', {
+      const res = await fetch('/api/payments', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

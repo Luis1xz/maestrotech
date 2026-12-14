@@ -56,3 +56,31 @@ export async function notifyEnrollmentActive(opts: {
     console.warn('[notifyEnrollmentActive] No se pudo enviar el aviso:', err)
   }
 }
+
+/** Avisa que el certificado del curso está disponible. */
+export async function notifyCertificateIssued(opts: {
+  userId?: string
+  email?: string
+  name?: string
+  courseName?: string
+  certificateCode?: string
+}): Promise<void> {
+  try {
+    const to = await resolveUserEmail(opts.userId, opts.email)
+    if (!to) return
+    await sendTransactionalEmail({
+      templateId: 'certificate-available',
+      to,
+      data: {
+        userName: (opts.name || to.split('@')[0]).split(' ')[0],
+        courseName: opts.courseName || 'Ingreso a la carrera docente (140 h)',
+        duration: '140 horas',
+        certificateCode: opts.certificateCode || '',
+        certificateUrl: 'https://www.legadodocente.com/aulavirtual/certificados',
+      },
+      idempotencyKey: `cert_${opts.certificateCode || opts.userId}`,
+    })
+  } catch (err) {
+    console.warn('[notifyCertificateIssued] No se pudo enviar el aviso:', err)
+  }
+}

@@ -140,7 +140,7 @@ export const PAGE_DESCRIPTIONS: Record<AppView, string> = {
   courses: 'Cursos de Legado Docente para el concurso de méritos: ingreso a la carrera docente, con videos, lecturas oficiales, talleres en vivo y simulacros.',
   learning: 'Curso de preparación para el ingreso a la carrera docente: 13 módulos, simulacros de entrada y salida, videos interactivos, lecturas oficiales y talleres en vivo.',
   exam: 'Simulador de preguntas tipo CNSC con explicación de cada respuesta para el concurso docente.',
-  pricing: 'Planes y pagos de Legado Docente. Pago seguro con Nequi y Wompi.',
+  pricing: 'Planes y pagos de Legado Docente. Pago seguro en línea con Wompi.',
   dashboard: 'Aula virtual de Legado Docente.',
   about: 'Misión, visión, principios y política de calidad académica de Legado Docente, la plataforma de desarrollo profesional para educadores colombianos.',
 }

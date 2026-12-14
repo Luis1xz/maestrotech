@@ -16,6 +16,10 @@ const nextConfig = {
     unoptimized: true,
   },
   // URLs en español para las páginas que ya existían
+  // Dirección de retorno antigua del enlace de pago: lleva a la confirmación (conserva ?id=…).
+  async redirects() {
+    return [{ source: '/nequi-exito', destination: '/pago-confirmado', permanent: true }]
+  },
   async rewrites() {
     return [
       { source: '/panel-docente', destination: '/teacher' },

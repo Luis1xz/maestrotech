@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { notifyEnrollmentActive } from '@/lib/email/notify'
+import { notifyEnrollmentActive, notifyCertificateIssued } from '@/lib/email/notify'
 import { readStore, writeStore, hydrateStore, flushStore } from '@/lib/platform-store-server'
 import { getRequestUser, isStaff, RequestUser } from '@/lib/supabase/request-user'
 import type { PlatformStateData } from '@/lib/platform-store'
@@ -19,9 +19,9 @@ const SELF_ACTIONS = new Set(['upsert_progress', 'upsert_lesson_progress', 'upse
 function sanitizeFor(state: PlatformStateData, me: RequestUser | null): PlatformStateData {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const users = (state.users || []).map(({ password, ...u }) => u)
-  // Los pagos solo los ve un administrador (se consultan por /api/payments/nequi).
+  // Los pagos solo los ve un administrador (se consultan por /api/payments).
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const { nequi_payments, matech_usage, email_logs, ...rest } = state as PlatformStateData & { nequi_payments?: unknown; matech_usage?: unknown; email_logs?: unknown }
+  const { payment_records, matech_usage, email_logs, welcome_sent, ...rest } = state as PlatformStateData & { payment_records?: unknown; matech_usage?: unknown; email_logs?: unknown; welcome_sent?: unknown }
   state = rest as PlatformStateData
   if (me?.role === 'admin') return { ...state, users }
   if (isStaff(me)) return { ...state, users }
@@ -84,6 +84,11 @@ export async function POST(request: NextRequest) {
       payload = clean
     }
     const state = readStore()
+    const isNewCertificate =
+      action === 'upsert_certificate' &&
+      !state.certificates.some(
+        (c) => c.id === payload?.id || (c.user_id === payload?.user_id && c.course_id === payload?.course_id)
+      )
     // Para avisar por correo cuando un administrador activa una matrícula
     const prevEnrollmentStatus =
       action === 'upsert_enrollment'
@@ -355,6 +360,17 @@ export async function POST(request: NextRequest) {
         name: payload.student_name || user?.full_name,
         courseName: course?.title,
         reference: `manual_${payload.user_id}_${payload.course_id}`,
+      })
+    }
+    if (isNewCertificate) {
+      const course = state.courses.find((c) => c.id === payload.course_id)
+      const user = state.users.find((u) => u.id === payload.user_id)
+      await notifyCertificateIssued({
+        userId: payload.user_id,
+        email: user?.email || me?.email,
+        name: user?.full_name || undefined,
+        courseName: course?.title,
+        certificateCode: payload.certificate_number,
       })
     }
     return json({ success: true, state: sanitizeFor(state, me) })

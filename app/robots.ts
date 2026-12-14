@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: '*',
         allow: '/',
         // Paneles, aula virtual y APIs no deben aparecer en buscadores.
-        disallow: ['/api/', '/aulavirtual', '/panel-docente', '/superusuario', '/teacher', '/admin', '/auth/', '/pago-confirmado', '/nequi-exito'],
+        disallow: ['/api/', '/aulavirtual', '/panel-docente', '/superusuario', '/teacher', '/admin', '/auth/', '/pago-confirmado'],
       },
     ],
     sitemap: `${SITE}/sitemap.xml`,

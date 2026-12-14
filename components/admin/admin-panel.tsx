@@ -21,7 +21,7 @@ import {
   getAllEnrollmentsForTeacher,
   EnrollmentWithStudentAndCourse,
 } from '@/services/enrollments'
-import { getAllNequiPayments, confirmNequiPayment, NequiPaymentRecord } from '@/services/payments'
+import { getAllPayments, confirmPayment, PaymentRecord } from '@/services/payments'
 import { Course } from '@/types/database'
 import Link from 'next/link'
 import MaTechAdminSection from '@/components/admin/matech-admin-section'
@@ -82,8 +82,8 @@ export default function AdminPanel() {
     text: string
   } | null>(null)
 
-  // Pagos Nequi Negocio
-  const [nequiPayments, setNequiPayments] = useState<NequiPaymentRecord[]>([])
+  // Pagos
+  const [payments, setPayments] = useState<PaymentRecord[]>([])
   const [confirmingPaymentId, setConfirmingPaymentId] = useState<string | null>(null)
   const [paymentFeedback, setPaymentFeedback] = useState<{
     type: 'success' | 'error'
@@ -110,7 +110,7 @@ export default function AdminPanel() {
       getAdminUsersList(token),
       getAllCoursesForTeacher(),
       getAllEnrollmentsForTeacher(),
-      getAllNequiPayments(),
+      getAllPayments(),
       getAllCandidates(),
     ])
 
@@ -124,7 +124,7 @@ export default function AdminPanel() {
       setSelectedCourseId((prev) => prev || coursesRes.data?.[0]?.id || '')
     }
     if (enrollsRes.data) setEnrollments(enrollsRes.data)
-    if (paymentsRes) setNequiPayments(paymentsRes)
+    if (paymentsRes) setPayments(paymentsRes)
     if (candidatesRes) setCandidates(candidatesRes)
     setLoadingData(false)
   }, [token])
@@ -294,12 +294,12 @@ export default function AdminPanel() {
     }
   }
 
-  // Confirmar pago Nequi y activar matrícula instantánea
-  const handleConfirmNequiPayment = async (paymentId: string) => {
+  // Confirmar pago y activar matrícula
+  const handleConfirmPayment = async (paymentId: string) => {
     setPaymentFeedback(null)
     setConfirmingPaymentId(paymentId)
     const adminName = profile?.full_name || 'Superusuario Legado Docente'
-    const res = await confirmNequiPayment(paymentId, adminName)
+    const res = await confirmPayment(paymentId, adminName)
     setConfirmingPaymentId(null)
 
     if (res.success) {
@@ -1237,7 +1237,7 @@ export default function AdminPanel() {
                 <div className="p-5 rounded-2xl bg-white border border-[#E5EDF5] shadow-xs">
                   <p className="text-xs text-[#536B83] mb-1 font-medium">Total Recaudado en Línea</p>
                   <p className="font-display font-bold text-2xl text-[#142D49] font-mono">
-                    ${nequiPayments
+                    ${payments
                       .filter((p) => p.status === 'completed')
                       .reduce((acc, p) => acc + (p.amount || 0), 0)
                       .toLocaleString('es-CO')}{' '}
@@ -1249,7 +1249,7 @@ export default function AdminPanel() {
                 <div className="p-5 rounded-2xl bg-white border border-[#E9A83A]/30 shadow-xs">
                   <p className="text-xs text-[#E9A83A] font-bold mb-1">Pagos Pendientes por Validar</p>
                   <p className="font-display font-bold text-2xl text-[#142D49]">
-                    {nequiPayments.filter((p) => p.status === 'pending').length}
+                    {payments.filter((p) => p.status === 'pending').length}
                   </p>
                   <p className="text-[11px] text-[#536B83] mt-1">Requieren confirmación de 1 clic</p>
                 </div>
@@ -1257,7 +1257,7 @@ export default function AdminPanel() {
                 <div className="p-5 rounded-2xl bg-white border border-emerald-200 shadow-xs">
                   <p className="text-xs text-emerald-600 font-bold mb-1">Matrículas Activas Verificadas</p>
                   <p className="font-display font-bold text-2xl text-[#142D49]">
-                    {nequiPayments.filter((p) => p.status === 'completed').length}
+                    {payments.filter((p) => p.status === 'completed').length}
                   </p>
                   <p className="text-[11px] text-[#536B83] mt-1">Estudiantes con acceso Pro</p>
                 </div>
@@ -1283,7 +1283,7 @@ export default function AdminPanel() {
                   </button>
                 </div>
 
-                {nequiPayments.length === 0 ? (
+                {payments.length === 0 ? (
                   <div className="text-center py-12 text-xs text-[#536B83]">
                     No hay transacciones registradas aún.
                   </div>
@@ -1302,7 +1302,7 @@ export default function AdminPanel() {
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#E5EDF5]">
-                        {nequiPayments.map((p) => (
+                        {payments.map((p) => (
                           <tr key={p.id} className="hover:bg-[#F3F8FD] transition-colors">
                             <td className="py-4 pr-3">
                               <p className="font-bold text-[#142D49]">{p.userName}</p>
@@ -1320,11 +1320,8 @@ export default function AdminPanel() {
                             <td className="py-4 pr-3">
                               <div className="space-y-0.5">
                                 <span className="inline-block px-2 py-0.5 rounded bg-[#176FC1]/10 text-[#176FC1] font-mono font-bold text-[11px]">
-                                  {p.nequiReference}
+                                  {p.reference || '—'}
                                 </span>
-                                {p.nequiPhone && (
-                                  <p className="text-[10px] text-[#536B83]">Contacto: {p.nequiPhone}</p>
-                                )}
                               </div>
                             </td>
                             <td className="py-4 pr-3 text-[#536B83] text-[11px]">
@@ -1349,7 +1346,7 @@ export default function AdminPanel() {
                             <td className="py-4 text-right">
                               {p.status === 'pending' ? (
                                 <button
-                                  onClick={() => handleConfirmNequiPayment(p.id)}
+                                  onClick={() => handleConfirmPayment(p.id)}
                                   disabled={confirmingPaymentId === p.id}
                                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs disabled:opacity-50 transition-colors"
                                 >

@@ -93,9 +93,9 @@ export async function POST(req: NextRequest) {
         }
       })
 
-      // Delegar registro a /api/payments/nequi con autenticación interna
+      // Registrar el pago en /api/payments con autenticación interna
       const baseUrl = req.nextUrl.origin
-      await fetch(`${baseUrl}/api/payments/nequi`, {
+      await fetch(`${baseUrl}/api/payments`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -110,7 +110,7 @@ export async function POST(req: NextRequest) {
         }),
       }).catch(() => {})
 
-      // Los correos de pago aprobado y matrícula activa los envía /api/payments/nequi (auto_enroll_payment).
+      // Los correos de pago aprobado y matrícula activa los envía /api/payments (auto_enroll_payment).
     }
 
     await flushStore()

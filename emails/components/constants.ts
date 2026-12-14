@@ -45,9 +45,9 @@ export const EMAIL_ASSETS = {
 export const BRAND = {
   name: 'Legado Docente',
   slogan: 'Aprende, comparte, deja huella.',
-  siteUrl: 'https://legadodocente.com',
-  dashboardUrl: 'https://legadodocente.com/?view=dashboard',
-  coursesUrl: 'https://legadodocente.com/?view=courses',
+  siteUrl: 'https://www.legadodocente.com',
+  dashboardUrl: 'https://www.legadodocente.com/aulavirtual',
+  coursesUrl: 'https://www.legadodocente.com/cursos',
   supportUrl: 'https://wa.me/573108924512?text=Hola,%20necesito%20soporte%20en%20Legado%20Docente',
   supportEmail: 'soporte@legadodocente.com',
   year: new Date().getFullYear(),

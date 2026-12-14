@@ -79,8 +79,7 @@ export default function PricingView({ onNavigate }: PricingProps) {
 
   const handlePlanClick = (planName: string) => {
     if (planName === 'Docente Pro') {
-      const paymentUrl = 'https://checkout.nequi.wompi.co/l/4X0ger'
-      window.open(paymentUrl, '_blank')
+      window.open(PAYMENT_CONFIG.paymentUrl, '_blank')
     } else if (planName === 'Institucional') {
       window.open(
         'https://wa.me/573108924512?text=Hola,%20deseo%20información%20sobre%20el%20Plan%20Institucional%20para%20colegios',

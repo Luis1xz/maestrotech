@@ -4,7 +4,7 @@ import { getRequestUser } from '@/lib/supabase/request-user'
 import { verifyWompiTransaction } from '@/lib/payments/wompi'
 import { notifyEnrollmentActive } from '@/lib/email/notify'
 
-export interface NequiPaymentRecord {
+export interface PaymentRecord {
   id: string
   userId: string
   userEmail: string
@@ -14,9 +14,8 @@ export interface NequiPaymentRecord {
   planName?: string
   amount: number
   currency: string
-  nequiPhone: string
-  nequiReference: string
-  provider: 'nequi'
+  reference: string
+  provider: 'wompi'
   status: 'pending' | 'completed' | 'rejected'
   createdAt: string
   confirmedAt?: string
@@ -24,12 +23,12 @@ export interface NequiPaymentRecord {
   notes?: string
 }
 
-// Los pagos se guardan en el estado de la plataforma (persistido en Supabase), no en memoria.
-type StoreWithPayments = { nequi_payments?: NequiPaymentRecord[] }
-function paymentsOf(state: unknown): NequiPaymentRecord[] {
+// Los pagos se guardan en el estado de la plataforma (persistido en Supabase).
+type StoreWithPayments = { payment_records?: PaymentRecord[] }
+function paymentsOf(state: unknown): PaymentRecord[] {
   const st = state as StoreWithPayments
-  if (!st.nequi_payments) st.nequi_payments = []
-  return st.nequi_payments
+  if (!st.payment_records) st.payment_records = []
+  return st.payment_records
 }
 
 export async function GET(req: NextRequest) {
@@ -53,8 +52,8 @@ export async function POST(req: NextRequest) {
     const { action, payload } = body
 
     if (action === 'create') {
-      const newPayment: NequiPaymentRecord = {
-        id: `neq_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+      const newPayment: PaymentRecord = {
+        id: `pay_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
         userId: payload.userId || 'guest_user',
         userEmail: payload.userEmail || 'usuario@legadodocente.co',
         userName: payload.userName || 'Docente Aspirante',
@@ -63,12 +62,11 @@ export async function POST(req: NextRequest) {
         planName: payload.planName || 'Docente Pro',
         amount: payload.amount || 39900,
         currency: 'COP',
-        nequiPhone: payload.nequiPhone || '',
-        nequiReference: payload.nequiReference || `NQ${Math.floor(100000 + Math.random() * 900000)}`,
-        provider: 'nequi',
-        status: payload.status || 'pending',
+        reference: String(payload.reference || ''),
+        provider: 'wompi',
+        status: 'pending',
         createdAt: new Date().toISOString(),
-        notes: payload.notes || 'Registrado por usuario vía Nequi Negocio',
+        notes: payload.notes || 'Comprobante reportado por el estudiante',
       }
 
       mutateStore((state) => {
@@ -111,7 +109,7 @@ export async function POST(req: NextRequest) {
           existingEnroll.status = 'active'
         } else {
           state.enrollments.unshift({
-            id: `enr_neq_${Date.now()}`,
+            id: `enr_pay_${Date.now()}`,
             user_id: payment.userId,
             course_id: payment.courseId,
             enrolled_at: new Date().toISOString(),
@@ -129,7 +127,7 @@ export async function POST(req: NextRequest) {
         name: payment.userName,
         courseName: payment.courseTitle,
         amount: payment.amount,
-        reference: payment.nequiReference || payment.id,
+        reference: payment.reference || payment.id,
       })
       return NextResponse.json({
         success: true,
@@ -156,7 +154,7 @@ export async function POST(req: NextRequest) {
         const check = await verifyWompiTransaction(reference)
         if (check.approved) {
           isVerifiedByGateway = true
-          transactionConfirmedBy = 'Validación Oficial Wompi/Nequi en Vivo'
+          transactionConfirmedBy = 'Verificado en vivo con Wompi'
           if (check.email && !userEmail) userEmail = check.email
         } else if (!isVerifiedByGateway) {
           isVerifiedByGateway = false
@@ -224,28 +222,27 @@ export async function POST(req: NextRequest) {
         }
 
         // Registrar el pago en la lista de pagos para el Superusuario
-        const paymentRecord: NequiPaymentRecord = {
-          id: `neq_ret_${Date.now()}`,
+        const paymentRecord: PaymentRecord = {
+          id: `pay_${Date.now()}`,
           userId: targetUserId,
           userEmail: userEmail || 'estudiante@legadodocente.co',
           userName: userName || 'Docente Aspirante',
           courseId: courseId || 'plan_pro',
-          courseTitle: 'Plan Docente Pro (Redirección Nequi)',
+          courseTitle: 'Plan Docente Pro',
           planName: 'Docente Pro',
           amount: transactionAmount,
           currency: 'COP',
-          nequiPhone: 'Nequi Retorno',
-          nequiReference: reference || `NQ${Math.floor(100000 + Math.random() * 900000)}`,
-          provider: 'nequi',
+          reference: reference || '',
+          provider: 'wompi',
           status: isVerifiedByGateway ? 'completed' : 'pending',
           createdAt: new Date().toISOString(),
           confirmedAt: isVerifiedByGateway ? new Date().toISOString() : undefined,
           confirmedBy: isVerifiedByGateway
-            ? transactionConfirmedBy || 'Webhook Pasarela Nequi/Wompi'
+            ? transactionConfirmedBy || 'Webhook de Wompi'
             : undefined,
           notes: isVerifiedByGateway
             ? (transactionConfirmedBy || 'Confirmado automáticamente por Wompi')
-            : 'Comprobante reportado vía redirección. Requiere confirmación del Superusuario.',
+            : 'Comprobante reportado. Requiere confirmación del superusuario.',
         }
         paymentsOf(state).unshift(paymentRecord)
       })
@@ -272,7 +269,7 @@ export async function POST(req: NextRequest) {
     await flushStore()
     return NextResponse.json({ success: false, error: 'Acción no soportada' }, { status: 400 })
   } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : 'Error al procesar pago Nequi'
+    const msg = err instanceof Error ? err.message : 'Error al procesar el pago'
     await flushStore()
     return NextResponse.json({ success: false, error: msg }, { status: 500 })
   }
