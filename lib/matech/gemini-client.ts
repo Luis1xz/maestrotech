@@ -167,7 +167,7 @@ export async function generateMaTechResponse(params: {
             contents,
             generationConfig: { temperature: 0.3, maxOutputTokens: 1500, topP: 0.95 },
           }),
-          signal: AbortSignal.timeout(25000),
+          signal: AbortSignal.timeout(45000),
         })
         if (res.ok) {
           const data = await res.json()
