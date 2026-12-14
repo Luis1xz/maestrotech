@@ -148,7 +148,7 @@ export async function generateMaTechResponse(params: {
   if (apiKey) {
     const candidates = Array.from(
       new Set(
-        [process.env.MATECH_GEMINI_MODEL, 'gemini-3.5-flash', 'gemini-flash-latest', 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest'].filter(
+        [process.env.MATECH_GEMINI_MODEL, 'gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-flash-latest', 'gemini-flash-lite-latest'].filter(
           Boolean
         ) as string[]
       )
@@ -157,7 +157,10 @@ export async function generateMaTechResponse(params: {
       ...history.map((h) => ({ role: h.role === 'user' ? 'user' : 'model', parts: [{ text: h.text }] })),
       { role: 'user', parts: [{ text: userTurn }] },
     ]
+    const started = Date.now()
     for (const model of candidates) {
+      const budget = 50000 - (Date.now() - started)
+      if (budget < 5000) break
       try {
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
           method: 'POST',
@@ -167,7 +170,7 @@ export async function generateMaTechResponse(params: {
             contents,
             generationConfig: { temperature: 0.3, maxOutputTokens: 1500, topP: 0.95 },
           }),
-          signal: AbortSignal.timeout(45000),
+          signal: AbortSignal.timeout(Math.min(22000, budget)),
         })
         if (res.ok) {
           const data = await res.json()
@@ -189,10 +192,11 @@ export async function generateMaTechResponse(params: {
         }
         const errText = (await res.text()).slice(0, 300)
         console.warn(`[MaTech Gemini] ${model} HTTP ${res.status}:`, errText)
-        if (res.status !== 404 && res.status !== 400) break
-      } catch (err) {
-        console.warn(`[MaTech Gemini] ${model} excepción:`, err)
-        break
+        // Clave inválida o sin permisos: no tiene sentido probar otros modelos
+        if (res.status === 401 || res.status === 403) break
+        // 404/400 (modelo retirado), 429/503 (saturado): se prueba el siguiente
+      } catch (err: any) {
+        console.warn(`[MaTech Gemini] ${model} excepción:`, err?.name || err)
       }
     }
   }
