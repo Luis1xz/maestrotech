@@ -1,7 +1,10 @@
 -- Seguridad: un usuario puede editar su perfil, pero NO su rol.
--- Antes, la política "Users can update their own profile" permitía que cualquier estudiante
--- se pusiera role = 'admin' y obtuviera permisos de superusuario (is_admin() lee profiles.role).
--- Solo un administrador o el servidor (service role) cambian roles; los perfiles nuevos nacen como estudiante.
+-- La política "Users can update their own profile" permitía que cualquier estudiante
+-- se pusiera role = 'admin' (is_admin() lee profiles.role).
+-- Regla: si la petición viene de un usuario final (JWT con rol 'authenticated' o 'anon')
+-- y ese usuario no es administrador, el rol no cambia. El servidor (service_role) y las
+-- conexiones directas a la base de datos (sin JWT) sí pueden cambiarlo.
+-- Nota: no se usa current_user porque en una función SECURITY DEFINER siempre es el dueño.
 
 create or replace function public.protect_profile_role()
 returns trigger
@@ -10,12 +13,10 @@ security definer
 set search_path to 'public'
 as $$
 begin
-  if new.role is distinct from old.role then
-    if coalesce(auth.role(), '') <> 'service_role'
-       and current_user not in ('postgres', 'service_role', 'supabase_admin')
-       and not public.is_admin() then
-      new.role := old.role;
-    end if;
+  if new.role is distinct from old.role
+     and coalesce(auth.role(), '') in ('authenticated', 'anon')
+     and not public.is_admin() then
+    new.role := old.role;
   end if;
   return new;
 end;
@@ -33,8 +34,7 @@ security definer
 set search_path to 'public'
 as $$
 begin
-  if coalesce(auth.role(), '') <> 'service_role'
-     and current_user not in ('postgres', 'service_role', 'supabase_admin')
+  if coalesce(auth.role(), '') in ('authenticated', 'anon')
      and not public.is_admin() then
     new.role := 'student';
   end if;
