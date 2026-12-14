@@ -223,15 +223,31 @@ export default function ExamSimulator({ onNavigate }: ExamProps) {
     const { data } = await getExamQuestions()
     let pool = DIAGNOSTIC_QUESTIONS
     if (data && data.length > 0) {
-      const mapped: SimulatorQuestion[] = data.map((q) => ({
-        id: q.id,
-        text: q.text,
-        options: q.options,
-        correct: typeof q.correct === 'number' ? q.correct : 0,
-        explanation: q.explanation,
-        competency: q.competency,
-      }))
-      pool = mapped
+      // Las respuestas se piden al servidor (solo estudiantes matriculados)
+      let key: Record<string, { correct: number; explanation?: string }> = {}
+      try {
+        const { authHeaders } = await import('@/lib/platform-state-client')
+        const res = await fetch('/api/exams/answers', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', ...(await authHeaders()) },
+          body: JSON.stringify({ ids: data.map((q) => q.id) }),
+        })
+        const json = await res.json().catch(() => ({}))
+        if (res.ok && json.key) key = json.key
+      } catch {
+        // sin clave: se usa el diagnóstico gratuito
+      }
+      const mapped: SimulatorQuestion[] = data
+        .filter((q) => key[q.id])
+        .map((q) => ({
+          id: q.id,
+          text: q.text,
+          options: q.options,
+          correct: key[q.id].correct,
+          explanation: key[q.id].explanation || '',
+          competency: q.competency,
+        }))
+      if (mapped.length > 0) pool = mapped
     }
     setQuestions(pool)
     setSelected(Array(pool.length).fill(null))

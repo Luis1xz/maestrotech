@@ -1,12 +1,13 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
-import { fetchPlatformState } from '@/lib/platform-state-client'
+import { fetchPlatformState, authHeaders } from '@/lib/platform-state-client'
 
 /**
  * Simulacro interactivo dentro de una lección (Paso 1 «Simulacro de entrada» y Paso 5 «Simulacro de salida»).
  * Toma las preguntas del banco (exam_questions) cuyo campo `exam` coincide, p. ej. «M0 · Simulacro de entrada».
  * Un intento por dispositivo; el resultado queda guardado en localStorage.
+ * Las respuestas correctas no llegan al navegador hasta que el estudiante entrega (/api/exams/answers).
  */
 
 interface Q {
@@ -14,11 +15,13 @@ interface Q {
   number?: number
   text: string
   options: string[]
-  correct: number
+  correct?: number
   explanation?: string
   competency?: string
   exam?: string
 }
+
+type AnswerKey = Record<string, { correct: number; explanation?: string }>
 
 interface Saved {
   phase: 'intro' | 'run' | 'done'
@@ -28,6 +31,7 @@ interface Saved {
   end?: number
   timeout?: boolean
   entry?: number | null
+  key?: AnswerKey
 }
 
 const L = 'ABCD'
@@ -102,7 +106,24 @@ export default function LessonExam({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [left, st.phase])
 
-  const finish = (timeout = false, force = false) => {
+  const [keyError, setKeyError] = useState<string | null>(null)
+  const fetchKey = async (): Promise<AnswerKey | null> => {
+    try {
+      const res = await fetch('/api/exams/answers', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...(await authHeaders()) },
+        body: JSON.stringify({ exam: examName }),
+      })
+      const json = await res.json().catch(() => ({}))
+      if (res.ok && json.key) return json.key as AnswerKey
+      setKeyError(json.error || 'No se pudieron cargar las respuestas.')
+    } catch {
+      setKeyError('Sin conexión: las respuestas se mostrarán cuando vuelva a abrir este paso.')
+    }
+    return null
+  }
+
+  const finish = async (timeout = false, force = false) => {
     if (!questions) return
     const missing = questions.length - Object.keys(st.ans).length
     if (!timeout && !force && missing > 0) {
@@ -110,22 +131,37 @@ export default function LessonExam({
       return
     }
     setWarn(false)
-    save({ ...st, phase: 'done', end: Date.now(), timeout })
+    const key = await fetchKey()
+    save({ ...st, phase: 'done', end: Date.now(), timeout, key: key || undefined })
     onFinished?.()
   }
 
+  // Si el intento ya terminó pero aún no tiene la clave (p. ej., sin conexión al entregar), se pide de nuevo.
+  useEffect(() => {
+    if (st.phase === 'done' && !st.key && questions?.length) {
+      fetchKey().then((key) => key && save({ ...st, key }))
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [st.phase, !!st.key, questions?.length])
+
+  // Preguntas con su respuesta correcta (solo después de entregar)
+  const graded = useMemo(
+    () => (questions || []).map((q) => ({ ...q, correct: st.key?.[q.id]?.correct ?? -1, explanation: st.key?.[q.id]?.explanation })),
+    [questions, st.key]
+  )
+
   const result = useMemo(() => {
-    if (!questions) return null
-    const ok = questions.filter((q, i) => st.ans[i] === q.correct).length
+    if (!questions || !st.key) return null
+    const ok = graded.filter((q, i) => st.ans[i] === q.correct).length
     const comp: Record<string, [number, number]> = {}
-    questions.forEach((q, i) => {
+    graded.forEach((q, i) => {
       const k = q.competency || 'General'
       comp[k] = comp[k] || [0, 0]
       comp[k][1]++
       if (st.ans[i] === q.correct) comp[k][0]++
     })
     return { ok, pct: Math.round((ok / Math.max(1, questions.length)) * 100), comp }
-  }, [questions, st.ans])
+  }, [questions, graded, st.key, st.ans])
 
   if (!questions) {
     return <div className="bg-white rounded-2xl p-8 text-center text-sm text-[#64748B] border border-[#E2E8F0]">Cargando simulacro…</div>
@@ -264,7 +300,15 @@ export default function LessonExam({
   }
 
   // Resultados
-  const r = result!
+  if (!result) {
+    return (
+      <div className={card}>
+        <p className="text-sm text-[#1E293B]">Su intento quedó entregado.</p>
+        <p className="text-sm text-[#64748B] mt-1">{keyError || 'Calculando su resultado…'}</p>
+      </div>
+    )
+  }
+  const r = result
   const mins = st.start && st.end ? Math.max(1, Math.round((st.end - st.start) / 60000)) : 0
   const gain = (e: number) => (e >= 100 ? null : (r.pct - e) / (100 - e))
   return (
@@ -327,7 +371,7 @@ export default function LessonExam({
       )}
 
       <h4 className="font-extrabold text-[#002299] pt-2">Revisión pregunta por pregunta</h4>
-      {questions.map((q, i) => {
+      {graded.map((q, i) => {
         const s = st.ans[i]
         const good = s === q.correct
         return (
@@ -357,7 +401,7 @@ export default function LessonExam({
             </div>
             {q.explanation && (
               <div className="mt-3 p-3 rounded-lg bg-[#FFFBEB] border-l-4 border-[#C99E32] text-sm">
-                <b>Respuesta correcta: {L[q.correct]}.</b> {q.explanation}
+                <b>Respuesta correcta: {L[q.correct as number]}.</b> {q.explanation}
               </div>
             )}
           </div>

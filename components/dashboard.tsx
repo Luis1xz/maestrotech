@@ -685,7 +685,7 @@ export default function Dashboard({
                           Aún no tiene certificados emitidos
                         </h4>
                         <p className="text-xs text-[#1E293B] max-w-md mx-auto">
-                          Completa el 100% de las lecciones del curso de 140 horas o supera un simulacro oficial para generar su diploma verificable.
+                          Su certificado se emite al completar todos los pasos de los 13 módulos del curso.
                         </p>
                         <button
                           onClick={() => setActiveView('courses')}
@@ -1540,12 +1540,14 @@ export default function Dashboard({
               </div>
 
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                <button
-                  onClick={() => window.print()}
+                <a
+                  href={selectedCert.pdf_url || `/api/certificates/${selectedCert.certificate_number}/pdf`}
+                  target="_blank"
+                  rel="noopener"
                   className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs font-bold shadow-lg flex items-center justify-center gap-2"
                 >
-                  <Printer className="w-4 h-4" /> Imprimir / Guardar PDF
-                </button>
+                  <Printer className="w-4 h-4" /> Descargar certificado (PDF)
+                </a>
                 <button
                   onClick={() => setSelectedCert(null)}
                   className="px-6 py-2.5 rounded-xl glass border border-border/70 text-xs font-semibold text-foreground"

@@ -100,69 +100,22 @@ export async function getCertificateByNumber(
 }
 
 export async function issueCourseCertificate(
-  userId: string,
+  _userId: string,
   courseId: string
 ): Promise<{ data: CertificateWithCourse | null; error: Error | null }> {
+  // El certificado lo emite el servidor, y solo cuando el curso está terminado por completo.
   try {
-    const state = await fetchPlatformState()
-    const courseMap = new Map((state?.courses || []).map((c) => [c.id, c]))
-    const existing = (state?.certificates || []).find(
-      (c) => c.user_id === userId && c.course_id === courseId
-    )
-
-    if (existing) {
-      return {
-        data: {
-          ...existing,
-          course: courseMap.get(courseId),
-        },
-        error: null,
-      }
-    }
-
-    const randomCode = Math.floor(1000 + Math.random() * 9000)
-    const certNumber = `MT-2026-CNSC-${randomCode}`
-    const now = new Date().toISOString()
-
-    let dbCert: Certificate | null = null
-    if (isSupabaseConfigured()) {
-      try {
-        const client = getSupabase()
-        const { data } = await client
-          .from('certificates')
-          .insert({
-            user_id: userId,
-            course_id: courseId,
-            certificate_number: certNumber,
-            issued_at: now,
-            pdf_url: '/uploads/materials/guia-decreto-1278-estatuto-docente.pdf',
-          })
-          .select()
-          .single()
-
-        if (data) dbCert = data as Certificate
-      } catch {
-        // Continue to platform-state
-      }
-    }
-
-    const finalCert: Certificate = {
-      id: dbCert?.id || `cert-${Date.now()}`,
-      user_id: userId,
-      course_id: courseId,
-      certificate_number: dbCert?.certificate_number || certNumber,
-      issued_at: dbCert?.issued_at || now,
-      pdf_url: dbCert?.pdf_url || '/uploads/materials/guia-decreto-1278-estatuto-docente.pdf',
-    }
-
-    await mutatePlatformState('upsert_certificate', finalCert)
-    return {
-      data: {
-        ...finalCert,
-        course: courseMap.get(courseId),
-      },
-      error: null,
-    }
+    const { authHeaders } = await import('@/lib/platform-state-client')
+    const res = await fetch('/api/certificates/issue', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...(await authHeaders()) },
+      body: JSON.stringify({ courseId }),
+    })
+    const json = await res.json().catch(() => ({}))
+    if (!res.ok || !json.certificate) return { data: null, error: new Error(json.error || 'No se pudo emitir el certificado.') }
+    const state = await fetchPlatformState().catch(() => null)
+    const course = (state?.courses || []).find((c) => c.id === courseId)
+    return { data: { ...json.certificate, course }, error: null }
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : 'Error al emitir certificado'
     return { data: null, error: new Error(msg) }

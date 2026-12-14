@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { notifyEnrollmentActive, notifyCertificateIssued } from '@/lib/email/notify'
-import { readStore, writeStore, hydrateStore, flushStore } from '@/lib/platform-store-server'
+import { notifyEnrollmentActive } from '@/lib/email/notify'
+import { readStore, mutateStore, hydrateStore, flushStore } from '@/lib/platform-store-server'
 import { getRequestUser, isStaff, RequestUser } from '@/lib/supabase/request-user'
 import type { PlatformStateData } from '@/lib/platform-store'
+import { hasCourseAccess, courseIdOfModule } from '@/lib/access'
 
 // ── Permisos por acción ──
 // Contenido del curso: equipo docente (admin o instructor).
@@ -13,7 +14,8 @@ const STAFF_ACTIONS = new Set([
 // Matrículas y cuentas de otras personas: solo administradores.
 const ADMIN_ACTIONS = new Set(['upsert_enrollment', 'update_user_role', 'delete_user'])
 // Datos propios del estudiante: solo sobre su propio user_id.
-const SELF_ACTIONS = new Set(['upsert_progress', 'upsert_lesson_progress', 'upsert_candidate_profile', 'upsert_certificate', 'upsert_user'])
+// Los certificados los emite solo el servidor (/api/certificates/issue) al terminar el curso.
+const SELF_ACTIONS = new Set(['upsert_progress', 'upsert_lesson_progress', 'upsert_candidate_profile', 'upsert_gamification', 'upsert_user'])
 
 /** Quita contraseñas y, para quien no es del equipo, deja solo sus propios datos personales. */
 function sanitizeFor(state: PlatformStateData, me: RequestUser | null): PlatformStateData {
@@ -26,8 +28,26 @@ function sanitizeFor(state: PlatformStateData, me: RequestUser | null): Platform
   if (me?.role === 'admin') return { ...state, users }
   if (isStaff(me)) return { ...state, users }
   const mine = <T extends { user_id?: string }>(arr?: T[]) => (me ? (arr || []).filter((x) => x.user_id === me.id) : [])
+  // Contenido pagado: el video solo viaja a quien tiene acceso al curso (y como ruta, que se firma en /api/media/sign).
+  const access = new Map<string, boolean>()
+  const can = (courseId: string | null) => {
+    if (!courseId) return false
+    if (!access.has(courseId)) access.set(courseId, hasCourseAccess(state, me, courseId))
+    return access.get(courseId)!
+  }
+  const lessons = (state.lessons || []).map((l) =>
+    can((l as { course_id?: string | null }).course_id || courseIdOfModule(state, l.module_id)) ? l : { ...l, video_id: null }
+  )
+  // Las respuestas de los simulacros nunca viajan al navegador del estudiante (se piden al entregar: /api/exams/answers).
+  const exam_questions = (state.exam_questions || []).map((q) => {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { correct, correctAnswer, explanation, ...rest } = q as typeof q & { correctAnswer?: string }
+    return rest as typeof q
+  })
   return {
     ...state,
+    lessons,
+    exam_questions,
     users: me ? users.filter((u) => u.id === me.id) : [],
     enrollments: mine(state.enrollments),
     lesson_progress: mine(state.lesson_progress),
@@ -83,20 +103,17 @@ export async function POST(request: NextRequest) {
       const { password, ...clean } = payload
       payload = clean
     }
-    const state = readStore()
-    const isNewCertificate =
-      action === 'upsert_certificate' &&
-      !state.certificates.some(
-        (c) => c.id === payload?.id || (c.user_id === payload?.user_id && c.course_id === payload?.course_id)
-      )
+    const before = readStore()
     // Para avisar por correo cuando un administrador activa una matrícula
     const prevEnrollmentStatus =
       action === 'upsert_enrollment'
-        ? state.enrollments.find(
+        ? before.enrollments.find(
             (e) => e.id === payload?.id || (e.user_id === payload?.user_id && e.course_id === payload?.course_id)
           )?.status || null
         : null
 
+    // El cambio se aplica con control de versión: si otra petición guardó antes, se reaplica sobre lo más reciente.
+    const state = mutateStore((state) => {
     switch (action) {
       case 'upsert_course': {
         const course = payload
@@ -203,19 +220,6 @@ export async function POST(request: NextRequest) {
           }
         } else {
           state.lesson_progress.push(prog)
-        }
-        break
-      }
-
-      case 'upsert_certificate': {
-        const cert = payload
-        const idx = state.certificates.findIndex(
-          (c) => c.id === cert.id || (c.user_id === cert.user_id && c.course_id === cert.course_id)
-        )
-        if (idx >= 0) {
-          state.certificates[idx] = { ...state.certificates[idx], ...cert }
-        } else {
-          state.certificates.unshift(cert)
         }
         break
       }
@@ -345,11 +349,9 @@ export async function POST(request: NextRequest) {
       }
 
       default:
-        await flushStore()
-    return NextResponse.json({ error: `Acción desconocida: ${action}` }, { status: 400 })
+        break
     }
-
-    writeStore(state)
+    })
     await flushStore()
     if (action === 'upsert_enrollment' && payload?.status === 'active' && prevEnrollmentStatus !== 'active') {
       const course = state.courses.find((c) => c.id === payload.course_id)
@@ -360,17 +362,6 @@ export async function POST(request: NextRequest) {
         name: payload.student_name || user?.full_name,
         courseName: course?.title,
         reference: `manual_${payload.user_id}_${payload.course_id}`,
-      })
-    }
-    if (isNewCertificate) {
-      const course = state.courses.find((c) => c.id === payload.course_id)
-      const user = state.users.find((u) => u.id === payload.user_id)
-      await notifyCertificateIssued({
-        userId: payload.user_id,
-        email: user?.email || me?.email,
-        name: user?.full_name || undefined,
-        courseName: course?.title,
-        certificateCode: payload.certificate_number,
       })
     }
     return json({ success: true, state: sanitizeFor(state, me) })

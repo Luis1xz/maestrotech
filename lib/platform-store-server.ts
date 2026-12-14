@@ -25,6 +25,11 @@ const HYDRATE_TTL_MS = 3000
 
 let memoryCache: PlatformStateData | null = null
 let lastHydrated = 0
+/** Marca de versión de la fila (columna updated_at) sobre la que se hicieron los cambios en memoria. */
+let memoryVersion: string | null = null
+/** Cambios aplicados en memoria que aún no se confirman en Supabase (se reaplican si otra instancia escribió antes). */
+type Mutator = (state: PlatformStateData) => void
+let unsynced: Mutator[] = []
 let pendingWrite: Promise<void> | null = null
 let remoteAvailable = true
 
@@ -68,12 +73,21 @@ export async function hydrateStore(force = false): Promise<PlatformStateData> {
   const sb = remoteAvailable ? adminClient() : null
   if (sb) {
     try {
-      const { data, error } = await sb.from('platform_state').select('data').eq('id', STATE_ROW_ID).maybeSingle()
+      const { data, error } = await sb.from('platform_state').select('data, updated_at').eq('id', STATE_ROW_ID).maybeSingle()
       if (error) {
         // Tabla inexistente (migración sin aplicar): seguir con el respaldo local sin reintentar en cada petición.
         if (/relation|does not exist|schema cache/i.test(error.message)) remoteAvailable = false
       } else if (data?.data) {
         memoryCache = data.data as PlatformStateData
+        // Cambios locales que no alcanzaron a guardarse (p. ej., red caída): se reaplican sobre lo leído.
+        for (const m of unsynced) {
+          try {
+            m(memoryCache)
+          } catch {
+            // ignorar
+          }
+        }
+        memoryVersion = (data as { updated_at?: string }).updated_at || null
         lastHydrated = Date.now()
         writeTmp(memoryCache)
         return memoryCache
@@ -104,29 +118,84 @@ export function readStore(): PlatformStateData {
   return memoryCache
 }
 
+/**
+ * Escritura con control de versión: solo se guarda si nadie escribió desde la versión leída.
+ * Si otra instancia escribió antes, se relee la versión más reciente, se reaplican los cambios
+ * pendientes y se reintenta. Así dos escrituras simultáneas no se pisan.
+ */
+async function persist(sb: SupabaseClient): Promise<void> {
+  for (let attempt = 0; attempt < 6; attempt++) {
+    const batch = unsynced.length
+    const snapshot = memoryCache
+    const now = new Date().toISOString()
+    try {
+      let query = sb.from('platform_state').update({ data: snapshot, updated_at: now }).eq('id', STATE_ROW_ID)
+      if (memoryVersion) query = query.eq('updated_at', memoryVersion)
+      const { data, error } = await query.select('updated_at')
+      if (error) {
+        if (/relation|does not exist|schema cache/i.test(error.message)) remoteAvailable = false
+        return
+      }
+      if (data && data.length > 0) {
+        memoryVersion = (data[0] as { updated_at: string }).updated_at
+        unsynced = unsynced.slice(batch)
+        return
+      }
+      // Conflicto: otra instancia guardó primero. Releer y reaplicar los cambios pendientes.
+      const { data: latest } = await sb.from('platform_state').select('data, updated_at').eq('id', STATE_ROW_ID).maybeSingle()
+      if (!latest?.data) {
+        memoryVersion = null
+        continue
+      }
+      const base = latest.data as PlatformStateData
+      for (const m of unsynced) {
+        try {
+          m(base)
+        } catch {
+          // un cambio que ya no aplica se descarta
+        }
+      }
+      memoryCache = base
+      memoryVersion = (latest as { updated_at?: string }).updated_at || null
+      writeTmp(base)
+    } catch {
+      return // red caída: se reintenta en la próxima escritura
+    }
+  }
+}
+
+function schedule() {
+  const sb = remoteAvailable ? adminClient() : null
+  if (!sb) {
+    unsynced = []
+    return
+  }
+  const previous = pendingWrite
+  pendingWrite = (async () => {
+    if (previous) await previous
+    if (unsynced.length) await persist(sb)
+  })()
+}
+
+/** Reemplaza el estado completo (uso excepcional; preferir mutateStore). */
 export function writeStore(state: PlatformStateData): void {
   memoryCache = state
   lastHydrated = Date.now()
   writeTmp(state)
-  const sb = remoteAvailable ? adminClient() : null
-  if (!sb) return
-  const previous = pendingWrite
-  pendingWrite = (async () => {
-    if (previous) await previous
-    try {
-      const { error } = await sb
-        .from('platform_state')
-        .upsert({ id: STATE_ROW_ID, data: state, updated_at: new Date().toISOString() })
-      if (error && /relation|does not exist|schema cache/i.test(error.message)) remoteAvailable = false
-    } catch {
-      // se reintenta en la próxima escritura
-    }
-  })()
+  const snapshot = structuredClone(state)
+  unsynced.push((s) => {
+    Object.assign(s, structuredClone(snapshot))
+  })
+  schedule()
 }
 
 export function mutateStore(mutator: (state: PlatformStateData) => void): PlatformStateData {
   const state = readStore()
   mutator(state)
-  writeStore(state)
+  memoryCache = state
+  lastHydrated = Date.now()
+  writeTmp(state)
+  unsynced.push(mutator)
+  schedule()
   return state
 }

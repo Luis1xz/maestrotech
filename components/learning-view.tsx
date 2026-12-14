@@ -77,6 +77,7 @@ export default function LearningView({
 
   // Certificado modal
   const [certModalOpen, setCertModalOpen] = useState(false)
+  const [certNotice, setCertNotice] = useState<string | null>(null)
   const [issuedCert, setIssuedCert] = useState<CertificateWithCourse | null>(null)
   const [issuingCert, setIssuingCert] = useState(false)
 
@@ -271,11 +272,14 @@ export default function LearningView({
       return
     }
     setIssuingCert(true)
-    const { data } = await issueCourseCertificate(user.id, course.id)
+    setCertNotice(null)
+    const { data, error: certErr } = await issueCourseCertificate(user.id, course.id)
     setIssuingCert(false)
     if (data) {
       setIssuedCert(data)
       setCertModalOpen(true)
+    } else if (certErr) {
+      setCertNotice(certErr.message)
     }
   }
 
@@ -404,6 +408,9 @@ export default function LearningView({
               </button>
             )}
           </div>
+          {certNotice && (
+            <p className="mt-2 text-[11px] leading-snug text-[#9C7316] bg-[#FFF7E0] border border-[#C99E32]/30 rounded-lg px-2.5 py-2">{certNotice}</p>
+          )}
         </div>
 
         {/* Controles para Desplegar / Plegar Módulos a elección del alumno */}
@@ -1021,12 +1028,14 @@ export default function LearningView({
               </div>
 
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                <button
-                  onClick={() => window.print()}
+                <a
+                  href={issuedCert.pdf_url || `/api/certificates/${issuedCert.certificate_number}/pdf`}
+                  target="_blank"
+                  rel="noopener"
                   className="btn-gold-cta btn-gold-pill px-6 py-2.5 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer shadow-md"
                 >
-                  <Printer className="w-4 h-4" /> Imprimir / Guardar como PDF
-                </button>
+                  <Printer className="w-4 h-4" /> Descargar certificado (PDF)
+                </a>
                 <button
                   onClick={() => setCertModalOpen(false)}
                   className="px-6 py-2.5 rounded-xl bg-white border border-[#E2E8F0] text-xs font-bold text-[#1E293B] hover:bg-[#F8FAFC] transition-colors cursor-pointer"

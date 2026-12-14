@@ -70,36 +70,27 @@ export async function getMaterialSignedUrl(
     return { url: localBlobUrl, error: null }
   }
 
-  // 2. Si ya es una URL HTTP completa, ruta local (/uploads/... o /api/storage/file/...), blob: o data:
-  if (
-    path.startsWith('http://') ||
-    path.startsWith('https://') ||
-    path.startsWith('/') ||
-    path.startsWith('data:') ||
-    path.startsWith('blob:')
-  ) {
-    return { url: path, error: null }
-  }
+  // 2. Archivos del bucket privado course-materials (ruta o enlace firmado antiguo):
+  //    el servidor verifica la matrícula y entrega un enlace temporal.
+  const legacy = path.match(/\/storage\/v1\/object\/(?:sign|public|authenticated)\/course-materials\/([^?#]+)/)
+  const isPrivatePath =
+    !!legacy ||
+    !(path.startsWith('http://') || path.startsWith('https://') || path.startsWith('/') || path.startsWith('data:') || path.startsWith('blob:'))
 
-  if (!isSupabaseConfigured()) {
+  if (!isPrivatePath) {
     return { url: path, error: null }
   }
 
   try {
-    const client = getSupabase()
-    const { data, error } = await client.storage
-      .from(BUCKETS.MATERIALS)
-      .createSignedUrl(path, expiresInSeconds)
-
-    if (error || !data?.signedUrl) {
-      const { data: pubData } = client.storage.from(BUCKETS.THUMBNAILS).getPublicUrl(path)
-      if (pubData?.publicUrl) {
-        return { url: pubData.publicUrl, error: null }
-      }
-      return { url: null, error: new Error(error?.message || 'No se pudo obtener URL del archivo') }
-    }
-
-    return { url: data.signedUrl, error: null }
+    const { authHeaders } = await import('@/lib/platform-state-client')
+    const res = await fetch('/api/media/sign', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...(await authHeaders()) },
+      body: JSON.stringify({ path: legacy ? decodeURIComponent(legacy[1]) : path, expiresInSeconds }),
+    })
+    const json = await res.json().catch(() => ({}))
+    if (res.ok && json.url) return { url: json.url, error: null }
+    return { url: null, error: new Error(json.error || 'No se pudo abrir el archivo') }
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : 'Error al obtener URL del material'
     return { url: null, error: new Error(message) }

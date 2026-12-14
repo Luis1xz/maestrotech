@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getRequestUser, isStaff } from '@/lib/supabase/request-user'
 import { hydrateStore, flushStore, mutateStore, readStore } from '@/lib/platform-store-server'
 import { searchKnowledge } from '@/lib/matech/knowledge'
+import { hasCourseAccess } from '@/lib/access'
 import { generateMaTechResponse } from '@/lib/matech/gemini-client'
 
 export const maxDuration = 60
@@ -40,8 +41,15 @@ export async function POST(request: NextRequest) {
     if (!question) return json({ error: 'Escriba su pregunta.' }, 400)
     if (question.length > 2000) return json({ error: 'La pregunta supera los 2000 caracteres.' }, 400)
 
-    // Cuota por estudiante (el personal no tiene límite)
     await hydrateStore()
+    // MaTech es parte del curso: solo para estudiantes matriculados (y el equipo).
+    const courseId = typeof body.courseId === 'string' ? body.courseId : null
+    const enrolledSomewhere = (readStore().enrollments || []).some((e) => e.user_id === me.id && e.status === 'active')
+    if (!isStaff(me) && !(courseId ? hasCourseAccess(readStore(), me, courseId) : enrolledSomewhere)) {
+      return json({ error: 'MaTech está disponible para los estudiantes matriculados en el curso.' }, 403)
+    }
+
+    // Cuota por estudiante (el personal no tiene límite)
     const { day, month } = bogotaDate()
     const usage = ((readStore() as unknown as { matech_usage?: UsageMap }).matech_usage || {}) as UsageMap
     const u: UsageEntry = usage[me.id] || { day, dayCount: 0, month, monthCount: 0, last: 0 }

@@ -13,7 +13,7 @@ export async function authHeaders(): Promise<Record<string, string>> {
   }
 }
 
-const LOCAL_STORAGE_KEY = 'legadodocente_platform_state_v5'
+const LOCAL_STORAGE_KEY = 'legadodocente_platform_state_v6'
 const DELETED_IDS_KEY = 'legadodocente_deleted_ids_v4'
 const DELETED_USER_IDS_KEY = 'legadodocente_deleted_user_ids_v4'
 

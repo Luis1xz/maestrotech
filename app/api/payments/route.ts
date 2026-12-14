@@ -87,38 +87,37 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ success: false, error: 'Solo un administrador puede confirmar pagos' }, { status: 403 })
       }
       const { paymentId, confirmedBy } = payload
-      const list = paymentsOf(readStore())
-      const idx = list.findIndex((p) => p.id === paymentId)
-
-      if (idx === -1) {
+      if (!paymentsOf(readStore()).some((p) => p.id === paymentId)) {
         await flushStore()
-    return NextResponse.json({ success: false, error: 'Pago no encontrado' }, { status: 404 })
+        return NextResponse.json({ success: false, error: 'Pago no encontrado' }, { status: 404 })
       }
 
-      list[idx].status = 'completed'
-      list[idx].confirmedAt = new Date().toISOString()
-      list[idx].confirmedBy = confirmedBy || 'Superusuario Legado Docente'
-
-      // Also activate enrollment in platform store
-      const payment = list[idx]
-      mutateStore((state) => {
-        const existingEnroll = state.enrollments.find(
-          (e) => e.user_id === payment.userId && e.course_id === payment.courseId
-        )
+      // Confirmar el pago y activar la matrícula en un solo cambio (con control de versión)
+      const confirmedAt = new Date().toISOString()
+      const state = mutateStore((state) => {
+        const p = paymentsOf(state).find((x) => x.id === paymentId)
+        if (!p) return
+        p.status = 'completed'
+        p.confirmedAt = confirmedAt
+        p.confirmedBy = confirmedBy || 'Superusuario Legado Docente'
+        const existingEnroll = state.enrollments.find((e) => e.user_id === p.userId && e.course_id === p.courseId)
         if (existingEnroll) {
           existingEnroll.status = 'active'
         } else {
           state.enrollments.unshift({
-            id: `enr_pay_${Date.now()}`,
-            user_id: payment.userId,
-            course_id: payment.courseId,
-            enrolled_at: new Date().toISOString(),
+            id: `enr_pay_${paymentId}`,
+            user_id: p.userId,
+            course_id: p.courseId,
+            enrolled_at: confirmedAt,
             status: 'active',
-            student_name: payment.userName,
-            student_email: payment.userEmail,
+            student_name: p.userName,
+            student_email: p.userEmail,
           })
         }
       })
+      const payment = paymentsOf(state).find((x) => x.id === paymentId)!
+      const list = paymentsOf(state)
+      const idx = list.findIndex((x) => x.id === paymentId)
 
       await flushStore()
       await notifyEnrollmentActive({
