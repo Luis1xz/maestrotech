@@ -73,11 +73,11 @@ const GUIDES: Record<string, StepGuide> = {
   'les-m0-p3': {
     objetivo: 'Consultar las fuentes oficiales que rigen el concurso y la carrera docente.',
     tareas: [
-      'Lea el material: Decreto Ley 1278, Resolución 003842 de 2022 del MEN y los demás referentes.',
-      'Diligencie la ficha de lectura con la OPEC que eligió en el Video 2.',
-      'Verifique su título habilitante contra el Manual de funciones.',
+      'Lea las lecturas sugeridas: Decreto Ley 1278, Resolución 003842 de 2022 del MEN y los demás referentes.',
+      'Responda las preguntas guía en su cuaderno de trabajo, aquí mismo en la plataforma.',
+      'Diligencie en el cuaderno la ficha de su OPEC y verifique su título habilitante contra el Manual de funciones.',
     ],
-    producto: 'Ficha de lectura de su OPEC (la revisará un compañero en el taller).',
+    producto: 'Ficha de lectura de su OPEC en el cuaderno de trabajo (la revisará un compañero en el taller).',
     cuando: 'Tiempo estimado: 40 minutos.',
   },
   'les-m0-p4': {
@@ -142,11 +142,12 @@ const GUIDES: Record<string, StepGuide> = {
   'les-m1-p3': {
     objetivo: 'Leer las normas y planes que estructuran la educación en Colombia.',
     tareas: [
-      'Lea el material: Constitución, Ley 115, Ley 715, Ley 1098, Decreto 4807 y planes decenales.',
-      'Complete la matriz normativa citando el artículo exacto de cada norma.',
+      'Lea las lecturas sugeridas: Constitución, Ley 115, Ley 715, Ley 1098, Decreto 4807 y planes decenales.',
+      'Responda las preguntas guía en su cuaderno de trabajo, aquí mismo en la plataforma.',
+      'Complete en el cuaderno la matriz normativa, citando el artículo exacto de cada norma.',
     ],
-    producto: 'Matriz normativa (la revisará un compañero en el taller).',
-    cuando: 'Tiempo estimado: 230 minutos entre el 4 y el 17 de enero de 2027.',
+    producto: 'Matriz normativa en el cuaderno de trabajo (la revisará un compañero en el taller).',
+    cuando: 'Tiempo estimado: 230 minutos.',
   },
   'les-m1-p4': {
     objetivo: 'Revisar su matriz normativa y resolver casos con el método «actor, norma, decisión».',

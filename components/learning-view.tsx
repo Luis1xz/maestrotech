@@ -38,6 +38,10 @@ import { issueCourseCertificate, CertificateWithCourse } from '@/services/certif
 import VideoPlayer from '@/components/video-player'
 import LessonExam, { examNameFor } from '@/components/lesson-exam'
 import PdfViewerModal, { PdfPages, downloadPdf } from '@/components/pdf-viewer'
+import ReadingNotebook from '@/components/reading-notebook'
+import { useNotebook } from '@/components/use-notebook'
+import { NOTEBOOKS } from '@/lib/notebooks'
+import { APUNTES } from '@/services/notebooks'
 import { stepTypeOf, stepGuideFor, STEP_LABELS, lessonThumbnail, StepType } from '@/lib/lesson-steps'
 import { Material } from '@/types/database'
 import MaTechChat from '@/components/matech-chat'
@@ -68,8 +72,6 @@ export default function LearningView({
   const [activeModuleId, setActiveModuleId] = useState<string | null>(null)
   const [activeLessonId, setActiveLessonId] = useState<string | null>(null)
   const [showAI, setShowAI] = useState(false)
-  const [note, setNote] = useState('')
-  const [noteSaved, setNoteSaved] = useState(false)
   const [downloadingMatId, setDownloadingMatId] = useState<string | null>(null)
   const [materialError, setMaterialError] = useState<string | null>(null)
   const [viewer, setViewer] = useState<{ url: string; title: string } | null>(null)
@@ -220,20 +222,9 @@ export default function LearningView({
     return Array.from(map.values())
   }, [course])
 
-  // Cargar notas guardadas para la lección activa
-  useEffect(() => {
-    if (!activeLesson?.id || typeof window === 'undefined') return
-    const saved = window.localStorage.getItem(`maestro_note_${activeLesson.id}`)
-    setNote(saved || '')
-    setNoteSaved(false)
-  }, [activeLesson?.id])
-
-  const handleSaveNote = () => {
-    if (!activeLesson?.id || typeof window === 'undefined') return
-    window.localStorage.setItem(`maestro_note_${activeLesson.id}`, note)
-    setNoteSaved(true)
-    setTimeout(() => setNoteSaved(false), 2000)
-  }
+  // Apuntes libres de cada paso: se guardan solos en la cuenta
+  const apuntes = useNotebook(user?.id, activeLesson?.id ? `${activeLesson.id}${APUNTES}` : null)
+  const note = apuntes.answers.apuntes || ''
 
   // Solo estudiantes matriculados manualmente por un Administrador (o docentes/admins) pueden ver el contenido
   const isCurrentLessonLocked = !hasCourseAccess
@@ -664,6 +655,7 @@ export default function LearningView({
               onFinished={handleMarkComplete}
             />
           ) : stepType === 'reading' ? (
+            <div className="space-y-5">
             <div className="rounded-2xl bg-white border border-[#E2E8F0] shadow-xs overflow-hidden">
               <div className="flex items-center gap-3 px-5 py-4 border-b border-[#E2E8F0]">
                 <div className="w-10 h-10 rounded-xl bg-[#0038DF]/10 text-[#0038DF] flex items-center justify-center shrink-0">
@@ -687,6 +679,20 @@ export default function LearningView({
                 <div className="p-10 text-center text-sm text-[#64748B]">
                   {activeLesson?.materials?.length ? 'Abriendo la lectura…' : 'La lectura de este paso aún no está disponible.'}
                 </div>
+              )}
+            </div>
+              <p className="flex items-start gap-2 rounded-xl bg-[#FFF7E0] px-4 py-3 text-sm text-[#1E293B] leading-relaxed">
+                <BookOpen className="w-4 h-4 mt-0.5 shrink-0 text-[#9C7316]" />
+                <span>
+                  <strong className="text-[#9C7316]">Las lecturas son sugeridas.</strong> Le orientan para estudiar las normas en su fuente oficial; lea lo que necesite según su cargo y su tiempo.
+                </span>
+              </p>
+              {activeLesson?.id && NOTEBOOKS[activeLesson.id] && (
+                <ReadingNotebook
+                  notebook={NOTEBOOKS[activeLesson.id]}
+                  userId={user?.id}
+                  studentName={profile?.full_name || undefined}
+                />
               )}
             </div>
           ) : stepType === 'workshop' ? (
@@ -921,19 +927,21 @@ export default function LearningView({
                   <PenTool className="w-4 h-4 text-[#0038DF]" />
                   Mis apuntes de este paso
                 </h3>
-                <button
-                  type="button"
-                  onClick={handleSaveNote}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0038DF]/10 hover:bg-[#0038DF]/20 text-[#0038DF] text-xs font-bold transition-colors cursor-pointer"
-                >
-                  <Save className="w-3.5 h-3.5" />
-                  <span>{noteSaved ? '¡Apuntes guardados!' : 'Guardar apuntes'}</span>
-                </button>
+                <span className="text-[11px] font-semibold text-[#64748B]">
+                  {apuntes.status === 'saving'
+                    ? 'Guardando…'
+                    : apuntes.status === 'saved'
+                      ? 'Guardados en su cuenta'
+                      : apuntes.status === 'offline'
+                        ? 'Sin conexión: se guardarán al volver'
+                        : 'Se guardan solos'}
+                </span>
               </div>
               <textarea
                 rows={3}
                 value={note}
-                onChange={(e) => setNote(e.target.value)}
+                onChange={(e) => apuntes.setAnswer('apuntes', e.target.value)}
+                onBlur={() => void apuntes.flush()}
                 placeholder="Escriba aquí sus ideas clave, artículos normativos o recordatorios para el concurso..."
                 className="w-full p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#0038DF] text-xs text-[#1E293B] outline-none resize-none leading-relaxed placeholder-[#64748B]"
               />
