@@ -28,20 +28,19 @@ export default function HeroSection({ onNavigate, isAuthenticated, role }: HeroP
         {/* Columna institucional */}
         <div className="w-full lg:w-[68%] xl:w-[70%] bg-white px-6 sm:px-10 md:px-16 lg:px-20 pt-28 pb-12 lg:pt-32 lg:pb-16 flex flex-col justify-center relative z-10">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="max-w-3xl">
-            <p className="text-sm sm:text-base font-bold text-[#9C7316]">
+            <h1 className="title-h1 text-[2.4rem] leading-[1.04] sm:text-6xl lg:text-[4.1rem] xl:text-7xl font-extrabold text-[#0038DF] text-balance">
               Plataforma de desarrollo profesional para educadores colombianos
-            </p>
-
-            <h1 className="title-h1 mt-4 text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-7xl font-extrabold text-[#0038DF] text-balance">
-              Acompañamos su carrera docente, del ingreso al liderazgo.
             </h1>
+
+            <p className="mt-5 text-2xl sm:text-3xl font-extrabold leading-snug text-[#9C7316] text-balance">
+              Acompañamos su carrera docente, del ingreso al liderazgo.
+            </p>
 
             <div className="gold-divider mt-7 mb-7" />
 
             <p className="text-[#1E293B] text-lg sm:text-xl leading-relaxed max-w-2xl text-pretty">
-              Legado Docente no prepara solo para un examen. Acompañamos a docentes y directivos del sector oficial y
-              privado en cada etapa de su carrera, con formación rigurosa, fiel a la norma vigente y pensada desde los
-              territorios.
+              Legado Docente no prepara solo para un examen: está con docentes y directivos del sector oficial y privado
+              en cada etapa, con formación rigurosa, fiel a la norma vigente y pensada desde los territorios.
             </p>
 
             <div className="mt-9 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
