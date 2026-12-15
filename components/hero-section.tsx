@@ -34,9 +34,9 @@ export default function HeroSection({ onNavigate, isAuthenticated, role }: HeroP
       className="relative overflow-hidden text-white"
       style={{ background: 'linear-gradient(150deg, #0038DF 0%, #002299 100%)' }}
     >
-      <div className="relative max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 xl:px-[120px] pt-24 lg:pt-20 grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-x-12 gap-y-10 items-center lg:min-h-[calc(100svh-150px)]">
+      <div className="relative max-w-[1440px] mx-auto px-6 sm:px-10 lg:pl-10 lg:pr-16 xl:pr-[120px] pt-24 lg:pt-20 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,640px)] gap-x-10 gap-y-10 items-center lg:min-h-[calc(100svh-150px)]">
         {/* Personajes dentro de los arcos del isotipo */}
-        <div className="order-2 lg:order-1 relative mx-auto w-full max-w-[330px] sm:max-w-[420px] lg:max-w-[560px] aspect-[580/630] self-end">
+        <div className="order-2 lg:order-1 relative mx-auto lg:mx-0 w-full max-w-[330px] sm:max-w-[420px] lg:max-w-[580px] aspect-[580/630] self-end">
           <div className="absolute inset-x-0 top-0 aspect-square" aria-hidden="true">
             {ARCOS.map((a) => (
               <div
@@ -61,25 +61,27 @@ export default function HeroSection({ onNavigate, isAuthenticated, role }: HeroP
 
         {/* Texto */}
         <div className="order-1 lg:order-2 lg:pb-16">
-          <h1 className="title-h1 text-[2.6rem] leading-[1.04] sm:text-6xl lg:text-[3.6rem] xl:text-[4rem] font-extrabold tracking-tight text-white text-balance lg:text-wrap">
-            Plataforma de desarrollo profesional docente
+          <h1 className="title-h1 text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-[3.4rem] xl:text-[62px] font-extrabold tracking-[-0.03em] text-white">
+            <span className="lg:block">Plataforma de</span>{' '}
+            <span className="lg:block lg:whitespace-nowrap">desarrollo profesional</span>{' '}
+            <span className="lg:block">docente</span>
           </h1>
-          <blockquote className="mt-6 lg:mt-8 border-l-[3px] border-[#E6C565] pl-5 py-1 text-lg sm:text-xl italic leading-relaxed text-white max-w-2xl">
+          <blockquote className="mt-6 border-l-[3px] border-[#E6C565] pl-5 py-1 text-lg italic leading-normal text-white">
             Acompañamos a directivos y docentes que aprenden, comparten lo que saben y dejan huella en sus estudiantes, en
             sus colegas y en sus instituciones.
           </blockquote>
 
-          <div className="mt-8 lg:mt-10 flex flex-col sm:flex-row gap-4">
+          <div className="mt-8 flex flex-col sm:flex-row gap-[18px]">
             <button
               onClick={() => document.getElementById('rutas')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-              className="btn-gold-cta btn-gold-pill px-8 py-4 text-base font-extrabold text-[#1A1A1A] inline-flex items-center justify-center gap-2 cursor-pointer shadow-lg whitespace-nowrap"
+              className="btn-gold-cta btn-gold-pill px-[30px] py-[17px] text-base font-extrabold text-[#1A1A1A] inline-flex items-center justify-center gap-2 cursor-pointer shadow-lg whitespace-nowrap"
             >
               Conozca nuestras rutas
               <ArrowRight className="w-4 h-4" strokeWidth={2.5} />
             </button>
             <button
               onClick={() => onNavigate('about')}
-              className="px-8 py-4 rounded-full border-[1.5px] border-white/45 hover:border-white hover:bg-white/10 text-white text-base font-bold transition-colors cursor-pointer whitespace-nowrap"
+              className="px-7 py-4 rounded-full border-[1.5px] border-white/45 hover:border-white hover:bg-white/10 text-white text-base font-bold transition-colors cursor-pointer whitespace-nowrap"
             >
               Quiénes somos
             </button>
