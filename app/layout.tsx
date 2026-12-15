@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://legadodocente.com'),
   title: 'Legado Docente — «Aprende, comparte, deja huella»',
   description:
-    'Legado Docente es una plataforma de preparación para el concurso de méritos docente en Colombia: curso de 140 horas, lecturas de fuentes oficiales y simulacros con explicación de cada respuesta.',
+    'Legado Docente es una plataforma de desarrollo profesional para educadores colombianos: acompaña la carrera docente del ingreso por mérito al liderazgo.',
   keywords: [
     'Legado Docente',
     'Aprende comparte deja huella',
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: 'Legado Docente — «Aprende, comparte, deja huella»',
-    description: 'Prepárese con método, fuentes oficiales y una comunidad de colegas. Curso de 140 horas.',
+    description: 'Plataforma de desarrollo profesional para educadores colombianos, del ingreso por mérito al liderazgo.',
     type: 'website',
     url: 'https://legadodocente.com',
     siteName: 'Legado Docente',

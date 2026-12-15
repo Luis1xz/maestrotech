@@ -136,7 +136,7 @@ export const PAGE_TITLES: Record<AppView, string> = {
 }
 
 export const PAGE_DESCRIPTIONS: Record<AppView, string> = {
-  home: 'Prepárese para el concurso docente con método, fuentes oficiales y simulacros tipo CNSC. Curso de 140 horas para el ingreso a la carrera docente (Decreto Ley 1278).',
+  home: 'Legado Docente es una plataforma de desarrollo profesional para educadores colombianos: acompaña la carrera docente del ingreso por mérito al liderazgo, con formación fiel a la norma y situada en los territorios.',
   courses: 'Cursos de Legado Docente para el concurso de méritos: ingreso a la carrera docente, con videos, lecturas oficiales, talleres en vivo y simulacros.',
   learning: 'Curso de preparación para el ingreso a la carrera docente: 13 módulos, simulacros de entrada y salida, videos interactivos, lecturas oficiales y talleres en vivo.',
   exam: 'Simulador de preguntas tipo CNSC con explicación de cada respuesta para el concurso docente.',

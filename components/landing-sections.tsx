@@ -15,13 +15,13 @@ const FEATURES = [
   {
     icon: Brain,
     title: 'Mentor pedagógico MaTech',
-    description: 'Resuelve sus dudas con base en las lecturas y los videos del curso, y le indica la fuente.',
+    description: 'Resuelve sus dudas con base en las lecturas y los videos de su ruta, y le indica la fuente.',
     iconBg: 'bg-[#0038DF]/10 text-[#0038DF]',
   },
   {
     icon: Target,
     title: 'Simulacros con explicación',
-    description: 'Simulacros de entrada y salida en cada módulo, con preguntas tipo CNSC y la explicación de cada opción.',
+    description: 'Simulacros de entrada y salida en cada módulo, con la explicación de cada opción y la norma que la sustenta.',
     iconBg: 'bg-[#9C7316]/10 text-[#9C7316]',
   },
   {
@@ -33,19 +33,19 @@ const FEATURES = [
   {
     icon: Users,
     title: 'Talleres en vivo',
-    description: 'En cada módulo, un encuentro sincrónico para resolver casos escolares con otros aspirantes y un tutor.',
+    description: 'En cada módulo, un encuentro sincrónico para resolver casos escolares con colegas y un tutor.',
     iconBg: 'bg-[#0038DF]/10 text-[#0038DF]',
   },
   {
     icon: Award,
     title: 'Certificado verificable',
-    description: 'Al terminar el curso recibe un certificado de 140 horas con un código que cualquiera puede verificar.',
+    description: 'Al terminar una ruta recibe un certificado con un código que cualquiera puede verificar.',
     iconBg: 'bg-gold-metallic text-[#1A1A1A]',
   },
   {
-    icon: Layers,
-    title: 'Ruta de 140 horas',
-    description: '13 módulos con la misma ruta: diagnóstico, videos, lectura de la fuente oficial, taller y simulacro de salida.',
+    icon: FileText,
+    title: 'Lectura de la fuente oficial',
+    description: 'Guías de lectura de cada norma con su cuaderno de trabajo en la plataforma: lo que usted escribe queda guardado en su cuenta.',
     iconBg: 'bg-[#9C7316]/10 text-[#9C7316]',
   },
 ]
@@ -74,15 +74,15 @@ export function FeaturesSection() {
           <div className="mb-4">
             <span className="eyebrow-white-pill shadow-xs">
               <Lightbulb className="w-4 h-4 text-[#C99E32]" />
-              Pensado para el docente colombiano
+              En todas nuestras rutas
             </span>
           </div>
           <h2 className="title-h1 text-4xl md:text-5xl lg:text-6xl text-[#0038DF] text-balance mb-3">
-            Una plataforma pedagógica de alto prestigio
+            Lo que encuentra en la plataforma
           </h2>
           <div className="gold-divider mx-auto mb-6" />
           <p className="text-base sm:text-lg text-[#1E293B] max-w-2xl mx-auto leading-relaxed">
-            Formación construida sobre el Decreto Ley 1278 y las normas que evalúa el concurso, siempre con la fuente oficial citada.
+            Herramientas pensadas para el docente colombiano, siempre con la fuente oficial citada.
           </p>
         </FadeIn>
 
@@ -247,7 +247,7 @@ export function ExamPreviewSection({ onNavigate }: { onNavigate: (v: string) => 
 const ROUTE_STEPS = [
   {
     title: 'Simulacro de entrada',
-    what: 'Diez preguntas tipo CNSC para saber de dónde parte. No suma a la nota.',
+    what: 'Diez preguntas para saber de dónde parte. No suma a la nota.',
     time: '25 min',
   },
   {
@@ -278,10 +278,11 @@ export function TestimonialsSection() {
       <div className="max-w-7xl mx-auto">
         <div className="max-w-2xl mb-14">
           <h2 id="ruta-titulo" className="title-h1 font-extrabold text-4xl md:text-5xl text-[#0038DF] text-balance">
-            Así avanza cada módulo
+            Así se aprende en Legado Docente
           </h2>
           <p className="mt-4 text-base text-[#475569] leading-relaxed">
-            Los trece módulos siguen la misma ruta de cinco pasos. Siempre sabe qué sigue y para qué sirve.
+            Cada módulo de nuestras rutas sigue un ciclo breve y verificable de cinco pasos: usted mide su avance entre la
+            entrada y la salida, y cada respuesta remite a la norma que la sustenta.
           </p>
         </div>
 
@@ -320,7 +321,7 @@ const PATHS = [
     tags: ['Núcleo común', 'Saberes específicos', 'Entrevista'],
     stripeColor: 'bg-[#0038DF]',
     iconColor: 'bg-[#0038DF]/10 text-[#0038DF]',
-    students: 'Disponible',
+    students: 'Abierta hoy',
   },
   {
     icon: TrendingUp,
@@ -353,7 +354,7 @@ const PATHS = [
 
 export function PathsSection({ onNavigate }: { onNavigate: (v: string) => void }) {
   return (
-    <section className="relative py-28 px-6 bg-white">
+    <section id="rutas" className="relative py-28 px-6 bg-white scroll-mt-20">
       <div className="max-w-7xl mx-auto">
         <FadeIn className="text-center mb-20">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] text-[#0038DF] text-xs sm:text-sm font-semibold mb-6 shadow-2xs">
@@ -367,7 +368,7 @@ export function PathsSection({ onNavigate }: { onNavigate: (v: string) => void }
           </h2>
           <div className="gold-divider mx-auto mb-6" />
           <p className="text-base sm:text-lg text-[#64748B] max-w-2xl mx-auto">
-            Elija la ruta que corresponde a su etapa profesional. Hoy está abierta la Ruta Ingreso; las demás están en preparación.
+            Cada ruta corresponde a una etapa de la carrera docente. Hoy está abierta la Ruta Ingreso; las demás están en preparación.
           </p>
         </FadeIn>
 
@@ -397,7 +398,7 @@ export function PathsSection({ onNavigate }: { onNavigate: (v: string) => void }
                   ))}
                 </div>
                 <div className="flex items-center gap-1.5 mt-5 text-[#0038DF] text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
-                  {students === 'Disponible' ? 'Ver el curso' : 'Próximamente'} <ArrowRight className="w-4 h-4" />
+                  {students === 'Abierta hoy' ? 'Ver el curso' : 'Próximamente'} <ArrowRight className="w-4 h-4" />
                 </div>
               </div>
             </FadeIn>
@@ -429,20 +430,20 @@ export function CTASection({ onNavigate }: { onNavigate: (v: string) => void }) 
           <div className="mb-4">
             <span className="eyebrow-blue inline-flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-[#E6C565]" />
-              Preparación para la carrera docente
+              Legado Docente
             </span>
           </div>
 
           <h2 className="title-h1 text-4xl sm:text-5xl md:text-6xl font-extrabold text-white text-balance mb-4">
-            Su vocación docente
+            Un legado se construye
             <br />
-            <span className="text-[#E6C565]">merece el máximo prestigio.</span>
+            <span className="text-[#E6C565]">cuando el conocimiento circula.</span>
           </h2>
 
           <div className="gold-divider mx-auto mb-8" />
 
           <p className="text-base sm:text-xl text-white/90 max-w-2xl mx-auto leading-relaxed mb-10 text-pretty">
-            Únase a Legado Docente y prepárese con el curso de 140 horas, simulacros de juicio situacional y acompañamiento permanente.
+            Empiece hoy con la Ruta Ingreso y acompáñenos en las siguientes etapas de su carrera.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-5">
@@ -450,14 +451,14 @@ export function CTASection({ onNavigate }: { onNavigate: (v: string) => void }) 
               onClick={() => onNavigate('courses')}
               className="btn-gold-cta btn-gold-pill px-8 py-4 text-sm sm:text-base font-bold text-[#1A1A1A] flex items-center justify-center gap-2 cursor-pointer shadow-xl w-full sm:w-auto"
             >
-              <span>Matricularme en el Curso de 140 Horas</span>
+              <span>Ver la Ruta Ingreso</span>
               <ArrowRight className="w-4 h-4" />
             </button>
             <button
-              onClick={() => onNavigate('pricing')}
+              onClick={() => onNavigate('about')}
               className="px-7 py-4 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm sm:text-base font-bold transition-all border border-white/25 cursor-pointer w-full sm:w-auto"
             >
-              Ver Planes y Diagnóstico
+              Quiénes somos
             </button>
           </div>
 
@@ -470,3 +471,137 @@ export function CTASection({ onNavigate }: { onNavigate: (v: string) => void }) 
   )
 }
 
+
+/* =====================
+   QUIÉNES SOMOS, EN BREVE (fuente: Horizonte institucional)
+   ===================== */
+const PRINCIPIOS_BREVES = [
+  ['Fidelidad normativa', 'Cada contenido cita su fuente oficial y señala lo que aún no está definido.'],
+  ['Pedagogía situada', 'Casos de escuelas rurales, urbanas, étnicas y de frontera.'],
+  ['Comunidad que comparte', 'Quien aprende hoy acompaña mañana a sus colegas.'],
+  ['Honestidad académica', 'Preparación rigurosa y transparente, sin promesas de resultados.'],
+  ['Mérito con equidad', 'Una preparación rigurosa al alcance de educadores de todas las regiones.'],
+  ['Aprendizaje a lo largo de la carrera', 'El desarrollo profesional no termina con el ingreso.'],
+]
+
+export function AboutSummarySection({ onNavigate }: { onNavigate: (v: string) => void }) {
+  return (
+    <section className="relative px-6 py-24 bg-[#F6F8FC] border-b border-[#E2E8F0]" aria-labelledby="somos-titulo">
+      <div className="max-w-7xl mx-auto">
+        <div className="grid lg:grid-cols-[1.1fr_1fr] gap-12 lg:gap-20">
+          <FadeIn>
+            <h2 id="somos-titulo" className="title-h1 font-extrabold text-4xl md:text-5xl text-[#0038DF] text-balance">
+              Quiénes somos
+            </h2>
+            <p className="mt-6 text-xl sm:text-2xl leading-snug text-[#1E293B] text-pretty">
+              Una plataforma que no prepara solo para un examen: acompaña una carrera.
+            </p>
+            <p className="mt-5 text-base text-[#475569] leading-relaxed max-w-xl">
+              Nacimos con la preparación para el concurso de méritos docente y nos proyectamos como una red que acompaña
+              a los educadores en cada etapa: el ingreso por mérito, los primeros años en el cargo, el ascenso y la
+              reubicación, y el liderazgo.
+            </p>
+            <button
+              onClick={() => onNavigate('about')}
+              className="mt-8 inline-flex items-center gap-2 text-base font-bold text-[#0038DF] hover:text-[#002299] cursor-pointer group"
+            >
+              <span className="underline decoration-[#C99E32] decoration-2 underline-offset-4">Conozca nuestra historia y política de calidad</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </button>
+          </FadeIn>
+
+          <FadeIn delay={0.1} className="space-y-8">
+            <div>
+              <h3 className="text-sm font-extrabold text-[#9C7316]">Misión</h3>
+              <p className="mt-2 text-lg leading-relaxed text-[#1E293B]">
+                Acompañar a cada educador en toda su carrera, con formación rigurosa, situada y fiel a la norma.
+              </p>
+            </div>
+            <div className="flex items-start gap-5">
+              <p className="font-display font-black text-6xl leading-none text-[#C99E32] tracking-tighter shrink-0">2031</p>
+              <div>
+                <h3 className="text-sm font-extrabold text-[#9C7316]">Visión</h3>
+                <p className="mt-1 text-lg font-extrabold leading-snug text-[#0038DF]">
+                  Ser la red de desarrollo profesional docente de referencia en Colombia.
+                </p>
+              </div>
+            </div>
+          </FadeIn>
+        </div>
+
+        <FadeIn delay={0.15}>
+          <h3 className="mt-16 text-sm font-extrabold text-[#9C7316]">Lo que orienta cada decisión</h3>
+          <dl className="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-7 border-t border-[#D9E0EC] pt-8">
+            {PRINCIPIOS_BREVES.map(([t, d]) => (
+              <div key={t}>
+                <dt className="font-extrabold text-[17px] text-[#1E293B]">{t}</dt>
+                <dd className="mt-1.5 text-[15px] text-[#475569] leading-relaxed">{d}</dd>
+              </div>
+            ))}
+          </dl>
+        </FadeIn>
+      </div>
+    </section>
+  )
+}
+
+/* =====================
+   RUTA INGRESO: la oferta abierta hoy
+   ===================== */
+export function IngresoSection({ onNavigate }: { onNavigate: (v: string) => void }) {
+  return (
+    <section className="relative px-6 py-24 bg-white" aria-labelledby="ingreso-titulo">
+      <div className="max-w-7xl mx-auto">
+        <FadeIn>
+          <div className="relative overflow-hidden rounded-[28px] bg-royal-depth text-white px-7 sm:px-12 py-12 lg:py-14 grid lg:grid-cols-[1.4fr_1fr] gap-10 items-center">
+            <div
+              className="absolute -top-28 -right-24 w-80 h-80 rounded-full pointer-events-none"
+              style={{ border: '12px solid #C99E32', opacity: 0.8 }}
+              aria-hidden="true"
+            />
+            <div className="relative">
+              <p className="text-sm font-bold text-[#E6C565]">Ruta Ingreso · Abierta hoy</p>
+              <h2 id="ingreso-titulo" className="title-h1 mt-3 text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight text-balance">
+                Curso de preparación para el concurso docente
+              </h2>
+              <p className="mt-5 text-base sm:text-lg text-white/90 leading-relaxed max-w-2xl">
+                140 horas en 13 módulos, con videos, lecturas de la fuente oficial, talleres en vivo y simulacros. Prepara
+                para el concurso sin reducir la formación docente a entrenamiento para la prueba.
+              </p>
+              <div className="mt-8 flex flex-col sm:flex-row gap-4">
+                <button
+                  onClick={() => onNavigate('courses')}
+                  className="btn-gold-cta btn-gold-pill px-7 py-3.5 text-base font-extrabold text-[#1A1A1A] inline-flex items-center justify-center gap-2 cursor-pointer shadow-lg"
+                >
+                  Ver el curso <ArrowRight className="w-4 h-4" strokeWidth={2.5} />
+                </button>
+                <button
+                  onClick={() => onNavigate('exam')}
+                  className="px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 text-white text-base font-bold cursor-pointer transition-colors"
+                >
+                  Hacer el diagnóstico gratuito
+                </button>
+              </div>
+            </div>
+            <dl className="relative grid grid-cols-2 gap-x-6 gap-y-7">
+              {[
+                ['140 h', 'de formación'],
+                ['13', 'módulos'],
+                ['5', 'pasos en cada módulo'],
+                ['1', 'certificado verificable'],
+              ].map(([v, l]) => (
+                <div key={l} className="border-l-2 border-[#E6C565] pl-4">
+                  <dt className="sr-only">{l}</dt>
+                  <dd>
+                    <span className="block text-4xl font-extrabold tracking-tight">{v}</span>
+                    <span className="block mt-1 text-sm text-white/80">{l}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </FadeIn>
+      </div>
+    </section>
+  )
+}

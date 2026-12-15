@@ -68,10 +68,31 @@ export default function WelcomeCaseModal({
 
   useEffect(() => {
     if (typeof window === 'undefined') return
-    const completed = window.localStorage.getItem(WELCOME_STORAGE_KEY)
-    if (!completed || forceOpen) {
+    if (forceOpen) {
       setIsOpen(true)
+      return
     }
+    if (window.localStorage.getItem(WELCOME_STORAGE_KEY)) return
+    // Primero la persona conoce quiénes somos: la pregunta de muestra aparece cuando ya recorrió
+    // buena parte de la portada o después de un minuto, nunca al entrar.
+    let done = false
+    const open = () => {
+      if (done) return
+      done = true
+      setIsOpen(true)
+      cleanup()
+    }
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      if (max > 0 && window.scrollY / max > 0.6) open()
+    }
+    const timer = window.setTimeout(open, 60000)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    function cleanup() {
+      window.clearTimeout(timer)
+      window.removeEventListener('scroll', onScroll)
+    }
+    return cleanup
   }, [forceOpen])
 
   if (!isOpen) return null

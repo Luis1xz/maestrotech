@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import dynamic from 'next/dynamic'
 import Navigation from '@/components/navigation'
 import HeroSection from '@/components/hero-section'
-import { FeaturesSection, ExamPreviewSection, TestimonialsSection, PathsSection, CTASection } from '@/components/landing-sections'
+import { FeaturesSection, TestimonialsSection, PathsSection, CTASection, AboutSummarySection, IngresoSection } from '@/components/landing-sections'
 import Footer from '@/components/footer'
 import { AuthProvider, useAuth } from '@/hooks/use-auth'
 import AuthModal from '@/components/auth-modal'
@@ -430,11 +430,12 @@ function MainApp({ initialRoute }: { initialRoute: AppRoute }) {
           role={role}
           userName={profile?.full_name || user?.email?.split('@')[0]}
         />
-        <FeaturesSection />
-        <ExamPreviewSection onNavigate={navigate} />
+        <AboutSummarySection onNavigate={navigate} />
         <PathsSection onNavigate={navigate} />
         <TestimonialsSection />
-        {!isAuthenticated && <CTASection onNavigate={navigate} />}
+        <FeaturesSection />
+        <IngresoSection onNavigate={navigate} />
+        <CTASection onNavigate={navigate} />
       </main>
       <Footer onNavigate={navigate} />
       <AuthModal

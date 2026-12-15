@@ -50,7 +50,7 @@ export default function Footer({ onNavigate }: FooterProps) {
               </div>
             </button>
             <p className="text-sm text-[#1E293B]/80 leading-relaxed mb-4">
-              La plataforma institucional de preparación integral para el concurso docente y ascenso escalafonario en Colombia.
+              Plataforma de desarrollo profesional para educadores colombianos, del ingreso por mérito al liderazgo.
             </p>
             <div className="mb-5 flex flex-col gap-1.5">
               <a
@@ -96,7 +96,7 @@ export default function Footer({ onNavigate }: FooterProps) {
             © 2026 Legado Docente SAS. Bogotá, Colombia. Todos los derechos reservados.
           </p>
           <p className="text-xs text-[#64748B]">
-            Construido con prestigio y método para los docentes de Colombia 🇨🇴
+            Aprende, comparte, deja huella.
           </p>
         </div>
       </div>
