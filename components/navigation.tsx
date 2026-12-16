@@ -118,22 +118,22 @@ export default function Navigation({ onNavigate, currentView, onOpenAuth }: NavP
               <img src="/logo-icon.png" alt="Legado Docente" className="w-full h-full object-contain" />
             </div>
             <div>
-              <span className="text-base lg:text-xl font-extrabold tracking-tight text-[#0038DF] font-display block leading-none">
+              <span className="text-base lg:text-xl font-extrabold tracking-tight text-[#0038DF] font-display block leading-none whitespace-nowrap">
                 LEGADO DOCENTE
               </span>
-              <span className="text-[11px] lg:text-xs text-[#E6C565] tracking-tight hidden sm:block mt-0.5 lg:mt-1 font-medium">
+              <span className="text-[11px] lg:text-xs text-[#E6C565] tracking-tight whitespace-nowrap hidden sm:block mt-0.5 lg:mt-1 font-medium">
                 “Aprende, comparte, deja huella”
               </span>
             </div>
           </button>
 
           {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-1.5">
+          <div className="hidden lg:flex items-center gap-1">
             {activeNavLinks.map((link) => (
               <button
                 key={link.view}
                 onClick={() => onNavigate(link.view)}
-                className={`relative px-3.5 py-2 rounded-xl text-sm font-bold transition-all duration-200 cursor-pointer ${
+                className={`relative px-3.5 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all duration-200 cursor-pointer ${
                   currentView === link.view
                     ? 'text-[#0038DF]'
                     : 'text-[#1E293B] hover:text-[#0038DF] hover:bg-[#F8FAFC]'
@@ -150,52 +150,19 @@ export default function Navigation({ onNavigate, currentView, onOpenAuth }: NavP
               </button>
             ))}
 
-            {/* Accesos rápidos de rol para Docentes y Superusuarios */}
-            {canAccessAdmin(role) && (
-              <Link
-                href="/superusuario"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0038DF]/10 hover:bg-[#0038DF]/15 text-[#0038DF] border border-[#0038DF]/20 text-xs font-bold transition-colors ml-1"
-              >
-                <Shield className="w-3.5 h-3.5 text-[#0038DF]" />
-                <span>Superusuario</span>
-              </Link>
-            )}
-
-            {canAccessTeacher(role) && (
-              <Link
-                href="/panel-docente"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#9C7316]/10 hover:bg-[#9C7316]/15 text-[#9C7316] border border-[#9C7316]/20 text-xs font-bold transition-colors ml-1"
-              >
-                <BookOpen className="w-3.5 h-3.5" />
-                <span>Panel Docente</span>
-              </Link>
-            )}
           </div>
 
           {/* CTA / Auth Menu */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-3">
             {isAuthenticated ? (
               <div className="relative">
                 <button
                   onClick={() => setUserDropdownOpen(!userDropdownOpen)}
                   className="flex items-center gap-2 p-1.5 pl-3 rounded-2xl bg-white border border-[#E2E8F0] hover:border-[#0038DF]/50 shadow-xs transition-colors"
                 >
-                  <span className="text-xs font-semibold text-[#1E293B] max-w-[120px] truncate">
+                  <span className="text-xs font-semibold text-[#1E293B] max-w-[110px] truncate whitespace-nowrap">
                     {displayName}
                   </span>
-                  {role && (
-                    <span
-                      className={`text-[10px] uppercase font-bold px-2 py-0.5 rounded-md ${
-                        role === 'admin'
-                          ? 'bg-[#0038DF]/10 text-[#0038DF] border border-[#0038DF]/20'
-                          : role === 'instructor'
-                          ? 'bg-[#9C7316]/10 text-[#9C7316] border border-[#9C7316]/20'
-                          : 'bg-[#0038DF]/10 text-[#0038DF] border border-[#0038DF]/20'
-                      }`}
-                    >
-                      {role === 'admin' ? 'Superusuario' : role === 'instructor' ? 'Docente' : 'Estudiante'}
-                    </span>
-                  )}
                   {userAvatar ? (
                     <img
                       src={userAvatar}
@@ -259,7 +226,7 @@ export default function Navigation({ onNavigate, currentView, onOpenAuth }: NavP
                         className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left hover:bg-[#F8FAFC] text-[#1E293B] transition-colors font-medium cursor-pointer"
                       >
                         <Sparkles className="w-4 h-4 text-[#C99E32]" />
-                        Catálogo de Cursos
+                        Mis rutas
                       </button>
                       <div className="my-1 border-t border-[#E2E8F0]" />
                       <button
@@ -299,7 +266,7 @@ export default function Navigation({ onNavigate, currentView, onOpenAuth }: NavP
           {/* Mobile menu button */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden p-2 rounded-xl text-[#142D49] hover:bg-[#F3F8FD] transition-colors"
+            className="lg:hidden p-2 rounded-xl text-[#142D49] hover:bg-[#F3F8FD] transition-colors"
             aria-label="Toggle mobile menu"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -315,7 +282,7 @@ export default function Navigation({ onNavigate, currentView, onOpenAuth }: NavP
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="fixed top-16 left-0 right-0 z-40 bg-white border-b border-[#E5EDF5] shadow-lg md:hidden"
+            className="fixed top-16 left-0 right-0 z-40 bg-white border-b border-[#E5EDF5] shadow-lg lg:hidden"
           >
             <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-1">
               {activeNavLinks.map((link) => (
