@@ -5,7 +5,8 @@ import { motion, useInView } from 'framer-motion'
 import {
   BookOpen, Brain, Award, Users, BarChart3, Clock,
   CheckCircle2, Star, ArrowRight, Layers, Target,
-  FileText, Lightbulb, Globe, Flame, TrendingUp, Sparkles
+  FileText, Lightbulb, Globe, Flame, TrendingUp, Sparkles,
+  Languages,
 } from 'lucide-react'
 
 /* =====================
@@ -322,6 +323,17 @@ const PATHS = [
     stripeColor: 'bg-[#0038DF]',
     iconColor: 'bg-[#0038DF]/10 text-[#0038DF]',
     students: 'Abierta hoy',
+    href: '',
+  },
+  {
+    icon: Languages,
+    title: 'Inglés para el aula',
+    description: 'English for My Classroom: doce semanas para que docentes de cualquier área usen el inglés con sus estudiantes, desde cero.',
+    tags: ['Nivel A1', '36 sesiones en vivo', 'Desde el Caribe colombiano'],
+    stripeColor: 'bg-gold-metallic',
+    iconColor: 'bg-[#C99E32]/15 text-[#9C7316]',
+    students: 'Abierta hoy',
+    href: '/cursos/ingles',
   },
   {
     icon: TrendingUp,
@@ -331,6 +343,7 @@ const PATHS = [
     stripeColor: 'bg-[#9C7316]',
     iconColor: 'bg-[#9C7316]/10 text-[#9C7316]',
     students: 'En preparación',
+    href: '',
   },
   {
     icon: Globe,
@@ -340,6 +353,7 @@ const PATHS = [
     stripeColor: 'bg-[#1E293B]',
     iconColor: 'bg-[#1E293B]/10 text-[#1E293B]',
     students: 'En preparación',
+    href: '',
   },
   {
     icon: Flame,
@@ -349,6 +363,7 @@ const PATHS = [
     stripeColor: 'bg-gold-metallic',
     iconColor: 'bg-[#C99E32]/15 text-[#9C7316]',
     students: 'En preparación',
+    href: '',
   },
 ]
 
@@ -362,21 +377,21 @@ export function PathsSection({ onNavigate }: { onNavigate: (v: string) => void }
             Líneas de formación
           </div>
           <h2 className="title-h1 font-extrabold text-4xl md:text-6xl text-[#0038DF] text-balance mb-4">
-            Cuatro rutas
+            Cinco rutas
             <br />
             <span className="text-[#9C7316]">para toda la carrera.</span>
           </h2>
           <div className="gold-divider mx-auto mb-6" />
           <p className="text-base sm:text-lg text-[#64748B] max-w-2xl mx-auto">
-            Cada ruta corresponde a una etapa de la carrera docente. Hoy está abierta la Ruta Ingreso; las demás están en preparación.
+            Cada ruta acompaña una etapa o una necesidad de la carrera docente. Hoy están abiertas la Ruta Ingreso y la de inglés para el aula; las demás están en preparación.
           </p>
         </FadeIn>
 
-        <div className="grid md:grid-cols-2 gap-6">
-          {PATHS.map(({ icon: Icon, title, description, tags, stripeColor, iconColor, students }, i) => (
+        <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+          {PATHS.map(({ icon: Icon, title, description, tags, stripeColor, iconColor, students, href }, i) => (
             <FadeIn key={title} delay={i * 0.08}>
               <div
-                onClick={() => onNavigate('courses')}
+                onClick={() => (href ? window.open(href, '_blank', 'noopener') : onNavigate('courses'))}
                 className="group relative p-8 rounded-3xl bg-white border border-[#E2E8F0] hover:border-[#C99E32] transition-all duration-300 card-lift cursor-pointer overflow-hidden shadow-xs hover:shadow-lg"
               >
                 <div className={`absolute top-0 left-0 w-full h-1.5 ${stripeColor}`} />
@@ -600,6 +615,67 @@ export function IngresoSection({ onNavigate }: { onNavigate: (v: string) => void
               ))}
             </dl>
           </div>
+        </FadeIn>
+      </div>
+    </section>
+  )
+}
+
+/* =====================
+   NUEVA RUTA: ENGLISH FOR MY CLASSROOM
+   ===================== */
+export function EnglishPromoSection() {
+  return (
+    <section className="relative px-6 py-24 bg-[#FFFBF0] border-y border-[#F1E6C8]" aria-labelledby="ingles-titulo">
+      <div className="max-w-7xl mx-auto grid lg:grid-cols-[1fr_1.05fr] gap-12 items-center">
+        <FadeIn>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/ingles/escuela.webp"
+            alt="Dos docentes frente a una escuela del Caribe colombiano"
+            width={1174}
+            height={924}
+            loading="lazy"
+            className="w-full h-auto rounded-3xl border-4 border-[#E6C565] shadow-xl"
+          />
+        </FadeIn>
+        <FadeIn delay={0.1}>
+          <p className="text-sm font-bold text-[#9C7316]">Nueva ruta · Abierta hoy</p>
+          <h2 id="ingles-titulo" className="title-h1 mt-2 text-4xl md:text-5xl font-extrabold text-[#0038DF] leading-tight">
+            English for My Classroom
+          </h2>
+          <p className="mt-4 text-lg text-[#1E293B] leading-relaxed">
+            Doce semanas para usar el inglés con sus estudiantes, aunque nunca lo haya dominado. Para docentes de cualquier área,
+            desde el nivel principiante.
+          </p>
+          <blockquote className="mt-6 border-l-[3px] border-[#C99E32] pl-5 text-[#334155] leading-relaxed">
+            Según datos de 2013, tres de cada cuatro docentes de inglés del país no alcanzaban el nivel B2 y el 14 % no había
+            llegado a A1. Si usted empieza desde cero, comparte el punto de partida de miles de colegas.
+            <a
+              href="https://www.britishcouncil.co/sites/default/files/colombia_version_final_-_espanol.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block mt-1 text-sm font-bold text-[#0038DF]"
+            >
+              British Council (2015)
+            </a>
+          </blockquote>
+          <ul className="mt-6 grid sm:grid-cols-2 gap-x-6 gap-y-2.5 text-[15px] text-[#1E293B]">
+            {['36 sesiones en vivo de 45 minutos', 'Audio y video en cada actividad', 'Apoyo en español que usted puede ocultar', 'Microclase final en inglés'].map((x) => (
+              <li key={x} className="flex gap-2">
+                <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#C99E32] shrink-0" />
+                {x}
+              </li>
+            ))}
+          </ul>
+          <a
+            href="/cursos/ingles"
+            target="_blank"
+            rel="noopener"
+            className="mt-8 btn-gold-cta btn-gold-pill px-8 py-4 text-base font-extrabold text-[#1A1A1A] inline-flex items-center gap-2 shadow-lg"
+          >
+            Conocer el curso <ArrowRight className="w-4 h-4" strokeWidth={2.5} />
+          </a>
         </FadeIn>
       </div>
     </section>

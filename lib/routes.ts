@@ -5,6 +5,8 @@
  *   /cursos                    Catálogo de cursos
  *   /cursos/pilcd              Curso (alias corto del slug)
  *   /cursos/pilcd/m0-v1        Curso abierto en una lección
+ *   /cursos/ingles             English for My Classroom (página del curso o su aula)
+ *   /cursos/ingles/semana-01   Una semana del curso de inglés
  *   /simulador                 Simulador CNSC
  *   /pagos                     Planes y pagos
  *   /quienes-somos             Quiénes somos
@@ -29,6 +31,7 @@ export interface AppRoute {
 /** Alias cortos para la URL → slug real del curso. */
 export const COURSE_ALIASES: Record<string, string> = {
   pilcd: 'curso-preparacion-ingreso-carrera-docente-140h',
+  ingles: 'english-for-my-classroom',
 }
 
 const SLUG_TO_ALIAS: Record<string, string> = Object.fromEntries(

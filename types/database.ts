@@ -30,6 +30,8 @@ export interface Course {
   instructor_name?: string | null
   instructor_role?: string | null
   duration_hours?: number | null
+  /** Enlace de pago (Wompi) propio del curso; si falta, la matrícula se solicita por WhatsApp. */
+  payment_url?: string | null
   created_at: string
   updated_at?: string | null
 }

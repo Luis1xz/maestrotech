@@ -10,7 +10,10 @@ const LINKS: Record<string, [string, string][]> = {
     ['Aula virtual', '/aulavirtual'],
     ['Quiénes somos', '/quienes-somos'],
   ],
-  Preparación: [['Ingreso a la carrera docente (140 h)', '/cursos/pilcd']],
+  Rutas: [
+    ['Ingreso a la carrera docente (140 h)', '/cursos/pilcd'],
+    ['English for My Classroom', '/cursos/ingles'],
+  ],
   Cuenta: [
     ['Ingresar', '/ingresar'],
     ['Crear cuenta', '/registro'],

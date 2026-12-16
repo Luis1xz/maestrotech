@@ -1,3 +1,4 @@
+import { DEFAULT_COURSE_SLUG } from '@/lib/routes'
 import { NextRequest, NextResponse } from 'next/server'
 import { readStore, mutateStore, hydrateStore, flushStore } from '@/lib/platform-store-server'
 import { getRequestUser } from '@/lib/supabase/request-user'
@@ -192,13 +193,26 @@ export async function POST(req: NextRequest) {
         )
         if (refUsedByOther) isVerifiedByGateway = false
 
+        let enrolledCourse: { id: string; title: string } | null = null
         // Solo matricular si está verificado por pasarela/administrador
         if (isVerifiedByGateway) {
-          const coursesToEnroll =
-            courseId && courseId !== 'all' && courseId !== 'plan_pro'
-              ? state.courses.filter((c) => c.id === courseId)
-              : state.courses
+          // Un pago activa un solo curso: el elegido, el que cuesta exactamente lo pagado o, si no, el curso de 140 horas.
+          const specific = courseId && courseId !== 'all' && courseId !== 'plan_pro'
+          const byPrice = !specific && transactionAmount > 0
+            ? state.courses.filter((c) => Number(c.price) > 0 && Number(c.price) === transactionAmount)
+            : []
+          let coursesToEnroll = specific
+            ? state.courses.filter((c) => c.id === courseId)
+            : byPrice.length === 1
+              ? byPrice
+              : state.courses.filter((c) => c.slug === DEFAULT_COURSE_SLUG)
+          // El monto debe cubrir el valor del curso (salvo confirmación del administrador o del webhook firmado).
+          const paidByGatewayOnly = !(secretKey && process.env.PAYMENT_WEBHOOK_SECRET && secretKey === process.env.PAYMENT_WEBHOOK_SECRET)
+          if (paidByGatewayOnly && transactionAmount > 0) {
+            coursesToEnroll = coursesToEnroll.filter((c) => !(Number(c.price) > 0) || transactionAmount >= Number(c.price))
+          }
 
+          if (coursesToEnroll[0]) enrolledCourse = { id: coursesToEnroll[0].id, title: coursesToEnroll[0].title }
           for (const c of coursesToEnroll) {
             const existing = state.enrollments.find(
               (e) => e.user_id === targetUserId && e.course_id === c.id
@@ -226,9 +240,9 @@ export async function POST(req: NextRequest) {
           userId: targetUserId,
           userEmail: userEmail || '',
           userName: userName || 'Docente Aspirante',
-          courseId: courseId || 'plan_pro',
-          courseTitle: 'Plan Docente Pro',
-          planName: 'Docente Pro',
+          courseId: enrolledCourse?.id || courseId || 'plan_pro',
+          courseTitle: enrolledCourse?.title || 'Plan Docente Pro',
+          planName: enrolledCourse?.title || 'Docente Pro',
           amount: transactionAmount,
           currency: 'COP',
           reference: reference || '',

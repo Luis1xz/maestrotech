@@ -31,6 +31,8 @@ const nextConfig = {
   // El contenido real del curso viaja con las funciones del servidor como respaldo.
   outputFileTracingIncludes: {
     '/api/**/*': ['./data/platform-store.json'],
+    // Páginas, audios y videos de English for My Classroom (se entregan solo a matriculados)
+    '/api/paquetes/efmc/[...path]': ['./content/efmc/**/*'],
   },
 }
 

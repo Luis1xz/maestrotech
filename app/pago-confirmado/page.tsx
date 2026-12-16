@@ -1,5 +1,6 @@
 'use client'
 
+import { getPendingPurchase } from '@/lib/after-auth'
 import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { motion } from 'framer-motion'
@@ -55,7 +56,7 @@ function PagoConfirmadoContent() {
               userEmail: user?.email,
               userName: profile?.full_name || (user?.email ? user.email.split('@')[0] : 'Docente Aspirante'),
               reference: rawRef,
-              courseId: searchParams.get('courseId') || 'plan_pro',
+              courseId: searchParams.get('courseId') || getPendingPurchase() || 'plan_pro',
             },
           }),
         })
@@ -93,7 +94,7 @@ function PagoConfirmadoContent() {
             userEmail: user?.email || emailInput.trim(),
             userName: profile?.full_name || emailInput.split('@')[0] || 'Docente Aspirante',
             reference: cleanRef,
-            courseId: searchParams.get('courseId') || 'plan_pro',
+            courseId: searchParams.get('courseId') || getPendingPurchase() || 'plan_pro',
           },
         }),
       })

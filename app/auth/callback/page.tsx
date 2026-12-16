@@ -1,6 +1,6 @@
 'use client'
 
-import { afterAuthView } from '@/lib/after-auth'
+import { afterAuthView, afterAuthPath } from '@/lib/after-auth'
 import { useEffect, useState, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { getSupabase } from '@/lib/supabase/client'
@@ -237,9 +237,10 @@ function AuthCallbackContent() {
 
         setStatus('success')
 
+        const resumePath = !isRecovery ? afterAuthPath() : null
         setTimeout(() => {
           if (isMounted) {
-            window.location.href = `/?view=${encodeURIComponent(destinationView)}`
+            window.location.href = resumePath || `/?view=${encodeURIComponent(destinationView)}`
           }
         }, 500)
       } catch (e) {

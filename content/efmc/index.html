@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English for My Classroom, Presentación del curso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1238);--soft:light-dark(#f4f6fb,#0f1a4a);--ink:light-dark(#15193a,#e8ecff);--mut:light-dark(#4a5580,#b4bde6);--blue:light-dark(#0f3bff,#8fa7ff);--fill:light-dark(#0f3bff,#2a4fff);--gold:light-dark(#8a6212,#e9c766);--gold2:#d4a63a;--line:light-dark(#d9e0f4,#2a3a80);--card:light-dark(#fff,#121e55);--key:light-dark(#fffbef,#2a2a3c);--ok:light-dark(#11683a,#7fe0a8);--no:light-dark(#a82a1c,#ffab9e);--g:linear-gradient(90deg,#a97a1c 0%,#e9c766 28%,#fff1bf 46%,#d4a63a 64%,#9c6f17 100%);--serif:'Playfair Display',Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,p,ul,ol{margin:0}h1,h2{font-family:var(--serif);font-weight:800;line-height:1.08}h2{font-size:clamp(30px,4vw,44px);color:var(--blue)}h3{font-size:24px;line-height:1.2;font-family:var(--serif);font-weight:800;color:var(--blue)}h4{font-size:16px}
+ul,ol{padding-left:1.3em;display:grid;gap:6px}a{color:var(--blue)}[hidden]{display:none!important}
+.es{color:var(--mut);font-size:15.5px}.noes .es{display:none}
+.wrap{max-width:1180px;margin:0 auto}.band{padding:clamp(32px,5vw,68px) max(5vw,16px)}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--mut);border-radius:10px;background:var(--bg)}
+.btn{min-height:46px;padding:9px 18px;border-radius:12px;border:1.5px solid var(--blue);background:transparent;color:var(--blue);font-weight:700;font-size:16px}
+.btn.p{background:var(--g);border-color:transparent;color:#2e2104}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.strip{height:8px;background:var(--g)}
+header{background:var(--bg);border-bottom:1px solid var(--line)}
+.top{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding:12px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:12px}.logo b{display:block;font-family:var(--serif);font-weight:800;font-size:22px;letter-spacing:3px;line-height:1.1;color:var(--blue)}.logo span{font-weight:700;font-size:11px;letter-spacing:6px}
+.seg{display:flex;padding:4px;border-radius:12px;background:var(--soft)}.seg button{min-height:44px;border:0;border-radius:9px;background:transparent;padding:6px 14px;font-weight:600;font-size:15px}.seg button[aria-pressed=true]{background:var(--fill);color:#fff}
+.hero{background:linear-gradient(165deg,#2a5bff 0%,#0f3bff 42%,#0a28b8 100%);color:#fff}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,5vw,60px)}.hero .in{display:grid;gap:18px}.hero p{color:#e4ebff;font-size:18px;max-width:54ch}.hero .course{font-family:var(--serif);font-style:italic;font-size:20px;color:#f2d888}.hero .es{color:#cfdaff;font-size:16px}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:820px){.hg{grid-template-columns:minmax(0,1fr)}}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.tabs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tabs a{display:grid;padding:9px 16px;border-radius:12px;text-decoration:none;color:var(--ink);background:var(--soft);line-height:1.3}.tabs b{font-size:16px}.tabs span{font-size:14px;color:var(--mut)}
+.tabs a[aria-current]{background:var(--fill);color:#fff}.tabs a[aria-current] span{color:#e4ebff}
+@media(max-width:600px){.tabs a{padding:10px 4px;text-align:center}.tabs b{font-size:14px}.tabs span{display:none}}
+.head{display:grid;gap:12px;margin-bottom:26px;max-width:75ch}
+.prog{display:flex;gap:4px;margin:0 0 38px;padding:0;list-style:none}.prog li{background:var(--soft);border-top:6px solid var(--gold2);padding:9px 8px;font-size:14px;line-height:1.3;overflow-wrap:break-word}.prog b{display:block}
+.act{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px 32px;padding:34px 0;border-top:1px solid var(--line)}
+.when b{display:block;font-family:var(--serif);font-size:34px;line-height:1;color:var(--blue)}.when span{font-size:15px;color:var(--mut)}
+.body{display:grid;gap:18px}.body>p,.body>ol,.body>ul{max-width:70ch}
+@media(max-width:700px){.act{grid-template-columns:minmax(0,1fr)}.when{display:flex;gap:10px;align-items:baseline}.prog{display:grid}.prog li{border-top:0;border-left:6px solid var(--gold2)}.prog b{display:inline}}
+.work{background:var(--soft);border-radius:18px;padding:clamp(16px,2.4vw,26px);display:grid;gap:16px}
+.fac{border-radius:14px;background:var(--key);border:1.5px solid var(--gold2);padding:6px 20px}.fac summary{font-weight:700;color:var(--gold);cursor:pointer;min-height:44px;display:flex;align-items:center}.fac dl{margin:0 0 14px;display:grid;grid-template-columns:142px minmax(0,1fr);gap:10px 18px;font-size:16px}.fac dt{font-weight:700}.fac dd{margin:0}.part .fac,.part .fonly{display:none}
+@media(max-width:600px){.fac dl{grid-template-columns:minmax(0,1fr);gap:2px}.fac dd{margin-bottom:10px}}
+.say{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center}.say p{font-size:20px;font-weight:600;line-height:1.35}
+.sp{width:46px;height:46px;border-radius:50%;border:0;background:var(--fill);display:grid;place-items:center;flex:none}.sp::before{content:"";border-left:14px solid #fff;border-block:9px solid transparent;margin-left:4px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}@media(max-width:760px){.two,.three{grid-template-columns:minmax(0,1fr)}}
+label{font-weight:600;display:grid;gap:5px;font-size:16px}.chk{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start;font-weight:400;padding:7px 0;cursor:pointer}.chk input{width:24px;height:24px;min-height:0;margin:1px 0 0;accent-color:#0f3bff}
+.msg{font-weight:600;min-height:1.6em}.ok{color:var(--ok)}.no{color:var(--no)}
+.stage{border-radius:18px;overflow:hidden;border:3px solid var(--gold2);background:var(--soft)}.stage svg{display:block;width:100%;height:auto;max-height:62vh;background:#dfe8ff}
+.bubs{display:grid;min-height:142px;padding:16px 16px 20px;align-items:end}.bub{position:relative;min-width:150px;justify-self:start;max-width:min(86%,520px);background:#fff;color:#15193a;border:2px solid #0f3bff;border-radius:18px;padding:10px 18px}.bub.r{justify-self:end}.bub::after{content:"";position:absolute;bottom:-13px;left:70px;width:22px;height:22px;background:#fff;border:solid #0f3bff;border-width:0 2px 2px 0;transform:rotate(45deg)}.bub.r::after{left:auto;right:70px}.bub b{color:#8a6212;font-size:15px}.bub p{font-size:21px;font-weight:700;line-height:1.3}.bub .es{font-size:15.5px;font-weight:400;color:#4a5580}.bub .ph{color:#4a5580}
+.snd{display:flex;gap:5px;align-items:center;height:34px}.snd i{width:6px;height:26px;border-radius:3px;background:#0f3bff;animation:bar .7s ease-in-out infinite alternate}.snd i:nth-child(2n){animation-delay:-.35s}.snd i:nth-child(3){animation-delay:-.5s}@keyframes bar{from{transform:scaleY(.25)}}
+.who .m0,.who .m1,.who .m2,.who .m3,.who .up{display:none}.who[data-m="0"] .m0,.who[data-m="1"] .m1,.who[data-m="2"] .m2,.who[data-m="3"] .m3{display:inline}.who.on .up{display:inline}.who.on .dn{display:none}
+.bob{animation:bob 3.4s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-4px)}}.eye{transform-origin:0 -238px;animation:blink 4.6s infinite}.who+.who .eye{animation-delay:-2s}@keyframes blink{0%,95%,100%{transform:scaleY(1)}97.5%{transform:scaleY(.08)}}
+.wave{transform-origin:98px -84px;animation:wave .55s ease-in-out infinite alternate}@keyframes wave{from{transform:rotate(-7deg)}to{transform:rotate(13deg)}}.hd{transform-origin:0 -180px}.who.on .hd{animation:nod .9s ease-in-out infinite alternate}@keyframes nod{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}.who.on .brow{transform:translateY(-3px)}
+.prog b{font-size:15px}.prog span{display:block}.when{align-self:start}.bingo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.bingo button{min-height:74px;border:2px solid var(--blue);border-radius:12px;background:var(--bg);font-weight:700;font-size:16px;padding:4px;overflow-wrap:anywhere}.bingo button[aria-pressed=true]{background:var(--gold2);border-color:#8a6212;color:#2e2104}.faces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}@media(max-width:700px){.faces{grid-template-columns:repeat(2,minmax(0,1fr))}}.faces button{border:2px solid var(--mut);border-radius:16px;background:var(--bg);padding:0 0 10px;overflow:hidden;font-size:16px}.faces button.r{border-color:var(--ok);background:var(--key)}.faces button.w{border-color:var(--no)}.faces svg,#cardp svg{display:block;width:100%;background:#dfe8ff}#cardp svg{border-radius:16px;border:3px solid var(--gold2);max-width:260px}.mins{list-style:none;padding:0;margin:8px 0 0;gap:12px}.mins b{font-size:25px!important;line-height:1.1}.mins span{display:block;line-height:1.3;color:var(--ink)!important}.tm{font-weight:500;color:var(--gold)}
+.act{grid-template-columns:150px minmax(0,1fr)}.pause{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;background:var(--g);color:#2e2104;border-radius:16px;padding:16px 24px;margin-bottom:34px}.pause b{font-family:var(--serif);font-size:21px}.pause .es{color:#2e2104}
+@media(max-width:900px){.prog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.act{grid-template-columns:minmax(0,1fr)}.when{display:flex}.mins{display:flex;flex-wrap:wrap;gap:10px 22px}.mins b{font-size:21px!important}}
+.line.now{background:var(--key);border-radius:12px}
+.obj{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:center}.obj svg{width:100%;max-width:220px;display:block;border-radius:16px}@media(max-width:560px){.obj{grid-template-columns:minmax(0,1fr)}}
+.opts{display:grid;gap:10px}.opt{min-height:50px;text-align:left;padding:10px 16px;border-radius:12px;border:1.5px solid var(--mut);background:var(--bg);font-weight:600}.opt.r{border-color:var(--ok);color:var(--ok)}.opt.w{border-color:var(--no);color:var(--no)}
+.line{display:grid;grid-template-columns:46px 74px minmax(0,1fr);gap:12px;align-items:center;padding:8px 0}.line b{color:var(--gold)}.line p{font-size:18px;font-weight:500;line-height:1.4}
+.ph{display:inline-block;border-bottom:2px dashed var(--gold2);color:var(--mut)}
+@media(max-width:560px){.line{grid-template-columns:46px minmax(0,1fr)}.line p{grid-column:2}}
+.nums{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}.nums button{min-height:50px;border:1.5px solid var(--blue);border-radius:10px;background:var(--bg);font-weight:700}@media(max-width:700px){.nums{grid-template-columns:repeat(5,minmax(0,1fr))}}.nums .now,.work .btn[aria-pressed=true]{background:var(--fill);color:#fff}#tens .btn,#units .btn{padding:6px 12px;min-width:46px}.bingo button{font-size:24px}.card{background:#fff;color:#15193a;border:3px solid var(--gold2);border-radius:18px;padding:18px;display:grid;gap:12px;align-content:start}.card h4{font-family:var(--serif);font-size:24px;color:#0f3bff}.card .say p{font-size:18px}.card svg,.card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}input[type=file]{padding:9px}.tok{font-size:20px}
+.days{list-style:none;padding:0;margin:0;display:grid;gap:0}.days li{display:grid;grid-template-columns:90px minmax(0,1fr) 90px;gap:18px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}.days li>b{font-family:var(--serif);font-size:22px;color:var(--blue);line-height:1.2}.days li>span{font-weight:700;color:var(--gold);text-align:right}@media(max-width:600px){.days li{grid-template-columns:62px minmax(0,1fr)}.days li>span{grid-column:2;text-align:left}.days li>b{font-size:19px}}
+.reto{background:linear-gradient(165deg,#2a5bff 0%,#0f3bff 45%,#0a28b8 100%);color:#fff}.reto h2{color:#fff}.reto .es{color:#dfe6ff}.reto h3{color:#f2d888}.reto .chk{font-size:18px}.reto .chk input{accent-color:#d4a63a}
+.q{display:grid;gap:12px;padding:22px 0;border-top:1px solid var(--line)}.q h4{font-size:18px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.65 Inter,Arial,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px;margin:0}
+table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--blue)}
+.lead{font-size:20px;max-width:68ch}
+.sec h2{font-size:clamp(28px,3.4vw,40px)}
+.kicker{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:19px}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--g);color:#1d1400;font-weight:800;border-radius:99px;padding:14px 28px;text-decoration:none;font-size:18px;width:max-content;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:6px}
+.facts div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:12px 14px}
+.facts b{display:block;font-family:var(--serif);font-size:28px;color:#fff}.facts span{color:#dfe6ff;font-size:14.5px}
+.ctx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ctx div{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--fill);border-radius:16px;padding:18px 20px;display:grid;gap:8px;align-content:start}
+.ctx div:nth-child(2){border-top-color:var(--gold2)}
+.ctx h3{font-family:var(--serif);color:var(--blue);font-size:21px}.ctx p{font-size:16.5px}
+.why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.why{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;display:grid;gap:8px;align-content:start;position:relative}
+.why b{width:40px;height:40px;border-radius:50%;background:var(--g);display:grid;place-items:center;color:#1d1400;font-family:var(--serif);font-size:20px}
+.why h3{font-family:var(--serif);font-size:21px;color:var(--ink)}.why p{font-size:16.5px;color:var(--mut)}
+.goals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.goals li{list-style:none;background:var(--key);border-left:6px solid var(--gold2);border-radius:12px;padding:12px 16px;font-weight:600}
+.goals{padding:0}
+.sk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.sk div,.cp div{background:var(--soft);border-radius:14px;padding:14px 16px;border-top:5px solid var(--fill);display:grid;gap:6px;align-content:start}
+.sk h4,.cp h4{color:var(--blue)}.sk p,.cp p{font-size:15.5px}
+.cp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.cp div{border-top-color:var(--gold2)}.cp h4{color:var(--gold)}
+.units{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.unit{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.unit header{background:linear-gradient(165deg,#2a5bff,#0a28b8);color:#fff;padding:16px 20px;display:grid;gap:2px}
+.unit header span{color:#f2d888;font-family:var(--serif);font-style:italic}.unit header h3{font-family:var(--serif);font-size:23px;color:#fff}.unit header p{color:#cfdaff;font-size:15px}
+.unit ol{list-style:none;padding:8px 20px 14px;display:grid}
+.unit li{padding:10px 0;border-bottom:1px dashed var(--line);display:grid;gap:3px}.unit li:last-child{border:0}
+.unit a{text-decoration:none;color:var(--blue);display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}.unit a span{font-weight:600}.unit a:hover span{text-decoration:underline}
+.unit li p{font-size:15.5px;color:var(--mut)}
+.meth{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.meth div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.meth i.ic{grid-row:span 2;width:12px;height:100%;border-radius:6px;background:var(--g)}
+.meth h3{font-size:18.5px;color:var(--ink)}.meth p{font-size:16px;color:var(--mut)}
+.cycle{list-style:none;padding:0;display:flex;gap:6px;margin-top:8px}
+.cycle li{min-width:0;background:var(--soft);border-top:5px solid var(--fill);border-radius:10px;padding:10px;display:grid;gap:2px;align-content:start}
+.cycle li:nth-child(4){border-top-color:var(--gold2);background:var(--key)}
+.cycle b{font-size:15px}.cycle span{color:var(--blue);font-weight:700;font-size:14px}.cycle small{font-size:13px;color:var(--mut);line-height:1.35}
+.time{width:100%;max-width:720px}.time td:last-child,.time th:last-child,.time td:nth-child(2),.time th:nth-child(2){text-align:right;white-space:nowrap}
+.agree{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.agree div{background:#fff;color:#15193a;border-radius:16px;padding:18px;display:grid;gap:4px;border-bottom:6px solid var(--gold2)}.agree b{font-size:18px;font-family:var(--serif)}.agree span{color:#4a5580}
+.refs p{padding-left:2.2em;text-indent:-2.2em;font-size:15.5px;max-width:95ch}.refs a{color:var(--blue);word-break:break-all}
+.note{font-size:15px;color:var(--mut);max-width:80ch}
+.cast{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.cast .stage svg{width:100%;height:auto;display:block}
+@media(max-width:980px){.why-grid,.ctx{grid-template-columns:minmax(0,1fr)}.sk,.agree,.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.cycle{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.goals,.units,.meth,.cp,.cast{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.sk,.agree,.facts{grid-template-columns:minmax(0,1fr)}}
+</style><style id="ld-ajustes">
+/* Ajustes de Legado Docente: tipografía de la marca y encabezado compacto en celular */
+:root{--serif:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em}
+@media (max-width:520px){.top{flex-wrap:nowrap}.top .btn{font-size:13px;padding:8px 12px;white-space:nowrap}.top .logo svg{width:36px;height:36px}}
+</style>
+</head>
+<body>
+<div class="strip"></div>
+<header><div class="top"><div class="logo" role="img" aria-label="Legado Docente">
+  <svg width="44" height="44" viewBox="0 0 168 168" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a97a1c"/><stop offset=".3" stop-color="#e9c766"/><stop offset=".48" stop-color="#fff1bf"/><stop offset=".66" stop-color="#d4a63a"/><stop offset="1" stop-color="#9c6f17"/></linearGradient></defs><g fill="none" stroke="url(#lg)" stroke-width="10" stroke-linecap="round"><path d="M84 12 A72 72 0 1 1 22 120"/><path d="M84 30 A54 54 0 1 1 36 110"/><path d="M84 48 A36 36 0 1 1 50 100"/></g><path d="M70 62 L70 106 L100 106" fill="none" style="stroke:var(--blue)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div><b>LEGADO</b><span>DOCENTE</span></div></div><a class="btn p" href="semana-01/index.html">Ir a la semana 1</a></div></header>
+<main>
+<section class="hero band"><div class="wrap hg">
+ <div class="in">
+  <p class="course">Presentación del curso</p>
+  <h1 lang="en" style="color:#fff">English for My Classroom</h1>
+  <p>Un curso de doce semanas para docentes en ejercicio que quieren usar el inglés con sus estudiantes, sin haberlo dominado antes y sin renunciar a su voz ni a su contexto.</p>
+  <p lang="en" style="font-family:var(--serif);font-style:italic;color:#f2d888;font-size:21px">Welcome. You are in the right place.</p>
+  <div class="facts"><div><b>12</b><span>semanas</span></div><div><b>36</b><span>sesiones en vivo de 45 minutos</span></div><div><b>4</b><span>habilidades en cada sesión</span></div><div><b>A1</b><span>nivel de llegada (MCER)</span></div></div>
+  <a class="cta" href="semana-01/index.html">Comenzar la semana 1 →</a>
+ </div>
+ <div class="stage" style="border:4px solid #e9c766"><svg role="img" aria-label="Personajes del curso" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 504" width="1280" height="1008"><rect width="640" height="504" fill="#0a1a5c"/><rect width="640" height="400" fill="#fff1cf"/><rect y="300" width="640" height="100" fill="#eccb7c"/><rect x="178" y="34" width="284" height="150" rx="4" fill="#8a5a32"/><rect x="188" y="44" width="264" height="130" fill="#1f5a3a"/><g fill="none" stroke="#e8f5ec" stroke-width="4" stroke-linecap="round"><path d="M300 88l22-34 22 34zM276 110h88M290 128h60"/><circle cx="404" cy="76" r="18"/><path d="M214 66h34M214 82h24"/></g><rect x="186" y="184" width="268" height="8" fill="#6b4020"/><g><rect x="28" y="196" width="76" height="8" fill="#8a5a32"/><rect x="36" y="150" width="12" height="46" fill="#0f3bff"/><rect x="50" y="158" width="14" height="38" fill="#c43a28"/><rect x="66" y="148" width="10" height="48" fill="#2e7d3f"/></g><g class="who" data-n="Rosa" data-m="0" transform="translate(188 404) scale(-1.12 1.12)"><g ><circle cx="0" cy="-306" r="27" fill="#231511"/><path d="M-54-232C-62-300-30-304 0-304S62-300 54-232C50-206 42-200 40-214H-40C-42-200-50-206-54-232Z" fill="#231511"/>
+<g class="dn"><path d="M60-136C84-110 92-66 84 10" stroke="#d5def8" stroke-width="34" stroke-linecap="round" fill="none"/></g>
+<path d="M-60-136C-84-110-92-66-84 10" stroke="#d5def8" stroke-width="34" stroke-linecap="round" fill="none"/>
+<path d="M-80 10C-84-92-70-150-26-161H26C70-150 84-92 80 10Z" fill="#ffffff"/><path d="M26-161C70-150 84-92 80 10H44C54-60 48-120 26-161Z" fill="#d5def8"/>
+<path d="M-17-192H17V-160Q0-138-17-160Z" fill="#7f4f2e"/>
+<g class="up" display="none"><path d="M60-136L98-84" stroke="#d5def8" stroke-width="34" stroke-linecap="round"/><g class="wave"><path d="M98-84L110-140" stroke="#ffffff" stroke-width="28" stroke-linecap="round"/><path d="M111-146L113-160" stroke="#a06a43" stroke-width="19" stroke-linecap="round"/><g stroke="#a06a43" stroke-linecap="round" stroke-width="8.5"><path d="M106-166L100-190M113-168L112-195M120-167L124-191M126-162L135-181" /><path d="M105-160L91-170" stroke-width="9.5"/></g><ellipse cx="114" cy="-165" rx="15" ry="14" fill="#a06a43"/></g></g>
+<g class="hd"><ellipse cx="-47" cy="-232" rx="9" ry="13" fill="#7f4f2e"/><ellipse cx="47" cy="-232" rx="9" ry="13" fill="#7f4f2e"/><path d="M-47-242C-47-282 47-282 47-242C47-200 28-178 0-178S-47-200-47-242Z" fill="#a06a43"/><path d="M47-242C47-200 28-178 0-178C24-190 36-214 34-266C42-260 47-254 47-242Z" fill="#7f4f2e" opacity=".35"/>
+<g class="eye"><ellipse cx="-18" cy="-238" rx="8.5" ry="10" fill="#fff"/><ellipse cx="18" cy="-238" rx="8.5" ry="10" fill="#fff"/><g fill="#1c1210"><circle cx="-16" cy="-237" r="5.5"/><circle cx="20" cy="-237" r="5.5"/></g><g fill="#fff"><circle cx="-14" cy="-239" r="1.8"/><circle cx="22" cy="-239" r="1.8"/></g></g>
+<g class="brow" fill="none" stroke="#2a1a14" stroke-width="4" stroke-linecap="round"><path d="M-28-256Q-18-262-9-257M9-257Q18-262 28-256"/></g><path d="M1-232Q8-221-1-219" fill="none" stroke="#7f4f2e" stroke-width="3.5" stroke-linecap="round"/><g fill="#e2604a" opacity=".22"><ellipse cx="-30" cy="-215" rx="9" ry="6"/><ellipse cx="30" cy="-215" rx="9" ry="6"/></g>
+<path d="M-49-232C-52-286-24-294 2-294S52-284 49-232C44-254 34-268 16-274C-4-262-34-256-49-232Z" fill="#38221a"/>
+<path class="m0" d="M-15-204Q0-190 15-204" fill="none" stroke="#5a1d17" stroke-width="4" stroke-linecap="round"/>
+<g class="m1" display="none"><path d="M-12-205Q0-208 12-205Q8-193 0-193T-12-205Z" fill="#5a1d17"/><path d="M-9-205Q0-207 9-205L7-202H-7Z" fill="#fff"/></g>
+<g class="m2" display="none"><path d="M-14-206Q0-210 14-206Q12-187 0-187T-14-206Z" fill="#5a1d17"/><path d="M-11-206Q0-209 11-206L9-202H-9Z" fill="#fff"/><ellipse cx="0" cy="-191" rx="7" ry="3.5" fill="#e2776a"/></g>
+<g class="m3" display="none"><path d="M-15-207Q0-212 15-207Q15-181 0-181T-15-207Z" fill="#5a1d17"/><path d="M-12-207Q0-211 12-207L10-202H-10Z" fill="#fff"/><ellipse cx="0" cy="-186" rx="8" ry="4.5" fill="#e2776a"/></g></g><circle cx="-47" cy="-212" r="5" fill="#d4a63a"/><circle cx="47" cy="-212" r="5" fill="#d4a63a"/><path d="M-24-160L0-128L24-160" fill="none" stroke="#0f3bff" stroke-width="7"/></g></g><g class="who" data-n="Carlos" data-m="0" transform="translate(452 404) scale(1.12 1.12)"><g >
+<g class="dn"><path d="M60-136C84-110 92-66 84 10" stroke="#a97a1c" stroke-width="34" stroke-linecap="round" fill="none"/></g>
+<path d="M-60-136C-84-110-92-66-84 10" stroke="#a97a1c" stroke-width="34" stroke-linecap="round" fill="none"/>
+<path d="M-80 10C-84-92-70-150-26-161H26C70-150 84-92 80 10Z" fill="#d4a63a"/><path d="M26-161C70-150 84-92 80 10H44C54-60 48-120 26-161Z" fill="#a97a1c"/>
+<path d="M-17-192H17V-160Q0-138-17-160Z" fill="#a97448"/>
+<g class="up" display="none"><path d="M60-136L98-84" stroke="#a97a1c" stroke-width="34" stroke-linecap="round"/><g class="wave"><path d="M98-84L110-140" stroke="#d4a63a" stroke-width="28" stroke-linecap="round"/><path d="M111-146L113-160" stroke="#cf9a6d" stroke-width="19" stroke-linecap="round"/><g stroke="#cf9a6d" stroke-linecap="round" stroke-width="8.5"><path d="M106-166L100-190M113-168L112-195M120-167L124-191M126-162L135-181" /><path d="M105-160L91-170" stroke-width="9.5"/></g><ellipse cx="114" cy="-165" rx="15" ry="14" fill="#cf9a6d"/></g></g>
+<g class="hd"><ellipse cx="-47" cy="-232" rx="9" ry="13" fill="#a97448"/><ellipse cx="47" cy="-232" rx="9" ry="13" fill="#a97448"/><path d="M-47-242C-47-282 47-282 47-242C47-200 28-178 0-178S-47-200-47-242Z" fill="#cf9a6d"/><path d="M47-242C47-200 28-178 0-178C24-190 36-214 34-266C42-260 47-254 47-242Z" fill="#a97448" opacity=".35"/>
+<g class="eye"><ellipse cx="-18" cy="-238" rx="8.5" ry="10" fill="#fff"/><ellipse cx="18" cy="-238" rx="8.5" ry="10" fill="#fff"/><g fill="#1c1210"><circle cx="-16" cy="-237" r="5.5"/><circle cx="20" cy="-237" r="5.5"/></g><g fill="#fff"><circle cx="-14" cy="-239" r="1.8"/><circle cx="22" cy="-239" r="1.8"/></g></g>
+<g class="brow" fill="none" stroke="#2a1a14" stroke-width="4" stroke-linecap="round"><path d="M-28-256Q-18-262-9-257M9-257Q18-262 28-256"/></g><path d="M1-232Q8-221-1-219" fill="none" stroke="#a97448" stroke-width="3.5" stroke-linecap="round"/><g fill="#e2604a" opacity=".22"><ellipse cx="-30" cy="-215" rx="9" ry="6"/><ellipse cx="30" cy="-215" rx="9" ry="6"/></g>
+<path d="M-49-236C-54-284-26-296 4-294C40-292 54-268 49-236C46-250 42-260 34-266C8-258-18-262-32-268C-42-260-46-250-49-236Z" fill="#a5a8b5"/><path d="M-22-205Q0-219 22-205Q0-210-22-205Z" fill="#8d90a0"/>
+<path class="m0" d="M-15-204Q0-190 15-204" fill="none" stroke="#5a1d17" stroke-width="4" stroke-linecap="round"/>
+<g class="m1" display="none"><path d="M-12-205Q0-208 12-205Q8-193 0-193T-12-205Z" fill="#5a1d17"/><path d="M-9-205Q0-207 9-205L7-202H-7Z" fill="#fff"/></g>
+<g class="m2" display="none"><path d="M-14-206Q0-210 14-206Q12-187 0-187T-14-206Z" fill="#5a1d17"/><path d="M-11-206Q0-209 11-206L9-202H-9Z" fill="#fff"/><ellipse cx="0" cy="-191" rx="7" ry="3.5" fill="#e2776a"/></g>
+<g class="m3" display="none"><path d="M-15-207Q0-212 15-207Q15-181 0-181T-15-207Z" fill="#5a1d17"/><path d="M-12-207Q0-211 12-207L10-202H-10Z" fill="#fff"/><ellipse cx="0" cy="-186" rx="8" ry="4.5" fill="#e2776a"/></g></g><g fill="none" stroke="#15193a" stroke-width="3.5"><circle cx="-18" cy="-238" r="15"/><circle cx="18" cy="-238" r="15"/><path d="M-3-239H3M-33-240L-46-243M33-240L46-243"/></g><path d="M-28-163L0-140L28-163L34-146L4-122L0-128L-4-122L-34-146Z" fill="#fff1bf"/></g></g>
+</svg></div>
+</div></section>
+
+<section class="band sec"><div class="wrap" style="display:grid;gap:22px">
+ <div class="head"><p class="kicker">Bienvenida</p><h2>Un curso pensado para usted</h2>
+ <p class="lead">Este curso fue diseñado para docentes en ejercicio, de cualquier área y nivel, que nunca estudiaron inglés con éxito o que lo dejaron hace mucho tiempo. No es un curso de gramática ni de preparación para exámenes. Es un curso para usar el inglés en su aula, con sus estudiantes, desde la primera semana.</p>
+ <p>Grupos de 10 a 15 docentes. Nivel de partida: principiante absoluto (A0) o principiante (A1). Todo el material está acompañado de apoyo en español, que usted puede ocultar cuando se sienta preparado.</p></div>
+</div></section>
+
+<section class="band sec" style="background:var(--soft)"><div class="wrap" style="display:grid;gap:22px">
+ <div class="head"><p class="kicker">Contexto</p><h2>Por qué este curso, aquí y ahora</h2>
+ <p class="lead">La escuela colombiana le pidió al inglés un lugar en todas las aulas, pero no siempre acompañó a quienes debían llevarlo allí.</p></div>
+ <div class="ctx">
+  <div><h3>Una política que llegó a todas las aulas</h3><p>El Ministerio de Educación Nacional estableció estándares básicos de competencias en inglés para toda la educación básica y media (Ministerio de Educación Nacional, 2006). En la práctica, muchas escuelas públicas, sobre todo en primaria, confiaron esa tarea a docentes formados en otras áreas.</p></div>
+  <div><h3>No está solo: muchos colegas parten del mismo lugar</h3><p>Un estudio del British Council (2015) informó que, según datos de 2013, tres de cada cuatro docentes de inglés del país no alcanzaban el nivel B2 y el 14&nbsp;% no había llegado a A1. Si usted empieza desde cero, comparte el punto de partida de miles de colegas, incluidos muchos que hoy enseñan inglés.</p></div>
+  <div><h3>Docentes comprometidos que necesitan apoyo</h3><p>En escuelas públicas de primaria cercanas a Medellín, Cadavid Múnera et al. (2004) encontraron docentes que enseñaban inglés sin formación específica en su enseñanza. Los describieron como dispuestos, entusiastas y comprometidos, y concluyeron que necesitaban apoyo en el idioma y en la pedagogía, además de ser escuchados para poder actuar como agentes de cambio.</p></div>
+ </div>
+ <p class="note">Este curso responde a esa necesidad desde el Caribe colombiano. El río, la ciénaga, la gaita, la chalupa o el sancocho no son adornos: son contenidos legítimos de una clase en inglés. El idioma no reemplaza su contexto; le ayuda a ponerlo a circular.</p>
+</div></section>
+
+<section class="band sec"><div class="wrap" style="display:grid;gap:22px">
+ <div class="head"><p class="kicker">Antes de empezar</p><h2>Seis razones para no desistir</h2>
+ <p class="lead">Quizá alguna vez pensó «el inglés no es para mí». Estas son las razones por las que este curso le propone intentarlo de nuevo.</p></div>
+ <div class="why-grid"><div class="why"><b>1</b><h3>Nadie llega en cero</h3><p>Usted ya reconoce cientos de palabras transparentes: <i lang="en">map</i>, <i lang="en">energy</i>, <i lang="en">community</i>, <i lang="en">science</i>. La primera semana comienza por ahí: por el inglés que ya sabe sin saber que lo sabe.</p></div><div class="why"><b>2</b><h3>La meta es ser comprendido, no sonar nativo</h3><p>El Marco Común Europeo precisa que ni siquiera su nivel más alto guarda relación con el desempeño de un «hablante nativo» idealizado (Council of Europe, 2020). Su acento caribeño no es un defecto que deba esconder: es la huella de quien habla.</p></div><div class="why"><b>3</b><h3>Una mala experiencia no mide su capacidad</h3><p>Muchos aprendimos inglés con listas de verbos, dictados y miedo a equivocarnos. Si aquello no funcionó, falló un método, no usted. Este curso parte de otra lógica: usar primero, analizar después.</p></div><div class="why"><b>4</b><h3>Su experiencia pedagógica es su mayor ventaja</h3><p>Usted ya sabe abrir una clase, dar instrucciones, preguntar, animar y corregir. El curso no le enseña a ser docente; le ayuda a trasladar al inglés lo que ya hace bien todos los días.</p></div><div class="why"><b>5</b><h3>Aprender delante de sus estudiantes también es enseñar</h3><p>Cuando una docente se atreve a decir <i lang="en">Good morning, everyone</i> con errores y sin vergüenza, sus estudiantes aprenden algo más valioso que una frase: que equivocarse forma parte de aprender.</p></div><div class="why"><b>6</b><h3>Sus estudiantes merecen esa puerta abierta</h3><p>Gran parte del mundo digital en el que crecen niñas, niños y jóvenes circula en inglés. Llevar el idioma al aula de la escuela pública, desde la propia voz y el propio contexto, amplía sus posibilidades de comprender y de actuar críticamente en ese entorno.</p></div></div>
+</div></section>
+
+<section class="band sec" style="background:var(--key)"><div class="wrap" style="display:grid;gap:24px">
+ <div class="head"><p class="kicker">Metas de aprendizaje</p><h2>Al finalizar el curso, cada docente puede…</h2>
+ <p class="lead">Las metas corresponden al nivel A1 del Marco Común Europeo de Referencia y se expresan como acciones que usted podrá realizar en su aula.</p></div>
+ <ul class="goals">
+  <li>Presentarse y hablar de su escuela durante un minuto.</li>
+  <li>Abrir, organizar y cerrar una clase con al menos 15 instrucciones.</li>
+  <li>Decir 60 palabras clave de su área con la claridad suficiente para ser comprendido.</li>
+  <li>Pedir ayuda, repetición o aclaración cuando no entiende.</li>
+  <li>Crear un recurso bilingüe sencillo sobre su contexto.</li>
+  <li>Dirigir una microclase de cinco minutos en inglés.</li>
+ </ul>
+ <h3 style="font-family:var(--serif);font-size:24px">Las cuatro habilidades, en cada sesión</h3>
+ <div class="sk">
+  <div><h4>Escuchar</h4><p>Comprende saludos, instrucciones, números y preguntas breves dichas con claridad y con apoyo visual.</p></div>
+  <div><h4>Hablar</h4><p>Se presenta, abre y cierra una clase, da instrucciones, pide ayuda y presenta una microclase.</p></div>
+  <div><h4>Leer</h4><p>Comprende textos breves sobre la escuela, las normas de clase, su área y su comunidad.</p></div>
+  <div><h4>Escribir</h4><p>Escribe su presentación, instrucciones, preguntas, comentarios a colegas y un recurso bilingüe.</p></div>
+ </div>
+ <h3 style="font-family:var(--serif);font-size:24px">Las tres competencias comunicativas</h3>
+ <div class="cp">
+  <div><h4>Lingüística</h4><p>Vocabulario de aula y de su área, estructuras básicas y una pronunciación inteligible.</p></div>
+  <div><h4>Pragmática</h4><p>Usar el idioma para lograr algo en clase: abrir, organizar, preguntar, pedir repetición, animar y corregir con amabilidad.</p></div>
+  <div><h4>Sociolingüística</h4><p>Adecuar el registro a la situación, usar formas de cortesía y valorar su acento, su contexto y los saberes de su comunidad.</p></div>
+ </div>
+</div></section>
+
+<section class="band sec"><div class="wrap" style="display:grid;gap:22px">
+ <div class="head"><p class="kicker">Ruta</p><h2>Cuatro unidades, doce semanas</h2>
+ <p class="lead">Cada unidad se construye sobre la anterior: primero su voz, luego su clase, después su área y su contexto, y al final su microclase en inglés. Cada semana se cierra con una meta del tipo «Puedo…».</p></div>
+ <div class="units"><article class="unit"><header><span>Unidad 1</span><h3>Finding my voice</h3><p lang="es">Encontrar mi voz</p></header><ol><li><a href="semana-01/index.html"><b>Semana 1</b><span lang="en">The English I already know</span></a><p>Puedo saludar a un grupo y presentarme.</p></li><li><a href="semana-02/index.html"><b>Semana 2</b><span lang="en">My school and I</span></a><p>Puedo describir mi escuela y a mis estudiantes con oraciones sencillas.</p></li><li><a href="semana-03/index.html"><b>Semana 3</b><span lang="en">Asking for help without shame</span></a><p>Puedo continuar una conversación cuando no entiendo.</p></li></ol></article><article class="unit"><header><span>Unidad 2</span><h3>Running my class</h3><p lang="es">Dirigir mi clase</p></header><ol><li><a href="semana-04/index.html"><b>Semana 4</b><span lang="en">Opening the class</span></a><p>Puedo abrir una clase en un minuto.</p></li><li><a href="semana-05/index.html"><b>Semana 5</b><span lang="en">Giving instructions</span></a><p>Puedo dar instrucciones claras con palabras y gestos.</p></li><li><a href="semana-06/index.html"><b>Semana 6</b><span lang="en">Encouraging and correcting</span></a><p>Puedo animar a mis estudiantes y responder con amabilidad a los errores.</p></li></ol></article><article class="unit"><header><span>Unidad 3</span><h3>Teaching my subject and my community</h3><p lang="es">Enseñar mi área y mi comunidad</p></header><ol><li><a href="semana-07/index.html"><b>Semana 7</b><span lang="en">Words from my subject</span></a><p>Puedo nombrar y explicar palabras clave de mi área.</p></li><li><a href="semana-08/index.html"><b>Semana 8</b><span lang="en">Asking questions in class</span></a><p>Puedo hacer preguntas y responder a respuestas cortas.</p></li><li><a href="semana-09/index.html"><b>Semana 9</b><span lang="en">Teaching from my community</span></a><p>Puedo crear un recurso bilingüe sobre un lugar, una práctica o un saber de mi comunidad.</p></li></ol></article><article class="unit"><header><span>Unidad 4</span><h3>Teaching in English</h3><p lang="es">Enseñar en inglés</p></header><ol><li><a href="semana-10/index.html"><b>Semana 10</b><span lang="en">Planning my microclass</span></a><p>Puedo planear una microclase de cinco minutos con inicio, desarrollo y cierre claros.</p></li><li><a href="semana-11/index.html"><b>Semana 11</b><span lang="en">Rehearsing with colleagues</span></a><p>Puedo ensayar, recibir retroalimentación y mejorar mi microclase.</p></li><li><a href="semana-12/index.html"><b>Semana 12</b><span lang="en">I teach in English</span></a><p>Puedo dirigir una microclase de cinco minutos y reconocer mi progreso.</p></li></ol></article></div>
+</div></section>
+
+<section class="band sec" style="background:var(--soft)"><div class="wrap" style="display:grid;gap:24px">
+ <div class="head"><p class="kicker">Metodología</p><h2>Cómo aprenderemos</h2>
+ <p class="lead">El curso sigue un enfoque comunicativo y orientado a la acción: el idioma se aprende al usarlo para hacer cosas reales, y cada semana termina en una tarea que usted puede llevar a su aula.</p></div>
+ <div class="meth">
+  <div><i class="ic"></i><h3>Inglés para su aula</h3><p>Aprendemos primero el lenguaje que usará mañana: saludar, dar instrucciones, preguntar, animar y cerrar una clase.</p></div>
+  <div><i class="ic"></i><h3>Las cuatro habilidades integradas</h3><p>En cada sesión se escucha, se habla, se lee y se escribe. Ninguna habilidad queda para «después».</p></div>
+  <div><i class="ic"></i><h3>El español como apoyo</h3><p>Las instrucciones se dan en inglés sencillo y se confirman en español. Su lengua materna es un recurso, no un obstáculo.</p></div>
+  <div><i class="ic"></i><h3>Un ambiente seguro</h3><p>La cámara es opcional, puede responder por voz o por chat y nadie corrige exponiendo a otra persona. Sus grabaciones son privadas.</p></div>
+  <div><i class="ic"></i><h3>Escuchar, ver y repetir</h3><p>Cada frase tiene audio, con versión lenta, y cada sesión incluye escenas animadas y videos cortos con transcripción.</p></div>
+  <div><i class="ic"></i><h3>Desde su contexto</h3><p>Los ejemplos, los textos y el recurso final parten de la vida, los oficios y los paisajes del Caribe colombiano.</p></div>
+ </div>
+ <h3 style="font-family:var(--serif);font-size:24px">Una sesión de 45 minutos</h3>
+ <p>Todas las sesiones siguen el mismo ciclo, para que usted sepa siempre qué viene. Ninguna actividad dura más de siete minutos. En la semana 12 el ciclo cambia, porque todos presentan su microclase.</p>
+ <ol class="cycle"><li style="flex:1"><b>Calentamiento</b><span>7 min</span><small>Reconectar con lo conocido y bajar la tensión</small></li><li style="flex:1"><b>Descubrir</b><span>6 min</span><small>Encontrar lenguaje nuevo escuchando o leyendo</small></li><li style="flex:1"><b>Practicar</b><span>6 min</span><small>Probarlo con apoyo</small></li><li style="flex:1"><b>Pausa</b><span>2 min</span><small>Descansar ojos, voz y atención</small></li><li style="flex:1"><b>Jugar</b><span>5 min</span><small>Repasar con un juego corto</small></li><li style="flex:1"><b>Usar</b><span>6 min</span><small>Comunicarse con una pareja</small></li><li style="flex:1"><b>Usar de nuevo</b><span>6 min</span><small>Repetir con otra pareja o con menos ayuda</small></li><li style="flex:1"><b>Cierre</b><span>7 min</span><small>Nombrar lo aprendido y preparar el siguiente paso</small></li></ol>
+</div></section>
+
+<section class="band sec"><div class="wrap" style="display:grid;gap:22px">
+ <div class="head"><p class="kicker">Su semana</p><h2>Tiempo de dedicación</h2>
+ <p class="lead">Entre tres y cuatro horas por semana. Es mejor practicar poco y con frecuencia que mucho de una sola vez.</p></div>
+ <div style="overflow-x:auto"><table class="time"><thead><tr><th>Componente</th><th>Semana de 3 horas</th><th>Semana de 4 horas</th></tr></thead><tbody>
+  <tr><td>Tres sesiones en vivo de 45 minutos</td><td>135 min</td><td>135 min</td></tr>
+  <tr><td>Reto semanal (una tarea práctica, en su aula o con un colega)</td><td>30 min</td><td>45 min</td></tr>
+  <tr><td>Práctica corta de escucha y habla</td><td>15 min</td><td>60 min</td></tr></tbody></table></div>
+ <p class="note">Le recomendamos dejar un día entre sesiones; por ejemplo, lunes, miércoles y viernes. Si no tiene clases en curso, puede realizar el reto con un colega, un familiar o un grupo imaginado.</p>
+</div></section>
+
+<section class="band sec" style="background:var(--key)"><div class="wrap" style="display:grid;gap:22px">
+ <div class="head"><p class="kicker">Evaluación</p><h2>Cómo sabrá que avanza</h2>
+ <p class="lead">La evaluación es formativa: sirve para orientar su siguiente paso, no para clasificarle. No hay notas ni listas públicas.</p></div>
+ <div class="meth">
+  <div><i class="ic"></i><h3>Autoevaluación semanal</h3><p>Cada semana cierra con una lista «Ahora puedo…» y un cuestionario breve con explicaciones.</p></div>
+  <div><i class="ic"></i><h3>Tres audios privados</h3><p>En las semanas 1, 6 y 12 usted graba un audio corto que solo usted escucha. Al comparar los tres, verá su propio progreso.</p></div>
+  <div><i class="ic"></i><h3>Microclase final</h3><p>En la semana 12 presenta una microclase de cinco minutos ante sus colegas y recibe retroalimentación amable y específica.</p></div>
+  <div><i class="ic"></i><h3>Una rúbrica que orienta</h3><p>Sus colegas observan cuatro aspectos: claridad, instrucciones, estrategias y pertinencia. La rúbrica señala el siguiente paso; no decide quién aprueba.</p></div>
+ </div>
+</div></section>
+
+<section class="band sec"><div class="wrap cast">
+ <div class="head" style="margin:0"><p class="kicker">Lo que necesita</p><h2>Para participar</h2>
+ <ul style="display:grid;gap:8px;font-size:17px">
+  <li>Un celular o un computador con sonido y micrófono. Los audífonos ayudan.</li>
+  <li>Un cuaderno y un lápiz.</li>
+  <li>Una conexión que le permita entrar a una videollamada. Si su conexión es débil, puede pedir la versión en papel de cada reto.</li>
+  <li>Quince minutos al día para escuchar y repetir.</li>
+ </ul>
+ <p class="note">Sus respuestas se guardan en su cuenta de Legado Docente; sus grabaciones quedan solo en su dispositivo. Nunca grabe a sus estudiantes sin la autorización que exige su institución. Rosa, Carlos, Ana y Luis, los docentes que le acompañarán en las escenas y los videos, son personajes ficticios.</p></div>
+ <div class="stage"><svg role="img" aria-label="Personajes del curso" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 504" width="1280" height="1008"><rect width="640" height="504" fill="#0a1a5c"/><rect width="640" height="400" fill="#ffd79a"/><rect width="640" height="110" fill="#ffc37a"/><circle cx="118" cy="84" r="34" fill="#fff1bf"/><path d="M0 186Q120 130 250 170T470 150T640 176V260H0Z" fill="#d98a5c"/><path d="M0 210Q160 170 330 200T640 196V300H0Z" fill="#4f9a55"/><path d="M0 246Q110 236 190 262T250 400H0Z" fill="#3a6bff"/><path d="M0 246Q110 236 190 262L176 270Q100 250 0 260Z" fill="#8fb0ff"/><path d="M22 300h70M60 330h86M16 362h60" stroke="#cfdcff" stroke-width="4" stroke-linecap="round"/><path d="M44 312Q84 332 128 312L118 326Q84 340 54 326Z" fill="#6b4020"/><path d="M190 262Q250 300 250 400H640V250Q420 230 190 262Z" fill="#2e7d3f"/><path d="M400 276L470 400H350L384 276Z" fill="#e9cf9a"/><path d="M584 300V180" stroke="#5b3a22" stroke-width="20"/><ellipse cx="584" cy="150" rx="66" ry="46" fill="#1f5a2c"/><ellipse cx="570" cy="136" rx="52" ry="34" fill="#3c9a4e"/><rect x="260" y="172" width="270" height="106" fill="#fdf7ea"/><rect x="490" y="172" width="40" height="106" fill="#e3d5b5"/><path d="M240 176L395 92L550 176Z" fill="#0f3bff"/><path d="M395 92L550 176H518L395 108Z" fill="#0a28b8"/><circle cx="395" cy="144" r="15" fill="#e9c766"/><path d="M395 135v9l7 4" stroke="#0a1a5c" stroke-width="3" fill="none"/><rect x="372" y="206" width="46" height="72" fill="#0a1a5c"/><circle cx="410" cy="244" r="3.5" fill="#e9c766"/><rect x="272" y="196" width="40" height="38" fill="#ffd08a" stroke="#fff" stroke-width="5"/><path d="M292 196v38M272 215h40" stroke="#fff" stroke-width="3"/><rect x="322" y="196" width="40" height="38" fill="#ffd08a" stroke="#fff" stroke-width="5"/><path d="M342 196v38M322 215h40" stroke="#fff" stroke-width="3"/><rect x="430" y="196" width="40" height="38" fill="#ffd08a" stroke="#fff" stroke-width="5"/><path d="M450 196v38M430 215h40" stroke="#fff" stroke-width="3"/><rect x="480" y="196" width="40" height="38" fill="#ffd08a" stroke="#fff" stroke-width="5"/><path d="M500 196v38M480 215h40" stroke="#fff" stroke-width="3"/><path d="M246 172V70" stroke="#6b4020" stroke-width="5"/><path d="M246 70h44v15h-44z" fill="#fcd116"/><path d="M246 85h44v8h-44z" fill="#003893"/><path d="M246 93h44v8h-44z" fill="#ce1126"/><g class="who" data-n="Ana" data-m="0" transform="translate(188 404) scale(-1.12 1.12)"><g ><path d="M-56-236C-60-302 60-302 56-236C58-196 66-166 60-138C30-128-30-128-60-138C-66-166-58-196-56-236Z" fill="#4a2a1a"/>
+<g class="dn"><path d="M60-136C84-110 92-66 84 10" stroke="#0a28b8" stroke-width="34" stroke-linecap="round" fill="none"/></g>
+<path d="M-60-136C-84-110-92-66-84 10" stroke="#0a28b8" stroke-width="34" stroke-linecap="round" fill="none"/>
+<path d="M-80 10C-84-92-70-150-26-161H26C70-150 84-92 80 10Z" fill="#0f3bff"/><path d="M26-161C70-150 84-92 80 10H44C54-60 48-120 26-161Z" fill="#0a28b8"/>
+<path d="M-17-192H17V-160Q0-138-17-160Z" fill="#b87d55"/>
+<g class="up" display="none"><path d="M60-136L98-84" stroke="#0a28b8" stroke-width="34" stroke-linecap="round"/><g class="wave"><path d="M98-84L110-140" stroke="#0f3bff" stroke-width="28" stroke-linecap="round"/><path d="M111-146L113-160" stroke="#dba57c" stroke-width="19" stroke-linecap="round"/><g stroke="#dba57c" stroke-linecap="round" stroke-width="8.5"><path d="M106-166L100-190M113-168L112-195M120-167L124-191M126-162L135-181" /><path d="M105-160L91-170" stroke-width="9.5"/></g><ellipse cx="114" cy="-165" rx="15" ry="14" fill="#dba57c"/></g></g>
+<g class="hd"><ellipse cx="-47" cy="-232" rx="9" ry="13" fill="#b87d55"/><ellipse cx="47" cy="-232" rx="9" ry="13" fill="#b87d55"/><path d="M-47-242C-47-282 47-282 47-242C47-200 28-178 0-178S-47-200-47-242Z" fill="#dba57c"/><path d="M47-242C47-200 28-178 0-178C24-190 36-214 34-266C42-260 47-254 47-242Z" fill="#b87d55" opacity=".35"/>
+<g class="eye"><ellipse cx="-18" cy="-238" rx="8.5" ry="10" fill="#fff"/><ellipse cx="18" cy="-238" rx="8.5" ry="10" fill="#fff"/><g fill="#1c1210"><circle cx="-16" cy="-237" r="5.5"/><circle cx="20" cy="-237" r="5.5"/></g><g fill="#fff"><circle cx="-14" cy="-239" r="1.8"/><circle cx="22" cy="-239" r="1.8"/></g></g>
+<g class="brow" fill="none" stroke="#2a1a14" stroke-width="4" stroke-linecap="round"><path d="M-28-256Q-18-262-9-257M9-257Q18-262 28-256"/></g><path d="M1-232Q8-221-1-219" fill="none" stroke="#b87d55" stroke-width="3.5" stroke-linecap="round"/><g fill="#e2604a" opacity=".22"><ellipse cx="-30" cy="-215" rx="9" ry="6"/><ellipse cx="30" cy="-215" rx="9" ry="6"/></g>
+<path d="M-49-226C-56-286-28-296 0-296S56-286 49-226C46-250 40-262 26-272C6-250-30-246-49-226Z" fill="#6b3f28"/>
+<path class="m0" d="M-15-204Q0-190 15-204" fill="none" stroke="#5a1d17" stroke-width="4" stroke-linecap="round"/>
+<g class="m1" display="none"><path d="M-12-205Q0-208 12-205Q8-193 0-193T-12-205Z" fill="#5a1d17"/><path d="M-9-205Q0-207 9-205L7-202H-7Z" fill="#fff"/></g>
+<g class="m2" display="none"><path d="M-14-206Q0-210 14-206Q12-187 0-187T-14-206Z" fill="#5a1d17"/><path d="M-11-206Q0-209 11-206L9-202H-9Z" fill="#fff"/><ellipse cx="0" cy="-191" rx="7" ry="3.5" fill="#e2776a"/></g>
+<g class="m3" display="none"><path d="M-15-207Q0-212 15-207Q15-181 0-181T-15-207Z" fill="#5a1d17"/><path d="M-12-207Q0-211 12-207L10-202H-10Z" fill="#fff"/><ellipse cx="0" cy="-186" rx="8" ry="4.5" fill="#e2776a"/></g></g><path d="M-26-161Q0-118 26-161" fill="none" stroke="#f2d888" stroke-width="5"/><circle cx="0" cy="-139" r="6" fill="#d4a63a"/></g></g><g class="who" data-n="Luis" data-m="0" transform="translate(452 404) scale(1.12 1.12)"><g >
+<g class="dn"><path d="M60-136C84-110 92-66 84 10" stroke="#b9c6f0" stroke-width="34" stroke-linecap="round" fill="none"/></g>
+<path d="M-60-136C-84-110-92-66-84 10" stroke="#b9c6f0" stroke-width="34" stroke-linecap="round" fill="none"/>
+<path d="M-80 10C-84-92-70-150-26-161H26C70-150 84-92 80 10Z" fill="#e9eeff"/><path d="M26-161C70-150 84-92 80 10H44C54-60 48-120 26-161Z" fill="#b9c6f0"/>
+<path d="M-17-192H17V-160Q0-138-17-160Z" fill="#51301e"/>
+<g class="up" display="none"><path d="M60-136L98-84" stroke="#b9c6f0" stroke-width="34" stroke-linecap="round"/><g class="wave"><path d="M98-84L110-140" stroke="#e9eeff" stroke-width="28" stroke-linecap="round"/><path d="M111-146L113-160" stroke="#6f452d" stroke-width="19" stroke-linecap="round"/><g stroke="#6f452d" stroke-linecap="round" stroke-width="8.5"><path d="M106-166L100-190M113-168L112-195M120-167L124-191M126-162L135-181" /><path d="M105-160L91-170" stroke-width="9.5"/></g><ellipse cx="114" cy="-165" rx="15" ry="14" fill="#6f452d"/></g></g>
+<g class="hd"><ellipse cx="-47" cy="-232" rx="9" ry="13" fill="#51301e"/><ellipse cx="47" cy="-232" rx="9" ry="13" fill="#51301e"/><path d="M-47-242C-47-282 47-282 47-242C47-200 28-178 0-178S-47-200-47-242Z" fill="#6f452d"/><path d="M47-242C47-200 28-178 0-178C24-190 36-214 34-266C42-260 47-254 47-242Z" fill="#51301e" opacity=".35"/>
+<g class="eye"><ellipse cx="-18" cy="-238" rx="8.5" ry="10" fill="#fff"/><ellipse cx="18" cy="-238" rx="8.5" ry="10" fill="#fff"/><g fill="#1c1210"><circle cx="-16" cy="-237" r="5.5"/><circle cx="20" cy="-237" r="5.5"/></g><g fill="#fff"><circle cx="-14" cy="-239" r="1.8"/><circle cx="22" cy="-239" r="1.8"/></g></g>
+<g class="brow" fill="none" stroke="#2a1a14" stroke-width="4" stroke-linecap="round"><path d="M-28-256Q-18-262-9-257M9-257Q18-262 28-256"/></g><path d="M1-232Q8-221-1-219" fill="none" stroke="#51301e" stroke-width="3.5" stroke-linecap="round"/><g fill="#e2604a" opacity=".22"><ellipse cx="-30" cy="-215" rx="9" ry="6"/><ellipse cx="30" cy="-215" rx="9" ry="6"/></g>
+<path d="M-49-240C-52-286-28-297 0-297S52-286 49-240C46-250 42-256 34-260C12-265-12-265-34-260C-42-256-46-250-49-240Z" fill="#17100d"/>
+<path class="m0" d="M-15-204Q0-190 15-204" fill="none" stroke="#5a1d17" stroke-width="4" stroke-linecap="round"/>
+<g class="m1" display="none"><path d="M-12-205Q0-208 12-205Q8-193 0-193T-12-205Z" fill="#5a1d17"/><path d="M-9-205Q0-207 9-205L7-202H-7Z" fill="#fff"/></g>
+<g class="m2" display="none"><path d="M-14-206Q0-210 14-206Q12-187 0-187T-14-206Z" fill="#5a1d17"/><path d="M-11-206Q0-209 11-206L9-202H-9Z" fill="#fff"/><ellipse cx="0" cy="-191" rx="7" ry="3.5" fill="#e2776a"/></g>
+<g class="m3" display="none"><path d="M-15-207Q0-212 15-207Q15-181 0-181T-15-207Z" fill="#5a1d17"/><path d="M-12-207Q0-211 12-207L10-202H-10Z" fill="#fff"/><ellipse cx="0" cy="-186" rx="8" ry="4.5" fill="#e2776a"/></g></g><path d="M-22-162L-8-70M22-162L8-70" stroke="#0f3bff" stroke-width="6"/><rect x="-20" y="-72" width="40" height="50" rx="5" fill="#fff" stroke="#0f3bff" stroke-width="3"/><circle cx="0" cy="-54" r="8" fill="#6f452d"/><path d="M-11-36H11M-8-30H8" stroke="#8493cc" stroke-width="3"/></g></g>
+</svg></div>
+</div></section>
+
+<section class="band sec" style="background:linear-gradient(165deg,#2a5bff 0%,#0f3bff 42%,#0a28b8 100%);color:#fff"><div class="wrap" style="display:grid;gap:20px">
+ <div class="head"><p class="kicker" style="color:#f2d888">Nuestros acuerdos</p><h2 style="color:#fff">Cuatro acuerdos que nos protegen a todos</h2></div>
+ <div class="agree">
+  <div><b lang="en">We can repeat.</b><span>Podemos repetir.</span></div>
+  <div><b lang="en">We can pass.</b><span>Podemos ceder el turno.</span></div>
+  <div><b lang="en">We can use Spanish.</b><span>Podemos usar el español.</span></div>
+  <div><b lang="en">We never laugh at an accent.</b><span>Nunca nos burlamos de un acento.</span></div>
+ </div>
+ <a class="cta" href="semana-01/index.html">Comenzar la semana 1 →</a>
+</div></section>
+
+<section class="band sec refs"><div class="wrap" style="display:grid;gap:12px">
+ <h2 style="font-size:28px">Referencias</h2>
+ <p>British Council. (2015). <i>El inglés en Colombia: Estudio de políticas, percepciones y factores influyentes</i>. British Council. <a href="https://www.britishcouncil.co/sites/default/files/colombia_version_final_-_espanol.pdf">https://www.britishcouncil.co/sites/default/files/colombia_version_final_-_espanol.pdf</a></p>
+ <p>Cadavid Múnera, I. C., McNulty, M., &amp; Quinchía Ortiz, D. I. (2004). Elementary English language instruction: Colombian teachers’ classroom practices. <i>Profile: Issues in Teachers’ Professional Development, 5</i>(1), 37–55. <a href="https://revistas.unal.edu.co/index.php/profile/article/view/11213">https://revistas.unal.edu.co/index.php/profile/article/view/11213</a></p>
+ <p>Council of Europe. (2020). <i>Common European Framework of Reference for Languages: Learning, teaching, assessment. Companion volume</i>. Council of Europe Publishing. <a href="https://rm.coe.int/16809ea0d4">https://rm.coe.int/16809ea0d4</a></p>
+ <p>Ministerio de Educación Nacional. (2006). <i>Estándares básicos de competencias en lenguas extranjeras: Inglés</i> (Guía n.º 22). <a href="https://www.mineducacion.gov.co/1621/w3-article-115174.html">https://www.mineducacion.gov.co/1621/w3-article-115174.html</a></p>
+</div></section>
+</main>
+<footer style="background:#0a1a5c;color:#dfe6ff" class="band"><div class="wrap row" style="justify-content:space-between;gap:20px 48px"><div><b style="font-family:var(--serif);font-size:22px;letter-spacing:3px;color:#fff">LEGADO DOCENTE</b><p style="font-family:var(--serif);font-style:italic;color:#f2d888;font-size:18px" lang="es">Aprende, comparte, deja huella</p></div><p style="font-size:15px;max-width:58ch">English for My Classroom · Presentación del curso. <a href="semana-01/index.html" style="color:#f2d888">Ir a la semana 1</a></p></div></footer>
+</body></html>

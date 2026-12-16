@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page('/', 1, 'weekly'),
     page('/cursos', 0.9),
     page('/cursos/pilcd', 0.9),
+    page('/cursos/ingles', 0.9),
     page('/simulador', 0.8),
     page('/pagos', 0.8),
     page('/quienes-somos', 0.7, 'monthly'),

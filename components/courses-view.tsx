@@ -152,7 +152,7 @@ export default function CoursesView({ onSelectCourse, onNavigate }: CoursesViewP
                         </span>
                       )}
                       <span className="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-gold-metallic text-[#1A1A1A] shadow-xs">
-                        140 Horas Certificables
+                        {course.slug === 'english-for-my-classroom' ? 'Nueva ruta' : `${course.duration_hours || 140} Horas Certificables`}
                       </span>
                     </div>
                   </div>
@@ -176,14 +176,14 @@ export default function CoursesView({ onSelectCourse, onNavigate }: CoursesViewP
                     )}
                     <span className="flex items-center gap-1 font-bold text-[#9C7316]">
                       <Clock className="w-3.5 h-3.5 text-[#C99E32]" />
-                      140 Horas
+                      {course.slug === 'english-for-my-classroom' ? '12 semanas' : `${course.duration_hours || 140} Horas`}
                     </span>
                   </div>
 
                   <div className="flex items-center justify-between">
                     <span className="title-h1 text-base font-extrabold text-[#0038DF]">
-                      {course.price === 0
-                        ? 'Matrícula Abierta'
+                      {Number(course.price) === 0
+                        ? 'Matrícula abierta'
                         : `$${Number(course.price).toLocaleString('es-CO')} COP`}
                     </span>
                     <span className="btn-gold-cta btn-gold-pill px-4 py-1.5 text-xs font-bold text-[#1A1A1A] inline-flex items-center gap-1">

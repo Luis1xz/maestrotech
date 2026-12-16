@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import dynamic from 'next/dynamic'
 import Navigation from '@/components/navigation'
 import HeroSection from '@/components/hero-section'
-import { FeaturesSection, TestimonialsSection, PathsSection, CTASection, AboutSummarySection, IngresoSection } from '@/components/landing-sections'
+import { FeaturesSection, TestimonialsSection, PathsSection, CTASection, AboutSummarySection, IngresoSection, EnglishPromoSection } from '@/components/landing-sections'
 import Footer from '@/components/footer'
 import { AuthProvider, useAuth } from '@/hooks/use-auth'
 import AuthModal from '@/components/auth-modal'
@@ -13,8 +13,10 @@ import { AlertCircle, CheckCircle2 } from 'lucide-react'
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase/client'
 
 import ParticleCanvas from '@/components/particle-canvas'
-import { AppRoute, AppView, buildPath, parsePath, PAGE_TITLES, DEFAULT_COURSE_SLUG } from '@/lib/routes'
+import { AppRoute, AppView, buildPath, parsePath, PAGE_TITLES, DEFAULT_COURSE_SLUG, resolveCourseSlug } from '@/lib/routes'
 import { afterAuthView } from '@/lib/after-auth'
+import EnglishCourseView from '@/components/english-course-view'
+import { EFMC_SLUG } from '@/lib/english-course'
 
 // Dynamic imports for view components
 const Dashboard = dynamic(() => import('@/components/dashboard'))
@@ -304,6 +306,29 @@ function MainApp({ initialRoute }: { initialRoute: AppRoute }) {
   }
 
   // Learning / Course detail view
+  if (view === 'learning' && resolveCourseSlug(selectedCourseSlug || '') === EFMC_SLUG) {
+    return (
+      <div className="min-h-screen bg-background text-foreground">
+        <EnglishCourseView
+          key={user?.id || 'anon'}
+          initialWeek={selectedLessonId}
+          onWeekChange={(seg) => {
+            setSelectedLessonId(seg)
+            pushRoute({ view: 'learning', courseSlug: EFMC_SLUG, lessonId: seg })
+          }}
+          onNavigate={navigate}
+          onOpenAuth={(mode) => openAuth(mode || 'signin')}
+        />
+        <AuthModal
+          isOpen={authModalOpen}
+          initialMode={authModalMode}
+          onClose={() => setAuthModalOpen(false)}
+          onSuccess={handleAuthSuccess}
+        />
+      </div>
+    )
+  }
+
   if (view === 'learning') {
     return (
       <div className="min-h-screen bg-background text-foreground">
@@ -435,6 +460,7 @@ function MainApp({ initialRoute }: { initialRoute: AppRoute }) {
         <TestimonialsSection />
         <FeaturesSection />
         <IngresoSection onNavigate={navigate} />
+        <EnglishPromoSection />
         <CTASection onNavigate={navigate} />
       </main>
       <Footer onNavigate={navigate} />

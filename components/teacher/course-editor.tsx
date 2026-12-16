@@ -44,6 +44,7 @@ export default function CourseEditor({
     published: !!course.published,
     featured: !!course.featured,
     thumbnail_url: course.thumbnail_url || '',
+    payment_url: course.payment_url || '',
   })
   const [savingCourse, setSavingCourse] = useState(false)
   const [uploadingImg, setUploadingImg] = useState(false)
@@ -91,6 +92,7 @@ export default function CourseEditor({
       published: form.published,
       featured: form.featured,
       thumbnail_url: form.thumbnail_url || null,
+      payment_url: form.payment_url.trim() || null,
     })
     setSavingCourse(false)
     if (error) setCourseMsg({ type: 'error', text: error.message })
@@ -241,6 +243,18 @@ export default function CourseEditor({
                 <label className={label}>Nivel</label>
                 <input className={input} value={form.level} placeholder="Inicial, Intermedio…" onChange={(e) => set('level', e.target.value)} />
               </div>
+            </div>
+            <div>
+              <label className={label}>Enlace de pago del curso (Wompi)</label>
+              <input
+                className={input}
+                value={form.payment_url}
+                placeholder="https://checkout.wompi.co/l/…"
+                onChange={(e) => set('payment_url', e.target.value)}
+              />
+              <p className="mt-1 text-xs text-[#64748B]">
+                El botón de compra del curso abre este enlace. Si lo deja vacío, la persona solicita la matrícula por WhatsApp.
+              </p>
             </div>
             <div className="grid sm:grid-cols-3 gap-4">
               <div>
