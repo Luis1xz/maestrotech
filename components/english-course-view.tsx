@@ -114,6 +114,10 @@ export default function EnglishCourseView({ initialWeek, onWeekChange, onNavigat
   const [done, setDone] = useState<Set<string>>(new Set())
 
   useEffect(() => {
+    document.title = week ? `${week.n === 0 ? 'Presentación' : `Semana ${week.n}`} · ${EFMC_TITLE} · Legado Docente` : `${EFMC_TITLE} · Legado Docente`
+  }, [week])
+
+  useEffect(() => {
     getCourseBySlug(EFMC_SLUG).then((r) => setCourse((r.data as unknown as Course) || null))
   }, [])
 
