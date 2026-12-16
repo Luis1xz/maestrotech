@@ -4,7 +4,7 @@ import { Sparkles } from 'lucide-react'
 
 const LINKS: Record<string, [string, string][]> = {
   Plataforma: [
-    ['Cursos', '/cursos'],
+    ['Rutas de formación', '/cursos'],
     ['Simulador CNSC', '/simulador'],
     ['Planes y pagos', '/pagos'],
     ['Aula virtual', '/aulavirtual'],
