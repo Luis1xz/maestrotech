@@ -2,7 +2,8 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { BookOpen, Clock, Award, Star, ArrowRight, Sparkles, AlertCircle, RefreshCw } from 'lucide-react'
+import { BookOpen, Clock, ArrowRight, AlertCircle, RefreshCw, TrendingUp, Compass, Lightbulb } from 'lucide-react'
+import { useAuth } from '@/hooks/use-auth'
 import { useCourses } from '@/hooks/use-courses'
 import { Course } from '@/types/database'
 import { getThumbnailUrl } from '@/lib/supabase/storage'
@@ -12,13 +13,47 @@ interface CoursesViewProps {
   onNavigate: (view: string) => void
 }
 
-const CATEGORIES = ['Todos', 'Concurso Docente', 'Aptitudes Básicas', 'Pedagogía', 'Simulacros']
+const EFMC = 'english-for-my-classroom'
+
+const FILTROS = [
+  { id: 'todas', label: 'Todas' },
+  { id: 'ingreso', label: 'Ingreso a la carrera docente' },
+  { id: 'ingles', label: 'Inglés para el aula' },
+  { id: 'proximas', label: 'Próximas rutas' },
+] as const
+type Filtro = (typeof FILTROS)[number]['id']
+
+const PROXIMAS = [
+  {
+    icon: TrendingUp,
+    title: 'Reubicación y ascenso',
+    description: 'Para docentes nombrados bajo el Decreto Ley 1278 de 2002: preparación de la evaluación para avanzar en el escalafón.',
+    tags: ['Decreto Ley 1278', 'Escalafón', 'Evaluación'],
+  },
+  {
+    icon: Compass,
+    title: 'Directivos',
+    description: 'Para rectores, coordinadores y directores rurales: gestión escolar, liderazgo pedagógico y convivencia.',
+    tags: ['Gestión escolar', 'Liderazgo', 'Convivencia'],
+  },
+  {
+    icon: Lightbulb,
+    title: 'Práctica',
+    description: 'Para docentes del sector oficial y privado: didácticas, evaluación, inclusión e inteligencia artificial en el aula.',
+    tags: ['Didácticas', 'Inclusión', 'IA en el aula'],
+  },
+]
 
 export default function CoursesView({ onSelectCourse, onNavigate }: CoursesViewProps) {
-  const [selectedCategory, setSelectedCategory] = useState('Todos')
-  const { courses, loading, error, refetch } = useCourses({
-    category: selectedCategory === 'Todos' ? undefined : selectedCategory,
-  })
+  const [filtro, setFiltro] = useState<Filtro>('todas')
+  const { isAuthenticated } = useAuth()
+  const { courses: todos, loading, error, refetch } = useCourses()
+  const courses =
+    filtro === 'proximas' ? [] :
+    filtro === 'ingles' ? todos.filter((c) => c.slug === EFMC) :
+    filtro === 'ingreso' ? todos.filter((c) => c.slug !== EFMC) :
+    todos
+  const verProximas = filtro === 'todas' || filtro === 'proximas'
 
   return (
     <div className="min-h-screen bg-white py-24 px-6">
@@ -29,34 +64,28 @@ export default function CoursesView({ onSelectCourse, onNavigate }: CoursesViewP
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-12"
         >
-          <div className="mb-4">
-            <span className="eyebrow-white-pill shadow-xs">
-              <Sparkles className="w-3.5 h-3.5 text-[#C99E32]" />
-              Catálogo de formación docente
-            </span>
-          </div>
           <h1 className="title-h1 text-4xl sm:text-5xl md:text-6xl font-extrabold text-[#0038DF] mb-3">
-            Programa Integral de 140 Horas
+            {isAuthenticated ? 'Mis rutas' : 'Rutas de formación'}
           </h1>
           <div className="gold-divider mx-auto mb-6" />
           <p className="text-[#1E293B] text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-            Legado Docente «Aprende, comparte, deja huella» — Formación rigurosa estructurada en Aptitudes Básicas, Conocimientos Pedagógicos y Componente Disciplinar conforme al Decreto 1278 y la CNSC.
+            Cada ruta acompaña un momento de la carrera docente, del ingreso por mérito al liderazgo. Hoy hay dos abiertas: la preparación para el ingreso a la carrera docente (140 horas) e inglés para el aula (12 semanas). Las demás están en preparación.
           </p>
         </motion.div>
 
         {/* Category filters */}
         <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
-          {CATEGORIES.map((cat) => (
+          {FILTROS.map(({ id, label }) => (
             <button
-              key={cat}
-              onClick={() => setSelectedCategory(cat)}
+              key={id}
+              onClick={() => setFiltro(id)}
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
-                selectedCategory === cat
+                filtro === id
                   ? 'bg-[#0038DF] text-white shadow-sm'
                   : 'bg-white border border-[#E2E8F0] text-[#1E293B] hover:text-[#0038DF] hover:border-[#C99E32]'
               }`}
             >
-              {cat}
+              {label}
             </button>
           ))}
         </div>
@@ -102,7 +131,7 @@ export default function CoursesView({ onSelectCourse, onNavigate }: CoursesViewP
         )}
 
         {/* Empty state */}
-        {!loading && !error && courses.length === 0 && (
+        {!loading && !error && courses.length === 0 && filtro !== 'proximas' && (
           <div className="max-w-md mx-auto text-center p-12 rounded-3xl bg-white border border-[#E2E8F0] shadow-sm">
             <div className="w-14 h-14 rounded-2xl bg-[#F8FAFC] flex items-center justify-center mx-auto mb-4 text-[#0038DF]">
               <BookOpen className="w-7 h-7" />
@@ -111,7 +140,7 @@ export default function CoursesView({ onSelectCourse, onNavigate }: CoursesViewP
               No hay cursos disponibles todavía
             </h3>
             <p className="text-xs text-[#64748B] mb-6 leading-relaxed">
-              Actualmente no se han publicado cursos en esta categoría. Puede consultar los simulacros o volver más tarde.
+              Todavía no hay cursos publicados en esta ruta. Puede consultar el simulador o volver más tarde.
             </p>
             <button
               onClick={() => onNavigate('exam')}
@@ -194,6 +223,37 @@ export default function CoursesView({ onSelectCourse, onNavigate }: CoursesViewP
               </motion.div>
             ))}
           </div>
+        )}
+
+        {/* Próximas rutas */}
+        {!loading && verProximas && (
+          <section className={filtro === 'todas' ? 'mt-20' : ''}>
+            {filtro === 'todas' && (
+              <div className="text-center mb-10">
+                <h2 className="title-h1 text-2xl sm:text-3xl font-extrabold text-[#0038DF] mb-2">Próximas rutas</h2>
+                <p className="text-sm text-[#64748B] max-w-xl mx-auto">Las estamos preparando para acompañar las siguientes etapas de la carrera docente.</p>
+              </div>
+            )}
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {PROXIMAS.map(({ icon: Icon, title, description, tags }) => (
+                <div key={title} className="p-6 rounded-2xl bg-[#F8FAFC] border border-dashed border-[#CBD5E1] flex flex-col">
+                  <div className="flex items-start justify-between mb-4">
+                    <div className="w-11 h-11 rounded-xl bg-white border border-[#E2E8F0] text-[#9C7316] flex items-center justify-center">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <span className="text-xs font-semibold text-[#64748B] bg-white px-3 py-1 rounded-full border border-[#E2E8F0]">En preparación</span>
+                  </div>
+                  <h3 className="title-h1 text-lg font-extrabold text-[#1E293B] mb-2">{title}</h3>
+                  <p className="text-sm text-[#64748B] leading-relaxed mb-4">{description}</p>
+                  <div className="flex flex-wrap gap-2 mt-auto">
+                    {tags.map((t) => (
+                      <span key={t} className="text-xs px-2.5 py-1 rounded-lg bg-white text-[#1E293B] border border-[#E2E8F0]">{t}</span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
         )}
       </div>
     </div>

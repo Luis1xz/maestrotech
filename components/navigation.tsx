@@ -16,7 +16,7 @@ interface NavProps {
 
 const navLinks = [
   { label: 'Inicio', view: 'home' },
-  { label: 'Cursos', view: 'courses' },
+  { label: 'Rutas', view: 'courses' },
   { label: 'Simulador', view: 'exam' },
   { label: 'Planes', view: 'pricing' },
   { label: 'Quiénes somos', view: 'about' },
@@ -51,7 +51,7 @@ export default function Navigation({ onNavigate, currentView, onOpenAuth }: NavP
     if (!isAuthenticated) {
       return [
         { label: 'Inicio', view: 'home' },
-        { label: 'Cursos', view: 'courses' },
+        { label: 'Rutas', view: 'courses' },
         { label: 'Simulador', view: 'exam' },
         { label: 'Planes', view: 'pricing' },
         { label: 'Quiénes somos', view: 'about' },
@@ -62,7 +62,7 @@ export default function Navigation({ onNavigate, currentView, onOpenAuth }: NavP
       return [
         { label: 'Inicio', view: 'home' },
         { label: 'Mi Aula Virtual', view: 'dashboard' },
-        { label: 'Mis Cursos', view: 'courses' },
+        { label: 'Mis rutas', view: 'courses' },
         { label: 'Simulador', view: 'exam' },
         { label: 'Quiénes somos', view: 'about' },
       ]
@@ -72,7 +72,7 @@ export default function Navigation({ onNavigate, currentView, onOpenAuth }: NavP
       return [
         { label: 'Inicio', view: 'home' },
         { label: 'Mi Aula Virtual', view: 'dashboard' },
-        { label: 'Mis Cursos', view: 'courses' },
+        { label: 'Mis rutas', view: 'courses' },
         { label: 'Simulador', view: 'exam' },
         { label: 'Quiénes somos', view: 'about' },
       ]
@@ -82,7 +82,7 @@ export default function Navigation({ onNavigate, currentView, onOpenAuth }: NavP
     return [
       { label: 'Inicio', view: 'home' },
       { label: 'Mi Aula Virtual', view: 'dashboard' },
-      { label: 'Mis Cursos y Módulos', view: 'courses' },
+      { label: 'Mis rutas', view: 'courses' },
       { label: 'Simulador', view: 'exam' },
       { label: 'Planes Pro', view: 'pricing' },
       { label: 'Quiénes somos', view: 'about' },

@@ -130,7 +130,7 @@ export function buildPath(route: AppRoute): string {
 
 export const PAGE_TITLES: Record<AppView, string> = {
   home: 'Legado Docente — «Aprende, comparte, deja huella»',
-  courses: 'Cursos · Legado Docente',
+  courses: 'Rutas de formación · Legado Docente',
   learning: 'Ingreso a la carrera docente (140 h) · Legado Docente',
   exam: 'Simulador CNSC · Legado Docente',
   pricing: 'Planes y pagos · Legado Docente',
@@ -140,7 +140,7 @@ export const PAGE_TITLES: Record<AppView, string> = {
 
 export const PAGE_DESCRIPTIONS: Record<AppView, string> = {
   home: 'Legado Docente es una plataforma de desarrollo profesional para educadores colombianos: acompaña la carrera docente del ingreso por mérito al liderazgo, con formación fiel a la norma y situada en los territorios.',
-  courses: 'Cursos de Legado Docente para el concurso de méritos: ingreso a la carrera docente, con videos, lecturas oficiales, talleres en vivo y simulacros.',
+  courses: 'Rutas de formación de Legado Docente: preparación para el ingreso a la carrera docente (140 horas) e inglés para el aula (English for My Classroom), con más rutas en preparación.',
   learning: 'Curso de preparación para el ingreso a la carrera docente: 13 módulos, simulacros de entrada y salida, videos interactivos, lecturas oficiales y talleres en vivo.',
   exam: 'Simulador de preguntas tipo CNSC con explicación de cada respuesta para el concurso docente.',
   pricing: 'Planes y pagos de Legado Docente. Pago seguro en línea con Wompi.',

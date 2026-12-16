@@ -70,7 +70,7 @@ interface DashboardProps {
 
 const SIDEBAR_ITEMS = [
   { icon: LayoutDashboard, label: 'Mi Aula Virtual', view: 'dashboard' },
-  { icon: BookOpen, label: 'Mis Cursos y Módulos', view: 'courses' },
+  { icon: BookOpen, label: 'Mis rutas', view: 'courses' },
   { icon: Target, label: 'Simulador CNSC', view: 'exam' },
   { icon: Brain, label: 'Mentor Pedagógico IA', view: 'ai' },
   { icon: Award, label: 'Mis Certificados', view: 'achievements' },
