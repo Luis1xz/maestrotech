@@ -163,6 +163,19 @@ export default function Navigation({ onNavigate, currentView, onOpenAuth }: NavP
                   <span className="text-xs font-semibold text-[#1E293B] max-w-[110px] truncate whitespace-nowrap">
                     {displayName}
                   </span>
+                  {role && (
+                    <span
+                      className={`text-[10px] uppercase font-bold whitespace-nowrap px-2 py-0.5 rounded-md ${
+                        role === 'admin'
+                          ? 'bg-[#0038DF]/10 text-[#0038DF] border border-[#0038DF]/20'
+                          : role === 'instructor'
+                          ? 'bg-[#9C7316]/10 text-[#9C7316] border border-[#9C7316]/20'
+                          : 'bg-[#0038DF]/10 text-[#0038DF] border border-[#0038DF]/20'
+                      }`}
+                    >
+                      {role === 'admin' ? 'Superusuario' : role === 'instructor' ? 'Docente' : 'Estudiante'}
+                    </span>
+                  )}
                   {userAvatar ? (
                     <img
                       src={userAvatar}
