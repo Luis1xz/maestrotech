@@ -228,7 +228,7 @@ export default function EnglishCourseView({ initialWeek, onWeekChange, onNavigat
     return (
       <>
         {nav}
-        <main className="min-h-[70vh] flex items-center justify-center pt-16 text-[#64748B]">
+        <main className="min-h-[70vh] flex items-center justify-center pt-16 lg:pt-[76px] text-[#64748B]">
           <Loader2 className="w-6 h-6 animate-spin" aria-label="Cargando" />
         </main>
       </>
@@ -270,7 +270,7 @@ function ClassroomHome({ done, onOpen, name }: { done: Set<string>; onOpen: (w: 
   const completed = EFMC_WEEKS.filter((w) => done.has(w.lessonId)).length
   const next = EFMC_WEEKS.find((w) => !done.has(w.lessonId)) || EFMC_WEEKS[EFMC_WEEKS.length - 1]
   return (
-    <main className="pt-16 bg-[#F6F8FC] min-h-screen">
+    <main className="pt-16 lg:pt-[76px] bg-[#F6F8FC] min-h-screen">
       <section className="text-white" style={{ background: 'linear-gradient(150deg, #0038DF 0%, #002299 100%)' }}>
         <div className="max-w-6xl mx-auto px-6 py-12 lg:py-16 grid lg:grid-cols-[1fr_auto] gap-8 items-end">
           <div>
@@ -415,8 +415,8 @@ function WeekViewer({
   return (
     <div className="min-h-screen bg-white">
       {nav}
-      <div className="pt-16">
-        <div className="sticky top-16 z-30 bg-white/95 backdrop-blur border-b border-[#E2E8F0]">
+      <div className="pt-16 lg:pt-[76px]">
+        <div className="sticky top-16 lg:top-[76px] z-30 bg-white/95 backdrop-blur border-b border-[#E2E8F0]">
           <div className="max-w-[1440px] mx-auto px-3 sm:px-6 h-14 flex items-center gap-2 sm:gap-3">
             <button
               onClick={() => onOpen(null)}
@@ -476,7 +476,7 @@ function WeekViewer({
             title={week.n === 0 ? `${EFMC_TITLE}: presentación` : `${EFMC_TITLE}: semana ${week.n}`}
             allow="microphone; autoplay; fullscreen; clipboard-write"
             className="w-full border-0 block"
-            style={{ height: 'calc(100svh - 8rem)' }}
+            style={{ height: 'calc(100svh - 8.75rem)' }}
           />
         </div>
         <div className="border-t border-[#E2E8F0] bg-[#F8FAFC]">
@@ -609,7 +609,7 @@ function Promo({
   )
 
   return (
-    <main className="pt-16">
+    <main className="pt-16 lg:pt-[76px]">
       {/* Portada del curso */}
       <section className="relative overflow-hidden text-white" style={{ background: 'linear-gradient(150deg, #0038DF 0%, #002299 100%)' }}>
         <div className="max-w-[1280px] mx-auto px-6 sm:px-10 py-14 lg:py-20 grid lg:grid-cols-[1.05fr_1fr] gap-12 items-center">

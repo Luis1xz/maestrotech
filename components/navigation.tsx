@@ -108,20 +108,20 @@ export default function Navigation({ onNavigate, currentView, onOpenAuth }: NavP
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/80 to-transparent w-40 animate-[shimmer_3s_linear_infinite]" />
         </div>
 
-        <nav className="max-w-7xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between">
+        <nav className="max-w-7xl mx-auto px-6 lg:px-8 h-16 lg:h-[76px] flex items-center justify-between">
           {/* Logo */}
           <button
             onClick={() => onNavigate('home')}
-            className="flex items-center gap-2.5 group text-left cursor-pointer"
+            className="flex items-center gap-2.5 lg:gap-3 group text-left cursor-pointer"
           >
-            <div className="w-9 h-9 shrink-0 group-hover:scale-105 transition-transform duration-300">
+            <div className="w-10 h-10 lg:w-[60px] lg:h-[60px] shrink-0 group-hover:scale-105 transition-transform duration-300">
               <img src="/logo-icon.png" alt="Legado Docente" className="w-full h-full object-contain" />
             </div>
             <div>
-              <span className="text-base font-extrabold tracking-tight text-[#0038DF] font-display block leading-none">
+              <span className="text-base lg:text-xl font-extrabold tracking-tight text-[#0038DF] font-display block leading-none">
                 LEGADO DOCENTE
               </span>
-              <span className="text-[11px] text-[#64748B] tracking-tight hidden sm:block mt-0.5 font-medium">
+              <span className="text-[11px] lg:text-xs text-[#E6C565] tracking-tight hidden sm:block mt-0.5 lg:mt-1 font-medium">
                 “Aprende, comparte, deja huella”
               </span>
             </div>

@@ -355,7 +355,7 @@ function MainApp({ initialRoute }: { initialRoute: AppRoute }) {
       <>
         <ParticleCanvas />
         <Navigation onNavigate={navigate} currentView={view} onOpenAuth={openAuth} />
-        <main className="pt-16">
+        <main className="pt-16 lg:pt-[76px]">
           <CoursesView onSelectCourse={handleSelectCourse} onNavigate={navigate} />
         </main>
         <Footer onNavigate={navigate} />
@@ -375,7 +375,7 @@ function MainApp({ initialRoute }: { initialRoute: AppRoute }) {
       <>
         <ParticleCanvas />
         <Navigation onNavigate={navigate} currentView={view} onOpenAuth={openAuth} />
-        <main className="pt-16">
+        <main className="pt-16 lg:pt-[76px]">
           <PricingView onNavigate={navigate} />
         </main>
         <Footer onNavigate={navigate} />
@@ -394,7 +394,7 @@ function MainApp({ initialRoute }: { initialRoute: AppRoute }) {
     return (
       <>
         <Navigation onNavigate={navigate} currentView={view} onOpenAuth={openAuth} />
-        <main className="pt-16">
+        <main className="pt-16 lg:pt-[76px]">
           <AboutView />
         </main>
         <Footer onNavigate={navigate} />

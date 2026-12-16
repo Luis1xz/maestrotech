@@ -34,7 +34,7 @@ export default function HeroSection({ onNavigate, isAuthenticated, role }: HeroP
       className="relative overflow-hidden text-white"
       style={{ background: 'linear-gradient(150deg, #0038DF 0%, #002299 100%)' }}
     >
-      <div className="relative max-w-[1440px] mx-auto px-6 sm:px-10 lg:pl-10 lg:pr-16 xl:pr-[120px] pt-24 lg:pt-20 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,640px)] gap-x-10 gap-y-10 items-center lg:min-h-[calc(100svh-150px)]">
+      <div className="relative max-w-[1440px] mx-auto px-6 sm:px-10 lg:pl-10 lg:pr-16 xl:pr-[120px] pt-24 lg:pt-20 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,640px)] gap-x-10 gap-y-10 items-center lg:min-h-[calc(100svh-162px)]">
         {/* Personajes dentro de los arcos del isotipo */}
         <div className="order-2 lg:order-1 relative mx-auto lg:mx-0 w-full max-w-[330px] sm:max-w-[420px] lg:max-w-[580px] aspect-[580/630] self-end">
           <div className="absolute inset-x-0 top-0 aspect-square" aria-hidden="true">
@@ -66,7 +66,7 @@ export default function HeroSection({ onNavigate, isAuthenticated, role }: HeroP
             <span className="lg:block lg:whitespace-nowrap">desarrollo profesional</span>{' '}
             <span className="lg:block">docente</span>
           </h1>
-          <blockquote className="mt-6 border-l-[3px] border-[#E6C565] pl-5 py-1 text-lg italic leading-normal text-white">
+          <blockquote className="mt-6 border-l-[3px] border-[#E6C565] pl-5 py-1 text-lg italic leading-normal text-[#E6C565]">
             Acompañamos a directivos y docentes que aprenden, comparten lo que saben y dejan huella en sus estudiantes, en
             sus colegas y en sus instituciones.
           </blockquote>
