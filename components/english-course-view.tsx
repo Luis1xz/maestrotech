@@ -115,7 +115,11 @@ export default function EnglishCourseView({ initialWeek, onWeekChange, onNavigat
   const [done, setDone] = useState<Set<string>>(new Set())
 
   useEffect(() => {
-    document.title = week ? `${week.n === 0 ? 'Presentación' : `Semana ${week.n}`} · ${EFMC_TITLE} · Legado Docente` : `${EFMC_TITLE} · Legado Docente`
+    // Se fija después del título general que pone la aplicación al cambiar de vista
+    const t = window.setTimeout(() => {
+      document.title = week ? `${week.n === 0 ? 'Presentación' : `Semana ${week.n}`} · ${EFMC_TITLE} · Legado Docente` : `${EFMC_TITLE} · Legado Docente`
+    }, 50)
+    return () => window.clearTimeout(t)
   }, [week])
 
   useEffect(() => {
