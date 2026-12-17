@@ -16,6 +16,8 @@ const TYPES: Record<string, string> = {
   '.webp': 'image/webp',
   '.svg': 'image/svg+xml',
   '.mp3': 'audio/mpeg',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
 }
 
 /** Sirve las páginas de English for My Classroom solo con un pase válido (ver /api/paquetes/token). */

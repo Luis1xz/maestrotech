@@ -55,7 +55,8 @@ interface Props {
 /* Respuestas del curso: el contenido guarda en localStorage (ld-en-wN); */
 /* aquí se copian a la cuenta (lesson_notebooks) y se restauran al entrar. */
 /* ------------------------------------------------------------------ */
-const ANSWER_KEYS = EFMC_WEEKS.map((w) => `ld-en-w${w.n}`)
+// ld-en-wN: actividades del paquete · ld-en-x-wN: tarjetas, pronunciación, repaso y preguntas de video
+const ANSWER_KEYS = EFMC_WEEKS.flatMap((w) => [`ld-en-w${w.n}`, `ld-en-x-w${w.n}`])
 const nbId = (k: string) => `efmc-${k.replace('ld-en-', '')}`
 
 async function restoreAnswers(userId: string) {
@@ -65,7 +66,7 @@ async function restoreAnswers(userId: string) {
       .from('lesson_notebooks')
       .select('lesson_id, answers, updated_at')
       .eq('user_id', userId)
-      .like('lesson_id', 'efmc-w%')
+      .like('lesson_id', 'efmc-%')
     for (const row of data || []) {
       const key = `ld-en-${String(row.lesson_id).replace('efmc-', '')}`
       const remote = (row.answers as { data?: string })?.data
@@ -539,7 +540,8 @@ const RAZONES = [
 
 const COMO = [
   { icon: Users, t: 'Sesiones en vivo', d: 'Tres sesiones de 45 minutos por semana, en grupos de 10 a 15 docentes.' },
-  { icon: Headphones, t: 'Audio y video en cada actividad', d: 'Cada frase tiene audio, con versión lenta, y cada semana trae escenas animadas con transcripción.' },
+  { icon: Headphones, t: 'Audio y video en cada actividad', d: 'Cada frase tiene audio, con versión lenta. Las escenas animadas van en alta definición, con transcripción y preguntas que aparecen mientras las ve.' },
+  { icon: Mic, t: 'Práctica por su cuenta', d: 'Tarjetas de vocabulario, práctica de pronunciación frase por frase y un repaso rápido con corrección inmediata.' },
   { icon: MessageCircle, t: 'El español como apoyo', d: 'Las instrucciones vienen también en español; usted lo oculta cuando se sienta preparado.' },
   { icon: NotebookPen, t: 'Evaluación que orienta', d: 'Autoevaluación semanal, tres audios privados para ver su progreso y una microclase final. Sin notas públicas.' },
 ]
