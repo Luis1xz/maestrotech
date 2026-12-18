@@ -6,7 +6,7 @@ import {
   BookOpen, Brain, Award, Users, BarChart3, Clock,
   CheckCircle2, Star, ArrowRight, Layers, Target,
   FileText, Lightbulb, Globe, Flame, TrendingUp, Sparkles,
-  Languages,
+  Languages, ShieldCheck, ClipboardCheck, School,
 } from 'lucide-react'
 
 /* =====================
@@ -317,53 +317,63 @@ export function TestimonialsSection() {
 const PATHS = [
   {
     icon: FileText,
-    title: 'Ingreso',
+    title: 'Ingreso a la carrera docente',
     description: 'Para licenciados, normalistas, profesionales y docentes provisionales: preparación integral para el concurso de méritos docente.',
-    tags: ['Núcleo común', 'Saberes específicos', 'Entrevista'],
+    tags: ['140 horas', 'Núcleo común', 'Saberes específicos'],
     stripeColor: 'bg-[#0038DF]',
     iconColor: 'bg-[#0038DF]/10 text-[#0038DF]',
     students: 'Abierta hoy',
+    href: '/cursos/pilcd',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Evaluación del período de prueba',
+    description: 'Del nombramiento a la propiedad: la norma que rige su evaluación, la entrevista de inicio, el portafolio de evidencias y sus garantías.',
+    tags: ['16 horas', '7 módulos', 'Portafolio'],
+    stripeColor: 'bg-gold-metallic',
+    iconColor: 'bg-[#C99E32]/15 text-[#9C7316]',
+    students: 'Abierta hoy',
+    href: '/cursos/periodo-de-prueba',
+  },
+  {
+    icon: ClipboardCheck,
+    title: 'Evaluación anual de desempeño',
+    description: 'Para docentes y directivos docentes en propiedad: la evaluación de cada año, sus evidencias y su relación con el plan de desarrollo profesional.',
+    tags: ['Decreto Ley 1278', 'Evidencias', 'Plan de mejora'],
+    stripeColor: 'bg-[#64748B]',
+    iconColor: 'bg-[#64748B]/10 text-[#64748B]',
+    students: 'En preparación',
     href: '',
+  },
+  {
+    icon: TrendingUp,
+    title: 'Ascenso de grado y reubicación salarial',
+    description: 'Ruta ECDF 1278: para educadores del Decreto Ley 1278 de 2002 que se presentarán a la evaluación para avanzar en el escalafón.',
+    tags: ['52 horas', '150 casos de simulacro', 'Por cargo'],
+    stripeColor: 'bg-[#9C7316]',
+    iconColor: 'bg-[#9C7316]/10 text-[#9C7316]',
+    students: 'Abierta hoy',
+    href: '/cursos/ascenso-y-reubicacion',
   },
   {
     icon: Languages,
     title: 'Inglés para el aula',
     description: 'English for My Classroom: doce semanas para que docentes de cualquier área usen el inglés con sus estudiantes, desde cero.',
-    tags: ['Nivel A1', '36 sesiones en vivo', 'Desde el Caribe colombiano'],
+    tags: ['Nivel A1', '36 sesiones en vivo', '12 semanas'],
     stripeColor: 'bg-gold-metallic',
     iconColor: 'bg-[#C99E32]/15 text-[#9C7316]',
     students: 'Abierta hoy',
     href: '/cursos/ingles',
   },
   {
-    icon: TrendingUp,
-    title: 'Reubicación y ascenso',
-    description: 'Para docentes nombrados bajo el Decreto Ley 1278 de 2002: preparación de la evaluación para avanzar en el escalafón.',
-    tags: ['Decreto Ley 1278', 'Escalafón', 'Evaluación'],
-    stripeColor: 'bg-[#9C7316]',
-    iconColor: 'bg-[#9C7316]/10 text-[#9C7316]',
-    students: 'En preparación',
-    href: '',
-  },
-  {
-    icon: Globe,
-    title: 'Directivos',
-    description: 'Para rectores, coordinadores y directores rurales: gestión escolar, liderazgo pedagógico y convivencia.',
-    tags: ['Gestión escolar', 'Liderazgo', 'Convivencia'],
+    icon: School,
+    title: 'Directivos: hacia el mejoramiento institucional',
+    description: 'Para equipos directivos y docentes: la Guía No. 34 actualizada, la autoevaluación institucional y un PMI anual construido con liderazgo distribuido.',
+    tags: ['20 horas', 'Guía No. 34 (2026)', 'PMI anual'],
     stripeColor: 'bg-[#1E293B]',
     iconColor: 'bg-[#1E293B]/10 text-[#1E293B]',
-    students: 'En preparación',
-    href: '',
-  },
-  {
-    icon: Flame,
-    title: 'Práctica',
-    description: 'Para docentes del sector oficial y privado: didácticas, evaluación, inclusión e inteligencia artificial en el aula.',
-    tags: ['Didácticas', 'Inclusión', 'IA en el aula'],
-    stripeColor: 'bg-gold-metallic',
-    iconColor: 'bg-[#C99E32]/15 text-[#9C7316]',
-    students: 'En preparación',
-    href: '',
+    students: 'Abierta hoy',
+    href: '/cursos/directivos',
   },
 ]
 
@@ -377,13 +387,13 @@ export function PathsSection({ onNavigate }: { onNavigate: (v: string) => void }
             Líneas de formación
           </div>
           <h2 className="title-h1 font-extrabold text-4xl md:text-6xl text-[#0038DF] text-balance mb-4">
-            Cinco rutas
+            Seis rutas
             <br />
             <span className="text-[#9C7316]">para toda la carrera.</span>
           </h2>
           <div className="gold-divider mx-auto mb-6" />
           <p className="text-base sm:text-lg text-[#64748B] max-w-2xl mx-auto">
-            Cada ruta acompaña una etapa o una necesidad de la carrera docente. Hoy están abiertas la Ruta Ingreso y la de inglés para el aula; las demás están en preparación.
+            Cada ruta acompaña una etapa o una necesidad de la carrera docente, del ingreso por mérito al liderazgo institucional. Hoy están abiertas cinco; la de evaluación anual de desempeño está en preparación.
           </p>
         </FadeIn>
 
@@ -391,8 +401,8 @@ export function PathsSection({ onNavigate }: { onNavigate: (v: string) => void }
           {PATHS.map(({ icon: Icon, title, description, tags, stripeColor, iconColor, students, href }, i) => (
             <FadeIn key={title} delay={i * 0.08}>
               <div
-                onClick={() => (href ? window.open(href, '_blank', 'noopener') : onNavigate('courses'))}
-                className="group relative p-8 rounded-3xl bg-white border border-[#E2E8F0] hover:border-[#C99E32] transition-all duration-300 card-lift cursor-pointer overflow-hidden shadow-xs hover:shadow-lg"
+                onClick={() => (href ? window.open(href, '_blank', 'noopener') : undefined)}
+                className={`group relative h-full p-8 rounded-3xl bg-white border border-[#E2E8F0] transition-all duration-300 overflow-hidden shadow-xs ${href ? 'hover:border-[#C99E32] card-lift cursor-pointer hover:shadow-lg' : 'opacity-90'}`}
               >
                 <div className={`absolute top-0 left-0 w-full h-1.5 ${stripeColor}`} />
                 <div className="flex items-start justify-between mb-5">
@@ -413,7 +423,7 @@ export function PathsSection({ onNavigate }: { onNavigate: (v: string) => void }
                   ))}
                 </div>
                 <div className="flex items-center gap-1.5 mt-5 text-[#0038DF] text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
-                  {students === 'Abierta hoy' ? 'Ver el curso' : 'Próximamente'} <ArrowRight className="w-4 h-4" />
+                  {href ? <>Ver el curso <ArrowRight className="w-4 h-4" /></> : 'Próximamente'}
                 </div>
               </div>
             </FadeIn>

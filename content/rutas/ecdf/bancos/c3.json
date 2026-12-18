@@ -1,0 +1,872 @@
+[
+{
+"c": 3,
+"s": "Interacción pedagógica",
+"caso": "Usted es docente de Matemáticas en grado séptimo en una institución pública de Barranquilla, con un grupo de 38 estudiantes. Al plantear un problema sobre fracciones o proporcionalidad, solo responden los cuatro o cinco estudiantes que levantan la mano rápidamente, y usted acepta la primera respuesta correcta para avanzar, porque siente presión por cumplir el plan de área. El resto del grupo copia la solución del tablero. Al revisar las evaluaciones del periodo, nota que buena parte del grupo no comprende los procedimientos que se dieron por entendidos en clase y que los errores se repiten de manera muy similar en muchos estudiantes, por ejemplo, sumar numeradores y denominadores. En una conversación informal, algunos estudiantes le dicen que no preguntan porque «la clase va muy rápido» y que les da pena equivocarse delante de los compañeros que siempre responden. Usted quiere que todo el grupo piense y participe.",
+"preg": "¿Qué cambio en la interacción favorece la participación y la comprensión de todo el grupo?",
+"op": [
+[
+"Dar tiempo de pensamiento individual antes de pedir respuestas, solicitar que varios estudiantes expliquen sus procedimientos, incluso los incorrectos, y pedir al grupo que los compare.",
+"A",
+"Amplía la participación, hace visibles los razonamientos y permite al docente identificar dificultades antes de la evaluación."
+],
+[
+"Pedir que, antes de dar la respuesta, el estudiante que responde explique en el tablero el procedimiento que siguió.",
+"S",
+"Hace visible un razonamiento, pero de un solo estudiante y sin tiempo de pensamiento ni comparación de procedimientos."
+],
+[
+"Designar al azar a los estudiantes que deben responder, para que todos estén atentos.",
+"M",
+"Aumenta la atención, pero sin tiempo de pensamiento ni discusión de procedimientos puede generar ansiedad sin mejorar la comprensión."
+],
+[
+"Continuar aceptando la primera respuesta correcta y programar talleres de refuerzo para quienes no comprendan.",
+"I",
+"Mantiene la interacción que excluye a buena parte del grupo y traslada el problema al refuerzo."
+]
+],
+"ev": "Tiempo de espera, explicitación de razonamientos y discusión de procedimientos."
+},
+{
+"c": 3,
+"s": "Interacción pedagógica",
+"caso": "Usted es docente de grado primero en una institución pública de Valledupar, en un barrio donde muchas familias tienen raíces campesinas de la Sierra Nevada y de La Guajira. Durante la lectura compartida de un cuento sobre un bosque encantado, un niño interrumpe para contar que su abuelo le narra historias de la Llorona y la Madremonte en las noches. Otros niños, entusiasmados, comienzan a contar sus propias historias de espantos que han escuchado en casa, y varios hablan al mismo tiempo. Usted tenía previsto terminar el cuento y hacer preguntas de comprensión para registrar los avances de cada niño en la planilla de seguimiento. Es la primera vez en varias semanas que algunos niños, habitualmente callados, quieren participar. El plan de área de Lenguaje propone el reconocimiento de la tradición oral como punto de partida para la lectura y la escritura, y la clase termina en veinte minutos.",
+"preg": "¿Qué intervención favorece una interacción pedagógica pertinente?",
+"op": [
+[
+"Acoger los relatos como conexiones valiosas con el cuento, organizar los turnos de palabra, establecer relaciones entre las historias y la lectura, y proponer recoger esas narraciones familiares en una actividad posterior.",
+"A",
+"Valora los saberes orales de las familias, los relaciona con el texto y mantiene la orientación pedagógica de la actividad."
+],
+[
+"Escuchar uno o dos relatos, relacionarlos brevemente con el cuento y retomar la lectura prevista.",
+"S",
+"Acoge la participación y conecta con el texto, pero sin recoger las narraciones familiares ni organizar la participación de todos."
+],
+[
+"Pedir silencio y explicar que las historias se contarán en otro momento, para terminar la lectura prevista.",
+"M",
+"Protege la planeación, pero desaprovecha la participación genuina y la relación entre oralidad y lectura."
+],
+[
+"Dejar que los niños sigan contando historias libremente durante el resto de la clase.",
+"I",
+"Acoge la participación, pero sin mediación ni conexión con el propósito de la lectura."
+]
+],
+"ev": "Mediación de la participación espontánea y valoración de la tradición oral."
+},
+{
+"c": 3,
+"s": "Interacción pedagógica",
+"caso": "Usted es docente de Ciencias Naturales en grado sexto en una institución pública de Montería. Mientras trabaja la unidad sobre el sistema solar, una estudiante pregunta por qué la luna cambia de forma a lo largo del mes, y comenta que su abuela dice que la luna «crece y se encoge» y que los pescadores del río Sinú se guían por ella. Usted sabe que la explicación completa involucra conceptos de óptica y de geometría espacial que se abordarán en grados posteriores, pero la pregunta despierta el interés de todo el grupo y varios estudiantes empiezan a proponer sus propias ideas, algunas de ellas erróneas, como que la sombra de la Tierra produce las fases. Usted dispone de una linterna, pelotas de icopor y un aula que puede oscurecerse. Los estándares de Ciencias Naturales para el grado proponen formular preguntas, plantear explicaciones y usar modelos para representar fenómenos.",
+"preg": "¿Cuál intervención aprovecha mejor la pregunta?",
+"op": [
+[
+"Devolver la pregunta al grupo para que propongan explicaciones, modelar el fenómeno con una linterna y una pelota, y construir una explicación ajustada a su nivel que pueda profundizarse después.",
+"A",
+"Convierte la pregunta en una oportunidad de indagación y modelación, respetando el nivel de los estudiantes."
+],
+[
+"Explicar de manera sencilla por qué la luna cambia de forma, con un dibujo en el tablero.",
+"S",
+"Responde con un lenguaje adecuado, pero no devuelve la pregunta al grupo ni promueve la modelación."
+],
+[
+"Responder que es un tema que verán en grados posteriores y continuar con la clase planeada.",
+"M",
+"Apaga la curiosidad y desaprovecha un interés genuino del grupo."
+],
+[
+"Dar una explicación completa del fenómeno con los conceptos de órbita y posición relativa, aunque los estudiantes no los conozcan.",
+"I",
+"Responde con información que el grupo no está en condiciones de comprender y no promueve su razonamiento."
+]
+],
+"ev": "Uso de las preguntas de los estudiantes para la indagación y la modelación."
+},
+{
+"c": 3,
+"s": "Interacción pedagógica",
+"caso": "Usted es docente de Inglés en grado noveno en una institución pública de Pereira. Al iniciar el año, varios estudiantes participaban en las actividades orales con entusiasmo. Cuando un estudiante comete un error de pronunciación o gramática, usted lo corrige de inmediato frente al grupo y le pide que repita la frase correctamente. Algunos compañeros se ríen de los errores. Con el tiempo, nota que cada vez menos estudiantes se atreven a hablar en inglés durante la clase: responden en español, leen frases escritas o guardan silencio. En una encuesta de inicio de periodo, la mayoría manifestó que lo que más les cuesta es hablar y que sienten miedo de equivocarse. Sus registros muestran que los errores más frecuentes son siempre los mismos en todo el grupo. El currículo sugerido de Inglés del Ministerio propone un enfoque comunicativo centrado en el uso de la lengua en situaciones significativas.",
+"preg": "¿Qué cambio en la interacción favorece la expresión oral?",
+"op": [
+[
+"Priorizar la comunicación del mensaje, ofrecer retroalimentación mediante reformulaciones naturales y reservar la corrección explícita de errores frecuentes para momentos de reflexión grupal sobre la lengua.",
+"A",
+"Reduce la ansiedad, sostiene la comunicación y atiende los errores de manera formativa."
+],
+[
+"Corregir solo los errores que impiden comprender el mensaje y anotar los demás para revisarlos al final de la clase.",
+"S",
+"Prioriza la comunicación, pero sin reformulaciones naturales ni reflexión grupal sobre los errores frecuentes."
+],
+[
+"Pedir que los estudiantes preparen por escrito lo que van a decir antes de hablar, para reducir los errores.",
+"M",
+"Puede ser útil a veces, pero limita la espontaneidad y no cambia la forma de corregir."
+],
+[
+"Suspender toda corrección para que los estudiantes se sientan cómodos al hablar.",
+"I",
+"La ausencia de retroalimentación impide el avance en la precisión lingüística."
+]
+],
+"ev": "Retroalimentación correctiva en la enseñanza de lenguas que favorece la comunicación."
+},
+{
+"c": 3,
+"s": "Interacción pedagógica",
+"caso": "Usted es coordinador de una institución pública en Cartagena y desarrolla un programa de acompañamiento de aula acordado con los docentes al inicio del año. Durante una visita a una docente de grado tercero, con quince años de experiencia, observa que ella se dirige con frecuencia a los niños con expresiones como «usted nunca entiende», «otra vez lo mismo» o «así no vamos a llegar a ningún lado». Cada vez que esto ocurre, los niños bajan la mirada y dejan de participar, y algunos dejan de preguntar aunque no hayan comprendido. La docente tiene buen dominio de los contenidos, planea sus clases con cuidado y sus estudiantes obtienen resultados aceptables. En la última reunión de padres, dos familias comentaron que sus hijos no quieren ir a clase. El protocolo de acompañamiento de la institución establece que después de cada visita se realiza una conversación de retroalimentación con el docente.",
+"preg": "¿Cuál es la intervención más pertinente desde su rol?",
+"op": [
+[
+"Retroalimentar a la docente en una conversación privada, basada en lo observado, sobre el efecto de esas expresiones en la participación de los niños, y acordar con ella estrategias de comunicación y un nuevo acompañamiento.",
+"A",
+"El acompañamiento directivo es formativo, se basa en evidencias y busca transformar la práctica con la docente, no contra ella."
+],
+[
+"Comentar a la docente, al final de la visita, que debe cuidar su manera de dirigirse a los niños.",
+"S",
+"Retroalimenta, pero sin evidencias de lo observado, sin acordar estrategias ni prever un nuevo acompañamiento."
+],
+[
+"Registrar la situación en la evaluación de desempeño de la docente, para que quede constancia de la falta.",
+"M",
+"Puede ser necesario si persiste, pero como primera acción omite el propósito formativo del acompañamiento."
+],
+[
+"No intervenir, porque la docente domina los contenidos y la forma de comunicarse es un asunto personal.",
+"I",
+"La interacción pedagógica es parte central de la práctica y afecta el aprendizaje y el bienestar de los niños."
+]
+],
+"ev": "Acompañamiento pedagógico directivo basado en la observación y la retroalimentación formativa."
+},
+{
+"c": 3,
+"s": "Interacción pedagógica",
+"caso": "Usted es docente de Ciencias Sociales en grado once en una institución pública de Medellín, donde estudian varios jóvenes de familias migrantes venezolanas. Durante una discusión sobre la migración venezolana en Colombia, prevista en la unidad sobre movilidad humana, un estudiante afirma que «los venezolanos vienen a quitar el trabajo y a robar» y que deberían devolverlos. Algunos compañeros asienten, mientras otros, entre ellos una estudiante venezolana, se muestran incómodos y bajan la cabeza. La discusión se interrumpe y se produce un silencio tenso. Usted sabe que en redes sociales circulan con frecuencia afirmaciones similares sin sustento y que existen fuentes oficiales y estudios sobre el tema. Los acuerdos de aula, construidos al inicio del año, incluyen el respeto por las personas y la argumentación con evidencias. Usted quiere mantener el espacio de discusión sin permitir la discriminación.",
+"preg": "¿Qué intervención es más adecuada?",
+"op": [
+[
+"Pedir al estudiante que sustente su opinión con evidencias, contrastarla con datos y fuentes confiables sobre la migración, recordar los acuerdos de respeto del grupo y abrir la reflexión sobre los efectos de los discursos discriminatorios.",
+"A",
+"Mantiene el debate como espacio de argumentación, confronta los prejuicios con evidencias y protege a quienes pueden ser afectados."
+],
+[
+"Recordar al grupo los acuerdos de respeto y pedir al estudiante que reformule su opinión sin expresiones ofensivas.",
+"S",
+"Protege el clima del aula, pero no confronta el prejuicio con evidencias ni abre la reflexión."
+],
+[
+"Suspender la discusión de inmediato para evitar que la situación se agrave.",
+"M",
+"Evita el conflicto, pero pierde la oportunidad formativa y deja sin confrontar el discurso discriminatorio."
+],
+[
+"Permitir que el estudiante exprese libremente su opinión, porque todos tienen derecho a la libertad de expresión.",
+"I",
+"La libertad de expresión tiene límites cuando se trata de discursos discriminatorios, y el docente debe mediar."
+]
+],
+"ev": "Mediación de discusiones controversiales: argumentación con evidencias y protección frente a la discriminación."
+},
+{
+"c": 3,
+"s": "Interacción pedagógica",
+"caso": "Usted es docente de grado quinto en una sede rural de Ovejas (Sucre), en los Montes de María, con un grupo de 18 estudiantes. En las clases, cuando usted hace una pregunta, los estudiantes responden en coro con la respuesta que creen que usted espera, generalmente repitiendo palabras de lo que acaba de explicar. Si se les pide una explicación individual o se les pregunta por qué piensan así, guardan silencio o miran a sus compañeros. Usted ha notado que la mayoría de las preguntas que formula admiten una sola respuesta correcta y que suele ser usted quien completa las respuestas cuando nadie contesta. En los recreos, los mismos niños discuten con entusiasmo sobre sus juegos, sus animales y los trabajos del campo. En las pruebas, los estudiantes resuelven bien los ejercicios de repetición, pero tienen dificultades con las preguntas abiertas que exigen argumentar o explicar un procedimiento.",
+"preg": "¿Qué estrategia favorece una interacción que promueva el pensamiento propio?",
+"op": [
+[
+"Formular preguntas abiertas que admitan varias respuestas, pedir que los estudiantes expliquen en parejas antes de compartir, y valorar explícitamente las diversas formas de pensar.",
+"A",
+"Rompe la lógica de la respuesta única esperada y crea condiciones para la elaboración y la expresión del pensamiento propio."
+],
+[
+"Alternar preguntas en coro con preguntas a estudiantes elegidos, felicitando a quienes responden correctamente.",
+"S",
+"Introduce respuestas individuales, pero mantiene la búsqueda de la respuesta esperada y no promueve el pensamiento propio."
+],
+[
+"Hacer preguntas más sencillas para que los estudiantes se sientan seguros al responder.",
+"M",
+"Reduce la demanda cognitiva sin promover el pensamiento propio."
+],
+[
+"Prohibir las respuestas en coro y exigir respuestas individuales a cada pregunta.",
+"I",
+"Elimina la respuesta en coro, pero sin cambiar el tipo de preguntas ni las condiciones de seguridad."
+]
+],
+"ev": "Preguntas abiertas y espacios de elaboración para promover el pensamiento propio."
+},
+{
+"c": 3,
+"s": "Interacción pedagógica",
+"caso": "Usted es docente orientador en una institución pública de Ibagué y desarrolla un ciclo de talleres grupales sobre manejo de emociones con estudiantes de octavo grado. En el tercer taller, mientras los estudiantes comparten cómo se han sentido en las últimas semanas, un estudiante de trece años comparte que se siente muy triste desde hace meses, que no tiene ganas de hacer nada y que a veces piensa que nada vale la pena. Algunos compañeros se ríen nerviosamente y otro le dice que «no exagere». El estudiante baja la cabeza y se queda en silencio. Usted conoce que su rendimiento académico bajó en el último periodo y que su directora de grupo reportó que se aísla en los descansos. Faltan cuarenta minutos para terminar el taller. La institución cuenta con un protocolo de atención para situaciones de riesgo en salud mental, articulado con la ruta de atención integral para la convivencia escolar.",
+"preg": "¿Cuál es la intervención más adecuada en ese momento?",
+"op": [
+[
+"Agradecer su confianza, contener la reacción del grupo con respeto y, al finalizar el taller, conversar en privado con el estudiante para valorar la situación y activar la ruta de atención en salud mental si se identifica riesgo.",
+"A",
+"Protege al estudiante en el espacio grupal y responde a una posible señal de riesgo con valoración individual y activación de la ruta correspondiente."
+],
+[
+"Agradecer su participación, cambiar el tema del taller y buscar al estudiante al final de la jornada para conversar.",
+"S",
+"Atiende al estudiante, pero cambia el foco sin contener al grupo y retrasa la valoración del riesgo."
+],
+[
+"Continuar con el taller y abordar el tema con el estudiante en la próxima sesión individual programada.",
+"M",
+"Aplazar la valoración ante una posible señal de riesgo puede tener consecuencias graves."
+],
+[
+"Profundizar en el grupo sobre lo que el estudiante siente, para que sus compañeros comprendan su situación.",
+"I",
+"Expone al estudiante y puede aumentar su vulnerabilidad."
+]
+],
+"ev": "Respuesta a señales de riesgo en salud mental: contención, privacidad y activación de la ruta."
+},
+{
+"c": 3,
+"s": "Interacción pedagógica",
+"caso": "Usted es docente de Educación Artística en grado cuarto en una institución pública de Bogotá. Como parte de un proyecto sobre el territorio, pidió a los niños dibujar «mi barrio». Al revisar los dibujos, usted hace comentarios como «muy bonito», «te faltó color» o «este es el mejor», y exhibe en el tablero los que considera más logrados. Los niños se limitan a preguntar si su dibujo «está bien», borran sus trazos varias veces y tienden a copiar los elementos de los trabajos que usted elogia, como las casas con techos rojos y un sol amarillo en una esquina. Algunos niños que viven en barrios de ladera o en inquilinatos han dejado de dibujar sus casas reales. El plan de área de Educación Artística propone desarrollar la sensibilidad, la apreciación estética y la comunicación, y las orientaciones pedagógicas del Ministerio enfatizan el proceso creativo y la expresión personal.",
+"preg": "¿Qué tipo de retroalimentación favorece el desarrollo de la expresión artística?",
+"op": [
+[
+"Hacer preguntas sobre las decisiones expresivas de cada niño, describir lo que se observa en el dibujo y proponer posibilidades de exploración, en lugar de juicios de valor.",
+"A",
+"Favorece la reflexión sobre el propio proceso creativo, la autonomía y la diversidad de expresiones."
+],
+[
+"Señalar en cada dibujo un aspecto positivo y uno por mejorar, de manera general.",
+"S",
+"Ofrece información, pero centrada en juicios y no en las decisiones expresivas de cada niño."
+],
+[
+"Elogiar todos los trabajos por igual para que ningún niño se sienta menos.",
+"M",
+"Evita comparaciones, pero no ofrece información útil para el desarrollo de la expresión."
+],
+[
+"Mostrar un modelo de cómo debería hacerse el dibujo para que los niños mejoren su técnica.",
+"I",
+"Refuerza la copia y limita la exploración creativa."
+]
+],
+"ev": "Retroalimentación descriptiva que promueve la autonomía y la expresión propia."
+},
+{
+"c": 3,
+"s": "Interacción pedagógica",
+"caso": "Usted es docente de Química en grado once en una institución pública de Cali que cuenta con un laboratorio básico. En una práctica sobre la determinación de la concentración de una solución, un grupo de estudiantes obtiene resultados muy distintos a los esperados según la guía. Los estudiantes, preocupados por la nota, le piden que les diga cuál es el resultado correcto para corregir los datos de su informe antes de entregarlo. Usted observó que durante la práctica el grupo midió los volúmenes con prisa y usó una probeta en lugar de la pipeta indicada, y que no registró la temperatura. Otros grupos obtuvieron resultados cercanos a los esperados. La rúbrica del informe de laboratorio, conocida por los estudiantes, valora el análisis de los resultados y la discusión de las fuentes de error, además del procedimiento. Los estándares de Ciencias proponen desarrollar el pensamiento científico y la honestidad en el manejo de los datos.",
+"preg": "¿Cuál intervención es más formativa?",
+"op": [
+[
+"Pedir al grupo que revise el procedimiento, identifique posibles fuentes de error y explique en el informe por qué sus resultados difieren de los esperados.",
+"A",
+"Convierte la discrepancia en una oportunidad para desarrollar el pensamiento científico, el análisis de errores y la honestidad en el reporte."
+],
+[
+"Indicar al grupo los posibles errores del procedimiento y pedir que los mencionen en el informe.",
+"S",
+"Introduce el análisis de errores, pero el docente lo hace por ellos y no desarrolla su razonamiento."
+],
+[
+"Pedirles que repitan la práctica hasta obtener el resultado esperado.",
+"M",
+"Puede ser útil, pero sin análisis de las causas convierte la repetición en ensayo y error."
+],
+[
+"Darles el resultado esperado para que puedan completar el informe correctamente.",
+"I",
+"Les ahorra el análisis y transmite la idea de que la ciencia consiste en obtener un resultado predeterminado."
+]
+],
+"ev": "El error experimental como oportunidad de pensamiento científico."
+},
+{
+"c": 3,
+"s": "Interacción pedagógica",
+"caso": "Usted es rector de una institución pública de Neiva con más de sesenta docentes en dos jornadas. En las reuniones generales con docentes, que se realizan una vez al mes, la mayoría de las intervenciones son quejas sobre los estudiantes, las familias y las exigencias de la secretaría. Las reuniones se dedican principalmente a transmitir información administrativa, y las decisiones pedagógicas, como los ajustes al sistema de evaluación, se toman en un grupo pequeño sin discusión con el resto del equipo. Varios docentes manifiestan que no son escuchados y que asisten a las reuniones por obligación. Usted ha observado que algunos docentes desarrollan experiencias pedagógicas valiosas que el resto del equipo desconoce. Los resultados institucionales en las pruebas Saber se han mantenido estancados durante tres años. El plan de mejoramiento institucional incluye como meta fortalecer el trabajo colaborativo entre docentes.",
+"preg": "¿Qué acción favorece una interacción pedagógica más productiva con el equipo docente?",
+"op": [
+[
+"Transformar las reuniones en espacios de reflexión pedagógica a partir del análisis de casos y evidencias de aprendizaje, con metodologías que garanticen la participación y la toma de decisiones compartida.",
+"A",
+"El liderazgo pedagógico promueve comunidades profesionales de aprendizaje centradas en la mejora de las prácticas."
+],
+[
+"Dedicar la mitad de cada reunión a temas pedagógicos propuestos por la rectoría.",
+"S",
+"Introduce lo pedagógico, pero sin evidencias, sin metodologías participativas ni decisiones compartidas."
+],
+[
+"Limitar las reuniones a la información administrativa para evitar que se conviertan en espacios de queja.",
+"M",
+"Elimina la queja, pero también la reflexión pedagógica colectiva."
+],
+[
+"Pedir a los docentes que presenten sus quejas por escrito para analizarlas en privado.",
+"I",
+"Individualiza el malestar y no construye una dinámica colectiva de mejora."
+]
+],
+"ev": "Liderazgo pedagógico y comunidades profesionales de aprendizaje."
+},
+{
+"c": 3,
+"s": "Interacción pedagógica",
+"caso": "Usted es docente de grado cuarto en una institución pública de Popayán que recibe estudiantes de resguardos indígenas cercanos. Una estudiante nasa de nueve años, que habla nasa yuwe en casa y aprendió el castellano al ingresar a la escuela, participa muy poco y se limita a responder con monosílabos cuando usted le pregunta directamente. Sus trabajos escritos muestran que comprende los temas, aunque comete errores en la escritura del castellano. En el recreo, sin embargo, conversa animadamente con otras compañeras nasa en su lengua, y en una actividad sobre plantas medicinales explicó con detalle a sus compañeras los usos que le enseñó su abuela. Algunos compañeros mestizos se burlan cuando habla en su lengua. El PEI de la institución reconoce la diversidad étnica y lingüística, y la Constitución reconoce las lenguas de los grupos étnicos como oficiales en sus territorios.",
+"preg": "¿Qué estrategia favorece su participación en la clase?",
+"op": [
+[
+"Crear espacios en los que pueda trabajar con compañeras que comparten su lengua, valorar el nasa yuwe en el aula y ofrecer apoyos para que exprese sus ideas en español de forma progresiva.",
+"A",
+"Reconoce la lengua materna como recurso, crea un entorno de confianza y apoya el desarrollo del español sin negar su identidad."
+],
+[
+"Ubicarla en un grupo con una compañera que también habla nasa yuwe para las actividades de clase.",
+"S",
+"Crea un entorno de confianza, pero no valora la lengua en el aula ni ofrece apoyos para el español."
+],
+[
+"Asignarle actividades escritas en lugar de orales para evitar que se sienta incómoda.",
+"M",
+"Evita la incomodidad, pero no promueve su participación oral."
+],
+[
+"Hablar con la familia para que en casa practiquen más el español con la niña.",
+"I",
+"Traslada la responsabilidad a la familia y puede afectar la transmisión de la lengua propia."
+]
+],
+"ev": "Valoración de la lengua materna y creación de confianza para la participación."
+},
+{
+"c": 3,
+"s": "Interacción pedagógica",
+"caso": "Usted es docente de Lengua Castellana en grado décimo en una institución pública de Pasto. Durante el periodo, los estudiantes escribieron dos ensayos argumentativos sobre temas de actualidad. Al devolver los ensayos, usted escribe una nota numérica en la parte superior y un comentario general al final de cada texto, como «falta argumentación» o «mejorar la redacción». Los estudiantes revisan la nota, comparan sus calificaciones con las de sus compañeros y guardan el ensayo sin leer los comentarios. En el siguiente ensayo repiten los mismos problemas de argumentación: tesis poco claras, argumentos sin evidencias y conclusiones que no se relacionan con el desarrollo. Cuando les pregunta qué deben mejorar, responden que «escribir mejor». El sistema institucional de evaluación establece que la evaluación debe ser formativa y que los estudiantes deben conocer los criterios con los que se valoran sus trabajos.",
+"preg": "¿Qué cambio en la retroalimentación favorece el aprendizaje?",
+"op": [
+[
+"Ofrecer comentarios específicos sobre aspectos clave de la argumentación, pedir que los estudiantes reescriban apartados del texto a partir de ellos y retrasar la nota hasta después de la reescritura.",
+"A",
+"La retroalimentación es útil cuando es específica y se usa para mejorar; separar la nota del comentario favorece que el estudiante la atienda."
+],
+[
+"Hacer comentarios más específicos sobre la argumentación en cada ensayo y pedir que los estudiantes los lean en clase.",
+"S",
+"Mejora la especificidad, pero no exige reescritura ni separa la nota de la retroalimentación."
+],
+[
+"Escribir comentarios más extensos y detallados en cada ensayo.",
+"M",
+"Más comentarios no garantizan que los estudiantes los lean ni los usen."
+],
+[
+"Eliminar los comentarios y explicar los errores comunes en una clase general.",
+"I",
+"Puede complementar, pero pierde la retroalimentación individual y no exige reescritura."
+]
+],
+"ev": "Retroalimentación formativa específica y su uso para la mejora."
+},
+{
+"c": 3,
+"s": "Interacción pedagógica",
+"caso": "Usted es docente de transición en una institución pública de Soledad (Atlántico), con 28 niños de cinco años. Durante el juego libre en los rincones de aprendizaje, que realiza todos los días después del refrigerio, dos niños discuten por un camión de juguete: uno de ellos llora y el otro grita que él lo tenía primero y se niega a soltarlo. Otros niños se acercan a mirar y algunos toman partido. Usted está atendiendo a otro grupo de niños en el rincón de lectura. En las últimas semanas, este tipo de conflictos se ha repetido con frecuencia y en algunos casos ha terminado en empujones. Las bases curriculares para la educación inicial y preescolar plantean el juego como actividad rectora y la construcción de la convivencia como parte del desarrollo personal y social de los niños. La auxiliar del grupo no se encuentra hoy en el aula.",
+"preg": "¿Qué intervención favorece el aprendizaje de la convivencia?",
+"op": [
+[
+"Acercarse, ayudar a los niños a nombrar lo que sienten, escuchar a ambos y acompañarlos a buscar una solución, como turnarse o jugar juntos.",
+"A",
+"Convierte el conflicto en una oportunidad para desarrollar habilidades socioemocionales y de resolución pacífica, con mediación del adulto."
+],
+[
+"Separar a los niños, escuchar a cada uno y explicarles que deben turnarse el camión.",
+"S",
+"Escucha a ambos, pero el adulto impone la solución sin ayudarles a nombrar emociones ni a construirla."
+],
+[
+"Decidir quién tenía el camión primero y devolvérselo, para que se haga justicia.",
+"M",
+"Resuelve desde la autoridad del adulto y no desarrolla la capacidad de los niños para resolver conflictos."
+],
+[
+"Quitar el camión a ambos niños para que aprendan que pelear no sirve.",
+"I",
+"Termina el conflicto, pero no enseña a resolverlo."
+]
+],
+"ev": "Mediación de conflictos en la primera infancia y desarrollo socioemocional."
+},
+{
+"c": 3,
+"s": "Interacción pedagógica",
+"caso": "Usted es docente de Física en grado décimo en una institución pública de Cúcuta. Al explicar el concepto de aceleración y su diferencia con la velocidad, nota que algunos estudiantes tienen expresiones de confusión, fruncen el ceño o dejan de tomar apuntes, pero cuando usted pregunta «¿entendieron?», todos responden que sí en coro y la clase continúa. En la evaluación del tema, la mayoría falla en las preguntas sobre ese concepto: confunden un objeto que va rápido con uno que acelera y no interpretan correctamente las gráficas de velocidad contra tiempo. Al conversar con algunos estudiantes después de la evaluación, le dicen que no se atrevieron a decir que no entendían para no parecer lentos frente al grupo. Usted dispone de pequeñas pizarras individuales y marcadores que la institución adquirió el año anterior. El grupo tiene 35 estudiantes.",
+"preg": "¿Qué estrategia permite verificar la comprensión durante la clase?",
+"op": [
+[
+"Usar preguntas o problemas cortos que requieran aplicar el concepto, con respuestas individuales visibles para el docente, como tarjetas o pizarras, y ajustar la explicación según los resultados.",
+"A",
+"Obtiene evidencias de comprensión en tiempo real y permite ajustar la enseñanza, en lugar de confiar en autoinformes poco fiables."
+],
+[
+"Pedir a los estudiantes que expliquen con sus palabras lo que entendieron, a mano alzada.",
+"S",
+"Busca evidencia de comprensión, pero depende de voluntarios y no obtiene información de todo el grupo."
+],
+[
+"Repetir la explicación dos veces para asegurar que todos comprendan.",
+"M",
+"La repetición sin verificación no garantiza la comprensión."
+],
+[
+"Pedir que los estudiantes que no entienden se acerquen al final de la clase.",
+"I",
+"Depende de que los estudiantes reconozcan y expresen su dificultad, lo cual el caso muestra que no ocurre."
+]
+],
+"ev": "Verificación de la comprensión durante la clase como parte de la evaluación formativa."
+},
+{
+"c": 3,
+"s": "Procesos didácticos",
+"caso": "Usted es docente de grado primero en una sede de Turbaco (Bolívar), con 30 niños de seis años. Para enseñar a leer, ha usado durante años el método silábico con cartillas, en el que los niños repiten y copian sílabas y palabras aisladas antes de leer textos. Este año, a mitad del año escolar, algunos niños logran decodificar las sílabas, pero no comprenden lo que leen ni pueden contar lo que dice una frase, y otros no muestran interés en la lectura y se distraen durante las actividades. Varios niños, en cambio, se entusiasman cuando usted lee cuentos en voz alta, reconocen los nombres de sus compañeros en los carteles y preguntan qué dicen los avisos de la calle. En la institución hay una pequeña biblioteca de aula con libros de la colección Semilla. Los Derechos Básicos de Aprendizaje de Lenguaje para primer grado incluyen la comprensión de textos y la producción con propósitos comunicativos.",
+"preg": "¿Qué ajuste didáctico es más pertinente?",
+"op": [
+[
+"Complementar el trabajo con el sistema de escritura con situaciones de lectura con sentido: lectura en voz alta de cuentos, escritura de nombres y mensajes reales, exploración de libros y conversación sobre lo leído.",
+"A",
+"Integra el trabajo sobre el código con la construcción de sentido y la motivación, enfoque respaldado por la didáctica de la alfabetización inicial."
+],
+[
+"Mantener la cartilla y agregar la lectura en voz alta de un cuento cada viernes.",
+"S",
+"Introduce la lectura con sentido, pero de forma ocasional y separada del trabajo con el código."
+],
+[
+"Intensificar el trabajo con la cartilla para que todos los niños logren la decodificación antes de trabajar la comprensión.",
+"M",
+"Separa la decodificación de la comprensión, lo que la evidencia del caso muestra como problemático."
+],
+[
+"Abandonar la enseñanza del sistema de escritura y trabajar solo con la lectura de cuentos.",
+"I",
+"La comprensión del sistema de escritura también requiere enseñanza explícita."
+]
+],
+"ev": "Didáctica de la alfabetización inicial que integra el código y el sentido."
+},
+{
+"c": 3,
+"s": "Procesos didácticos",
+"caso": "Usted es docente de Matemáticas en grado noveno en una institución pública de Yopal (Casanare). Su clase habitual inicia con la explicación de un procedimiento, por ejemplo la solución de sistemas de ecuaciones, sigue con ejemplos resueltos en el tablero y termina con ejercicios similares que los estudiantes resuelven en el cuaderno. Los estudiantes obtienen buenos resultados en los ejercicios del cuaderno y en los quices, pero fallan en los problemas de aplicación de las evaluaciones de periodo y de las pruebas Saber, en los que deben interpretar una situación, decidir qué procedimiento usar y justificar su respuesta. Algunos estudiantes dicen que «no saben qué ecuación plantear» cuando el problema está redactado en palabras. Usted ha notado que los estudiantes rara vez discuten entre ellos sus estrategias. Los estándares de Matemáticas proponen la formulación y resolución de problemas como proceso general de la actividad matemática.",
+"preg": "¿Qué ajuste didáctico favorece el desarrollo de la competencia de resolución de problemas?",
+"op": [
+[
+"Iniciar algunas clases con problemas abiertos que los estudiantes exploren en grupos, discutir sus estrategias y formalizar después los procedimientos a partir de lo que surgió.",
+"A",
+"Promueve que los estudiantes construyan estrategias, comprendan el sentido de los procedimientos y desarrollen la competencia de resolver problemas."
+],
+[
+"Iniciar la unidad con un problema abierto y luego continuar con la explicación del procedimiento y los ejercicios.",
+"S",
+"Introduce el problema, pero no recoge las estrategias de los estudiantes para formalizar desde allí."
+],
+[
+"Incluir más ejercicios de aplicación al final de cada clase, después de los ejercicios de práctica.",
+"M",
+"Mejora parcialmente, pero mantiene la secuencia en la que el procedimiento se impone antes del problema."
+],
+[
+"Explicar con más detalle cómo identificar el tipo de problema para aplicar el procedimiento correspondiente.",
+"I",
+"Enseña a clasificar problemas, pero no a enfrentarse a situaciones nuevas."
+]
+],
+"ev": "Enseñanza a través de la resolución de problemas."
+},
+{
+"c": 3,
+"s": "Procesos didácticos",
+"caso": "Usted es docente de Ciencias Sociales en grado sexto en una institución pública de Tumaco (Nariño), cuyos estudiantes provienen de barrios palafíticos de la zona de bajamar, de veredas rurales y de comunidades de los ríos cercanos. Quiere que los estudiantes comprendan las características geográficas, culturales y económicas del Pacífico colombiano. Su clase consiste en dictar un texto del libro sobre la región y pedir que lo resuman en el cuaderno. Los estudiantes viven en la región, conocen el manglar, las mareas, la pesca artesanal y la música de marimba, pero no relacionan el texto con su experiencia y responden las preguntas copiando frases del dictado. Algunos se aburren y otros dicen que lo que dice el libro «no se parece» a lo que viven. El PEI de la institución tiene un enfoque etnoeducativo afrocolombiano, y la Cátedra de Estudios Afrocolombianos es obligatoria según la normativa vigente.",
+"preg": "¿Qué estrategia didáctica es más adecuada?",
+"op": [
+[
+"Partir de la experiencia de los estudiantes mediante cartografía social, entrevistas a familiares y salidas por el entorno, y contrastar lo que conocen con información de fuentes diversas.",
+"A",
+"Convierte la experiencia de vivir en el territorio en punto de partida para construir conocimiento geográfico y social."
+],
+[
+"Complementar el texto con preguntas sobre lo que los estudiantes conocen de su región antes de dictarlo.",
+"S",
+"Activa la experiencia, pero el conocimiento se sigue transmitiendo desde el texto, sin indagación en el territorio."
+],
+[
+"Proyectar un documental sobre el Pacífico colombiano para hacer la clase más atractiva.",
+"M",
+"Cambia el medio, pero mantiene al estudiante como receptor de información externa a su experiencia."
+],
+[
+"Pedir un resumen más corto y un dibujo de la región para facilitar la comprensión.",
+"I",
+"Simplifica la tarea, pero no transforma la relación entre los estudiantes y el conocimiento."
+]
+],
+"ev": "Didáctica de las ciencias sociales a partir de la experiencia territorial."
+},
+{
+"c": 3,
+"s": "Procesos didácticos",
+"caso": "Usted es docente de grado tercero en una institución pública de Manizales. Al trabajar la comprensión lectora, pide a los estudiantes que lean un texto en silencio y respondan un cuestionario escrito con preguntas sobre el contenido. Los resultados de las últimas cuatro semanas muestran que la mayoría responde bien las preguntas literales, como quién hizo qué o dónde ocurrió la historia, pero no las que requieren inferencias, como por qué un personaje actuó de cierta manera o qué significa una expresión según el contexto. Cuando les pregunta cómo encontraron una respuesta, los niños dicen que «la buscaron en el texto» y, si no está escrita, dicen que no la saben. Usted no ha enseñado de manera explícita cómo se hace una inferencia. Los resultados institucionales de las pruebas de lenguaje confirman esta dificultad, y los Derechos Básicos de Aprendizaje del grado incluyen la elaboración de inferencias a partir de los textos.",
+"preg": "¿Qué estrategia didáctica favorece la comprensión inferencial?",
+"op": [
+[
+"Modelar en voz alta cómo un lector experto hace inferencias a partir de pistas del texto, practicar la estrategia en grupo y luego de manera autónoma, con textos variados.",
+"A",
+"La enseñanza explícita de estrategias de comprensión, con modelado y práctica guiada, desarrolla la capacidad de inferir."
+],
+[
+"Explicar a los estudiantes qué es una inferencia y darles ejemplos antes de responder los cuestionarios.",
+"S",
+"Hace explícita la estrategia, pero sin modelado del proceso ni práctica guiada."
+],
+[
+"Aumentar el número de preguntas inferenciales en los cuestionarios.",
+"M",
+"Evalúa más la inferencia, pero no la enseña."
+],
+[
+"Seleccionar textos más fáciles para que los estudiantes puedan responder las preguntas inferenciales.",
+"I",
+"Reduce la demanda sin desarrollar la estrategia."
+]
+],
+"ev": "Enseñanza explícita de estrategias de comprensión con modelado y práctica guiada."
+},
+{
+"c": 3,
+"s": "Procesos didácticos",
+"caso": "Usted es docente de Biología en grado octavo en una institución pública de Santa Marta. Para enseñar el sistema digestivo, presenta láminas con los órganos y pide a los estudiantes que memoricen sus nombres y funciones para la evaluación. En la evaluación, los estudiantes nombran correctamente los órganos, pero no explican qué ocurre con los alimentos que consumen a lo largo del proceso ni por qué algunos alimentos son más saludables que otros. Durante el descanso, usted observa que muchos estudiantes consumen gaseosas, paquetes y fritos que se venden en la tienda escolar, y algunos llegan a clase sin haber desayunado. La enfermera de la jornada ha reportado varios casos de dolores estomacales. La institución desarrolla un proyecto de estilos de vida saludable con el apoyo de la secretaría de salud. Los estándares de Ciencias proponen explicar procesos y relacionar el conocimiento científico con situaciones de la vida cotidiana.",
+"preg": "¿Qué cambio didáctico es más pertinente?",
+"op": [
+[
+"Plantear la unidad a partir de preguntas sobre la alimentación de los estudiantes y su comunidad, con actividades de modelación del proceso digestivo, experimentos sencillos y análisis de dietas reales.",
+"A",
+"Conecta el conocimiento biológico con la vida de los estudiantes y promueve la comprensión de procesos, no solo la memorización de estructuras."
+],
+[
+"Relacionar cada órgano con la digestión de un alimento que los estudiantes consumen habitualmente.",
+"S",
+"Conecta con la vida cotidiana, pero sigue centrado en las estructuras y no en la modelación de procesos."
+],
+[
+"Pedir que los estudiantes elaboren maquetas del sistema digestivo.",
+"M",
+"Puede ser motivador, pero si se centra en la forma no garantiza la comprensión del funcionamiento."
+],
+[
+"Usar mapas conceptuales para organizar mejor la información sobre los órganos y sus funciones.",
+"I",
+"Mejora la organización de la información, pero no transforma la comprensión de los procesos."
+]
+],
+"ev": "Didáctica de la biología centrada en procesos y en la relación con la vida cotidiana."
+},
+{
+"c": 3,
+"s": "Procesos didácticos",
+"caso": "Usted es docente de Educación Física en grado tercero en una institución pública de Villavicencio, con un grupo de 32 niños y una cancha amplia con algunos aros, conos y balones. En sus clases, los niños hacen filas largas para realizar ejercicios uno por uno, como saltar un obstáculo, lanzar un balón o hacer un rollo en la colchoneta, mientras los demás esperan su turno. Usted calcula que cada niño está en movimiento menos de diez minutos en una clase de cincuenta. Mientras esperan, los niños se empujan, conversan o se distraen, y usted dedica buena parte del tiempo a mantener el orden. Algunos niños con menos habilidades motrices evitan pasar o se ubican al final de la fila. Las orientaciones pedagógicas de Educación Física, Recreación y Deporte del Ministerio proponen el desarrollo de la competencia motriz mediante experiencias variadas y la participación activa de todos los estudiantes.",
+"preg": "¿Qué ajuste didáctico aumenta el tiempo de actividad motriz?",
+"op": [
+[
+"Organizar circuitos, estaciones o juegos en pequeños grupos que permitan la participación simultánea de todos los niños, con variantes según su nivel.",
+"A",
+"Aumenta el tiempo efectivo de actividad, que es un indicador clave de la calidad de la clase de educación física."
+],
+[
+"Dividir al grupo en dos filas para reducir el tiempo de espera.",
+"S",
+"Aumenta algo la actividad, pero mantiene una organización que limita la participación simultánea."
+],
+[
+"Reducir el tiempo de explicación para que haya más tiempo para los ejercicios en fila.",
+"M",
+"Mejora poco, porque la organización en fila sigue limitando el tiempo de cada niño."
+],
+[
+"Pedir a los niños que esperan en la fila que hagan ejercicios de estiramiento mientras llega su turno.",
+"I",
+"Aumenta algo la actividad, pero mantiene una organización ineficiente."
+]
+],
+"ev": "Organización didáctica para maximizar el tiempo de compromiso motor."
+},
+{
+"c": 3,
+"s": "Procesos didácticos",
+"caso": "Usted es docente de Tecnología e Informática en grado octavo en una institución pública de Armenia con buena dotación de computadores y conectividad. Sus clases consisten en que los estudiantes sigan tutoriales paso a paso para aprender funciones de programas de ofimática, diseño y programación por bloques, y la evaluación verifica si completaron cada tutorial. Los estudiantes completan los tutoriales sin dificultad, pero cuando se les pide usar las herramientas para resolver un problema propio, como organizar los datos de un torneo o diseñar una campaña para el colegio, no saben por dónde empezar. Algunos estudiantes manifiestan que la clase es repetitiva. En la institución hay necesidades concretas, como el registro del préstamo de libros de la biblioteca y la difusión de las actividades del proyecto ambiental. Las orientaciones para la educación en tecnología del Ministerio proponen la solución de problemas con tecnología como uno de sus componentes.",
+"preg": "¿Qué ajuste didáctico es más pertinente?",
+"op": [
+[
+"Plantear proyectos en los que los estudiantes deban usar las herramientas para resolver problemas reales de la institución o la comunidad, aprendiendo las funciones a medida que las necesitan.",
+"A",
+"Enfoca el aprendizaje en la resolución de problemas y la transferencia, en lugar de la ejecución de pasos."
+],
+[
+"Proponer, después de cada tutorial, un ejercicio en el que los estudiantes apliquen la función aprendida a un tema libre.",
+"S",
+"Introduce la aplicación, pero sin problemas reales ni proyectos que exijan transferencia."
+],
+[
+"Aumentar la complejidad de los tutoriales para que los estudiantes aprendan funciones más avanzadas.",
+"M",
+"Mantiene la lógica de seguir instrucciones sin transferencia."
+],
+[
+"Evaluar a los estudiantes con pruebas sobre las funciones de los programas.",
+"I",
+"Mide el conocimiento de funciones, no la capacidad de usarlas para resolver problemas."
+]
+],
+"ev": "Aprendizaje basado en proyectos y transferencia en el área de tecnología."
+},
+{
+"c": 3,
+"s": "Procesos didácticos",
+"caso": "Usted es coordinador académico de una institución pública en Tunja con dos jornadas. Al revisar los registros de evaluación del primer semestre, encuentra que la mayoría de los docentes califica solo con pruebas escritas al final de cada periodo y que los estudiantes reciben sus notas en el boletín sin retroalimentación sobre lo que deben mejorar. Algunos docentes, sin embargo, usan rúbricas, portafolios y retroalimentación continua, y sus estudiantes muestran mayor avance. El sistema institucional de evaluación de los estudiantes, aprobado por el consejo directivo según el Decreto 1290 de 2009, establece que la evaluación debe ser formativa, continua e integral. En las reuniones de área, varios docentes expresan que no tienen tiempo para retroalimentar a grupos de cuarenta estudiantes y que no conocen otras formas de evaluar. Las familias han presentado reclamaciones porque no entienden cómo se calculan las notas.",
+"preg": "¿Qué acción es más pertinente desde su rol?",
+"op": [
+[
+"Organizar con los docentes espacios de formación y reflexión sobre evaluación formativa, compartir experiencias de colegas que la practican y acompañar la incorporación progresiva de estrategias como la retroalimentación y la autoevaluación.",
+"A",
+"Promueve la transformación de las prácticas evaluativas mediante el acompañamiento y la construcción colectiva, en coherencia con el SIEE."
+],
+[
+"Pedir a los docentes que entreguen las pruebas corregidas con un comentario breve a los estudiantes.",
+"S",
+"Introduce la retroalimentación, pero sin formación ni acompañamiento que transformen las prácticas evaluativas."
+],
+[
+"Enviar una circular recordando a los docentes que el SIEE exige evaluación formativa.",
+"M",
+"Informa sobre la norma, pero no apoya la transformación de las prácticas."
+],
+[
+"Exigir a los docentes que realicen al menos cinco evaluaciones por periodo.",
+"I",
+"Aumenta la frecuencia, pero no garantiza el carácter formativo."
+]
+],
+"ev": "Acompañamiento directivo a la transformación de las prácticas evaluativas (Decreto 1290 de 2009)."
+},
+{
+"c": 3,
+"s": "Procesos didácticos",
+"caso": "Usted es docente de grado quinto en una institución pública de Riohacha, con 34 estudiantes, entre ellos niños wayuu que hablan wayuunaiki en casa y niños de familias migrantes que llegaron hace poco. En su grupo hay estudiantes con niveles muy diferentes de lectura: algunos leen con fluidez textos complejos y opinan sobre ellos, otros leen con dificultad frases cortas, y otros apenas decodifican palabras. Usted usa el mismo texto del libro de grado y las mismas actividades para todos. Los estudiantes más avanzados terminan rápido y se aburren; los que tienen más dificultades se frustran, copian las respuestas de sus compañeros o dejan las actividades sin terminar. La prueba diagnóstica de inicio de año le permitió identificar tres grupos de nivel. La biblioteca escolar tiene textos de diversa complejidad, y el PEI declara un enfoque de educación inclusiva e intercultural.",
+"preg": "¿Qué estrategia didáctica atiende mejor la diversidad?",
+"op": [
+[
+"Organizar la clase con propósitos comunes y diferenciar los textos, los apoyos y las tareas según los niveles, con momentos de trabajo en grupos flexibles y momentos de puesta en común.",
+"A",
+"La diferenciación didáctica permite que todos avancen desde su nivel sin separar a los estudiantes del propósito común."
+],
+[
+"Usar el mismo texto para todos, con preguntas de distinta dificultad según el nivel de cada estudiante.",
+"S",
+"Diferencia las tareas, pero no los textos ni los apoyos, y no prevé agrupamientos flexibles."
+],
+[
+"Usar textos sencillos para todo el grupo para que todos puedan participar.",
+"M",
+"Garantiza la participación, pero limita el avance de quienes tienen mayor nivel."
+],
+[
+"Separar a los estudiantes en grupos fijos según su nivel de lectura para todo el año.",
+"I",
+"Los grupos fijos pueden estigmatizar y limitar las oportunidades de quienes tienen menor nivel."
+]
+],
+"ev": "Diferenciación didáctica con propósitos comunes y agrupamientos flexibles."
+},
+{
+"c": 3,
+"s": "Procesos didácticos",
+"caso": "Usted es docente orientador en una institución pública de Bucaramanga, donde el comité de convivencia ha reportado casos de consumo de sustancias psicoactivas en estudiantes de noveno y décimo grado. Para desarrollar un taller de prevención, ha preparado una presentación con estadísticas nacionales y fotografías de los efectos del consumo en el cuerpo. Durante el taller, los estudiantes se muestran distantes, algunos miran el celular y otros hacen bromas y comentarios sobre las fotografías. Al final, un estudiante le dice que «eso ya lo han visto mil veces» y que a ellos no les va a pasar. Usted sabe que varios estudiantes viven en entornos donde el consumo es frecuente y que algunos han tenido familiares afectados. Las orientaciones sobre prevención en el ámbito escolar señalan que los enfoques basados en el miedo tienen poco efecto y recomiendan el fortalecimiento de habilidades para la vida y de factores de protección.",
+"preg": "¿Qué ajuste metodológico es más pertinente?",
+"op": [
+[
+"Cambiar a metodologías participativas en las que los estudiantes analicen situaciones cercanas, identifiquen factores de riesgo y de protección y desarrollen habilidades para la toma de decisiones.",
+"A",
+"Las estrategias de prevención basadas en el desarrollo de habilidades y la participación son más eficaces que las basadas en el miedo."
+],
+[
+"Incluir en la presentación preguntas al grupo sobre situaciones de consumo que conocen.",
+"S",
+"Abre la participación, pero mantiene el enfoque informativo basado en el miedo."
+],
+[
+"Reducir la duración de la presentación y llamar la atención a quienes hacen bromas.",
+"M",
+"Atiende la forma y el comportamiento, pero no el enfoque metodológico."
+],
+[
+"Incluir testimonios de exconsumidores para impactar más a los estudiantes.",
+"I",
+"Los testimonios pueden ser útiles, pero si buscan solo el impacto emocional mantienen el enfoque del miedo."
+]
+],
+"ev": "Metodologías participativas y desarrollo de habilidades en la prevención."
+},
+{
+"c": 3,
+"s": "Procesos didácticos",
+"caso": "Usted es docente de Lengua Castellana en grado séptimo en una institución pública de Sincelejo. Al enseñar el texto expositivo, entrega a los estudiantes un modelo sobre los animales de la sabana sucreña y les pide que escriban uno similar sobre otro tema. Los textos resultantes son copias casi idénticas del modelo, con las mismas frases y la misma estructura, en las que solo cambian algunas palabras. Cuando les pregunta para qué escribieron y para quién, los estudiantes responden que «para la nota». Usted no analizó con ellos las características del texto expositivo ni definió un propósito ni unos destinatarios para la escritura. En la institución se está organizando una feria de la ciencia y la cultura en la que los estudiantes de primaria visitarán exposiciones preparadas por los grados superiores. Los estándares de Lenguaje proponen producir textos que respondan a necesidades comunicativas específicas y que sigan procesos de planeación, escritura y revisión.",
+"preg": "¿Qué ajuste didáctico favorece una producción textual más auténtica?",
+"op": [
+[
+"Analizar con los estudiantes varios textos expositivos para identificar sus características, plantear una situación comunicativa real con un propósito y unos destinatarios, y acompañar el proceso de planeación, escritura y revisión.",
+"A",
+"La escritura con propósito y destinatarios reales, acompañada como proceso, promueve una producción auténtica."
+],
+[
+"Analizar con los estudiantes dos modelos de texto expositivo antes de pedirles que escriban uno.",
+"S",
+"Promueve el análisis de los rasgos del género, pero sin situación comunicativa real ni acompañamiento del proceso."
+],
+[
+"Prohibir el uso del modelo para que los estudiantes escriban con mayor creatividad.",
+"M",
+"Elimina el apoyo sin ofrecer otras herramientas para la escritura."
+],
+[
+"Entregar un modelo diferente cada vez para que los estudiantes no copien siempre el mismo.",
+"I",
+"Mantiene la lógica de la imitación."
+]
+],
+"ev": "Escritura en situaciones comunicativas reales y como proceso."
+},
+{
+"c": 3,
+"s": "Procesos didácticos",
+"caso": "Usted es docente de grado segundo en una sede rural de Ciénaga de Oro (Córdoba), con 20 niños de siete años. Al enseñar la medición de longitudes, entrega a los niños reglas de treinta centímetros y les pide medir líneas dibujadas en el cuaderno y anotar el resultado. Varios niños empiezan a medir desde el borde de la regla y no desde el cero, otros cuentan las rayitas en lugar de los espacios, y algunos no comprenden por qué dos compañeros obtienen resultados diferentes para la misma línea. Cuando les pregunta qué significa que una línea mida cinco centímetros, responden que «llega hasta el cinco». En sus casas, muchos niños han visto a sus familiares medir terrenos con pasos, cuerdas o varas, y medir la tela o la madera con palmos. Los Derechos Básicos de Aprendizaje de Matemáticas para segundo grado proponen comparar y medir longitudes con unidades no convencionales y convencionales.",
+"preg": "¿Qué secuencia didáctica favorece la comprensión de la medición?",
+"op": [
+[
+"Iniciar con mediciones con unidades no convencionales, como palmos, pasos u objetos, discutir por qué se obtienen resultados distintos y llegar a la necesidad de una unidad común, antes de usar la regla.",
+"A",
+"Construye la comprensión del concepto de medida y de unidad, lo que da sentido al uso del instrumento convencional."
+],
+[
+"Pedir a los niños que comparen sus mediciones con las de un compañero y corrijan las diferencias.",
+"S",
+"Introduce la comparación, pero sin construir el concepto de unidad ni el sentido de la medida."
+],
+[
+"Explicar de nuevo cómo se usa la regla y pedir que repitan las mediciones.",
+"M",
+"Corrige el procedimiento sin construir la comprensión del concepto de medida."
+],
+[
+"Dar a los niños reglas sin borde, para que no se confundan al medir.",
+"I",
+"Resuelve el error práctico, pero no la comprensión."
+]
+],
+"ev": "Secuencia didáctica de la medición: de las unidades no convencionales a las convencionales."
+},
+{
+"c": 3,
+"s": "Procesos didácticos",
+"caso": "Usted es docente de Ciencias Naturales en una sede multigrado que aplica el modelo Escuela Nueva en una vereda de Chiquinquirá (Boyacá). En la misma aula trabaja con 14 estudiantes de cuarto y quinto grado, mientras otra docente atiende los grados inferiores. Quiere abordar el tema del agua para ambos grados: en cuarto, el ciclo del agua y sus estados; en quinto, el agua como recurso y su relación con los ecosistemas. La vereda se abastece de un acueducto comunitario que ha tenido problemas de cantidad y calidad del agua en las temporadas secas, y algunas familias se dedican a la ganadería de leche cerca de las fuentes. Las guías de aprendizaje de Escuela Nueva disponibles están desactualizadas. Usted sabe que el modelo propone el trabajo cooperativo, el aprendizaje activo y la relación con la comunidad, y que en el aula hay estudiantes con diferentes ritmos de aprendizaje en ambos grados.",
+"preg": "¿Qué estrategia didáctica aprovecha mejor la condición multigrado?",
+"op": [
+[
+"Plantear un proyecto común sobre el agua de la vereda, con tareas diferenciadas por grado según sus aprendizajes esperados, momentos de trabajo colaborativo entre grados y puesta en común de los hallazgos.",
+"A",
+"Aprovecha la heterogeneidad como recurso, permite el aprendizaje entre pares y atiende los aprendizajes de cada grado."
+],
+[
+"Trabajar el agua con ambos grados al mismo tiempo, con las mismas actividades.",
+"S",
+"Aprovecha el trabajo conjunto, pero sin diferenciar las tareas según los aprendizajes de cada grado."
+],
+[
+"Trabajar el tema por separado con cada grado, alternando la atención entre ambos.",
+"M",
+"Reduce el tiempo de atención de cada grupo y desaprovecha las posibilidades del aula multigrado."
+],
+[
+"Trabajar el tema con el nivel de quinto para ambos grados, para que los de cuarto avancen más rápido.",
+"I",
+"Desconoce los aprendizajes esperados de cada grado."
+]
+],
+"ev": "Didáctica del aula multigrado con proyectos comunes y tareas diferenciadas."
+},
+{
+"c": 3,
+"s": "Interacción pedagógica",
+"caso": "Usted es docente de grado décimo en una institución pública de Magangué (Bolívar) y orienta Lectura Crítica. Al discutir una noticia regional sobre la erosión de las orillas del río Magdalena, que ha destruido viviendas en varios barrios ribereños del municipio, una estudiante afirma que la culpa es «de la gente que vive en la orilla, porque saben que eso se cae». Un compañero, cuya familia perdió su casa por la erosión el año anterior y hoy vive en arriendo, responde molesto que ella no sabe lo que es perderlo todo. El grupo se divide, varios estudiantes hablan al mismo tiempo y la discusión sube de tono. La noticia que están analizando menciona también la dinámica del río, la ausencia de obras de protección y la falta de alternativas de vivienda. Los acuerdos de aula incluyen escuchar sin descalificar, y el propósito de la clase es analizar las fuentes y los puntos de vista de un texto informativo.",
+"preg": "¿Qué intervención favorece una interacción formativa?",
+"op": [
+[
+"Detener la escalada, recordar los acuerdos de diálogo, reconocer la experiencia del estudiante afectado y reorientar la discusión hacia el análisis de causas múltiples con evidencias de la noticia y de otras fuentes.",
+"A",
+"Cuida a los participantes, mantiene la discusión como espacio de pensamiento crítico y pasa de la acusación al análisis de causas."
+],
+[
+"Recordar los acuerdos de diálogo, pedir a ambos estudiantes que bajen el tono y continuar con la lectura de la noticia.",
+"S",
+"Contiene la situación, pero no reconoce la experiencia del afectado ni reorienta hacia el análisis de causas."
+],
+[
+"Pedir a la estudiante que se disculpe con su compañero y continuar con la discusión.",
+"M",
+"Atiende la ofensa, pero no reorienta el diálogo hacia el análisis con evidencias."
+],
+[
+"Dar por terminada la actividad y pasar al siguiente texto para evitar que el conflicto crezca.",
+"I",
+"Evita el conflicto, pero desaprovecha una oportunidad de lectura crítica sobre un problema que afecta directamente a los estudiantes."
+]
+],
+"ev": "Mediación del diálogo en temas que afectan a los estudiantes y análisis multicausal con evidencias."
+},
+{
+"c": 3,
+"s": "Procesos didácticos",
+"caso": "Usted es docente de Matemáticas en grado once en una institución pública de Sincelejo. Al enseñar estadística descriptiva, entrega a los estudiantes conjuntos de datos del libro de texto, como las estaturas de un grupo de personas o las ventas de una tienda ficticia, para calcular la media, la mediana y la moda. Los estudiantes calculan correctamente las medidas, pero cuando se les pregunta qué significan los resultados, cuál medida representa mejor los datos o qué decisiones podrían tomarse a partir de ellos, no saben responder. En las pruebas Saber, los resultados de la institución en el componente aleatorio son bajos, especialmente en las preguntas de interpretación de gráficas y tablas. Los estudiantes han mostrado interés por temas de su entorno, como el uso de redes sociales, el transporte o el consumo de agua en sus barrios. Los estándares de Matemáticas proponen formular preguntas, recolectar datos y usar medidas estadísticas para interpretar información.",
+"preg": "¿Qué ajuste didáctico favorece la comprensión estadística?",
+"op": [
+[
+"Proponer que los estudiantes formulen preguntas sobre su comunidad, recojan datos reales, los organicen, calculen las medidas pertinentes e interpreten los resultados para responder sus preguntas.",
+"A",
+"El ciclo de investigación estadística da sentido a los cálculos y desarrolla la capacidad de interpretar datos en contexto."
+],
+[
+"Pedir a los estudiantes que interpreten en una frase el resultado de cada medida calculada con los datos del libro.",
+"S",
+"Introduce la interpretación, pero con datos ajenos y sin el ciclo completo de investigación estadística."
+],
+[
+"Explicar el significado de cada medida mediante definiciones formales.",
+"M",
+"Las definiciones no sustituyen la experiencia de interpretar datos en contexto."
+],
+[
+"Incluir más ejercicios de cálculo con conjuntos de datos de mayor tamaño.",
+"I",
+"Refuerza el cálculo, que ya dominan, sin desarrollar la interpretación."
+]
+],
+"ev": "Ciclo de investigación estadística con datos reales para desarrollar la interpretación."
+}
+]

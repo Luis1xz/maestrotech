@@ -11,8 +11,11 @@ const LINKS: Record<string, [string, string][]> = {
     ['Quiénes somos', '/quienes-somos'],
   ],
   Rutas: [
-    ['Ingreso a la carrera docente (140 h)', '/cursos/pilcd'],
-    ['English for My Classroom', '/cursos/ingles'],
+    ['Ingreso a la carrera docente', '/cursos/pilcd'],
+    ['Evaluación del período de prueba', '/cursos/periodo-de-prueba'],
+    ['Ascenso y reubicación', '/cursos/ascenso-y-reubicacion'],
+    ['Inglés para el aula', '/cursos/ingles'],
+    ['Directivos', '/cursos/directivos'],
   ],
   Cuenta: [
     ['Ingresar', '/ingresar'],

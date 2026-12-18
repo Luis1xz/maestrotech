@@ -1,0 +1,872 @@
+[
+{
+"c": 1,
+"s": "Contexto social, económico y cultural",
+"caso": "Usted es docente de básica primaria en una sede rural de San Jacinto (Bolívar), en los Montes de María, con un grupo multigrado de cuarto y quinto. Muchos niños pertenecen a familias campesinas que retornaron a sus veredas después del desplazamiento forzado de comienzos de siglo, y algunas participan en procesos de reparación colectiva. En las clases de Lengua Castellana, cuando se pide escribir sobre «mi familia», varios estudiantes dejan la hoja en blanco, escriben frases muy breves o piden cambiar de tema. Una madre le cuenta en privado que en las casas casi no se habla de lo que pasó, pero que los abuelos tejen hamacas y cantan gaitas mientras trabajan, y que los niños se quedan horas escuchándolos. Usted ha notado que en el recreo los niños imitan los toques de gaita y cuentan historias de sus abuelos con entusiasmo. El plan de área propone desarrollar la producción de textos narrativos a partir de la experiencia personal.",
+"preg": "¿Cómo debería considerar este contexto al planear la producción escrita?",
+"op": [
+[
+"Proponer la escritura a partir de las prácticas culturales vivas del territorio, como el tejido y la música de gaitas, invitando a los abuelos al aula y dejando que cada niño elija qué contar, sin forzar relatos sobre la violencia.",
+"A",
+"Reconoce la memoria y la cultura como recursos, ofrece un punto de entrada seguro a la escritura y respeta los silencios propios de una comunidad que vivió el desplazamiento."
+],
+[
+"Proponer que cada niño escriba sobre un tema libre de su elección y leer en clase los textos que los estudiantes quieran compartir.",
+"S",
+"Desbloquea la escritura y respeta los silencios, pero no aprovecha la cultura viva del territorio ni a los abuelos como fuente."
+],
+[
+"Mantener el tema «mi familia», pero ofrecer un modelo de texto para que los estudiantes lo completen con sus datos y así todos produzcan algo.",
+"M",
+"Garantiza un producto, pero no examina por qué el tema genera bloqueo y reduce la escritura a completar un formato."
+],
+[
+"Solicitar a orientación escolar una valoración de los estudiantes que no escriben, porque podrían tener dificultades de aprendizaje.",
+"I",
+"Patologiza una respuesta que tiene raíces en el contexto social e histórico; el caso no ofrece evidencias de un problema de aprendizaje."
+]
+],
+"ev": "Lectura del contexto histórico y cultural de comunidades retornadas; la cultura local como mediación pedagógica."
+},
+{
+"c": 1,
+"s": "Contexto social, económico y cultural",
+"caso": "Usted orienta Matemáticas en grado noveno en un internado de Uribia (La Guajira), con estudiantes wayuu provenientes de rancherías dispersas. Durante la temporada seca, la escasez de agua obliga a varias familias a desplazarse con sus chivos hacia jagüeyes lejanos, y algunos estudiantes faltan una o dos semanas para ayudar en el pastoreo y el acarreo de agua. Los estudiantes manejan con soltura cálculos de cantidades de agua, de número de animales, de precios y de cambio de moneda en el comercio fronterizo con Venezuela. Sin embargo, tienen bajos resultados en las evaluaciones escritas de funciones lineales, que presentan situaciones ajenas a su experiencia, como tarifas de taxis en una gran ciudad o planes de telefonía. Cuando usted les plantea oralmente problemas sobre el consumo de agua de un rebaño, varios estudiantes encuentran la regla de variación sin dificultad, aunque no la expresan con notación algebraica.",
+"preg": "¿Qué decisión aprovecha mejor el contexto para la enseñanza de las funciones lineales?",
+"op": [
+[
+"Construir las situaciones de aprendizaje a partir de problemas de su entorno, como el consumo de agua por día o los costos del comercio, y avanzar desde allí hacia la representación algebraica y gráfica de la función.",
+"A",
+"El saber matemático práctico de los estudiantes se convierte en puente hacia la formalización, y las evaluaciones dejan de medir la familiaridad con contextos ajenos."
+],
+[
+"Incluir en las evaluaciones algunos problemas de funciones con situaciones de agua y comercio, manteniendo las explicaciones del libro de texto.",
+"S",
+"Contextualiza la evaluación, pero no construye el aprendizaje desde el saber matemático de los estudiantes."
+],
+[
+"Programar refuerzos intensivos de funciones lineales al regreso de cada estudiante ausente, usando los ejercicios del libro de texto.",
+"M",
+"Responde a la ausencia, pero conserva los contextos ajenos que dificultan la comprensión y no aprovecha el saber de los estudiantes."
+],
+[
+"Reducir el tema de funciones a los conceptos básicos, porque las condiciones de la temporada seca impiden cubrir el programa completo.",
+"I",
+"Rebaja las expectativas en lugar de ajustar las mediaciones; el contexto exige otra didáctica, no menos contenido."
+]
+],
+"ev": "El contexto económico y cultural como fuente de situaciones matemáticas significativas."
+},
+{
+"c": 1,
+"s": "Contexto social, económico y cultural",
+"caso": "Usted es docente de preescolar en un asentamiento informal de Soacha (Cundinamarca), donde viven familias desplazadas, migrantes y trabajadores informales. Muchas familias trabajan en el reciclaje y en ventas ambulantes, con jornadas que empiezan antes del amanecer, y los niños quedan al cuidado de hermanos mayores o vecinos. Varios niños llegan a la institución sin desayunar, otros se muestran irritables, y algunos se duermen a media mañana sobre la mesa. La institución tiene el Programa de Alimentación Escolar, pero la ración se entrega a las 10:30 a. m., por decisión logística del operador. Usted ha planeado las actividades que exigen mayor concentración, como el trabajo con números y la escucha de cuentos largos, entre las 7:00 y las 9:00 a. m., y ha notado que en ese horario los niños participan poco. Después del refrigerio, el grupo se muestra más activo y dispuesto.",
+"preg": "¿Qué ajuste refleja una lectura adecuada del contexto?",
+"op": [
+[
+"Reorganizar la jornada para iniciar con actividades de juego, movimiento y exploración de baja exigencia, gestionar con la institución un ajuste en el horario de la ración y ubicar las propuestas de mayor concentración después de la alimentación.",
+"A",
+"Atiende las condiciones materiales que afectan el aprendizaje, actúa en el ámbito institucional y reorganiza la enseñanza sin culpabilizar a las familias."
+],
+[
+"Iniciar la jornada con juegos y movimiento para que los niños se activen, manteniendo después las actividades de mayor concentración.",
+"S",
+"Atiende parcialmente el cansancio, pero no actúa sobre el horario de la alimentación ni reorganiza las demandas de la jornada."
+],
+[
+"Enviar una circular a las familias recordando la importancia del desayuno y del descanso nocturno para el rendimiento escolar.",
+"M",
+"Traslada la responsabilidad a familias cuyas condiciones laborales limitan esas prácticas; no modifica nada en la escuela."
+],
+[
+"Mantener el horario, porque las rutinas fijas son fundamentales en la educación inicial y los niños terminarán adaptándose.",
+"I",
+"La rutina es valiosa, pero debe responder a las condiciones de los niños; ignorar el hambre y el sueño afecta el desarrollo y el aprendizaje."
+]
+],
+"ev": "Condiciones socioeconómicas como determinantes del aprendizaje; respuesta pedagógica e institucional."
+},
+{
+"c": 1,
+"s": "Contexto social, económico y cultural",
+"caso": "Usted orienta Ciencias Sociales en grado décimo en una institución pública de Buenaventura (Valle del Cauca). Varios estudiantes viven en barrios de bajamar donde los grupos armados imponen fronteras invisibles que no se pueden cruzar sin riesgo, y algunos han perdido familiares o vecinos por la violencia. Algunos estudiantes no pueden asistir a jornadas extracurriculares ni realizar salidas de campo por razones de seguridad, y las familias han pedido que las actividades se realicen dentro de la jornada. Usted había planeado un proyecto de investigación sobre la historia del puerto, con recorridos por distintos sectores de la ciudad, entrevistas en los muelles y visitas a lugares emblemáticos. El comité de convivencia le recuerda que la institución tiene un protocolo de protección para los estudiantes. Muchos estudiantes, sin embargo, tienen familiares que han trabajado en el puerto y conservan fotografías y relatos sobre su historia.",
+"preg": "¿Cómo debería ajustarse el proyecto?",
+"op": [
+[
+"Mantener la investigación sobre la historia del puerto, pero sustituir los recorridos por fuentes que puedan consultarse en la institución o en el propio barrio, como entrevistas familiares, archivos fotográficos y prensa, protegiendo la seguridad de los estudiantes.",
+"A",
+"Conserva el propósito formativo y la investigación histórica, y adapta la metodología a las condiciones de riesgo del territorio."
+],
+[
+"Reemplazar los recorridos por una visita al archivo municipal para todo el grupo, en horario escolar y con acompañamiento de docentes.",
+"S",
+"Protege a los estudiantes y conserva la investigación, pero sin aprovechar las fuentes del propio barrio ni las familias."
+],
+[
+"Realizar los recorridos solo con los estudiantes que puedan desplazarse con seguridad, y pedir a los demás un trabajo escrito equivalente.",
+"M",
+"Genera una experiencia desigual que excluye precisamente a quienes viven las condiciones de mayor riesgo."
+],
+[
+"Cancelar el proyecto y trabajar la historia del puerto mediante clases expositivas, para evitar cualquier riesgo.",
+"I",
+"Elimina el riesgo, pero también la investigación y la participación de los estudiantes; existen alternativas seguras."
+]
+],
+"ev": "Adaptación metodológica a contextos de violencia urbana, con prioridad en la protección de los estudiantes."
+},
+{
+"c": 1,
+"s": "Contexto social, económico y cultural",
+"caso": "Usted es docente de Lengua Castellana en grado sexto en una institución pública de Puerto Inírida (Guainía). En el grupo hay estudiantes curripacos, puinaves, sikuanis y colonos provenientes de otras regiones del país. Algunos estudiantes indígenas hablan español como segunda lengua, aprendida al ingresar a la escuela, y se muestran reservados durante las lecturas en voz alta y las participaciones individuales frente al grupo. Algunos compañeros se ríen de su pronunciación. Las pruebas diagnósticas que usted aplicó muestran que estos estudiantes comprenden bien los textos narrativos cuando se les permite discutirlos primero en su lengua con sus compañeros antes de responder en español, y que sus respuestas son entonces más elaboradas. La institución tiene docentes bilingües en otras áreas, y el PEI declara un enfoque intercultural. La Constitución reconoce las lenguas de los grupos étnicos como oficiales en sus territorios.",
+"preg": "¿Qué decisión responde mejor a este contexto lingüístico?",
+"op": [
+[
+"Incorporar momentos de discusión en lengua propia entre pares antes de la socialización en español y valorar la comprensión con diversas formas de expresión, no solo con la lectura en voz alta.",
+"A",
+"Reconoce el bilingüismo como recurso cognitivo y cultural, se apoya en la evidencia diagnóstica y amplía las formas de demostrar la comprensión."
+],
+[
+"Permitir que los estudiantes indígenas respondan las preguntas en su lengua cuando lo necesiten, con apoyo de un compañero que traduzca.",
+"S",
+"Reconoce la lengua materna, pero como recurso de emergencia, sin integrar la discusión entre pares ni diversificar la evaluación."
+],
+[
+"Eximir a los estudiantes indígenas de las lecturas en voz alta y evaluarlos con criterios menos exigentes.",
+"M",
+"Evita la incomodidad, pero rebaja las expectativas y no aprovecha la evidencia de que comprenden bien con el apoyo adecuado."
+],
+[
+"Exigir que todas las intervenciones se hagan en español para acelerar el dominio de la lengua de instrucción.",
+"I",
+"Desconoce que la lengua materna sostiene la comprensión y vulnera el derecho de los pueblos indígenas a su lengua."
+]
+],
+"ev": "Bilingüismo y diversidad lingüística como recurso; derechos lingüísticos de los pueblos indígenas."
+},
+{
+"c": 1,
+"s": "Contexto social, económico y cultural",
+"caso": "Usted es docente de Ciencias Naturales en grado octavo en una institución pública de Segovia (Antioquia), municipio de tradición minera aurífera. Varios estudiantes acompañan a sus familias en el barequeo los fines de semana y conocen el uso del mercurio en el beneficio del oro, que han visto manipular sin protección. Usted quiere trabajar la unidad de sustancias químicas y salud, y sabe que el uso del mercurio en la minería está prohibido en Colombia desde 2018 por la Ley 1658 de 2013. Algunos padres son mineros tradicionales y se sienten señalados cuando en la institución se habla de contaminación, y uno de ellos manifestó su molestia en una reunión. Los estudiantes, por su parte, muestran gran interés en el tema y hacen preguntas sobre los efectos en la salud. En el municipio existen programas de formalización minera y de capacitación en técnicas de beneficio sin mercurio.",
+"preg": "¿Cuál es el enfoque más pertinente para la unidad?",
+"op": [
+[
+"Abordar el uso del mercurio como problema de estudio a partir del saber práctico de los estudiantes, analizando sus efectos en la salud y en el ambiente, y explorando con la comunidad alternativas de beneficio más seguras, sin estigmatizar el oficio.",
+"A",
+"Vincula la química con la vida del territorio, reconoce el saber de las familias y orienta el análisis hacia la comprensión y la búsqueda de alternativas."
+],
+[
+"Abordar los efectos del mercurio en la salud con información científica y casos de otras regiones mineras, sin referirse a la comunidad local.",
+"S",
+"Desarrolla el contenido con rigor, pero evita el diálogo con el saber y la realidad de las familias."
+],
+[
+"Evitar el tema del mercurio para no generar tensiones con las familias mineras y trabajar la unidad con ejemplos de otros contextos.",
+"M",
+"Elude un problema de salud pública relevante para el territorio y desaprovecha un contexto de aprendizaje significativo."
+],
+[
+"Presentar con datos los daños que causa la minería con mercurio y explicar a los estudiantes por qué sus familias deberían abandonar esa práctica.",
+"I",
+"La información es pertinente, pero el enfoque es prescriptivo y estigmatizante; puede romper el vínculo con la comunidad."
+]
+],
+"ev": "Economías locales como contexto de aprendizaje científico, con enfoque dialógico y no estigmatizante."
+},
+{
+"c": 1,
+"s": "Contexto social, económico y cultural",
+"caso": "Usted es docente de grado cuarto en una sede pública de Mompox (Bolívar), en la Depresión Momposina. En la isla, los oficios de la filigrana en oro y plata, la ebanistería de mecedoras y la construcción de canoas se transmiten de generación en generación, y forman parte de la identidad de la ciudad, declarada patrimonio de la humanidad por la Unesco. Varios estudiantes ayudan en los talleres familiares por las tardes y conocen las herramientas, los diseños y las medidas que se usan. El plan de área de Matemáticas propone trabajar geometría con figuras dibujadas en el cuaderno y ejercicios del libro de texto sobre perímetros, simetrías y ángulos. Los estudiantes cumplen con los ejercicios, pero no relacionan lo que aprenden con su entorno. Algunos artesanos del barrio han manifestado su disposición a recibir a los estudiantes en sus talleres o a visitar la escuela.",
+"preg": "¿Qué decisión aprovecha mejor el contexto cultural para la enseñanza de la geometría?",
+"op": [
+[
+"Diseñar actividades en las que los estudiantes analicen las formas, simetrías y medidas presentes en la filigrana, la ebanistería y las canoas, con visitas a talleres y entrevistas a artesanos, y avanzar desde allí hacia los conceptos geométricos del grado.",
+"A",
+"Convierte los saberes artesanales del territorio en mediación para aprender geometría y reconoce la cultura local como conocimiento legítimo."
+],
+[
+"Usar fotografías de piezas de filigrana y canoas como ejemplos de figuras geométricas durante las explicaciones de la unidad.",
+"S",
+"Trae el contexto al aula, pero como ilustración; no lo convierte en experiencia de exploración con los artesanos."
+],
+[
+"Incluir una lectura sobre la historia de la filigrana momposina como actividad complementaria al final de la unidad de geometría.",
+"M",
+"Menciona el contexto, pero no lo integra a la construcción de los conceptos matemáticos."
+],
+[
+"Mantener los ejercicios del libro, porque garantizan que los estudiantes aprendan la geometría que evaluarán las pruebas externas.",
+"I",
+"Desaprovecha un contexto rico y no considera que el aprendizaje situado también desarrolla las competencias evaluadas."
+]
+],
+"ev": "Etnomatemática y saberes artesanales como puente hacia los conceptos escolares."
+},
+{
+"c": 1,
+"s": "Contexto social, económico y cultural",
+"caso": "Usted es docente orientador en una institución pública de Apartadó (Antioquia), en la región del Urabá. Muchas familias dependen del trabajo en las fincas bananeras, con jornadas extensas, turnos rotativos y salarios que apenas cubren las necesidades básicas. Varios estudiantes de grado once manifiestan que, al terminar el bachillerato, piensan trabajar en las fincas porque no ven otra opción, aunque algunos de ellos tienen buenos resultados académicos e intereses en áreas como la salud, la ingeniería o el arte. Usted sabe que en la región hay sedes de universidades públicas y del SENA, y que existen programas de becas y créditos educativos. Algunos padres esperan que sus hijos empiecen a trabajar pronto para aportar a la economía familiar. En una encuesta, la mayoría de los estudiantes manifestó no conocer la oferta de educación superior de la región ni sus requisitos de acceso.",
+"preg": "¿Qué acción de orientación considera mejor este contexto?",
+"op": [
+[
+"Desarrollar con los estudiantes un análisis de las trayectorias posibles en la región, que incluya la oferta de educación superior, técnica y tecnológica, las becas y los programas de financiación, y vincular a las familias en el proceso de decisión.",
+"A",
+"Amplía el horizonte de posibilidades con información concreta, sin desvalorizar el trabajo agrícola, y reconoce el papel de las familias en las decisiones."
+],
+[
+"Organizar una feria de universidades e instituciones técnicas de la región para que los estudiantes de grado once conozcan la oferta.",
+"S",
+"Amplía la información, pero de manera puntual, sin acompañar la toma de decisiones ni involucrar a las familias."
+],
+[
+"Respetar la decisión de los estudiantes y concentrar la orientación en prepararlos para la vida laboral en las fincas.",
+"M",
+"Respetar la autonomía no implica dejar de informar; sin información sobre alternativas, la decisión no es plenamente libre."
+],
+[
+"Motivar a los estudiantes con buenos resultados para que se postulen a universidades de las grandes ciudades, explicándoles que el trabajo en las fincas limita su futuro.",
+"I",
+"Puede ampliar opciones, pero desvaloriza las ocupaciones del territorio y desconoce las condiciones económicas de las familias."
+]
+],
+"ev": "Orientación socio-ocupacional situada: información, ampliación de oportunidades y participación de las familias."
+},
+{
+"c": 1,
+"s": "Contexto social, económico y cultural",
+"caso": "Usted es docente de Educación Ética en grado séptimo en una institución pública de Riosucio (Caldas), en un territorio con resguardos indígenas emberá chamí y población mestiza. El cabildo ha manifestado formalmente su interés en que la escuela fortalezca la identidad indígena de los jóvenes, mediante la enseñanza de la lengua, la medicina tradicional y la historia del resguardo. Algunos estudiantes indígenas, sin embargo, prefieren no identificarse como tales frente a sus compañeros, porque han escuchado comentarios despectivos sobre los indígenas, y otros dicen que esas tradiciones «son de los mayores». En el municipio se celebra el Carnaval de Riosucio, en el que confluyen tradiciones indígenas, afrodescendientes y mestizas. El PEI de la institución reconoce la interculturalidad como uno de sus principios, y la normativa sobre etnoeducación establece la participación de las comunidades en la educación.",
+"preg": "¿Qué decisión pedagógica es más adecuada?",
+"op": [
+[
+"Desarrollar con el cabildo y con las familias experiencias en las que la cultura emberá se presente como conocimiento valioso para todo el grupo, y abordar en el aula la discriminación y los estereotipos, sin obligar a ningún estudiante a exponerse.",
+"A",
+"Responde a la solicitud de la autoridad indígena, transforma las condiciones que llevan a ocultar la identidad y respeta la autonomía de cada estudiante."
+],
+[
+"Invitar al cabildo a una charla sobre la cultura emberá para todo el grado, como actividad de la semana cultural.",
+"S",
+"Responde a la solicitud del cabildo, pero de forma puntual y sin abordar la discriminación en el aula."
+],
+[
+"Pedir a los estudiantes indígenas que compartan sus tradiciones con el grupo para fortalecer su identidad, como lo solicitó el cabildo.",
+"M",
+"Puede aumentar la exposición de estudiantes que prefieren no identificarse; la responsabilidad no debe recaer en ellos."
+],
+[
+"Evitar el tema de la identidad indígena en el aula, porque algunos estudiantes no se sienten cómodos con él.",
+"I",
+"El silencio refuerza la invisibilización que lleva a ocultar la identidad y desconoce la solicitud del cabildo."
+]
+],
+"ev": "Interculturalidad y lucha contra la discriminación; diálogo con autoridades étnicas."
+},
+{
+"c": 1,
+"s": "Contexto social, económico y cultural",
+"caso": "Usted es docente de primaria en una sede urbana de Barranquilla, en un barrio del suroccidente de la ciudad. Al inicio del año, una encuesta institucional revela que el 60 % de los estudiantes de su grupo de cuarto no tiene computador en casa, aunque la mayoría tiene acceso a un teléfono celular compartido con otros miembros de la familia, con datos limitados que se recargan cada semana. Muchos padres trabajan todo el día y no pueden acompañar las tareas. El plan de área, elaborado durante la pandemia, propone tareas de investigación semanales en internet y entregas en una plataforma virtual institucional. En el primer mes, menos de la mitad de los estudiantes entregó las tareas, y varios padres manifestaron que no tienen cómo cumplir. La sede cuenta con una pequeña biblioteca y con una sala de informática que se usa poco en las tardes.",
+"preg": "¿Qué ajuste es más pertinente?",
+"op": [
+[
+"Rediseñar las tareas para que puedan realizarse con los recursos disponibles, como fuentes impresas, entrevistas o mensajes de bajo consumo de datos, y reservar las actividades que requieren conectividad para el tiempo y los equipos de la institución.",
+"A",
+"Parte de la evidencia de la encuesta, evita que las condiciones materiales se conviertan en desigualdad académica y aprovecha los recursos institucionales."
+],
+[
+"Reducir el número de tareas de internet y permitir que se entreguen en papel cuando no haya conexión.",
+"S",
+"Flexibiliza la entrega, pero no rediseña las tareas ni aprovecha los recursos de la institución."
+],
+[
+"Mantener las tareas en internet y permitir que los estudiantes sin acceso las entreguen con una semana de retraso.",
+"M",
+"Reconoce el problema, pero mantiene una exigencia que reproduce la desigualdad y no ofrece alternativas reales."
+],
+[
+"Pedir a las familias que gestionen el acceso a internet en sitios públicos para cumplir con las tareas.",
+"I",
+"Traslada a las familias costos y desplazamientos que muchas no pueden asumir; la escuela debe ajustar su propuesta."
+]
+],
+"ev": "Brecha digital y equidad: ajuste de las tareas a las condiciones reales de acceso."
+},
+{
+"c": 1,
+"s": "Contexto social, económico y cultural",
+"caso": "Usted es docente de Ciencias Sociales en una institución pública de Tierralta (Córdoba), en el sur del departamento. En el grupo de grado noveno conviven estudiantes de familias víctimas del conflicto armado, hijos de campesinos que participan en programas de sustitución de cultivos de uso ilícito y jóvenes emberá katío del alto Sinú, cuyas comunidades fueron afectadas por la construcción de la represa de Urrá. Usted quiere abordar el tema de la tierra y el desarrollo rural. Algunos estudiantes tienen opiniones muy distintas sobre el tema, según sus experiencias familiares, y en discusiones anteriores se han presentado tensiones. Usted sabe que el Acuerdo Final de Paz de 2016 incluyó un punto sobre la reforma rural integral y que existen informes de la Comisión de la Verdad sobre la región. El área se propone desarrollar el pensamiento crítico y el respeto por la diversidad de perspectivas.",
+"preg": "¿Qué enfoque responde mejor a la diversidad de este contexto?",
+"op": [
+[
+"Plantear el tema como un problema con múltiples perspectivas, mediante fuentes diversas y testimonios de la región, con acuerdos de respeto y cuidado, para que los estudiantes analicen las distintas visiones sobre la tierra y el desarrollo.",
+"A",
+"Reconoce la pluralidad de experiencias, evita imponer una sola versión, protege a los estudiantes y desarrolla el pensamiento crítico."
+],
+[
+"Presentar el tema con un texto académico que exponga varias posturas y realizar luego un debate abierto entre los estudiantes.",
+"S",
+"Incluye la pluralidad de posturas, pero sin testimonios del territorio ni acuerdos de cuidado para un grupo con experiencias de conflicto."
+],
+[
+"Presentar el tema desde la perspectiva oficial del Gobierno nacional, para evitar posiciones que puedan generar conflicto en el aula.",
+"M",
+"Reduce la complejidad del tema y desconoce las experiencias y saberes de los estudiantes y sus comunidades."
+],
+[
+"Dividir el grupo según su procedencia para que cada subgrupo trabaje el tema desde su experiencia sin interactuar con los demás.",
+"I",
+"Evita el conflicto, pero refuerza la separación y pierde la oportunidad del diálogo entre perspectivas."
+]
+],
+"ev": "Pluralidad de perspectivas y cuidado en contextos de conflicto rural."
+},
+{
+"c": 1,
+"s": "Contexto social, económico y cultural",
+"caso": "Usted es docente de grado once en una institución pública de Leticia (Amazonas), en la triple frontera con Brasil y Perú. Algunos estudiantes viven en Tabatinga, Brasil, y cruzan la frontera todos los días; otros pertenecen a comunidades ticunas y cocamas de las riberas del río Amazonas. En las clases de Lengua Castellana, varios estudiantes mezclan español y portugués al escribir, o usan palabras del ticuna, y sus textos son descalificados por los evaluadores externos de los concursos de escritura por «errores de lengua». Algunos estudiantes se sienten avergonzados y han dejado de participar en los concursos. Usted sabe que el contacto de lenguas es un rasgo propio de las zonas de frontera y que la sociolingüística lo estudia como fenómeno legítimo. Los estudiantes de grado once presentarán la prueba Saber 11 y aspiran a ingresar a la educación superior.",
+"preg": "¿Cómo debería abordar esta situación en su enseñanza?",
+"op": [
+[
+"Reconocer el contacto de lenguas como rasgo del territorio, analizarlo con los estudiantes como fenómeno lingüístico y, a la vez, enseñar de manera explícita las convenciones del español académico para los contextos que lo requieren.",
+"A",
+"No descalifica el repertorio lingüístico de los estudiantes y les da herramientas para adecuar su escritura a distintas situaciones comunicativas."
+],
+[
+"Permitir el uso del portugués en los textos de clase, pero exigir español estándar en todas las producciones evaluadas.",
+"S",
+"Tolera el repertorio lingüístico, pero no lo analiza ni enseña de manera explícita la adecuación del registro."
+],
+[
+"Corregir sistemáticamente cada palabra en portugués para que los estudiantes eliminen esas interferencias de su escritura.",
+"M",
+"Trata el bilingüismo como error y desconoce su valor; la adecuación al contexto se enseña, no se impone por sanción."
+],
+[
+"Evitar la participación de los estudiantes en concursos externos para que no reciban evaluaciones negativas.",
+"I",
+"Les priva de oportunidades; la respuesta adecuada es fortalecer su capacidad de adecuar el registro."
+]
+],
+"ev": "Contacto de lenguas en contextos de frontera y enseñanza explícita de la adecuación del registro."
+},
+{
+"c": 1,
+"s": "Contexto social, económico y cultural",
+"caso": "Usted es docente de primaria en una sede pública de Ciénaga (Magdalena), cerca de la zona bananera. Varios estudiantes de su grupo de quinto viven con sus abuelos porque sus padres migraron a Barranquilla, Bogotá o al exterior por trabajo, y se comunican con ellos por videollamadas ocasionales. En las reuniones de entrega de informes asisten sobre todo abuelos, que en algunos casos no saben leer, y que manifiestan preocupación por no poder ayudar a sus nietos con las tareas. Las comunicaciones de la escuela se envían por escrito en el cuaderno o en circulares impresas, y muchas no son leídas. Usted ha notado que los abuelos tienen una gran disposición para participar y que conocen historias, oficios y saberes de la región. La mayoría de las familias tiene acceso a un teléfono celular con mensajería de voz.",
+"preg": "¿Qué ajuste favorece la participación de estas familias en el proceso educativo?",
+"op": [
+[
+"Diversificar los canales de comunicación, con encuentros conversados, mensajes de voz y visitas cuando sea posible, y reconocer a los abuelos como cuidadores con saberes que pueden aportar al aprendizaje de los niños.",
+"A",
+"Adapta la comunicación a las condiciones de las familias y las reconoce como interlocutoras válidas, sin exigir competencias que no tienen."
+],
+[
+"Leer en voz alta las comunicaciones a los abuelos cuando vienen a recoger a los niños.",
+"S",
+"Facilita el acceso a la información, pero de forma ocasional y sin reconocer a los abuelos como interlocutores con saberes."
+],
+[
+"Comunicarse directamente con los padres migrantes por teléfono para tratar los asuntos académicos de sus hijos.",
+"M",
+"Puede complementar, pero excluye a quienes cuidan cotidianamente a los niños y conocen su situación."
+],
+[
+"Solicitar a los abuelos que pidan a otro familiar que les lea las comunicaciones escritas.",
+"I",
+"Mantiene un canal que excluye a los cuidadores y los hace depender de terceros."
+]
+],
+"ev": "Diversidad de configuraciones familiares y adaptación de la comunicación escuela-familia."
+},
+{
+"c": 1,
+"s": "Contexto social, económico y cultural",
+"caso": "Usted orienta Educación Física en una institución pública de Quibdó (Chocó). Los estudiantes practican con entusiasmo danzas tradicionales del Pacífico, como el abozao, el currulao y la jota chocoana, en las celebraciones de la comunidad y en las fiestas de San Pacho, y varios pertenecen a grupos de danza del barrio. El plan del área, sin embargo, se centra en deportes de conjunto, como fútbol y baloncesto, y en pruebas de condición física estandarizadas, y la participación de varios estudiantes es baja, especialmente de las estudiantes. Algunos estudiantes manifiestan que las clases son siempre lo mismo. Usted ha observado que las danzas tradicionales exigen coordinación, resistencia, ritmo y trabajo en grupo. Las orientaciones pedagógicas del área proponen el desarrollo de la competencia motriz, la expresión corporal y la competencia axiológica corporal, en relación con el contexto cultural.",
+"preg": "¿Qué ajuste es más pertinente para el plan del área?",
+"op": [
+[
+"Incorporar las danzas tradicionales como contenido del área para desarrollar capacidades motrices, expresión corporal y condición física, en diálogo con cultores de la comunidad, sin abandonar los demás contenidos del plan.",
+"A",
+"Integra prácticas corporales con significado cultural a los propósitos del área y aprovecha la motivación de los estudiantes."
+],
+[
+"Incluir algunas danzas tradicionales como calentamiento al inicio de las clases de deportes de conjunto.",
+"S",
+"Introduce la danza, pero como actividad accesoria, no como contenido del área con propósitos propios."
+],
+[
+"Organizar una presentación de danzas al final del año como actividad cultural, independiente de la evaluación del área.",
+"M",
+"Reconoce la danza solo como espectáculo y no la integra al currículo del área."
+],
+[
+"Reforzar los deportes de conjunto con torneos y premios para aumentar la participación.",
+"I",
+"Busca motivación externa y no considera las prácticas corporales que los estudiantes ya valoran."
+]
+],
+"ev": "Prácticas culturales del territorio integradas a los propósitos disciplinares del área."
+},
+{
+"c": 1,
+"s": "Contexto social, económico y cultural",
+"caso": "Usted es docente de grado tercero en una sede pública de Sabanalarga (Atlántico). Durante el periodo de lluvias, el arroyo que atraviesa el barrio se desborda en pocos minutos y los niños no pueden llegar a la escuela, o deben quedarse en ella hasta que baje el agua. En el último año, la institución perdió cerca de quince días de clase por esta razón, y un niño de otra sede estuvo a punto de ser arrastrado por la corriente. Las familias comentan que los arroyos son un peligro conocido en la región y que cada año ocurren accidentes. La institución no tiene un plan escolar de gestión del riesgo actualizado. Los niños hablan con frecuencia del arroyo y conocen los lugares donde se acumula el agua. El plan de área de Ciencias Naturales propone para el periodo el estudio del agua y del entorno, y la normativa vigente promueve la educación para la gestión del riesgo.",
+"preg": "¿Qué decisión integra mejor esta situación en su práctica pedagógica?",
+"op": [
+[
+"Incorporar la gestión del riesgo de los arroyos como contenido de aprendizaje, con actividades de observación, mapas del barrio y planes familiares de emergencia, y prever materiales para dar continuidad al aprendizaje en los días sin clase.",
+"A",
+"Convierte un riesgo del entorno en objeto de aprendizaje y de protección, y anticipa la continuidad pedagógica ante una situación recurrente."
+],
+[
+"Enviar a casa guías de trabajo para los días en que el arroyo impide la asistencia.",
+"S",
+"Da continuidad al aprendizaje, pero no convierte el riesgo del territorio en contenido de aprendizaje y protección."
+],
+[
+"Informar a la secretaría de educación sobre los días perdidos para que se ajuste el calendario escolar.",
+"M",
+"Es una acción administrativa necesaria, pero insuficiente como respuesta pedagógica del docente."
+],
+[
+"Reprogramar los contenidos perdidos durante los meses de verano para compensar los días sin clase.",
+"I",
+"Reacciona solo al tiempo perdido y no aprovecha la situación para el aprendizaje ni para la protección de los niños."
+]
+],
+"ev": "Gestión del riesgo del territorio como contenido y como condición de la continuidad pedagógica."
+},
+{
+"c": 1,
+"s": "Contexto institucional y profesional",
+"caso": "Usted acaba de ser nombrado en periodo de prueba como docente de aula en una institución pública de Soledad (Atlántico). La rectora le entrega el manual de convivencia, el PEI y el plan de área, y le pide que inicie clases el lunes. Al leer el PEI, encuentra que el modelo pedagógico declarado es socioconstructivista, con énfasis en el aprendizaje significativo y la evaluación formativa. Sin embargo, en las primeras semanas observa que la mayoría de las clases son expositivas, que la evaluación se centra en pruebas escritas memorísticas al final de cada periodo y que en las reuniones de área no se discute el modelo pedagógico. Algunos colegas le aconsejan «no complicarse» y seguir lo que hacen los demás. Usted sabe que su evaluación de periodo de prueba considerará su desempeño en relación con el PEI y las funciones del cargo.",
+"preg": "¿Qué postura profesional es más adecuada?",
+"op": [
+[
+"Planear sus clases en coherencia con el modelo declarado en el PEI y aportar en las reuniones de área, con evidencias de su propia práctica, al diálogo sobre la distancia entre el modelo y las prácticas reales.",
+"A",
+"Asume el PEI como marco que orienta su trabajo y contribuye a la reflexión colectiva sin descalificar a sus colegas."
+],
+[
+"Planear sus clases de acuerdo con el modelo socioconstructivista, sin plantear el tema en las reuniones de área.",
+"S",
+"Es coherente con el PEI, pero no contribuye a la reflexión colectiva sobre la distancia entre el modelo y las prácticas."
+],
+[
+"Adaptarse a las prácticas dominantes de la institución para integrarse al equipo durante el periodo de prueba.",
+"M",
+"Prioriza la aceptación sobre la coherencia con el horizonte institucional acordado por la comunidad educativa."
+],
+[
+"Informar a la rectora que los docentes no cumplen con el modelo pedagógico del PEI para que tome medidas.",
+"I",
+"Puede ser legítimo señalar la distancia, pero hacerlo como denuncia individual debilita la construcción colectiva."
+]
+],
+"ev": "Coherencia entre el PEI y la práctica; participación profesional en la reflexión institucional."
+},
+{
+"c": 1,
+"s": "Contexto institucional y profesional",
+"caso": "Usted es coordinador académico de una institución pública en Valledupar con dos jornadas. Los resultados de la prueba Saber 11 muestran un descenso en Lectura Crítica en los últimos tres años, mientras que los resultados en otras áreas se mantienen estables. El consejo académico propone dedicar el grado once a la resolución intensiva de simulacros comprados a una empresa privada. Usted tiene acceso a los reportes por competencias del Icfes, que muestran que los estudiantes tienen mayores dificultades en la reflexión y evaluación de textos que en la comprensión literal, y a los planes de área de Lengua Castellana y de las demás asignaturas. Al revisarlos, encuentra que la lectura se trabaja casi exclusivamente en Lengua Castellana y que en las demás áreas los textos se usan solo para extraer información. Algunos docentes consideran que la lectura no es responsabilidad de su área.",
+"preg": "¿Qué propuesta es más pertinente desde su rol?",
+"op": [
+[
+"Analizar con el consejo académico los reportes por competencias, revisar cómo se enseña la lectura en todas las áreas y en todos los grados, y formular un plan de mejoramiento de la lectura como responsabilidad institucional.",
+"A",
+"Fundamenta las decisiones en evidencias, asume la lectura como tarea de toda la institución y supera la respuesta de corto plazo."
+],
+[
+"Proponer un taller de lectura crítica en todas las áreas del grado once durante el último periodo.",
+"S",
+"Amplía la responsabilidad a varias áreas, pero solo en el último grado y sin análisis de los reportes por competencias."
+],
+[
+"Apoyar la propuesta de los simulacros, dado que la familiaridad con el formato mejora los resultados en el corto plazo.",
+"M",
+"Puede generar mejoras puntuales, pero no atiende las causas del descenso ni fortalece la enseñanza de la lectura."
+],
+[
+"Solicitar a los docentes de Lengua Castellana un plan de choque para mejorar la lectura crítica en grado once.",
+"I",
+"Responsabiliza a un área y a un grado de una competencia que se construye en toda la trayectoria escolar."
+]
+],
+"ev": "Uso de resultados de evaluación externa para el mejoramiento institucional y transversalidad de la lectura."
+},
+{
+"c": 1,
+"s": "Contexto institucional y profesional",
+"caso": "Usted es docente de grado segundo en una institución pública de Sincelejo. La institución inicia el proceso anual de autoevaluación institucional, según la guía del Ministerio, como base para el plan de mejoramiento. Le piden diligenciar una encuesta sobre la gestión académica, que incluye preguntas sobre el diseño curricular, las prácticas pedagógicas, la evaluación y el seguimiento académico. Usted ha observado debilidades, como la falta de articulación entre grados y la ausencia de seguimiento a los estudiantes con bajo desempeño. Algunos colegas sugieren calificar todo positivamente para no afectar la imagen de la institución ante la secretaría de educación y evitar más trabajo. Otros temen que una evaluación negativa se use en su contra. Los resultados de la autoevaluación se presentarán al consejo directivo y servirán para definir las prioridades del próximo año.",
+"preg": "¿Qué actitud profesional es la más pertinente?",
+"op": [
+[
+"Responder con base en evidencias de su experiencia, señalando fortalezas y debilidades reales, y proponer que los resultados se analicen colectivamente para formular el plan de mejoramiento.",
+"A",
+"La autoevaluación institucional solo cumple su función si es honesta y se basa en evidencias; de lo contrario, el plan de mejoramiento carece de sentido."
+],
+[
+"Responder la encuesta con honestidad de manera individual, sin comentar el tema con sus colegas.",
+"S",
+"Es honesta y basada en su experiencia, pero no promueve el análisis colectivo de los resultados."
+],
+[
+"Abstenerse de responder la encuesta, para no entrar en conflicto con los colegas.",
+"M",
+"Renuncia a la participación profesional en un proceso institucional relevante."
+],
+[
+"Seguir la sugerencia de los colegas, porque una evaluación negativa podría tener consecuencias para la institución.",
+"I",
+"Desvirtúa la autoevaluación y priva a la institución de información para mejorar."
+]
+],
+"ev": "Honestidad y uso de evidencias en la autoevaluación institucional."
+},
+{
+"c": 1,
+"s": "Contexto institucional y profesional",
+"caso": "Usted es docente de aula en una institución pública de Pereira que implementó recientemente la jornada única. Las nuevas horas se asignaron a actividades de refuerzo en Matemáticas y Lenguaje, desarrolladas con las mismas estrategias de la jornada regular: explicaciones, ejercicios y guías. Los estudiantes muestran cansancio y desinterés en la tarde, la asistencia después del almuerzo ha disminuido y algunos padres se quejan de que sus hijos llegan agotados a casa. Algunos docentes manifiestan también agotamiento. La normativa de jornada única busca ampliar las oportunidades de aprendizaje, con propuestas pedagógicas diversas que incluyan el arte, el deporte, la ciencia y la ciudadanía. La institución cuenta con espacios deportivos, una sala de música subutilizada y convenios posibles con la caja de compensación y las casas de la cultura del municipio. El consejo académico revisará la organización del tiempo escolar.",
+"preg": "¿Qué propuesta profesional es más coherente con el propósito de la jornada única?",
+"op": [
+[
+"Proponer al consejo académico que el tiempo adicional se organice con proyectos interdisciplinarios, actividades artísticas, deportivas y de investigación que fortalezcan las competencias desde otras metodologías.",
+"A",
+"Se ajusta al propósito de la jornada única y responde a la evidencia de cansancio con una propuesta pedagógica diversa."
+],
+[
+"Proponer que una de las tardes se dedique a actividades deportivas y artísticas, manteniendo el refuerzo en las demás.",
+"S",
+"Diversifica parcialmente el tiempo, pero no transforma la propuesta pedagógica de la jornada ampliada."
+],
+[
+"Mantener el refuerzo en Matemáticas y Lenguaje, porque son las áreas evaluadas en las pruebas externas.",
+"M",
+"Más tiempo con la misma estrategia no mejora el aprendizaje y desconoce la evidencia de desinterés."
+],
+[
+"Reducir la intensidad del trabajo en las tardes y permitir que los estudiantes realicen tareas libremente.",
+"I",
+"Atiende el cansancio, pero desperdicia el tiempo adicional sin propuesta pedagógica."
+]
+],
+"ev": "Uso pedagógico del tiempo escolar en el marco institucional de la jornada única."
+},
+{
+"c": 1,
+"s": "Contexto institucional y profesional",
+"caso": "Usted es rector de una institución rural en el sur del Tolima con cinco sedes dispersas en veredas de montaña, algunas de ellas afectadas en el pasado por el conflicto armado. Los docentes de las sedes más lejanas casi nunca asisten a las reuniones institucionales en la sede principal, porque el desplazamiento les toma más de tres horas a pie, a caballo o en transporte informal, y en temporada de lluvias los caminos se vuelven intransitables. Como resultado, sus aportes no se reflejan en el PEI ni en el plan de mejoramiento, y algunos de ellos manifiestan sentirse aislados. Las sedes lejanas trabajan con el modelo Escuela Nueva y tienen necesidades distintas a las de la sede principal. Algunas sedes tienen señal de celular intermitente. La secretaría de educación exige la participación de todos los docentes en la construcción del PEI y en la autoevaluación institucional.",
+"preg": "¿Qué decisión favorece una gestión institucional más incluyente?",
+"op": [
+[
+"Organizar encuentros rotativos en las distintas sedes, combinar momentos presenciales con espacios de comunicación a distancia y consultar de manera sistemática a los docentes de las sedes lejanas en la construcción del PEI y del plan de mejoramiento.",
+"A",
+"Reconoce las condiciones geográficas y crea mecanismos para que todas las sedes participen en las decisiones institucionales."
+],
+[
+"Programar una reunión semestral en una de las sedes lejanas para que sus docentes puedan asistir al menos una vez.",
+"S",
+"Reconoce la distancia, pero con una medida ocasional que no garantiza la participación sistemática."
+],
+[
+"Enviar a las sedes lejanas los documentos aprobados para que los docentes los conozcan y los apliquen.",
+"M",
+"Informa, pero excluye a esos docentes de la construcción colectiva."
+],
+[
+"Exigir la asistencia de todos los docentes a las reuniones en la sede principal y registrar las inasistencias.",
+"I",
+"Desconoce las condiciones del territorio y no garantiza la participación efectiva."
+]
+],
+"ev": "Liderazgo directivo y participación de las sedes rurales dispersas en la gestión institucional."
+},
+{
+"c": 1,
+"s": "Contexto institucional y profesional",
+"caso": "Usted es docente de Matemáticas en una institución pública de Cartagena con seis docentes en el área. El área no se reúne desde hace meses y cada docente trabaja por su cuenta, con sus propios planes, materiales y criterios de evaluación. En las comisiones de evaluación y promoción se evidencia que estudiantes de un mismo grado reciben valoraciones muy distintas según el docente que les corresponda: en un grupo reprueba la mitad de los estudiantes y en otro casi ninguno, con resultados similares en las pruebas externas. Algunos padres han presentado reclamaciones por esta situación. El sistema institucional de evaluación establece criterios generales, pero no hay acuerdos por grado. El jefe de área está dispuesto a convocar reuniones, pero dice que no sabe por dónde empezar. Usted quiere contribuir a resolver esta situación.",
+"preg": "¿Qué acción profesional es más pertinente?",
+"op": [
+[
+"Proponer al jefe de área la construcción conjunta de criterios de evaluación por grado, el análisis compartido de producciones de estudiantes y la planeación articulada de los aprendizajes.",
+"A",
+"Aborda la inconsistencia evaluativa desde el trabajo colegiado, en coherencia con el SIEE y con la idea de comunidad profesional."
+],
+[
+"Compartir con sus colegas de grado sus propios criterios de evaluación y sugerir que los tengan en cuenta.",
+"S",
+"Toma la iniciativa, pero no propone una construcción conjunta de criterios ni el análisis de producciones."
+],
+[
+"Ajustar sus propios criterios de evaluación para que sean similares a los del docente que obtiene mejores resultados.",
+"M",
+"Resuelve parcialmente su práctica, pero no aborda el problema institucional ni promueve el trabajo colectivo."
+],
+[
+"Informar a la coordinación que algunos docentes evalúan con criterios inadecuados.",
+"I",
+"Individualiza un problema que es de articulación del área."
+]
+],
+"ev": "Trabajo colegiado y criterios de evaluación compartidos en el marco del SIEE."
+},
+{
+"c": 1,
+"s": "Contexto institucional y profesional",
+"caso": "Usted es docente de primaria en una institución pública de Neiva. La secretaría de educación ofrece un programa de formación en educación inclusiva los sábados durante tres meses, con certificación de una universidad pública. En su grupo de tercero tiene dos estudiantes con discapacidad, uno con discapacidad intelectual y otro con trastorno del espectro autista, y siente que no cuenta con las herramientas necesarias para atenderlos. La institución no ha elaborado aún los Planes Individuales de Ajustes Razonables, previstos en el Decreto 1421 de 2017. Algunos colegas consideran que esa formación es una carga adicional sin reconocimiento ni incidencia en el escalafón, y prefieren no participar. Las familias de los dos estudiantes le han manifestado su preocupación porque sus hijos no avanzan. La institución cuenta con una docente de apoyo pedagógico que atiende varias sedes.",
+"preg": "¿Qué postura profesional es más coherente con su desarrollo docente?",
+"op": [
+[
+"Participar en la formación, vincular lo aprendido con su práctica en el aula mediante la elaboración de los PIAR y compartir los aprendizajes con sus colegas en los espacios institucionales.",
+"A",
+"Responde a una necesidad identificada en su práctica, asume el desarrollo profesional como responsabilidad y lo proyecta al colectivo docente."
+],
+[
+"Participar en la formación y aplicar con sus estudiantes las estrategias aprendidas.",
+"S",
+"Responde a la necesidad de su práctica, pero no articula la formación con los PIAR ni la comparte con el colectivo."
+],
+[
+"Participar solo si la formación otorga puntos para el escalafón.",
+"M",
+"Condiciona el desarrollo profesional a un incentivo externo y no a las necesidades de sus estudiantes."
+],
+[
+"No participar y solicitar a la institución un docente de apoyo para atender a los estudiantes con discapacidad.",
+"I",
+"El docente de apoyo es un recurso valioso, pero no sustituye la responsabilidad del docente de aula en la atención de todos sus estudiantes (Decreto 1421 de 2017)."
+]
+],
+"ev": "Desarrollo profesional a partir de las necesidades de la práctica; responsabilidad del docente de aula en la inclusión."
+},
+{
+"c": 1,
+"s": "Contexto institucional y profesional",
+"caso": "Usted es docente orientador en una institución pública de Villavicencio. El comité escolar de convivencia se reúne solo cuando hay situaciones graves, como peleas o casos de consumo, y no ha formulado acciones de promoción ni de prevención. En el último año, se han incrementado las situaciones de ciberacoso y los conflictos en los descansos. Los docentes remiten todos los casos a orientación, incluso los conflictos menores que podrían manejarse en el aula. La Ley 1620 de 2013 y su decreto reglamentario establecen cuatro componentes de la ruta de atención integral para la convivencia escolar: promoción, prevención, atención y seguimiento, y asignan funciones específicas al comité. El manual de convivencia no ha sido actualizado según esta normativa. El rector le pide a usted una propuesta para mejorar el funcionamiento del comité.",
+"preg": "¿Qué acción es más pertinente desde su rol?",
+"op": [
+[
+"Proponer al comité un plan anual que incluya acciones de promoción y prevención basadas en un diagnóstico de la convivencia, además del seguimiento sistemático de los casos atendidos.",
+"A",
+"Articula los cuatro componentes de la ruta y convierte al comité en una instancia de gestión de la convivencia, no solo de reacción."
+],
+[
+"Proponer al comité una jornada anual de prevención del acoso escolar con todos los grados.",
+"S",
+"Introduce la prevención, pero de forma puntual, sin diagnóstico ni seguimiento de los casos."
+],
+[
+"Atender individualmente a los estudiantes involucrados en situaciones de convivencia, ya que es la función principal del orientador.",
+"M",
+"La atención individual es importante, pero no sustituye la gestión institucional de la convivencia."
+],
+[
+"Esperar a que la rectoría convoque al comité para presentar propuestas.",
+"I",
+"Renuncia a la iniciativa profesional que corresponde a su rol."
+]
+],
+"ev": "Componentes de la ruta de atención integral para la convivencia escolar (Ley 1620 de 2013)."
+},
+{
+"c": 1,
+"s": "Contexto institucional y profesional",
+"caso": "Usted es docente de grado once en una institución técnica agropecuaria de Málaga (Santander), cuyos estudiantes provienen en su mayoría de familias campesinas de la provincia de García Rovira. La articulación con el SENA permite que los estudiantes obtengan una certificación técnica en producción agropecuaria al terminar el bachillerato. Sin embargo, los estudiantes señalan que las prácticas en las fincas de la región no se relacionan con lo que ven en las clases teóricas de Química, Biología y Matemáticas, y que los docentes de las áreas técnicas y académicas no se comunican entre sí. Algunos estudiantes manifiestan que no le ven sentido a las áreas académicas. Los productores de la región enfrentan problemas de suelos, plagas y comercialización. El PEI declara un énfasis agropecuario con formación integral, y la institución quiere fortalecer su pertinencia.",
+"preg": "¿Qué acción contribuye mejor a la coherencia del énfasis institucional?",
+"op": [
+[
+"Proponer un trabajo conjunto entre los docentes de las áreas técnicas y académicas para vincular los contenidos teóricos con las prácticas productivas, a partir de proyectos situados en las fincas de la región.",
+"A",
+"Fortalece la coherencia entre el énfasis del PEI, la articulación con el SENA y la experiencia práctica de los estudiantes."
+],
+[
+"Organizar visitas de los docentes de áreas académicas a las prácticas en las fincas para que conozcan lo que hacen los estudiantes.",
+"S",
+"Acerca a los docentes a la práctica, pero no articula los contenidos ni diseña proyectos conjuntos."
+],
+[
+"Aumentar el número de horas de clase teórica para que los estudiantes lleguen mejor preparados a las prácticas.",
+"M",
+"Refuerza la separación entre teoría y práctica que los estudiantes cuestionan."
+],
+[
+"Sugerir que las prácticas se realicen al final del programa, cuando los estudiantes hayan completado la formación teórica.",
+"I",
+"Mantiene la desconexión y retrasa la integración del aprendizaje."
+]
+],
+"ev": "Coherencia entre el énfasis del PEI, la articulación con la educación técnica y la práctica productiva."
+},
+{
+"c": 1,
+"s": "Contexto institucional y profesional",
+"caso": "Usted es docente de aula en una institución pública de Bogotá que recibe estudiantes con trayectorias escolares interrumpidas por desplazamiento, migración, trabajo infantil o situaciones familiares. El PEI contempla modelos educativos flexibles, como la aceleración del aprendizaje, pero en la práctica estos estudiantes son ubicados en grupos regulares sin ningún ajuste ni seguimiento. Usted tiene en su grupo de sexto a tres estudiantes de 15 años, con dificultades en lectura y escritura, que se sienten fuera de lugar entre compañeros de 11 y 12 años. Uno de ellos ha faltado con frecuencia en las últimas semanas, y otro le dijo que está pensando en dejar de estudiar para trabajar. La orientadora escolar conoce la situación, pero no ha recibido una remisión formal. La secretaría de educación ofrece apoyo para la implementación de modelos flexibles en las instituciones que lo soliciten.",
+"preg": "¿Qué acción profesional es más coherente con el marco institucional?",
+"op": [
+[
+"Valorar los aprendizajes de los tres estudiantes, diseñar apoyos pedagógicos ajustados a su edad y trayectoria, y plantear en el consejo académico la implementación efectiva del modelo flexible previsto en el PEI.",
+"A",
+"Atiende de inmediato a los estudiantes y, al mismo tiempo, impulsa la coherencia entre lo declarado y lo que la institución hace."
+],
+[
+"Ofrecer a los tres estudiantes talleres de refuerzo en lectura y escritura en horario extraescolar.",
+"S",
+"Atiende sus necesidades, pero no ajusta la enseñanza en el aula ni impulsa el modelo flexible del PEI."
+],
+[
+"Tratar a los tres estudiantes igual que a los demás para evitar que se sientan diferentes.",
+"M",
+"La igualdad formal ignora sus necesidades y desconoce que el PEI prevé una respuesta diferenciada."
+],
+[
+"Remitir a los tres estudiantes a la coordinación para que sean trasladados a otra institución con modelos flexibles.",
+"I",
+"Desplaza la responsabilidad y pone en riesgo la permanencia escolar de los estudiantes."
+]
+],
+"ev": "Modelos educativos flexibles y coherencia entre lo declarado en el PEI y la práctica institucional."
+},
+{
+"c": 1,
+"s": "Contexto institucional y profesional",
+"caso": "Usted es docente de Lengua Castellana en una institución pública de Ibagué y representa a los docentes en el consejo académico. El consejo directivo aprobó una reforma al manual de convivencia que incluye la revisión de los celulares de los estudiantes por parte de los coordinadores cuando haya sospecha de faltas, como el ciberacoso o la difusión de imágenes. La medida se aprobó después de un caso de difusión de fotografías íntimas de una estudiante. Algunos estudiantes y familias consideran que esta medida vulnera su intimidad y han anunciado una acción de tutela. Otros padres la apoyan. Usted sabe que la Corte Constitucional se ha pronunciado en varias ocasiones sobre los manuales de convivencia y los derechos fundamentales de los estudiantes, y que la Ley 1620 de 2013 establece la participación de la comunidad en la construcción del manual.",
+"preg": "¿Qué postura es más coherente con el marco normativo y pedagógico?",
+"op": [
+[
+"Proponer que la reforma se revise a la luz de los derechos fundamentales de los estudiantes y de la jurisprudencia constitucional, con participación de la comunidad educativa, y aprovechar la discusión como oportunidad formativa sobre derechos y deberes.",
+"A",
+"Los manuales de convivencia deben respetar la Constitución; la revisión participativa fortalece su legitimidad y su valor formativo."
+],
+[
+"Expresar en el consejo académico su preocupación por la reforma y sugerir que se consulte a los estudiantes.",
+"S",
+"Advierte el problema y propone participación, pero sin fundamentarlo en los derechos ni proponer una revisión formal."
+],
+[
+"Abstenerse de opinar, ya que el manual de convivencia es competencia del consejo directivo y no del académico.",
+"M",
+"La construcción del manual involucra a toda la comunidad educativa; el docente tiene un papel en la reflexión."
+],
+[
+"Apoyar la reforma, porque fue aprobada por el consejo directivo y busca proteger la convivencia escolar.",
+"I",
+"La aprobación formal no garantiza la conformidad con los derechos fundamentales de los estudiantes."
+]
+],
+"ev": "Manuales de convivencia, derechos fundamentales y participación de la comunidad educativa."
+},
+{
+"c": 1,
+"s": "Contexto institucional y profesional",
+"caso": "Usted es docente de preescolar en una institución pública de Montería que acaba de recibir una dotación de material didáctico para la educación inicial, con bloques de construcción, títeres, libros álbum, instrumentos musicales y material de exploración sensorial. La coordinadora sugiere guardar el material en un depósito para evitar que se dañe o se pierda, y usarlo solo en eventos especiales o en las visitas de la secretaría. Le recuerda que la dotación anterior se deterioró en pocos meses. Usted considera que el material debería estar al alcance de los niños, porque en el aula solo cuentan con hojas, colores y algunas fichas. Las bases curriculares para la educación inicial y preescolar plantean el juego, el arte, la literatura y la exploración del medio como actividades rectoras, y la organización de ambientes de aprendizaje accesibles y enriquecidos.",
+"preg": "¿Qué postura profesional es más coherente con la educación inicial?",
+"op": [
+[
+"Proponer que el material se organice en ambientes de aprendizaje accesibles, con acuerdos de cuidado construidos con los niños y un inventario periódico, porque su valor pedagógico depende del uso cotidiano.",
+"A",
+"Reconoce que la exploración y el juego requieren material disponible y transforma el cuidado en un aprendizaje compartido."
+],
+[
+"Proponer que una parte del material se ubique en el aula y el resto permanezca en el depósito para eventos especiales.",
+"S",
+"Hace accesible parte del material, pero sin construir con los niños los acuerdos de cuidado ni organizar ambientes de aprendizaje."
+],
+[
+"Aceptar la sugerencia de la coordinadora para proteger la inversión de la institución.",
+"M",
+"Protege el material, pero lo priva de su finalidad pedagógica."
+],
+[
+"Llevar el material a su aula sin consultar, para que los niños puedan usarlo.",
+"I",
+"Responde a una necesidad pedagógica, pero desconoce la gestión institucional y el diálogo profesional."
+]
+],
+"ev": "Ambientes de aprendizaje en la educación inicial y diálogo profesional en la gestión de recursos."
+},
+{
+"c": 1,
+"s": "Contexto institucional y profesional",
+"caso": "Usted es docente de Ciencias Naturales en una institución pública de Tumaco (Nariño) que participa en un programa nacional de formación de docentes con acompañamiento in situ. El tutor asignado observa sus clases cada mes y le propone ajustes en la forma de plantear preguntas a los estudiantes, por ejemplo, formular más preguntas abiertas y dar más tiempo para responder. Usted siente que algunas sugerencias no consideran las condiciones de su grupo: 42 estudiantes, aulas calurosas, cortes frecuentes de energía y estudiantes que llegan después de largos recorridos en lancha desde las veredas. Algunos colegas consideran que el acompañamiento es una forma de control y se limitan a cumplir. En las últimas evaluaciones, sus estudiantes obtienen buenos resultados en preguntas de memoria, pero bajos en las que exigen explicar fenómenos. El programa contempla espacios de diálogo entre el tutor y el docente.",
+"preg": "¿Qué actitud profesional es la más pertinente?",
+"op": [
+[
+"Dialogar con el tutor sobre las condiciones de su grupo, probar los ajustes que considere pertinentes, registrar los resultados y analizarlos juntos para adaptar las sugerencias al contexto.",
+"A",
+"Asume el acompañamiento como un proceso reflexivo de doble vía, basado en evidencias de la propia práctica."
+],
+[
+"Aplicar las sugerencias que considere pertinentes y descartar las demás sin comentarlo con el tutor.",
+"S",
+"Ejerce su juicio profesional, pero sin diálogo ni registro de resultados que conviertan el acompañamiento en aprendizaje."
+],
+[
+"Aplicar todas las sugerencias del tutor, porque tiene más formación y experiencia en el programa.",
+"M",
+"Renuncia al juicio profesional sobre su propio contexto."
+],
+[
+"Rechazar las sugerencias, porque el tutor no conoce las condiciones del territorio.",
+"I",
+"Cierra la posibilidad de aprendizaje profesional sin someter las sugerencias a prueba."
+]
+],
+"ev": "Práctica reflexiva y acompañamiento entre pares como desarrollo profesional."
+},
+{
+"c": 1,
+"s": "Contexto institucional y profesional",
+"caso": "Usted es docente de grado quinto en una institución pública de Popayán. El sistema institucional de evaluación establece una escala de valoración con desempeños superior, alto, básico y bajo, en concordancia con la escala nacional del Decreto 1290 de 2009. Algunos padres se quejan de que sus hijos tienen desempeño bajo en Matemáticas en el boletín, pero buenas calificaciones en las tareas y los trabajos que llevan a casa. Usted revisa sus registros y encuentra que las tareas se califican por cumplimiento, es decir, por la entrega, y las evaluaciones por dominio de los aprendizajes. Algunas tareas son resueltas por los familiares. Los estudiantes no conocen los criterios con los que se valora cada actividad. Otros docentes de la institución califican de manera similar. El sistema institucional de evaluación establece que la evaluación debe ser formativa e informar sobre el avance en los aprendizajes.",
+"preg": "¿Qué decisión es más coherente con el marco institucional de evaluación?",
+"op": [
+[
+"Revisar los criterios de evaluación para que todas las actividades valoren el avance en los aprendizajes definidos, comunicar con claridad esos criterios a estudiantes y familias, y usar la información para retroalimentar el proceso.",
+"A",
+"Alinea los instrumentos con los aprendizajes esperados, da transparencia a la evaluación y cumple con el carácter formativo del Decreto 1290 de 2009."
+],
+[
+"Revisar sus propios criterios para que las tareas también valoren los aprendizajes, sin comunicar el cambio a las familias.",
+"S",
+"Mejora la coherencia de la evaluación, pero no da transparencia a los criterios ni los usa para retroalimentar."
+],
+[
+"Explicar a los padres que las tareas y las evaluaciones miden cosas distintas y que la calificación final depende de las evaluaciones.",
+"M",
+"Aclara la situación, pero no corrige la incoherencia entre los instrumentos."
+],
+[
+"Asignar mayor peso a las tareas en la calificación final para reducir las quejas de los padres.",
+"I",
+"Responde a la presión externa sin mejorar la validez de la evaluación."
+]
+],
+"ev": "Coherencia de los criterios de evaluación con el SIEE y su comunicación a la comunidad (Decreto 1290 de 2009)."
+},
+{
+"c": 1,
+"s": "Contexto institucional y profesional",
+"caso": "Usted es docente de Ciencias Naturales en una institución pública de Magangué (Bolívar) y coordina el Proyecto Ambiental Escolar (PRAE). El proyecto se ha limitado durante años a jornadas de limpieza y a la celebración del Día del Agua y del Día de la Tierra. La institución está rodeada de ciénagas que se conectan con el río Magdalena, en la Depresión Momposina, en las que se observa disminución de la pesca, acumulación de residuos, rellenos para construcción y pérdida de vegetación. Muchas familias de los estudiantes viven de la pesca artesanal. Los docentes de otras áreas consideran que el PRAE es responsabilidad exclusiva de Ciencias Naturales. La normativa que reglamenta los PRAE plantea que deben partir de un diagnóstico ambiental local y articularse al PEI de manera transversal, con participación de la comunidad. La alcaldía tiene un programa de recuperación de ciénagas.",
+"preg": "¿Qué orientación es más coherente con el sentido institucional del PRAE?",
+"op": [
+[
+"Reformular el PRAE a partir de un diagnóstico de la problemática ambiental de las ciénagas, convocar a las distintas áreas a abordarla desde sus saberes y vincular a pescadores y organizaciones comunitarias.",
+"A",
+"Asume el PRAE como proyecto transversal anclado en un problema real del territorio, con participación de la comunidad, que es su sentido institucional."
+],
+[
+"Invitar a los docentes de otras áreas a participar en las jornadas del PRAE y en la celebración del Día del Agua.",
+"S",
+"Busca la participación de otras áreas, pero sin reformular el proyecto desde el diagnóstico del problema ambiental."
+],
+[
+"Solicitar a la rectoría que asigne horas adicionales a Ciencias Naturales para desarrollar el PRAE.",
+"M",
+"Refuerza la idea de que el proyecto pertenece a una sola área y no promueve su carácter transversal."
+],
+[
+"Mantener las jornadas de limpieza y aumentar su frecuencia, porque son las actividades que mejor acogida tienen entre los estudiantes.",
+"I",
+"Conserva un enfoque de activismo puntual que no aborda las causas del problema ni involucra a otras áreas."
+]
+],
+"ev": "Proyectos pedagógicos transversales situados en problemáticas del territorio, con participación comunitaria."
+}
+]

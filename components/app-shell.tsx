@@ -17,6 +17,8 @@ import { AppRoute, AppView, buildPath, parsePath, PAGE_TITLES, DEFAULT_COURSE_SL
 import { afterAuthView } from '@/lib/after-auth'
 import EnglishCourseView from '@/components/english-course-view'
 import { EFMC_SLUG } from '@/lib/english-course'
+import PackageCourseView from '@/components/package-course-view'
+import { packageBySlug } from '@/lib/package-courses'
 
 // Dynamic imports for view components
 const Dashboard = dynamic(() => import('@/components/dashboard'))
@@ -295,6 +297,32 @@ function MainApp({ initialRoute }: { initialRoute: AppRoute }) {
     return (
       <div className="min-h-screen bg-background text-foreground">
         <ExamSimulator onNavigate={navigate} />
+        <AuthModal
+          isOpen={authModalOpen}
+          initialMode={authModalMode}
+          onClose={() => setAuthModalOpen(false)}
+          onSuccess={handleAuthSuccess}
+        />
+      </div>
+    )
+  }
+
+  // Rutas en paquete: período de prueba, ascenso y reubicación, directivos
+  const pkgCourse = view === 'learning' ? packageBySlug(resolveCourseSlug(selectedCourseSlug || '')) : null
+  if (pkgCourse) {
+    return (
+      <div className="min-h-screen bg-background text-foreground">
+        <PackageCourseView
+          key={`${pkgCourse.pkg}-${user?.id || 'anon'}`}
+          config={pkgCourse}
+          initialPage={selectedLessonId}
+          onPageChange={(seg) => {
+            setSelectedLessonId(seg)
+            pushRoute({ view: 'learning', courseSlug: pkgCourse.slug, lessonId: seg })
+          }}
+          onNavigate={navigate}
+          onOpenAuth={(mode) => openAuth(mode || 'signin')}
+        />
         <AuthModal
           isOpen={authModalOpen}
           initialMode={authModalMode}

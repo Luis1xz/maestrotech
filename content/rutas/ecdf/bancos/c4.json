@@ -1,0 +1,872 @@
+[
+{
+"c": 4,
+"s": "Relaciones docentes-estudiantes",
+"caso": "Usted es docente de Matemáticas en grado octavo en una institución pública de Soledad (Atlántico), que recibe estudiantes de varias sedes de primaria del municipio. Un estudiante que en quinto grado obtuvo desempeños superiores y participó en olimpiadas municipales ha reprobado los dos primeros periodos. En clase se muestra desafiante, se niega a resolver los ejercicios en el tablero y dice en voz alta que «las matemáticas no sirven para nada». Sus compañeros celebran sus comentarios. Al revisar su historial, usted nota que el cambio coincidió con su llegada a la secundaria, donde pasó de tener una sola maestra a tener once docentes distintos. En una conversación breve en el pasillo, el estudiante comentó que en las tardes ayuda a su tío en un taller de motos y que allí sí le gusta hacer cuentas. La directora de grupo reporta que en otras asignaturas su actitud es similar.",
+"preg": "¿Qué actuación favorece una relación pedagógica constructiva con este estudiante?",
+"op": [
+[
+"Conversar con él para conocer su perspectiva, reconocer sus logros anteriores, buscar con él situaciones en las que las matemáticas tengan sentido para sus intereses y acordar metas cercanas de mejora.",
+"A",
+"Construye un vínculo basado en el reconocimiento, explora las causas del cambio y apuesta por la motivación desde el sentido del aprendizaje."
+],
+[
+"Conversar con él para conocer qué le ocurre y ofrecerle actividades de refuerzo en los temas que ha reprobado.",
+"S",
+"Abre el diálogo, pero centra la respuesta en la nivelación y no vincula las matemáticas con sus intereses ni reconoce la transición a la secundaria."
+],
+[
+"Remitirlo a orientación escolar por su actitud desafiante y su bajo rendimiento.",
+"M",
+"Puede ser un apoyo complementario, pero el docente tiene un papel directo que no debe delegar."
+],
+[
+"Informar a la familia que el estudiante está en riesgo de perder el año si no cambia su actitud.",
+"I",
+"Comunica el riesgo, pero en términos de amenaza y sin una estrategia de apoyo."
+]
+],
+"ev": "Vínculo pedagógico, reconocimiento y búsqueda del sentido del aprendizaje."
+},
+{
+"c": 4,
+"s": "Relaciones docentes-estudiantes",
+"caso": "Usted es docente de grado segundo en una institución de un barrio periférico de Montería. Una niña de siete años, que al inicio del año era participativa y alegre, llega con frecuencia con hematomas en los brazos y, cuando usted le pregunta, responde que se cayó. En las últimas semanas usted ha observado que se sobresalta cuando alguien levanta la voz, evita quitarse el suéter aunque haga calor y se queda en el aula durante el recreo. Su asistencia ha disminuido y no ha vuelto a entregar las tareas. La familia no ha asistido a las dos últimas citaciones. Hoy, al terminar la jornada, mientras los demás niños salen, la niña se acerca a su escritorio y le dice en voz baja que no quiere volver a su casa. Usted sabe que la institución cuenta con orientadora escolar, que el manual de convivencia describe la ruta de atención integral y que el rector se encuentra en la sede.",
+"preg": "¿Cuál es la actuación más adecuada?",
+"op": [
+[
+"Escuchar a la niña con calma, sin interrogarla ni prometerle secreto, registrar lo que dijo y lo observado, e informar de inmediato a la rectoría y a orientación para activar la ruta de atención y reportar a las autoridades competentes.",
+"A",
+"Ante indicios de maltrato, la Ley 1098 de 2006 y la Ley 1620 de 2013 obligan a activar la ruta de protección; la escucha sin revictimizar es fundamental."
+],
+[
+"Escucharla, tranquilizarla y comentar la situación con orientación escolar al final de la jornada para decidir qué hacer.",
+"S",
+"Acoge a la niña y busca apoyo, pero aplaza la activación de la ruta, no registra lo observado y no informa de inmediato a la rectoría."
+],
+[
+"Esperar a tener más evidencias antes de actuar, para no acusar injustamente a la familia.",
+"M",
+"El docente no tiene que probar el maltrato; ante indicios, debe activar la ruta de protección."
+],
+[
+"Hablar con los padres de la niña para conocer su versión antes de informar a la institución.",
+"I",
+"Puede poner en mayor riesgo a la niña si el maltrato ocurre en el hogar y retrasa la activación de la ruta."
+]
+],
+"ev": "Activación de la ruta de protección ante indicios de maltrato infantil (Ley 1098 de 2006)."
+},
+{
+"c": 4,
+"s": "Relaciones docentes-estudiantes",
+"caso": "Usted es docente de Ciencias Sociales en grado once en una institución pública de Bogotá. Un estudiante trans de diecisiete años se acerca al finalizar la clase y le pide que lo llame por su nombre identitario y no por el nombre que aparece en la lista oficial y en el sistema de calificaciones. Le cuenta que algunos docentes lo hacen y otros no, y que cada vez que alguien usa el nombre de la lista frente al grupo siente que lo exponen. Su asistencia ha bajado en las asignaturas en las que esto ocurre. En la reunión de área, algunos colegas consideran que deben usar el nombre de la lista hasta que haya un cambio legal en el registro civil, mientras otros señalan que la Corte Constitucional se ha pronunciado sobre el respeto a la identidad de género en la escuela. El manual de convivencia de la institución incluye un enfoque de derechos y de no discriminación, pero no tiene un protocolo específico.",
+"preg": "¿Qué actuación es más coherente con una relación pedagógica respetuosa?",
+"op": [
+[
+"Usar el nombre identitario del estudiante en el aula, respetar su identidad en las interacciones cotidianas y apoyarlo en el diálogo con la institución, en coherencia con la jurisprudencia constitucional sobre identidad de género en la escuela.",
+"A",
+"La Corte Constitucional ha reconocido el derecho de los estudiantes al libre desarrollo de la personalidad y a su identidad de género en el ámbito escolar."
+],
+[
+"Usar el nombre identitario en el aula cuando el estudiante esté presente, sin plantear el tema ante la institución.",
+"S",
+"Respeta la identidad en la interacción directa, pero no acompaña al estudiante en el diálogo institucional ni promueve el reconocimiento en la comunidad."
+],
+[
+"Evitar llamarlo por su nombre para no generar conflicto con ninguna de las partes.",
+"M",
+"Elude el problema y no garantiza el reconocimiento del estudiante."
+],
+[
+"Usar el nombre de la lista oficial, porque es el documento válido para la institución.",
+"I",
+"Desconoce la identidad del estudiante y puede generar discriminación."
+]
+],
+"ev": "Respeto a la identidad de género y al libre desarrollo de la personalidad en la escuela."
+},
+{
+"c": 4,
+"s": "Relaciones docentes-estudiantes",
+"caso": "Usted es docente de Inglés en grado décimo en una institución pública del oriente de Cali. Una estudiante que ha obtenido excelentes notas durante toda la secundaria y que es monitora del curso le pide hablar al final de la clase. Le comenta que se siente agotada porque desde hace dos meses trabaja en las noches en un restaurante, hasta las once, para ayudar a su madre, que perdió el empleo. Le cuenta que duerme poco, que se ha quedado dormida en algunas clases y que teme no poder mantener su rendimiento ni sus aspiraciones de presentarse a una universidad pública. Le pide que no le cuente a nadie para que no la vean como una víctima. Usted ha notado que en las últimas semanas entregó dos trabajos tarde, algo inusual en ella. La institución cuenta con orientación escolar y participa en un programa municipal de permanencia escolar con apoyos para estudiantes en situación de vulnerabilidad.",
+"preg": "¿Qué actuación es más adecuada?",
+"op": [
+[
+"Escucharla, reconocer su esfuerzo, acordar flexibilidad razonable en los plazos de entrega sin reducir las exigencias de aprendizaje y, con su consentimiento, informar a orientación para explorar apoyos.",
+"A",
+"Combina el cuidado con la exigencia académica y activa apoyos institucionales respetando su autonomía."
+],
+[
+"Escucharla y concederle plazos adicionales en las entregas de su asignatura mientras dure la situación.",
+"S",
+"Responde con empatía y flexibilidad, pero no articula apoyo institucional ni considera el bienestar integral de la estudiante."
+],
+[
+"Animarla a seguir esforzándose, porque su rendimiento demuestra que puede con ambas responsabilidades.",
+"M",
+"Reconoce su capacidad, pero ignora las señales de agotamiento."
+],
+[
+"Recomendarle que deje el trabajo para concentrarse en sus estudios.",
+"I",
+"Desconoce las necesidades económicas de la familia y no ofrece alternativas reales."
+]
+],
+"ev": "Cuidado, flexibilidad razonable y activación de apoyos."
+},
+{
+"c": 4,
+"s": "Relaciones docentes-estudiantes",
+"caso": "Usted es docente de grado quinto en una sede de Ciénaga (Magdalena) con un solo grupo por grado. Un niño con discapacidad intelectual, que cuenta con Plan Individual de Ajustes Razonables y que en el aula participa en las actividades con apoyos, es excluido sistemáticamente de los juegos en el recreo. Usted ha escuchado que algunos compañeros lo llaman con apodos relacionados con su forma de hablar, y que otros se ríen sin intervenir. Él no se queja ni lo ha comentado en casa, pero pasa los recreos solo, sentado cerca de la portería, y en las últimas semanas ha pedido quedarse en el salón. Durante las actividades de aula en grupos pequeños, los compañeros lo aceptan cuando usted asigna los equipos, aunque suelen darle tareas menores. Su madre le comentó que el niño dice que «nadie quiere jugar con él». El proyecto de convivencia de la sede contempla la educación en el respeto a la diversidad.",
+"preg": "¿Qué actuación favorece su inclusión en el grupo?",
+"op": [
+[
+"Trabajar con el grupo la valoración de la diversidad mediante actividades cooperativas en las que el niño tenga roles significativos, abordar los apodos como situación de convivencia y promover juegos inclusivos en el recreo.",
+"A",
+"Transforma las relaciones del grupo y crea oportunidades de interacción positiva, en lugar de centrarse solo en el niño."
+],
+[
+"Organizar algunos juegos dirigidos en el recreo en los que el niño pueda participar con sus compañeros.",
+"S",
+"Favorece la participación del niño, pero no aborda los apodos como forma de exclusión ni transforma las relaciones del grupo en el aula."
+],
+[
+"Acompañar personalmente al niño durante los recreos para que no esté solo.",
+"M",
+"Lo protege momentáneamente, pero no cambia las relaciones con sus compañeros."
+],
+[
+"Hablar con los niños que ponen apodos y advertirles sobre las sanciones del manual de convivencia.",
+"I",
+"Aborda una parte del problema, pero sin trabajar la valoración de la diversidad."
+]
+],
+"ev": "Inclusión como transformación de las relaciones del grupo."
+},
+{
+"c": 4,
+"s": "Relaciones docentes-estudiantes",
+"caso": "Usted es docente de Educación Física en grado noveno en una institución pública de Medellín. Una estudiante de catorce años le pide, en privado y con evidente incomodidad, no participar en las clases durante su periodo menstrual. Le dice que siente dolor, que teme mancharse el uniforme claro de educación física y que siente vergüenza de hablar del tema, especialmente porque algunos compañeros se burlaron de otra estudiante el año anterior. Usted sabe que otras estudiantes faltan a clase esos días sin dar explicaciones y que algunas pierden la asignatura por inasistencia. La institución no cuenta con un protocolo al respecto, los baños cercanos a la cancha no tienen dispensadores de toallas higiénicas y el tema no se aborda en el proyecto de educación sexual. La coordinadora le ha pedido a usted que aplique el reglamento de asistencia de manera uniforme para todo el grupo.",
+"preg": "¿Qué actuación es la más adecuada?",
+"op": [
+[
+"Atender su solicitud con respeto y privacidad, acordar con ella alternativas de participación según su bienestar y proponer en la institución acciones de educación menstrual y condiciones adecuadas en los baños.",
+"A",
+"Responde con sensibilidad a la estudiante, garantiza su derecho a la educación física y aborda el tema como asunto institucional de salud y dignidad."
+],
+[
+"Atender su solicitud con discreción y permitirle participar en actividades de menor intensidad durante esos días.",
+"S",
+"Respeta su privacidad y su bienestar, pero no construye acuerdos con ella ni propone acciones institucionales de educación menstrual."
+],
+[
+"Eximirla de las clases durante esos días sin más acuerdos.",
+"M",
+"Responde a la solicitud, pero sin buscar alternativas que mantengan su participación ni abordar el tema institucionalmente."
+],
+[
+"Exigir su participación, porque la menstruación no es una enfermedad que impida hacer ejercicio.",
+"I",
+"Desconoce el malestar y la vergüenza expresados por la estudiante."
+]
+],
+"ev": "Sensibilidad, privacidad y gestión institucional de la salud menstrual."
+},
+{
+"c": 4,
+"s": "Relaciones con la comunidad educativa",
+"caso": "Usted es rector de una institución pública en Ibagué. Un grupo de padres de familia de grado sexto se queja ante la secretaría de educación de que un docente «enseña ideología de género», porque abordó la diversidad familiar en clase de Ética y Valores. En redes sociales circula un mensaje que pide retirar al docente. Usted revisa el caso y constata que el docente siguió las orientaciones del plan de área y del PEI, que incluye la formación ciudadana y el respeto a la diversidad, y que la actividad consistió en que los estudiantes describieran sus propias familias, entre ellas familias monoparentales, extensas y recompuestas. Varios estudiantes manifestaron que se sintieron reconocidos. La secretaría le solicita un informe y una respuesta a los padres en un plazo de diez días. El docente está preocupado y algunos colegas evitan ahora temas similares en sus clases.",
+"preg": "¿Qué actuación es más pertinente desde su rol?",
+"op": [
+[
+"Escuchar a los padres, explicarles el marco normativo y pedagógico que sustenta los contenidos, abrir espacios de diálogo con la comunidad y respaldar al docente, cuyo trabajo se ajusta al PEI y a la normativa.",
+"A",
+"El rector media entre los actores, informa con fundamento y protege la autonomía profesional del docente en el marco institucional."
+],
+[
+"Explicar a los padres que el docente siguió el plan de área y solicitar que dirijan sus inquietudes por escrito.",
+"S",
+"Respalda al docente con el marco curricular, pero no abre un diálogo pedagógico con las familias ni con la comunidad educativa."
+],
+[
+"Remitir la queja a la secretaría de educación para que decida.",
+"M",
+"Elude la responsabilidad de la gestión directiva y del diálogo con la comunidad."
+],
+[
+"Pedir al docente que deje de abordar el tema para evitar conflictos con las familias.",
+"I",
+"Desconoce el marco curricular y la autonomía del docente, y cede ante presiones sin diálogo."
+]
+],
+"ev": "Mediación directiva con la comunidad y respaldo a la autonomía profesional en el marco del PEI."
+},
+{
+"c": 4,
+"s": "Relaciones con la comunidad educativa",
+"caso": "Usted es coordinador de una institución pública en un sector popular de Barranquilla, con jornada única. La participación de las familias en las reuniones es muy baja: a la última entrega de informes asistió menos de la tercera parte de los acudientes. Muchos padres trabajan en jornadas extensas en el comercio informal o en la zona industrial, y algunos expresan que solo los llaman «para darles quejas» de sus hijos. Las reuniones se programan siempre a las nueve de la mañana de un día hábil y se dedican principalmente a informar sobre rendimiento y disciplina. El consejo de padres apenas se reúne y sus representantes dicen no saber cuáles son sus funciones. Varios docentes atribuyen el bajo rendimiento al desinterés de las familias. En la última encuesta de satisfacción, las familias pidieron horarios alternativos y espacios en los que también se reconozcan los logros de los estudiantes.",
+"preg": "¿Qué estrategia favorece la relación con las familias?",
+"op": [
+[
+"Diversificar los horarios y formatos de los encuentros, convocar a las familias también para reconocer logros y participar en proyectos, y fortalecer el consejo de padres como espacio de decisión real.",
+"A",
+"Adapta la escuela a las condiciones de las familias y cambia el sentido de la relación, de la queja a la participación."
+],
+[
+"Programar algunas reuniones en horarios alternos para que asistan los padres que trabajan.",
+"S",
+"Responde a una barrera real de participación, pero no cambia el sentido de las convocatorias ni fortalece el consejo de padres."
+],
+[
+"Enviar las informaciones solo por escrito para no exigir la presencia de los padres.",
+"M",
+"Facilita la información, pero renuncia a la construcción de una relación participativa."
+],
+[
+"Establecer sanciones o compromisos firmados para los padres que no asistan a las reuniones.",
+"I",
+"Aumenta la distancia y no considera las razones de la baja participación."
+]
+],
+"ev": "Participación de las familias y reconfiguración de la relación escuela-familia."
+},
+{
+"c": 4,
+"s": "Relaciones con la comunidad educativa",
+"caso": "Usted es docente orientador en una institución pública de Quibdó. La comunidad del barrio participa cada año en las fiestas de San Francisco de Asís, San Pacho, declaradas por la Unesco patrimonio cultural inmaterial de la humanidad, con amplia participación de los jóvenes en los desfiles, las comparsas y la música de chirimía. Durante los días centrales de las fiestas, la asistencia a clases baja de manera notoria. Algunos docentes consideran que estas fiestas afectan la asistencia y el rendimiento escolar, y proponen en el consejo académico sancionar las inasistencias de esos días. Otros señalan que varios estudiantes son músicos, bailarines o diseñadores de vestuario de las comparsas, y que allí desarrollan saberes y responsabilidades que la escuela no reconoce. Los líderes comunitarios del barrio han expresado su interés en trabajar con la institución, y el PEI declara un enfoque etnoeducativo afrocolombiano.",
+"preg": "¿Qué propuesta es más pertinente desde la orientación escolar?",
+"op": [
+[
+"Proponer que la institución reconozca las fiestas como patrimonio cultural, las integre en proyectos pedagógicos y concierte con la comunidad la organización del calendario escolar en esas fechas.",
+"A",
+"Fortalece la relación con la comunidad y reconoce el valor cultural de las fiestas, sin oponer escuela y cultura."
+],
+[
+"Proponer actividades culturales en la institución durante la semana de fiestas para mantener la asistencia.",
+"S",
+"Reconoce el valor cultural de las fiestas, pero no lo integra en proyectos pedagógicos ni concierta con la comunidad."
+],
+[
+"No intervenir, porque el calendario escolar es una decisión administrativa.",
+"M",
+"La orientación tiene un papel en la relación entre la institución y la comunidad."
+],
+[
+"Apoyar las sanciones, porque la asistencia escolar es una obligación de los estudiantes.",
+"I",
+"Enfrenta a la escuela con la comunidad y desconoce el patrimonio cultural del territorio."
+]
+],
+"ev": "Reconocimiento del patrimonio cultural y concertación con la comunidad."
+},
+{
+"c": 4,
+"s": "Relaciones con la comunidad educativa",
+"caso": "Usted es docente de grado cuarto en una institución pública de Pasto. Una madre de familia se presenta en el aula durante la clase, sin cita previa, molesta porque su hijo obtuvo una valoración baja en Lengua Castellana en el segundo periodo. Delante de los niños, le reclama a usted en voz alta, dice que su hijo «siempre ha sido buen lector» y cuestiona su capacidad profesional. El niño observa la escena avergonzado. Usted cuenta con el registro de las actividades del periodo, las rúbricas de lectura en voz alta y de producción escrita, y las observaciones que envió en la agenda en dos ocasiones, sin respuesta. El sistema institucional de evaluación establece horarios de atención a padres y un procedimiento de reclamación ante el docente, la coordinación y la comisión de evaluación. Los demás niños han dejado de trabajar y esperan su reacción.",
+"preg": "¿Cuál es la actuación más adecuada?",
+"op": [
+[
+"Mantener la calma, proponerle conversar en un espacio privado y en un horario adecuado, escuchar su inquietud, explicar los criterios de evaluación con evidencias del trabajo del niño y acordar estrategias de apoyo.",
+"A",
+"Protege a los niños de la confrontación, trata a la madre como interlocutora válida y orienta la conversación hacia el aprendizaje del estudiante."
+],
+[
+"Mantener la calma y pedirle a la madre que regrese en el horario de atención para revisar la valoración.",
+"S",
+"Evita la confrontación frente a los niños, pero no ofrece escucha inmediata ni prevé explicar los criterios de evaluación con evidencias."
+],
+[
+"Pedir a la madre que se retire del aula y remitirla a la coordinación.",
+"M",
+"Puede ser necesario si la situación escala, pero como primera respuesta cierra el diálogo."
+],
+[
+"Responder en el momento a cada uno de los cuestionamientos de la madre para defender su trabajo frente a los niños.",
+"I",
+"Prolonga la confrontación frente a los estudiantes."
+]
+],
+"ev": "Manejo profesional de conflictos con las familias, con evidencias y en espacios adecuados."
+},
+{
+"c": 4,
+"s": "Relaciones con la comunidad educativa",
+"caso": "Usted es rector de una institución rural en el Cauca, ubicada en territorio de un resguardo indígena nasa. La mayoría de los estudiantes pertenecen a la comunidad y algunos docentes son bilingües en nasa yuwe y castellano. El cabildo solicita formalmente participar en la definición de los contenidos del PEI, para que incluya la lengua propia, el calendario agrícola y el plan de vida de la comunidad, y en la selección de algunos docentes. Algunos docentes consideran que esas decisiones son exclusivas de la institución y de la secretaría de educación, y temen perder su autonomía. Otros señalan que la Constitución y la normativa sobre etnoeducación reconocen el derecho de los pueblos indígenas a participar en su educación. La secretaría de educación le ha recordado que la vinculación de docentes se rige por la normativa vigente. El consejo directivo se reunirá la próxima semana para dar respuesta al cabildo.",
+"preg": "¿Qué actuación es más pertinente?",
+"op": [
+[
+"Abrir espacios de concertación con el cabildo para la construcción del PEI en el marco de la normativa sobre educación propia y etnoeducación, y aclarar los procedimientos legales que rigen la selección de docentes.",
+"A",
+"Reconoce los derechos de los pueblos indígenas a participar en su educación y actúa dentro del marco normativo vigente."
+],
+[
+"Invitar al cabildo a algunas reuniones del consejo directivo para que conozca el PEI y aporte sugerencias.",
+"S",
+"Abre un espacio de participación, pero no reconoce la concertación propia de la etnoeducación ni aclara los procedimientos de selección docente."
+],
+[
+"Aceptar todas las solicitudes del cabildo para evitar conflictos con la comunidad.",
+"M",
+"La concertación debe darse dentro del marco legal; aceptar sin diálogo puede vulnerar procedimientos establecidos."
+],
+[
+"Rechazar la solicitud, porque la gestión institucional corresponde a la rectoría y a la secretaría de educación.",
+"I",
+"Desconoce el derecho de los pueblos indígenas a la participación en la educación de sus comunidades."
+]
+],
+"ev": "Concertación con autoridades indígenas en el marco de la etnoeducación y la educación propia."
+},
+{
+"c": 4,
+"s": "Relaciones con la comunidad educativa",
+"caso": "Usted es coordinador de convivencia en una institución pública de Cúcuta, cuyo parque infantil está deteriorado y ha causado accidentes menores en los estudiantes de primaria. La institución no tiene recursos propios para repararlo y la solicitud a la secretaría lleva un año sin respuesta. Una empresa privada de alimentos ofrece financiar la remodelación completa a cambio de instalar publicidad de sus productos, que incluyen bebidas azucaradas y paquetes de alto contenido de sodio, en las paredes del patio y del comedor. Algunos padres apoyan la oferta porque ven un beneficio inmediato; otros manifiestan preocupación por la salud de sus hijos. El proyecto pedagógico de estilos de vida saludable de la institución promueve el consumo de agua y frutas. El rector le pide a usted una propuesta antes de llevar la decisión al consejo directivo, que debe aprobar las donaciones y convenios.",
+"preg": "¿Qué decisión es más pertinente?",
+"op": [
+[
+"Valorar la oferta con el consejo directivo considerando el bienestar de los estudiantes y las orientaciones sobre entornos escolares saludables, y explorar alternativas de cooperación que no impliquen publicidad de productos dañinos para la salud.",
+"A",
+"Pone el bienestar de los estudiantes en el centro, decide en la instancia institucional correspondiente y busca alternativas."
+],
+[
+"Aceptar la remodelación con la condición de que la publicidad no incluya bebidas azucaradas.",
+"S",
+"Protege en parte la salud de los estudiantes, pero no lleva la decisión al consejo directivo ni explora alternativas sin publicidad comercial."
+],
+[
+"Rechazar cualquier cooperación con empresas privadas para evitar intereses comerciales en la escuela.",
+"M",
+"Cierra opciones de cooperación que pueden ser legítimas si se establecen condiciones adecuadas."
+],
+[
+"Aceptar la oferta, porque la remodelación beneficia directamente a los estudiantes.",
+"I",
+"Ignora el efecto de la publicidad de productos poco saludables en un entorno escolar."
+]
+],
+"ev": "Gestión de alianzas con criterios de bienestar estudiantil y decisión en instancias institucionales."
+},
+{
+"c": 4,
+"s": "Dinámicas del aula",
+"caso": "Usted es docente de grado sexto en una institución pública de Neiva, con grupos numerosos y aulas pequeñas. El grupo tiene 40 estudiantes con ritmos de trabajo muy diversos, y usted dedica buena parte de la clase a llamar la atención por el ruido, lo que reduce el tiempo efectivo de aprendizaje. Al registrar durante dos semanas los momentos de mayor desorden, ha notado que este aumenta cuando los estudiantes terminan las actividades a ritmos distintos y quedan sin nada que hacer: los primeros en terminar conversan, se levantan o distraen a quienes aún trabajan. También observa que los cambios entre actividades, como recoger materiales o formar grupos, toman varios minutos sin instrucciones claras. Algunos estudiantes que avanzan rápido manifiestan que se aburren, y otros que trabajan más lento se sienten presionados. Un colega le sugiere ser más estricto con las sanciones.",
+"preg": "¿Qué estrategia aborda la causa del desorden?",
+"op": [
+[
+"Planear actividades con niveles de profundización para quienes terminan antes, organizar rincones de trabajo autónomo y establecer rutinas claras para cada momento de la clase.",
+"A",
+"Aborda la causa identificada, el tiempo sin tarea, y mantiene a todos los estudiantes comprometidos con el aprendizaje."
+],
+[
+"Preparar actividades adicionales para que los estudiantes que terminan antes sigan trabajando.",
+"S",
+"Responde a la diferencia de ritmos, pero sin niveles de profundización planeados ni rutinas claras para los distintos momentos de la clase."
+],
+[
+"Reducir la duración de las actividades para que todos terminen al mismo tiempo.",
+"M",
+"Las diferencias de ritmo persisten y se limita el aprendizaje de todos."
+],
+[
+"Exigir que los estudiantes que terminan antes permanezcan en silencio hasta que todos terminen.",
+"I",
+"Controla el ruido, pero desaprovecha el tiempo de aprendizaje y no aborda la causa."
+]
+],
+"ev": "Gestión del aula que aborda las causas del desorden mediante la planeación."
+},
+{
+"c": 4,
+"s": "Dinámicas del aula",
+"caso": "Usted es docente de Lengua Castellana en grado noveno en una institución pública de Armenia. Al formar grupos de trabajo, los estudiantes siempre se agrupan con los mismos compañeros, según amistades que vienen desde la primaria. Este año llegaron cinco estudiantes trasladados de otros municipios, dos de ellos de familias desplazadas, y un pequeño grupo de estos recién llegados siempre queda junto y aislado del resto. En las actividades grupales, sus aportes no se conocen en el grupo grande, y en el recreo permanecen en un mismo lugar. Una de ellas le comentó que siente que «aquí ya todos tienen sus amigos». Usted ha observado que, cuando la tarea exige consultar a otros o integrar perspectivas diversas, los grupos cerrados producen trabajos muy similares entre sí. La directora de grupo está preocupada por la posibilidad de que los recién llegados abandonen la institución.",
+"preg": "¿Qué estrategia favorece la integración en el grupo?",
+"op": [
+[
+"Organizar los grupos con criterios diversos y rotativos definidos por el docente, con actividades que requieran la colaboración y el conocimiento mutuo, y monitorear las interacciones.",
+"A",
+"Rompe la segregación espontánea y crea oportunidades de interacción entre estudiantes que no se relacionan."
+],
+[
+"Asignar los grupos de manera aleatoria en cada actividad para que los estudiantes se mezclen.",
+"S",
+"Rompe los agrupamientos habituales, pero no diseña tareas que exijan colaboración ni monitorea la integración de los recién llegados."
+],
+[
+"Pedir a un estudiante líder que integre a los recién llegados en su grupo.",
+"M",
+"Puede ayudar, pero deja la integración en manos de un estudiante y no transforma la dinámica del grupo."
+],
+[
+"Permitir que los estudiantes sigan eligiendo sus grupos, porque así trabajan mejor.",
+"I",
+"Mantiene el aislamiento de los recién llegados."
+]
+],
+"ev": "Agrupamientos rotativos y diversos para la integración."
+},
+{
+"c": 4,
+"s": "Dinámicas del aula",
+"caso": "Usted es docente de grado once en una institución pública de Cartagena. Los estudiantes usan el celular durante la clase para chatear, ver videos y revisar redes sociales, actividades ajenas al aprendizaje, y en ocasiones dejan de atender las explicaciones. El manual de convivencia, construido con participación estudiantil, permite el uso de dispositivos con fines pedagógicos y establece que su uso en el aula debe acordarse con el docente. La institución tiene conectividad limitada y pocos computadores, por lo que el celular es, para muchos estudiantes, el único dispositivo disponible para consultar información. Algunos colegas proponen decomisar los celulares al inicio de cada clase. Los estudiantes, por su parte, se quejan de que nadie les ha explicado cómo pueden usarlos para aprender. Usted planea una unidad sobre la lectura crítica de información en medios digitales.",
+"preg": "¿Qué estrategia es más pertinente?",
+"op": [
+[
+"Construir con los estudiantes acuerdos sobre el uso pedagógico del celular, integrar actividades en las que el dispositivo sea una herramienta de aprendizaje y abordar el uso responsable de la tecnología como contenido formativo.",
+"A",
+"Convierte el uso del celular en una oportunidad de aprendizaje y de formación ciudadana digital, en coherencia con el manual de convivencia."
+],
+[
+"Proponer actividades que integren el celular en la clase y recordar las normas del manual de convivencia.",
+"S",
+"Reconoce el potencial pedagógico del dispositivo, pero no construye acuerdos con los estudiantes ni promueve la autorregulación."
+],
+[
+"Decomisar los celulares al inicio de la clase y devolverlos al final.",
+"M",
+"Controla el uso, pero renuncia a la formación en el uso responsable y puede contradecir el manual de convivencia."
+],
+[
+"Ignorar el uso del celular mientras los estudiantes no interrumpan la clase.",
+"I",
+"Evita el conflicto, pero no promueve el aprendizaje ni la autorregulación."
+]
+],
+"ev": "Acuerdos participativos y formación en el uso responsable de la tecnología."
+},
+{
+"c": 4,
+"s": "Dinámicas del aula",
+"caso": "Usted es docente de transición en una institución pública de Pereira, con niños de cinco años en jornada de la mañana. Los niños se muestran inquietos y llorosos al iniciar el día porque muchos llegan a la institución con sueño, después de largos recorridos en bus desde barrios alejados, y sin haberse despedido bien de sus cuidadores, que los dejan apresuradamente en la puerta para llegar a tiempo a sus trabajos. Las primeras actividades del día suelen ser difíciles: algunos niños lloran, otros se aíslan y otros se muestran agresivos con sus compañeros. Usted ha observado que, hacia media mañana, después del refrigerio y de un tiempo de juego, el grupo se integra y participa mejor. Las primeras actividades que tiene planeadas exigen permanecer sentados y concentrados durante largos periodos. Algunas familias le han comentado que sus hijos dicen que no quieren ir al colegio.",
+"preg": "¿Qué estrategia favorece una dinámica de aula adecuada para los niños?",
+"op": [
+[
+"Establecer una rutina de bienvenida afectuosa, con un espacio de transición en el que los niños puedan despedirse, expresar cómo se sienten y comenzar con actividades tranquilas antes de las propuestas más exigentes.",
+"A",
+"Atiende las necesidades emocionales de los niños y crea condiciones para el aprendizaje, en coherencia con la educación inicial."
+],
+[
+"Iniciar el día con una canción de bienvenida antes de las actividades planeadas.",
+"S",
+"Crea un momento de acogida, pero no ofrece espacio para la despedida ni para expresar emociones, ni ajusta la demanda de las primeras actividades."
+],
+[
+"Iniciar de inmediato con las actividades planeadas para que los niños se adapten a la rutina escolar.",
+"M",
+"Desconoce las necesidades emocionales de los niños en la transición del hogar a la escuela."
+],
+[
+"Pedir a los cuidadores que no acompañen a los niños hasta el aula para evitar el llanto.",
+"I",
+"Puede aumentar la angustia de los niños y debilita el vínculo con las familias."
+]
+],
+"ev": "Rutinas de transición y bienestar emocional en la educación inicial."
+},
+{
+"c": 4,
+"s": "Dinámicas del aula",
+"caso": "Usted es docente de Matemáticas en grado décimo en una institución pública de Popayán. En su clase, los estudiantes con mejor desempeño suelen burlarse de los errores de sus compañeros cuando estos pasan al tablero o responden en voz alta, y quienes son objeto de burla dejan de participar. Usted ha notado que la mayoría de las preguntas las responden siempre los mismos cuatro o cinco estudiantes, mientras el resto guarda silencio aunque tenga dudas. En una encuesta anónima, más de la mitad del grupo manifestó tener miedo de equivocarse en clase de matemáticas. Al revisar las evaluaciones, usted encuentra errores frecuentes que se repiten en muchos estudiantes y que podrían ser una oportunidad para comprender los conceptos. Usted quiere crear un ambiente en el que equivocarse sea parte del aprendizaje, sin desconocer el desempeño de los estudiantes más avanzados.",
+"preg": "¿Qué estrategia es más pertinente?",
+"op": [
+[
+"Establecer con el grupo acuerdos sobre el valor del error, analizar errores como oportunidades de aprendizaje sin identificar a sus autores y reconocer públicamente los procesos de razonamiento, no solo las respuestas correctas.",
+"A",
+"Construye una cultura del error que favorece la participación y el aprendizaje de todos."
+],
+[
+"Intervenir cada vez que ocurre una burla y recordar al grupo la importancia del respeto.",
+"S",
+"Frena las burlas en el momento, pero no construye acuerdos sobre el valor del error ni usa los errores como objeto de aprendizaje."
+],
+[
+"Pedir a los estudiantes con mejor desempeño que ayuden a quienes cometen errores.",
+"M",
+"Puede ser positivo, pero no aborda la burla ni la cultura del error."
+],
+[
+"Sancionar a los estudiantes que se burlan de sus compañeros.",
+"I",
+"Puede detener las burlas, pero no transforma la cultura del aula sobre el error."
+]
+],
+"ev": "Cultura del error y clima de aula que favorece la participación."
+},
+{
+"c": 4,
+"s": "Dinámicas del aula",
+"caso": "Usted es docente de grado tercero en una sede rural de Fusagasugá, con 22 estudiantes. Al inicio del año, el grupo es muy competitivo: los niños comparan sus notas en voz alta, se burlan de quienes tienen calificaciones bajas, se niegan a ayudar a sus compañeros y esconden sus respuestas para que nadie las copie. Usted sabe que en el grado anterior se publicaba en el aula una tabla con las notas de cada estudiante y se premiaba al primer puesto de cada periodo. Algunas familias refuerzan esta comparación al preguntar a sus hijos en qué puesto quedaron. Usted ha notado que los niños con desempeños bajos se muestran desmotivados y que algunos han empezado a faltar. Las actividades que exigen trabajar juntos terminan en discusiones sobre quién hace más. Usted quiere promover un ambiente más colaborativo sin dejar de reconocer los avances de cada niño.",
+"preg": "¿Qué estrategia favorece la transformación de la dinámica del grupo?",
+"op": [
+[
+"Diseñar actividades cooperativas con metas comunes, reconocer los logros colectivos, usar la retroalimentación descriptiva en lugar de comparar calificaciones y trabajar explícitamente las habilidades de colaboración.",
+"A",
+"Cambia la estructura de las actividades y del reconocimiento, que es lo que sostiene la competencia."
+],
+[
+"Proponer trabajos en grupo con más frecuencia para que los niños aprendan a colaborar.",
+"S",
+"Favorece la interacción, pero sin metas comunes ni cambios en la retroalimentación que sostiene la comparación de calificaciones."
+],
+[
+"Dejar de publicar las calificaciones para evitar comparaciones.",
+"M",
+"Puede ayudar, pero sin actividades cooperativas la dinámica competitiva se mantiene."
+],
+[
+"Premiar a los estudiantes que ayuden a sus compañeros con puntos adicionales.",
+"I",
+"Introduce una recompensa externa que mantiene la lógica de la competencia."
+]
+],
+"ev": "Estructuras cooperativas y reconocimiento de logros colectivos."
+},
+{
+"c": 4,
+"s": "Dinámicas del aula",
+"caso": "Usted es docente de Ciencias Naturales en grado séptimo en una institución pública de Leticia, con estudiantes indígenas de los pueblos ticuna y uitoto, mestizos y de familias provenientes del Perú y Brasil. Los estudiantes indígenas del grupo participan muy poco en las discusiones en plenaria, en las que suelen intervenir siempre los mismos estudiantes de forma rápida y competitiva. Sin embargo, trabajan muy bien en pequeños grupos, en actividades prácticas al aire libre y en salidas a la chagra, donde demuestran un amplio conocimiento sobre las plantas, los ciclos del río y el bosque. Algunos colegas interpretan su silencio en la plenaria como falta de interés o de comprensión. Una estudiante ticuna le explicó que en su comunidad no se acostumbra a interrumpir a los mayores ni a hablar sin haber pensado antes. La evaluación del área ha dado un peso importante a la participación oral en plenaria.",
+"preg": "¿Qué decisión favorece una dinámica de aula más equitativa?",
+"op": [
+[
+"Diversificar las formas de participación, combinando plenarias con trabajo en pequeños grupos, actividades prácticas y otras formas de expresión, y valorar todas ellas en la evaluación.",
+"A",
+"Reconoce la diversidad de estilos de participación, algunos con raíces culturales, y garantiza que todos puedan demostrar su aprendizaje."
+],
+[
+"Incluir más trabajo en pequeños grupos y actividades prácticas en el plan de clase.",
+"S",
+"Aprovecha las formas en que participan mejor, pero no valora toda forma de participación en la evaluación ni combina estrategias de manera sistemática."
+],
+[
+"Evaluar solo el trabajo en pequeños grupos para no perjudicar a los estudiantes indígenas.",
+"M",
+"Elimina la plenaria, que también es un espacio valioso para todos."
+],
+[
+"Pedir a los estudiantes indígenas que participen más en las plenarias para desarrollar sus habilidades orales.",
+"I",
+"Desconoce las formas de participación en las que se sienten cómodos y les exige adaptarse a un único formato."
+]
+],
+"ev": "Diversificación de las formas de participación con sensibilidad cultural."
+},
+{
+"c": 4,
+"s": "Dinámicas de la institución",
+"caso": "Usted es rector de una institución pública en Valledupar con dos jornadas y una sola sede. Los conflictos entre estudiantes de distintas jornadas se han incrementado, especialmente a la hora del cambio de jornada, cuando los estudiantes de la mañana salen y los de la tarde ingresan por la misma puerta y permanecen en la calle esperando. El comité escolar de convivencia ha atendido en el último periodo varios casos de agresión física, algunos grabados y difundidos en redes sociales. Las situaciones se concentran en los quince minutos del cambio de jornada y en un parque cercano. Los docentes de ambas jornadas se conocen poco y no comparten información sobre los casos. Algunos padres piden presencia policial permanente. El manual de convivencia ya contempla sanciones para las agresiones, pero no se han desarrollado acciones de promoción y prevención con los estudiantes de las dos jornadas.",
+"preg": "¿Qué acción es más pertinente desde la dirección escolar?",
+"op": [
+[
+"Analizar con el comité de convivencia las causas y los momentos críticos, ajustar la organización del cambio de jornada y desarrollar acciones de promoción y prevención con estudiantes de ambas jornadas.",
+"A",
+"Aborda el problema desde la gestión institucional, con base en el análisis de causas y con los componentes de la ruta de atención."
+],
+[
+"Aumentar el acompañamiento de docentes y directivos en los puntos de encuentro durante el cambio de jornada.",
+"S",
+"Reduce los riesgos inmediatos, pero no analiza las causas con el comité de convivencia ni desarrolla acciones de promoción y prevención."
+],
+[
+"Endurecer las sanciones del manual de convivencia para las agresiones físicas.",
+"M",
+"Responde solo con la vía punitiva y no aborda las causas ni las condiciones organizativas."
+],
+[
+"Solicitar presencia policial en la entrada de la institución durante el cambio de jornada.",
+"I",
+"Puede ser una medida de protección excepcional, pero no constituye una respuesta pedagógica."
+]
+],
+"ev": "Gestión directiva de la convivencia con análisis de causas y ajustes organizativos."
+},
+{
+"c": 4,
+"s": "Dinámicas de la institución",
+"caso": "Usted es coordinador académico de una institución pública en Bucaramanga, con primaria en una sede y secundaria en otra. Las relaciones entre los docentes de primaria y de secundaria son distantes: cada grupo trabaja por separado, tiene sus propias reuniones y conoce poco lo que se enseña en el otro nivel. En el consejo académico, los docentes de secundaria atribuyen el bajo rendimiento de los estudiantes de sexto a que «llegan sin bases», y los de primaria responden que en secundaria no se tienen en cuenta las características de los niños. Los resultados de las pruebas Saber muestran caídas importantes entre quinto y noveno grado en lenguaje y matemáticas. Los planes de área de los dos niveles no están articulados. Algunos docentes proponen organizar una integración social para mejorar el clima laboral, y el rector le pide a usted una propuesta para el próximo año.",
+"preg": "¿Qué acción favorece una dinámica institucional más colaborativa?",
+"op": [
+[
+"Organizar espacios de trabajo conjunto entre docentes de ambos niveles, centrados en el análisis de los aprendizajes de los estudiantes y en la articulación curricular, con metas compartidas.",
+"A",
+"Crea condiciones para la colaboración centrada en el aprendizaje, superando la lógica de la culpa."
+],
+[
+"Programar reuniones generales en las que participen docentes de primaria y secundaria para presentar sus resultados.",
+"S",
+"Reúne a ambos niveles, pero no organiza un trabajo conjunto sobre los aprendizajes ni la articulación curricular entre niveles."
+],
+[
+"Realizar actividades de integración social entre los docentes para mejorar las relaciones.",
+"M",
+"Puede mejorar el clima, pero no aborda la articulación pedagógica."
+],
+[
+"Mantener el trabajo separado por niveles, porque cada uno tiene necesidades distintas.",
+"I",
+"Refuerza la fragmentación que el caso identifica como problema."
+]
+],
+"ev": "Articulación entre niveles y trabajo colaborativo centrado en el aprendizaje."
+},
+{
+"c": 4,
+"s": "Dinámicas de la institución",
+"caso": "Usted es docente orientador en una institución pública de Florencia (Caquetá). El gobierno escolar existe formalmente: cada año se elige al personero y al consejo estudiantil, y sus nombres se publican en la cartelera. Sin embargo, el personero y el consejo estudiantil no tienen incidencia real en las decisiones: no son convocados al consejo directivo ni al comité de convivencia, y sus propuestas no reciben respuesta. Los estudiantes perciben la elección como un trámite y la campaña como un concurso de popularidad. En una asamblea, varios estudiantes manifestaron que les gustaría proponer cambios en el manual de convivencia y en el uso de los espacios recreativos, pero que no saben cómo hacerlo. Algunos docentes consideran que los estudiantes no tienen la madurez para participar en decisiones institucionales. El PEI declara la formación para la participación democrática como uno de sus principios.",
+"preg": "¿Qué acción favorece una dinámica institucional más democrática?",
+"op": [
+[
+"Acompañar a los representantes estudiantiles en la formulación de propuestas, promover espacios en los que sus iniciativas se discutan en las instancias de decisión y hacer seguimiento a los compromisos asumidos.",
+"A",
+"Fortalece la participación real de los estudiantes y da sentido al gobierno escolar como experiencia de formación ciudadana."
+],
+[
+"Organizar foros en los que los candidatos presenten propuestas viables y los estudiantes las discutan.",
+"S",
+"Mejora la calidad del proceso electoral, pero no garantiza que las iniciativas estudiantiles lleguen a las instancias de decisión."
+],
+[
+"Realizar campañas electorales más llamativas para aumentar el interés de los estudiantes en la elección.",
+"M",
+"Mejora la elección, pero no la incidencia de los representantes una vez elegidos."
+],
+[
+"Reducir las funciones del consejo estudiantil a la organización de eventos, que es lo que pueden hacer con autonomía.",
+"I",
+"Limita la participación y refuerza su carácter simbólico."
+]
+],
+"ev": "Gobierno escolar con participación real como formación ciudadana."
+},
+{
+"c": 4,
+"s": "Dinámicas de la institución",
+"caso": "Usted es rector de una institución pública en Barrancabermeja con tres sedes. Varios docentes manifiestan agotamiento, alta carga administrativa por informes, formatos y plataformas que se duplican, y sensación de que su trabajo no es reconocido por la institución ni por las familias. En las reuniones, algunos expresan que dedican sus fines de semana a diligenciar documentos. El ausentismo docente ha aumentado en el último año, con incapacidades médicas por estrés y problemas osteomusculares. Usted ha observado que varios de los formatos que se exigen son internos de la institución y no responden a requerimientos de la secretaría. No existen espacios regulares para reconocer las buenas prácticas ni para el cuidado del bienestar del equipo. La secretaría de educación ofrece un programa de bienestar laboral docente y la caja de compensación tiene convenios para actividades de salud y recreación.",
+"preg": "¿Qué acción es más pertinente desde la dirección escolar?",
+"op": [
+[
+"Identificar con los docentes las principales fuentes de malestar, racionalizar las tareas administrativas que dependen de la institución, crear espacios de reconocimiento y articular acciones de bienestar laboral con la secretaría de educación.",
+"A",
+"Aborda el bienestar docente como condición de la calidad educativa, con diagnóstico participativo y acciones concretas."
+],
+[
+"Realizar una encuesta de clima laboral y presentar los resultados al consejo directivo.",
+"S",
+"Identifica las fuentes de malestar, pero no se traduce en medidas como racionalizar tareas o crear espacios de reconocimiento y cuidado."
+],
+[
+"Organizar una celebración del día del maestro más amplia para mejorar el ánimo del equipo.",
+"M",
+"Reconoce a los docentes, pero de forma puntual y sin atender las causas estructurales."
+],
+[
+"Controlar más estrictamente la asistencia de los docentes y aplicar los descuentos correspondientes.",
+"I",
+"Responde al síntoma con control, sin abordar las causas del malestar."
+]
+],
+"ev": "Bienestar docente y liderazgo directivo."
+},
+{
+"c": 4,
+"s": "Relaciones docentes-estudiantes",
+"caso": "Usted es docente de grado octavo en una institución pública de Santa Marta. Al corregir una evaluación escrita de Ciencias Sociales, nota que dos estudiantes tienen respuestas idénticas en las preguntas abiertas, incluidos los mismos errores ortográficos y la misma interpretación equivocada de una fuente. Los dos estudiantes se sentaron juntos durante la prueba, que usted aplicó mientras atendía otras preguntas del grupo. Ambos tienen buen historial académico, son reconocidos por sus compañeros y nunca habían tenido problemas de este tipo. El sistema institucional de evaluación y el manual de convivencia contemplan la deshonestidad académica como una situación que requiere debido proceso, con derecho a ser escuchado. En el grupo se ha comentado que copiar en las evaluaciones es frecuente y que «todos lo hacen». Usted tiene programada una unidad sobre ciudadanía y ética pública.",
+"preg": "¿Cuál es la actuación más formativa?",
+"op": [
+[
+"Conversar con cada estudiante por separado para conocer lo ocurrido, aplicar lo previsto en el manual de convivencia y en el SIEE con debido proceso, y aprovechar la situación para reflexionar con ellos sobre la honestidad académica.",
+"A",
+"Respeta el debido proceso, aplica las normas institucionales y orienta la respuesta hacia la formación ética."
+],
+[
+"Conversar con ambos estudiantes juntos, pedirles que expliquen lo ocurrido y repetir la evaluación.",
+"S",
+"Da oportunidad de explicación, pero sin escucharlos por separado, sin debido proceso según el SIEE y sin reflexión formativa sobre la honestidad."
+],
+[
+"Anular ambas evaluaciones y asignar la calificación mínima sin más trámite.",
+"M",
+"Aplica una sanción sin escuchar a los estudiantes ni seguir el debido proceso."
+],
+[
+"No hacer nada, porque ambos estudiantes tienen buen historial y probablemente fue una coincidencia.",
+"I",
+"Ignora una evidencia y pierde la oportunidad formativa."
+]
+],
+"ev": "Debido proceso y formación en la honestidad académica."
+},
+{
+"c": 4,
+"s": "Relaciones docentes-estudiantes",
+"caso": "Usted es docente de grado once en una institución pública de Riohacha. Una estudiante de diecisiete años, con buen desempeño y que aspira a estudiar enfermería, se queda al final de la clase y le cuenta que está embarazada de tres meses. Le dice que teme ser expulsada de la institución o que la obliguen a estudiar en la jornada nocturna, como ocurrió con una compañera hace dos años, y que no sabe si podrá graduarse. No le ha contado a nadie más, ni siquiera a su familia, porque teme la reacción de su padre. Le pregunta qué puede hacer. Usted sabe que la jurisprudencia de la Corte Constitucional protege el derecho a la educación de las estudiantes embarazadas, que la institución cuenta con orientación escolar y que la ruta de atención integral para la convivencia escolar incluye la atención en derechos sexuales y reproductivos.",
+"preg": "¿Qué actuación es la más adecuada?",
+"op": [
+[
+"Escucharla con respeto, informarle que tiene derecho a continuar sus estudios en la institución, acompañarla a orientación para la atención en salud y el apoyo psicosocial, y garantizar ajustes que favorezcan su permanencia.",
+"A",
+"La jurisprudencia constitucional protege el derecho a la educación de las estudiantes embarazadas; el docente orienta y activa los apoyos."
+],
+[
+"Escucharla, tranquilizarla y recomendarle que hable con orientación escolar cuando se sienta preparada.",
+"S",
+"Acoge a la estudiante, pero no le informa su derecho a permanecer en la institución ni la acompaña en el acceso a salud y apoyo."
+],
+[
+"Informar de inmediato a sus padres para que tomen decisiones sobre su educación.",
+"M",
+"Puede ser necesario involucrar a la familia, pero hacerlo sin su conocimiento rompe la confianza y debe considerarse con orientación."
+],
+[
+"Recomendarle que se traslade a una jornada nocturna para que no sea objeto de comentarios.",
+"I",
+"Puede constituir discriminación y vulnera su derecho a continuar en las mismas condiciones."
+]
+],
+"ev": "Derecho a la educación de las estudiantes embarazadas y activación de apoyos."
+},
+{
+"c": 4,
+"s": "Relaciones docentes-estudiantes",
+"caso": "Usted es docente de primaria en una institución pública de Cúcuta, donde una parte importante de los estudiantes proviene de familias migrantes venezolanas o de colombianos retornados. Un niño venezolano de grado tercero, que llegó hace dos meses, le dice que sus compañeros le dicen «veneco», imitan su acento y no lo dejan jugar, y que no quiere volver al colegio. Usted ha observado que el niño se sienta solo y que su participación ha disminuido. Sus padres están preocupados porque es la segunda institución en la que estudia este año: abandonó la anterior por una situación similar. La familia está en proceso de regularización migratoria y teme que cualquier problema afecte su situación. El comité escolar de convivencia de la institución ha atendido otros casos de discriminación por nacionalidad. El manual de convivencia incluye la ruta de atención integral para las situaciones de acoso escolar.",
+"preg": "¿Qué actuación favorece su permanencia y bienestar?",
+"op": [
+[
+"Atender la situación como posible acoso escolar según la ruta de convivencia, trabajar con el grupo la xenofobia y el valor de la diversidad, y acordar con la familia acciones de acompañamiento para el niño.",
+"A",
+"Aborda la discriminación desde la ruta institucional, transforma el ambiente del grupo y apoya la permanencia del niño."
+],
+[
+"Hablar con el grupo sobre el respeto y pedir que no se use el término despectivo.",
+"S",
+"Interviene con el grupo, pero no activa la ruta de convivencia ante un posible acoso ni acuerda acciones de acompañamiento con la familia."
+],
+[
+"Hablar con los niños que usan el término despectivo y pedirles que se disculpen.",
+"M",
+"Es una acción necesaria, pero insuficiente si no se trabaja con todo el grupo y no se activa la ruta."
+],
+[
+"Sugerir a los padres que busquen una institución con más estudiantes venezolanos para que el niño se sienta más cómodo.",
+"I",
+"Traslada el problema y no garantiza el derecho del niño a una educación libre de discriminación."
+]
+],
+"ev": "Prevención de la xenofobia, ruta de convivencia y permanencia escolar de la población migrante."
+},
+{
+"c": 4,
+"s": "Dinámicas del aula",
+"caso": "Usted es docente de grado quinto en una sede rural de Turbo (Antioquia), en el Urabá antioqueño. Las altas temperaturas, que superan los treinta grados, y la falta de ventilación del aula, que tiene techo de zinc y ventanas pequeñas, hacen que, después de las 10:00 a. m., los niños estén agotados, sudorosos y poco concentrados. Algunos se quejan de dolor de cabeza y piden salir con frecuencia a tomar agua. Usted ha observado que en las primeras horas de la mañana el grupo trabaja con mayor disposición y que, al lado del aula, hay un espacio con árboles grandes que da sombra la mayor parte del día. La institución no cuenta con recursos para ventiladores y la solicitud a la secretaría está pendiente. Las actividades de mayor exigencia cognitiva, como la resolución de problemas y la producción escrita, están programadas después del recreo.",
+"preg": "¿Qué ajuste favorece la dinámica de aula en estas condiciones?",
+"op": [
+[
+"Reorganizar la jornada para ubicar las actividades de mayor demanda cognitiva en las primeras horas, aprovechar espacios exteriores con sombra para algunas actividades y gestionar con la comunidad y la secretaría mejoras en la infraestructura.",
+"A",
+"Adapta la enseñanza a las condiciones ambientales del territorio y actúa para transformarlas."
+],
+[
+"Incluir pausas activas y momentos de hidratación cada hora para que los niños descansen.",
+"S",
+"Atiende el bienestar de los niños, pero no reorganiza la jornada según la demanda cognitiva ni aprovecha espacios exteriores."
+],
+[
+"Reducir la jornada escolar en los días más calurosos.",
+"M",
+"Reduce el tiempo de aprendizaje sin buscar alternativas."
+],
+[
+"Mantener el horario y pedir a los niños que se esfuercen por concentrarse.",
+"I",
+"Desconoce el efecto de las condiciones ambientales en el aprendizaje."
+]
+],
+"ev": "Adaptación de la enseñanza a las condiciones físicas del aula y del territorio."
+},
+{
+"c": 4,
+"s": "Dinámicas de la institución",
+"caso": "Usted es coordinador de una institución pública en un sector urbano de Tumaco (Nariño). En el último año, tres estudiantes de grados octavo y noveno fueron reclutados por grupos armados ilegales que operan en la zona, y otros han dejado de asistir sin que se conozcan las razones. Los docentes tienen miedo de abordar el tema en clase o de indagar por los estudiantes ausentes, y algunas familias evitan hablar con la escuela por temor a represalias. Usted sabe que la deserción y la desescolarización aumentan el riesgo de reclutamiento, y que la escuela es para muchos jóvenes el principal espacio protector. Existen rutas de prevención del reclutamiento de niños, niñas y adolescentes en las que participan la secretaría de educación, el ICBF, la personería y otras entidades. La institución tiene orientador escolar, pero no ha formulado acciones específicas frente a esta situación.",
+"preg": "¿Qué acción es más pertinente desde la coordinación?",
+"op": [
+[
+"Coordinar con orientación, la secretaría de educación y las autoridades competentes la activación de las rutas de prevención del reclutamiento, fortalecer la escuela como entorno protector con actividades significativas para los jóvenes y proteger la seguridad de docentes y familias.",
+"A",
+"Articula las rutas de prevención y protección, fortalece la escuela como entorno protector y considera la seguridad de todos los actores."
+],
+[
+"Pedir a orientación escolar que atienda a los estudiantes en mayor riesgo y a sus familias.",
+"S",
+"Activa un apoyo pertinente, pero de manera aislada, sin coordinar con las autoridades competentes ni fortalecer la escuela como entorno protector."
+],
+[
+"Evitar abordar el tema en la institución para no poner en riesgo a los docentes.",
+"M",
+"El silencio deja a los estudiantes sin protección institucional."
+],
+[
+"Denunciar públicamente los casos ante los medios de comunicación para presionar a las autoridades.",
+"I",
+"Puede poner en riesgo a estudiantes, familias y docentes; la activación de rutas debe hacerse por los canales institucionales."
+]
+],
+"ev": "Escuela como entorno protector y rutas de prevención del reclutamiento."
+},
+{
+"c": 4,
+"s": "Relaciones con la comunidad educativa",
+"caso": "Usted es docente orientador en una institución pública de Magangué (Bolívar), en la Depresión Momposina, donde las crecientes del río Magdalena y de sus ciénagas marcan el ritmo de la vida de las comunidades. Durante la temporada de inundaciones, varias familias del sector rural quedan damnificadas, pierden sus cultivos y animales, y algunos estudiantes se alojan con familiares en la cabecera municipal o en albergues temporales. La institución funciona con normalidad, pero estos estudiantes llegan afectados emocionalmente, cansados, sin útiles escolares y con dificultades para concentrarse. Algunos docentes han reportado que no entregan tareas y que han bajado su rendimiento. La alcaldía ha activado el consejo municipal de gestión del riesgo, y la secretaría de educación ha enviado orientaciones sobre la educación en emergencias. Las inundaciones se repiten casi todos los años en el municipio.",
+"preg": "¿Qué acción es más pertinente desde la orientación escolar?",
+"op": [
+[
+"Coordinar con los docentes espacios de acogida y apoyo psicosocial para los estudiantes afectados, flexibilizar temporalmente las exigencias académicas y articular con las entidades del municipio la atención a las familias.",
+"A",
+"Atiende el impacto emocional de la emergencia, ajusta las condiciones escolares y articula la respuesta con el territorio."
+],
+[
+"Ofrecer atención psicosocial a los estudiantes damnificados y pedir a los docentes que sean comprensivos.",
+"S",
+"Atiende la afectación emocional, pero sin coordinar acciones con los docentes, flexibilizar exigencias ni articular con las entidades de gestión del riesgo."
+],
+[
+"Atender individualmente a los estudiantes que soliciten apoyo.",
+"M",
+"Responde a la demanda, pero no organiza una respuesta institucional ante una situación colectiva."
+],
+[
+"Recomendar a los docentes que mantengan la normalidad académica para que los estudiantes se distraigan.",
+"I",
+"Desconoce el impacto emocional de la emergencia en el aprendizaje."
+]
+],
+"ev": "Apoyo psicosocial en emergencias y articulación con el territorio."
+},
+{
+"c": 4,
+"s": "Dinámicas del aula",
+"caso": "Usted es docente de Ciencias Sociales y director de grupo de grado séptimo en una institución pública de Sincelejo. Con el propósito de fortalecer la participación y la resolución pacífica de conflictos, instauró asambleas de aula quincenales para que el grupo discuta y resuelva sus problemas. Después de unas semanas, observa que las asambleas se han convertido en espacios de acusaciones entre estudiantes, en los que se señala a compañeros con nombre propio, se ventilan conflictos personales y se habla al mismo tiempo. Las sesiones terminan con más tensión de la que había al inicio y algunos estudiantes han pedido no asistir. Usted no estableció con el grupo reglas para el diálogo ni roles definidos, y suele moderar las sesiones sin una estructura previa. Algunos estudiantes manifiestan, sin embargo, que les gusta tener un espacio para expresar lo que sienten y proponer mejoras para el curso.",
+"preg": "¿Qué ajuste mejora el funcionamiento de las asambleas?",
+"op": [
+[
+"Reestructurar las asambleas con reglas de diálogo construidas con el grupo, roles de moderación rotativos, un orden que separe el reconocimiento de logros de la discusión de problemas y la búsqueda de acuerdos en lugar de culpables.",
+"A",
+"Mantiene el espacio participativo y le da una estructura que orienta la discusión hacia la solución de problemas."
+],
+[
+"Establecer una regla según la cual en las asambleas no se mencionen nombres de compañeros.",
+"S",
+"Reduce las acusaciones, pero no construye reglas de diálogo con el grupo ni introduce roles de moderación y momentos de reconocimiento."
+],
+[
+"Moderar personalmente todas las asambleas y decidir qué temas se discuten.",
+"M",
+"Puede reducir la tensión, pero resta autonomía a los estudiantes y debilita el propósito formativo."
+],
+[
+"Suspender las asambleas, porque generan más conflicto del que resuelven.",
+"I",
+"Renuncia a un espacio valioso de formación democrática sin intentar mejorarlo."
+]
+],
+"ev": "Asambleas de aula estructuradas como espacios de deliberación democrática."
+}
+]

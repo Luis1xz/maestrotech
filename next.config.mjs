@@ -33,6 +33,8 @@ const nextConfig = {
     '/api/**/*': ['./data/platform-store.json'],
     // Páginas, audios y videos de English for My Classroom (se entregan solo a matriculados)
     '/api/paquetes/efmc/[...path]': ['./content/efmc/**/*'],
+    // Rutas en paquete: período de prueba, ascenso y reubicación, directivos
+    '/api/paquetes/ruta/[pkg]/[...path]': ['./content/rutas/**/*'],
   },
 }
 

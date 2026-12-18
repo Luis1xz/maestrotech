@@ -1,0 +1,924 @@
+[
+ {
+  "id": "m0",
+  "n": "Módulo 0",
+  "t": "La evaluación como reflexión sobre la práctica",
+  "h": 4,
+  "prop": "Comprender el sentido, la historia y el enfoque de la evaluación para el ascenso y la reubicación, de modo que la preparación se asuma como reflexión sobre la propia práctica y no como adiestramiento para una prueba.",
+  "res": [
+   "Explica la diferencia entre ascenso de grado y reubicación de nivel salarial en el Escalafón Docente del Decreto Ley 1278 de 2002.",
+   "Reconstruye el tránsito de la Evaluación de Carácter Diagnóstico Formativa (ECDF) al modelo vigente y lo sitúa en la negociación entre el Ministerio y FECODE.",
+   "Interpreta el enfoque cualitativo del artículo 8 de la Resolución 018987 de 2025 y sus consecuencias para la preparación."
+  ],
+  "sec": [
+   {
+    "h": "El escalafón: grados y niveles",
+    "p": [
+     "El Estatuto de Profesionalización Docente organiza la carrera en tres grados, definidos por la formación académica: el grado 1 corresponde a normalistas superiores y tecnólogos en educación; el grado 2, a licenciados en educación y a profesionales con formación pedagógica; el grado 3, a quienes además poseen maestría o doctorado en un área afín a su especialidad o fundamental para el proceso de enseñanza-aprendizaje (Decreto Ley 1278 de 2002, art. 21). Cada grado tiene cuatro niveles salariales, de la A a la D.",
+     "La reubicación es el paso al nivel salarial siguiente dentro del mismo grado; el ascenso es el paso a un grado superior, que exige el título correspondiente. Ambos movimientos requieren superar la evaluación de competencias de los artículos 35 y 36 del Estatuto. Quien supera la evaluación pero no acredita a tiempo el título exigido es reubicado y no asciende (Resolución 018987 de 2025, art. 6, parágrafo 5)."
+    ]
+   },
+   {
+    "h": "De la ECDF al modelo concertado",
+    "p": [
+     "Entre 2015 y 2019, la evaluación para el ascenso y la reubicación adoptó la forma de la ECDF, reglamentada por la Resolución 15711 de 2015. Su instrumento principal era el video de una clase, valorado por pares académicos con una rúbrica de cuatro criterios: contexto de la práctica educativa y pedagógica, reflexión y planeación, praxis pedagógica y ambiente en el aula (MEN, 2015). Cada criterio se desagregaba en componentes y aspectos, y cada aspecto se describía en cuatro niveles: avanzado, satisfactorio, mínimo e inferior.",
+     "El modelo vigente conserva esa arquitectura conceptual, pero cambia el instrumento: la valoración del video se sustituye por una prueba pedagógica escrita de casos situacionales, complementada por la autoevaluación y por tres instrumentos que reconocen la trayectoria (experiencia, zona y movimientos). Esa estructura fue concertada en la Comisión de Implementación MEN–FECODE y quedó plasmada en la Resolución 025624 de 2023 y, para el proceso de 2025, en la Resolución 018987 de 2025.",
+     "Comprender esta genealogía tiene un efecto práctico inmediato: las situaciones de la prueba se valoran con la lógica de la rúbrica de la ECDF. Leer esa rúbrica es leer los criterios con los que se juzgan las opciones de respuesta."
+    ]
+   },
+   {
+    "h": "Una evaluación cualitativa y situada",
+    "p": [
+     "El artículo 8 de la Resolución 018987 de 2025 define la evaluación como «un proceso de reflexión e indagación» orientado a identificar las condiciones, los aciertos y las necesidades del trabajo docente para transformar la práctica. Su enfoque es cualitativo y considera «las características y condiciones del contexto» en que se desempeña el educador.",
+     "La consecuencia es doble. Por un lado, la prueba no indaga por definiciones ni por normas memorizadas, sino por decisiones pedagógicas en situaciones concretas. Por otro, la respuesta mejor valorada es siempre la que articula el contexto, los propósitos, la participación de los estudiantes y la responsabilidad institucional. Una opción técnicamente correcta que ignora el contexto se ubica por debajo del nivel avanzado."
+    ]
+   },
+   {
+    "h": "La rúbrica como lenguaje común",
+    "p": [
+     "La rúbrica de la ECDF para docentes de aula organiza la práctica en 4 criterios, 8 componentes y 21 aspectos a evaluar, y describe cada aspecto en cuatro niveles (MEN e ICFES, 2015). El propio documento advierte que sus descripciones son preliminares y que constituyen «un referente para la retroalimentación sobre la práctica educativa y pedagógica del docente». Ese carácter formativo es su mayor valor para la preparación: ofrece un vocabulario compartido para nombrar lo que se hace bien, lo que se hace a medias y lo que falta.",
+     "La rúbrica no es neutral. Al privilegiar la articulación con el contexto, la participación de las familias, el trabajo en comunidades profesionales y la coherencia con el PEI, expresa una idea de docencia situada y colegiada. Al mismo tiempo, su gramática gradual (articula, articula parcialmente, reconoce sin articular, desconoce) corre el riesgo de convertir la complejidad del aula en una escala. El curso la asume como herramienta de reflexión, no como molde: los módulos 3 a 6 presentan sus 21 aspectos y el módulo 7 propone usarlos para autoevaluarse."
+    ]
+   },
+   {
+    "h": "Tensiones que conviene nombrar",
+    "p": [
+     "La evaluación de desempeño docente ha sido objeto de disputa en Colombia. La ECDF surgió como alternativa a la prueba escrita de competencias aplicada en las convocatorias anteriores, cuestionada por el magisterio por sus bajas tasas de aprobación y por su distancia del trabajo real del aula. El modelo actual vuelve a una prueba escrita, pero con casos situados y opciones graduadas por niveles de desempeño.",
+     "Este curso asume esa tensión de manera explícita: prepara para la prueba sin aceptar que la calidad de la docencia se reduzca a lo que una prueba puede medir. La mejor preparación es, también, la mejor reflexión sobre lo que se hace en el aula y en la institución."
+    ]
+   }
+  ],
+  "niv": null,
+  "caso": null,
+  "taller": [
+   "Ubique su posición actual en el escalafón (grado y nivel) y el movimiento al que aspira. Identifique si requiere un nuevo título y en qué plazo podría acreditarlo.",
+   "Lea el artículo 8 de la Resolución 018987 de 2025 y escriba, en no más de diez líneas, qué cambiaría en su manera de prepararse si toma en serio el enfoque cualitativo.",
+   "Comparta en el taller sincrónico una experiencia de evaluación docente anterior (ECDF, evaluación anual de desempeño) y discuta qué aprendió de ella."
+  ],
+  "ver": [
+   "¿Qué diferencia hay entre ascender y reubicarse en el escalafón?",
+   "¿Qué conserva el modelo vigente de la ECDF y qué cambia?",
+   "¿Por qué una respuesta técnicamente correcta puede no ser la mejor valorada en la prueba?",
+   "¿Cuántos criterios, componentes y aspectos tiene la rúbrica de la ECDF para docentes de aula, y qué carácter le atribuye el propio documento?"
+  ],
+  "src": [
+   "ley1278",
+   "res18987",
+   "res15711",
+   "rubrica"
+  ]
+ },
+ {
+  "id": "m1",
+  "n": "Módulo 1",
+  "t": "Requisitos, etapas y derechos del educador",
+  "h": 4,
+  "prop": "Conocer con precisión los requisitos, las etapas, los plazos y los mecanismos de reclamación del proceso, para que ninguna omisión administrativa anule el esfuerzo de preparación.",
+  "res": [
+   "Verifica si cumple los tres requisitos de participación y anticipa las situaciones administrativas que pueden excluirlo.",
+   "Describe las once etapas del proceso y distingue las responsabilidades de la ETC, de la universidad y del educador.",
+   "Identifica los plazos y los medios para reclamar frente al listado de habilitados, a los instrumentos y a los resultados."
+  ],
+  "sec": [
+   {
+    "h": "Tres requisitos, una fecha de corte",
+    "p": [
+     "El educador debe estar inscrito en el escalafón y ejercer efectivamente el cargo con derechos de carrera; haber cumplido tres años de servicio efectivo desde la primera posesión en periodo de prueba; y haber obtenido al menos el 60 % en las dos últimas evaluaciones anuales de desempeño (Resolución 018987 de 2025, art. 7). La fecha de corte es la publicación del listado de habilitados.",
+     "No cuentan como servicio efectivo la provisionalidad, los contratos de prestación de servicios, los cargos de carrera anteriores con retiro definitivo, las suspensiones penales o disciplinarias, las comisiones para cargos de libre nombramiento y remoción, las comisiones de estudio ni las licencias no remuneradas. Tampoco sirven las evaluaciones de desempeño que ya se usaron en un proceso anterior que culminó en ascenso o reubicación."
+    ]
+   },
+   {
+    "h": "Quiénes pueden inscribirse",
+    "p": [
+     "Pueden inscribirse los educadores en servicio activo con derechos de carrera, incluidos quienes están en comisión o permiso sindical y quienes están en comisiones remuneradas para programas educativos nacionales o territoriales, como el Programa PTAFI 3.0, de acuerdo con el cargo para el que fueron nombrados (art. 6, parágrafos 2 a 4).",
+     "El educador elige uno de tres cargos o niveles: aquel en que se desempeña, uno afín a su especialidad o aquel para el que fue nombrado por concurso (art. 6, parágrafo 1). La elección define el cuadernillo de la prueba y, por tanto, el foco de la preparación."
+    ]
+   },
+   {
+    "h": "La inscripción: tres decisiones irreversibles",
+    "p": [
+     "El Número de Identificación Personal (NIP) cuesta 5,7 UVB y no es reembolsable. La inscripción es única. El correo electrónico personal registrado es obligatorio e inmodificable, y por él se comunican todas las novedades del proceso (art. 6, literales b y c). Un error en cualquiera de estas decisiones no admite corrección posterior."
+    ]
+   },
+   {
+    "h": "Reclamar a tiempo y ante quien corresponde",
+    "p": [
+     "Hay tres momentos de reclamación. Frente al listado de habilitados, ante la ETC. Frente a la información de experiencia, zona y movimientos, únicamente ante la ETC, que debe actualizar su sistema. Frente a los resultados, dentro de los cinco días hábiles siguientes a su publicación, por la plataforma o por el medio físico informado; la prueba pedagógica y la autoevaluación se reclaman ante la universidad. La respuesta llega en un plazo de 45 días y contra ella no procede recurso (arts. 12 y 16).",
+     "Las reclamaciones extemporáneas o presentadas por un medio distinto no se atienden. Por eso, el cronograma de la convocatoria debe estar en la agenda del educador desde el primer día."
+    ]
+   },
+   {
+    "h": "Después de superar la evaluación",
+    "p": [
+     "Superada la evaluación, la ETC tiene treinta días calendario para expedir el acto administrativo de ascenso o reubicación, siempre que se acrediten todos los requisitos (art. 17). Los títulos obtenidos en el exterior deben estar convalidados. El título para el ascenso puede radicarse hasta el día en que vence la etapa de expedición del acto. Los educadores del grado 1 que acrediten título profesional pueden ascender al grado 2, y si además acreditan maestría o doctorado afín, al grado 3 (art. 17, parágrafos 1 y 2)."
+    ]
+   }
+  ],
+  "niv": null,
+  "caso": null,
+  "taller": [
+   "Revise su historia laboral en el sistema de la ETC: fecha de posesión en periodo de prueba, situaciones administrativas, zona de la sede y movimientos previos.",
+   "Elabore su propio cronograma con las fechas de la convocatoria cuando se publique, incluidas las de reclamación.",
+   "Analice en grupo un caso de exclusión por requisitos y redacte una reclamación fundamentada ante la ETC."
+  ],
+  "ver": [
+   "¿Desde qué fecha se cuentan los tres años de servicio efectivo y hasta cuándo?",
+   "¿Ante quién se reclama un error en la zona de desempeño?",
+   "¿Qué ocurre si supera la evaluación pero no radica a tiempo el título de maestría?"
+  ],
+  "src": [
+   "res18987",
+   "ley1278"
+  ]
+ },
+ {
+  "id": "m2",
+  "n": "Módulo 2",
+  "t": "Instrumentos, puntaje y formato de la prueba",
+  "h": 3,
+  "prop": "Comprender cómo se construye el puntaje de cien puntos y cómo funcionan las preguntas de la prueba pedagógica, para orientar el estudio hacia lo que realmente decide el resultado.",
+  "res": [
+   "Calcula el puntaje que aportan sus instrumentos de trayectoria y el que necesita en la prueba pedagógica.",
+   "Describe el formato de la prueba: casos situacionales y opciones graduadas por niveles de desempeño.",
+   "Aplica una estrategia de lectura de las opciones basada en los criterios de la rúbrica."
+  ],
+  "sec": [
+   {
+    "h": "Cien puntos, cinco instrumentos",
+    "p": [
+     "La prueba pedagógica aporta hasta 45 puntos; la experiencia, entre 14 y 20; la zona de desempeño, entre 12 y 15; los movimientos en el escalafón, entre 7 y 15; y la autoevaluación, hasta 5 (Resolución 018987 de 2025, arts. 10 a 14). Son candidatos quienes obtienen más de 80 puntos (art. 15).",
+     "Los instrumentos de trayectoria tienen un efecto redistributivo explícito: favorecen a quienes trabajan en zonas rurales de difícil acceso y a quienes han tenido menos movimientos. Según su trayectoria, un educador necesita en la prueba pedagógica entre más de 25 y más de 42 puntos sobre 45. Use la calculadora del curso para conocer su meta."
+    ]
+   },
+   {
+    "h": "Cómo son las preguntas",
+    "p": [
+     "En el proceso de 2025 la prueba se aplicó el 22 de febrero de 2026, en una sesión de cuatro horas. Para el cargo de docente de básica secundaria y media tuvo 92 preguntas, según la guía orientadora divulgada para ese proceso; en el proceso anterior (2024), la del cargo de coordinador tuvo 96 (Universidad de Antioquia, 2024).",
+     "Cada pregunta presenta una situación, un enunciado y cuatro opciones. Las guías orientadoras advierten que no hay respuestas correctas o incorrectas en sentido estricto: cada opción corresponde a un nivel de desempeño (avanzado, satisfactorio, mínimo o inferior) y se puntúa en consecuencia. Escoger la opción satisfactoria no es un error, pero suma menos que escoger la avanzada."
+    ]
+   },
+   {
+    "h": "Una estrategia para leer las opciones",
+    "p": [
+     "Como las cuatro opciones suelen ser plausibles, la diferencia está en la calidad de la actuación. La rúbrica de la ECDF permite reconocer los rasgos de cada nivel: la opción inferior desconoce el contexto o no actúa; la mínima cumple formalmente, sin intención de transformar; la satisfactoria actúa con pertinencia, pero de manera parcial, ocasional o tardía; la avanzada actúa de manera oportuna, sustentada en evidencias, articulada con el contexto, la institución y la participación de los estudiantes.",
+     "Al leer, pregúntese por cada opción: ¿parte de evidencias del caso?, ¿considera el contexto?, ¿involucra a los estudiantes o a la comunidad?, ¿es coherente con el PEI y la norma?, ¿transforma la práctica o solo responde al síntoma? La opción que responde afirmativamente a más preguntas suele ser la de nivel avanzado."
+    ]
+   },
+   {
+    "h": "La gramática de los niveles",
+    "p": [
+     "Leída en conjunto, la rúbrica sigue un patrón regular que permite reconocer el nivel de una opción sin memorizar los 21 aspectos. En el nivel avanzado, el docente conoce a fondo, articula, combina, promueve, prevé y sustenta: sus actuaciones integran el contexto, los propósitos, la evaluación y la participación. En el satisfactorio aparecen los cuantificadores de la parcialidad: algunos recursos, parcialmente coherente, la mayoría de los estudiantes, en algunas ocasiones, no siempre. En el mínimo, el docente reconoce o conoce, pero no articula, no incorpora o no responde oportunamente: hay conciencia del problema sin acción pedagógica consecuente. En el inferior, el docente desconoce, no participa, no establece o no atiende (MEN e ICFES, 2015).",
+     "Esta gramática tiene una consecuencia práctica para la prueba. La distancia entre la opción mínima y la satisfactoria es la distancia entre saber y hacer; la distancia entre la satisfactoria y la avanzada es la distancia entre hacer algo y hacerlo de manera integral, oportuna y sostenida. Por eso, ante dos opciones pertinentes, conviene preguntarse cuál articula más dimensiones del caso (estudiantes, familias, institución, disciplina, evaluación) y cuál deja menos cosas sin atender."
+    ]
+   },
+   {
+    "h": "La autoevaluación no es un trámite",
+    "p": [
+     "La autoevaluación aporta hasta cinco puntos y la universidad no modifica la valoración del educador (art. 11). Es el único instrumento que depende enteramente de su juicio. El módulo 7 la aborda como ejercicio de reflexión honesta."
+    ]
+   }
+  ],
+  "niv": {
+   "sub": "Rasgos generales de cada nivel, según la gramática de la rúbrica",
+   "f": [
+    [
+     "Avanzado",
+     "Conoce a fondo y articula: integra en su actuación el contexto, los propósitos, la evaluación y la participación de estudiantes y familias; prevé, combina recursos y sustenta sus decisiones."
+    ],
+    [
+     "Satisfactorio",
+     "Actúa con pertinencia, pero de manera parcial: atiende algunas condiciones, involucra a la mayoría, lo hace en algunas ocasiones o no siempre logra el efecto buscado."
+    ],
+    [
+     "Mínimo",
+     "Reconoce o conoce la situación, la norma o la necesidad, pero no la articula en su práctica ni actúa oportunamente."
+    ],
+    [
+     "Inferior",
+     "Desconoce el contexto, la norma o las necesidades de los estudiantes; no participa, no establece acuerdos o no atiende la situación."
+    ]
+   ]
+  },
+  "caso": null,
+  "taller": [
+   "Calcule con la calculadora del curso su puntaje de trayectoria y su meta en la prueba pedagógica.",
+   "Tome tres casos del simulacro de entrada y clasifique cada opción en uno de los cuatro niveles, justificando su decisión con los rasgos de la tabla.",
+   "Subraye en cuatro aspectos de la rúbrica (módulos 3 a 6) los verbos y cuantificadores que cambian de un nivel a otro, y construya su propia lista de marcadores.",
+   "Discuta en grupo qué rasgo distingue con más frecuencia la opción avanzada de la satisfactoria."
+  ],
+  "ver": [
+   "¿Cuántos puntos necesita en la prueba pedagógica si tiene 9 años de servicio, trabaja en zona rural de no difícil acceso y tiene un movimiento previo?",
+   "¿Por qué las guías afirman que no hay respuestas correctas o incorrectas?",
+   "¿Qué distingue una opción satisfactoria de una avanzada?",
+   "¿Qué distingue, según la gramática de la rúbrica, una opción mínima de una satisfactoria?"
+  ],
+  "src": [
+   "res18987",
+   "guiaudea",
+   "geard2026",
+   "rubrica"
+  ]
+ },
+ {
+  "id": "m3",
+  "n": "Módulo 3",
+  "t": "Contexto de la práctica educativa y pedagógica",
+  "h": 8,
+  "prop": "Desarrollar la capacidad de leer el contexto social, económico, cultural, institucional y profesional como condición y como contenido de la práctica, y de reconocer las actuaciones que la rúbrica valora en el nivel avanzado.",
+  "res": [
+   "Identifica en una situación las condiciones sociales, económicas y culturales que afectan el aprendizaje y los recursos que ofrece el territorio.",
+   "Distingue en los seis aspectos de la rúbrica las actuaciones de nivel avanzado, satisfactorio, mínimo e inferior.",
+   "Relaciona su práctica con el PEI, los recursos institucionales, la participación de las familias y las comunidades profesionales."
+  ],
+  "sec": [
+   {
+    "h": "Contexto social, económico y cultural: tres aspectos",
+    "p": [
+     "La rúbrica desagrega este componente en tres aspectos: la comprensión y apropiación de las especificidades del contexto, con sus posibilidades y limitantes; la flexibilidad de la práctica frente al entorno y las necesidades de los estudiantes; y el diseño de estrategias para vincular a las familias en la formación (MEN e ICFES, 2015). En el primero, el nivel avanzado exige un amplio conocimiento de las características sociales, económicas y culturales de los estudiantes y del entorno, e identificar distintos tipos de recursos locales, regionales o nacionales con sus posibilidades y limitaciones; el inferior los desconoce.",
+     "El segundo aspecto introduce la distinción más útil para la prueba: el docente de nivel mínimo reconoce las condiciones del entorno o las necesidades de sus estudiantes, aunque no las articula en su práctica; el avanzado las tiene en cuenta y las articula. El tercero amplía la noción de familia a padres, acudientes, cuidadores, tutores y hermanos, y remite a los artículos 5 y 13 de la Ley 115 de 1994: el nivel avanzado promueve estrategias acordes con las características de las familias, mientras el mínimo reconoce su importancia sin generar estrategias.",
+     "Leer el contexto no es describirlo ni lamentarlo. Es convertirlo en mediación pedagógica: el ciclo de creciente y bajante del río, la economía del barequeo o del comercio fronterizo, la tradición oral o las lenguas propias son, a la vez, condiciones que hay que considerar y contenidos desde los cuales se puede enseñar."
+    ]
+   },
+   {
+    "h": "Contexto institucional y profesional: tres aspectos",
+    "p": [
+     "El segundo componente agrupa la recursividad en el uso de los materiales disponibles, la participación en la comunidad profesional y la correspondencia de la práctica con el PEI (MEN e ICFES, 2015). En el primero, la frontera entre el satisfactorio y el avanzado está en la combinación: ambos conocen los recursos de la institución y sus límites, pero solo el avanzado conoce también los del entorno y combina distintos materiales para potenciar su uso pedagógico.",
+     "La participación profesional se describe con amplitud: círculos pedagógicos, redes académicas, reuniones de área, comunidades de aprendizaje, diálogo con colegas y encuentros académicos. El nivel avanzado no solo participa, dentro y fuera de la institución, sino que promueve espacios de reflexión e intercambio; el mínimo muestra interés, pero no se involucra. En cuanto al PEI, que según el artículo 73 de la Ley 115 de 1994 orienta la acción de toda la institución, el avanzado genera propuestas para desarrollarlo, incorpora estrategias coherentes con sus principios y con el perfil del estudiante, y aporta al sentido de pertenencia; el mínimo conoce el PEI, pero no lo incorpora."
+    ]
+   },
+   {
+    "h": "Cómo aparece este criterio en los casos de la prueba",
+    "p": [
+     "Los casos de contexto suelen presentar una condición del territorio (inundaciones, trabajo infantil, migración, brecha digital, conflicto armado, diversidad étnica y lingüística) y una práctica que no la considera. Las opciones se escalonan de manera reconocible: la inferior ignora la condición o la sanciona; la mínima la reconoce, pero mantiene la planeación sin cambios o traslada la responsabilidad a la familia o a otra instancia; la satisfactoria ajusta un elemento, como un horario o una tarea; la avanzada reorganiza la práctica a partir de la condición, aprovecha recursos del entorno y vincula a la comunidad sin rebajar las expectativas de aprendizaje.",
+     "En los casos institucionales, la tensión típica opone el PEI declarado a la costumbre del equipo. Las opciones que se acomodan a lo que hacen los colegas o a la presión externa se ubican en niveles bajos; las que impulsan la reflexión colectiva con evidencias y proponen desde el horizonte institucional, en el avanzado."
+    ]
+   },
+   {
+    "h": "Una lectura crítica del contexto",
+    "p": [
+     "Desde una perspectiva crítica e intercultural, el contexto no es un fondo neutro. Está atravesado por desigualdades (brecha digital, trabajo infantil, violencia armada, migración) y por diversidades (pueblos indígenas, comunidades negras, afrocolombianas, raizales y palenqueras, población campesina, migrante y de frontera). La actuación avanzada evita dos errores simétricos: la indiferencia, que trata a todos igual, y el déficit, que reduce las expectativas por las condiciones del entorno. El enfoque diferencial y el reconocimiento de los derechos étnicos (Ley 70 de 1993; Decreto 804 de 1995) son referentes obligados.",
+     "La rúbrica habla de recursos «a nivel local, regional o nacional». En la Región Caribe, y en particular en la Depresión Momposina, esos recursos incluyen saberes anfibios sobre el río y las ciénagas, oficios tradicionales, organizaciones comunitarias y programas institucionales de gestión del riesgo. Reconocerlos como conocimiento, y no solo como paisaje, es lo que distingue una práctica situada de una práctica que se limita a mencionar el territorio."
+    ]
+   }
+  ],
+  "niv": {
+   "sub": "Síntesis de niveles del criterio, según la rúbrica",
+   "f": [
+    [
+     "Avanzado",
+     "Conoce a fondo el contexto y los recursos locales, regionales y nacionales; articula las condiciones del entorno en su práctica; promueve estrategias para vincular a las familias; combina recursos; promueve espacios de reflexión profesional y genera propuestas para desarrollar el PEI."
+    ],
+    [
+     "Satisfactorio",
+     "Conoce el contexto e identifica algunos recursos; articula algunas condiciones; promueve algunas estrategias con familias; participa ocasionalmente en comunidades profesionales; incorpora estrategias parcialmente coherentes con el PEI."
+    ],
+    [
+     "Mínimo",
+     "Tiene escaso conocimiento del contexto; reconoce las condiciones del entorno y la importancia de las familias, pero no las articula ni genera estrategias; conoce el PEI sin incorporarlo; muestra interés en las comunidades profesionales sin involucrarse."
+    ],
+    [
+     "Inferior",
+     "Desconoce el contexto, las necesidades de los estudiantes, la importancia de las familias, las posibilidades de los recursos, las comunidades profesionales y el PEI."
+    ]
+   ]
+  },
+  "caso": {
+   "t": "Usted es docente de Ciencias Naturales en una sede rural de Pinillos (Bolívar), en la Depresión Momposina. Cada año, la creciente del Brazo de Loba inunda los caminos y la asistencia cae durante varias semanas. Las familias viven de la pesca y del cultivo en playones. La institución tiene un pequeño laboratorio que casi no se usa y un PEI con énfasis agroambiental que pocos docentes conocen.",
+   "q": [
+    "¿Qué condiciones del contexto afectan el aprendizaje y qué recursos ofrece el territorio?",
+    "Redacte cuatro actuaciones posibles del docente, una por cada nivel de desempeño.",
+    "¿Cómo podría el énfasis agroambiental del PEI orientar su respuesta?"
+   ]
+  },
+  "taller": [
+   "Elabore una cartografía de su contexto: condiciones sociales, económicas y culturales, recursos de la comunidad y de la institución, y organizaciones con las que podría trabajar.",
+   "Revise el PEI de su institución e identifique dos decisiones de su práctica que lo desarrollan y una que lo contradice.",
+   "Ubique su práctica en cada uno de los seis aspectos de la rúbrica y escriba una evidencia que sustente cada ubicación.",
+   "Resuelva el simulacro del componente 1 y analice en grupo las opciones que eligió."
+  ],
+  "ver": [
+   "¿Qué seis aspectos componen el criterio de contexto en la rúbrica?",
+   "¿Qué distingue el nivel mínimo del avanzado en el aspecto de flexibilidad frente al entorno?",
+   "¿Qué agrega el nivel avanzado al satisfactorio en el uso de los materiales disponibles?",
+   "¿Por qué rebajar las expectativas por las condiciones del entorno no es una actuación avanzada?"
+  ],
+  "src": [
+   "rubrica",
+   "ley115",
+   "ley70",
+   "res18987"
+  ],
+  "rub": {
+   "nota": "Descripciones tomadas de la rúbrica preliminar de la ECDF para docentes de aula (MEN e ICFES, 2015), condensadas sin alterar su sentido. El marco de la Resolución 018987 de 2025 conserva los criterios y componentes; la rúbrica es un referente formativo y no el instrumento oficial de calificación del proceso vigente.",
+   "a": [
+    {
+     "c": "Contexto social, económico y cultural",
+     "a": "El docente demuestra comprensión y apropiación de las especificidades de su contexto, sus posibilidades y limitantes.",
+     "n": [
+      "Demuestra amplio conocimiento de las características sociales, económicas y culturales de sus estudiantes y del entorno de la institución. Identifica distintos tipos de recursos a nivel local, regional o nacional que puede utilizar en su práctica, reconociendo sus posibilidades y limitaciones.",
+      "Demuestra conocimiento de las características sociales, económicas y culturales de los estudiantes y del entorno. Identifica algunos recursos locales, regionales o nacionales que puede utilizar, reconociendo sus posibilidades.",
+      "Demuestra escaso conocimiento de las características sociales, económicas y culturales de los estudiantes, del entorno y de los recursos locales, regionales o nacionales para su práctica.",
+      "Desconoce las características sociales, económicas y culturales de los estudiantes y los recursos locales, regionales o nacionales para el desarrollo de su práctica."
+     ]
+    },
+    {
+     "c": "Contexto social, económico y cultural",
+     "a": "La práctica del docente muestra flexibilidad con respecto a los aspectos fundamentales del entorno y las necesidades de sus estudiantes.",
+     "n": [
+      "Tiene en cuenta las condiciones del entorno y las necesidades de los estudiantes y las articula en su práctica educativa y pedagógica.",
+      "Tiene en cuenta algunas de las condiciones del entorno o las necesidades de los estudiantes, y las articula en su práctica.",
+      "Reconoce las condiciones del entorno o las necesidades de los estudiantes, aunque no las articula en su práctica.",
+      "Desconoce las condiciones del entorno de los estudiantes y sus necesidades."
+     ]
+    },
+    {
+     "c": "Contexto social, económico y cultural",
+     "a": "El docente diseña estrategias para tratar de vincular a las familias en el proceso de formación de los estudiantes.",
+     "n": [
+      "Reconoce que la participación de las familias (padres, acudientes, cuidadores, hermanos) favorece la enseñanza y el aprendizaje, y promueve estrategias acordes con sus características para vincularlas con la formación integral (Ley 115 de 1994, arts. 5 y 13).",
+      "Reconoce la importancia de la participación de las familias y promueve algunas estrategias para vincularlas con la formación integral.",
+      "Reconoce la importancia de la participación de las familias, aunque no genera estrategias para su participación.",
+      "Desconoce la importancia de la participación de las familias en los procesos de enseñanza y aprendizaje."
+     ]
+    },
+    {
+     "c": "Contexto institucional y profesional",
+     "a": "El docente es recursivo en el uso de materiales disponibles para el desarrollo de su práctica.",
+     "n": [
+      "Conoce los materiales y recursos educativos disponibles en su institución y en el entorno, identifica sus posibilidades y limitaciones, y combina distintos materiales y recursos para potenciar su uso pedagógico.",
+      "Conoce los materiales y recursos disponibles en su institución e identifica sus posibilidades de uso pedagógico y sus limitaciones.",
+      "Conoce algunos materiales y recursos disponibles en su institución e identifica sus posibilidades de uso pedagógico.",
+      "Conoce algunos materiales o recursos disponibles en su institución, pero no identifica sus posibilidades de uso pedagógico."
+     ]
+    },
+    {
+     "c": "Contexto institucional y profesional",
+     "a": "El docente participa en su comunidad profesional a nivel individual, grupal, institucional o regional (círculos pedagógicos, redes académicas, reuniones de área, comunidades de aprendizaje, diálogo con colegas, encuentros académicos).",
+     "n": [
+      "Promueve espacios de reflexión e intercambio académico sobre la formación integral en la institución, y participa de manera individual o grupal en comunidades profesionales de aprendizaje y práctica docente dentro y fuera del ámbito institucional.",
+      "Participa en algunas actividades de reflexión e intercambio académico de la institución, y de forma ocasional en algunas comunidades profesionales dentro y fuera de ella.",
+      "Participa ocasionalmente en actividades de reflexión e intercambio en la institución; aunque muestra interés por las comunidades profesionales, no se involucra en ellas.",
+      "No participa en actividades de reflexión e intercambio académico como parte de su práctica y desconoce la existencia de comunidades profesionales más allá de la institución."
+     ]
+    },
+    {
+     "c": "Contexto institucional y profesional",
+     "a": "La práctica del docente está en correspondencia con los propósitos planteados en el PEI.",
+     "n": [
+      "Genera propuestas para desarrollar los propósitos del PEI en su práctica, incorpora estrategias coherentes con los principios y fines de la institución y con el perfil del estudiante, y realiza acciones que aportan al sentido de pertenencia institucional.",
+      "Reconoce la importancia de desarrollar los propósitos del PEI, incorpora estrategias parcialmente coherentes con los principios, los fines y el perfil del estudiante, y aporta al sentido de pertenencia.",
+      "Conoce los propósitos, principios y fines del PEI y el perfil del estudiante, pero no los incorpora en su práctica ni promueve el sentido de pertenencia.",
+      "Desconoce los propósitos, principios y fines del PEI y el perfil del estudiante, y no promueve el sentido de pertenencia institucional."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "m4",
+  "n": "Módulo 4",
+  "t": "Reflexión y planeación de la práctica",
+  "h": 8,
+  "prop": "Fortalecer la formulación de propósitos pertinentes y la construcción de propuestas pedagógicas y disciplinares coherentes, sustentadas en evidencias de los aprendizajes y en los referentes curriculares.",
+  "res": [
+   "Formula propósitos claros, derivados del diagnóstico y coherentes con la propuesta de evaluación.",
+   "Articula los contenidos con el plan de estudios y los organiza según las características y diferencias del grupo.",
+   "Sustenta su propuesta en el lenguaje de la disciplina y en principios pedagógicos, y reflexiona sobre ella mediante el diálogo con colegas."
+  ],
+  "sec": [
+   {
+    "h": "Pertinencia de los propósitos: tres aspectos",
+    "p": [
+     "La rúbrica desagrega este componente en tres aspectos: el establecimiento de propósitos claros, la articulación de los contenidos con el plan de estudios institucional y la organización del conocimiento disciplinar a partir del nivel de los estudiantes (MEN e ICFES, 2015). El primero exige, en el nivel avanzado, que los propósitos consideren las características de los estudiantes, se articulen con la disciplina y sean coherentes con la propuesta de evaluación. El satisfactorio cumple las dos primeras condiciones, pero solo algunos propósitos son coherentes con la evaluación: la coherencia entre lo que se propone y lo que se evalúa es la bisagra entre ambos niveles.",
+     "El plan de estudios aparece como referente obligado: el avanzado lo usa para definir y organizar los contenidos y los articula con su práctica; el satisfactorio usa algunos de sus elementos, pero no siempre los articula; el inferior define los contenidos sin tenerlo en cuenta. El tercer aspecto gradúa la articulación con la diversidad del grupo: total, parcial, ausente o ignorada.",
+     "Un propósito pertinente responde a una necesidad evidenciada (resultados diagnósticos, producciones de los estudiantes, evaluaciones externas), se ancla en los referentes nacionales (Estándares Básicos de Competencias, Derechos Básicos de Aprendizaje, lineamientos y orientaciones curriculares) y se formula como desempeño observable. «Que los estudiantes conozcan» rara vez es un propósito avanzado; «que interpreten, resuelvan y argumenten a partir de» sí lo es."
+    ]
+   },
+   {
+    "h": "Propuesta pedagógica y disciplinar: dos aspectos",
+    "p": [
+     "El segundo componente comprende la reflexión permanente sobre la práctica y el dominio pedagógico y disciplinar (MEN e ICFES, 2015). La reflexión de nivel avanzado se apoya en tres fuentes: la formación, la experiencia y el diálogo pedagógico, y se traduce en cambios sustentados, en actualización continua y en la valoración del impacto de la práctica en el contexto institucional y social. El nivel mínimo se define por la ausencia del diálogo: el docente usa su formación y experiencia, pero rara vez discute su práctica con otros.",
+     "El dominio pedagógico y disciplinar exige definir las estrategias desde el lenguaje y las categorías de la disciplina, y sustentar la práctica en perspectivas pedagógicas cuyas limitaciones y alcances el docente evalúa. El nivel mínimo conoce la disciplina, pero no la vincula con sus estrategias. Esta exigencia tiene una consecuencia concreta: una actividad atractiva, pero ajena a la naturaleza de la disciplina (memorizar en ciencias lo que debería indagarse, copiar en lenguaje lo que debería escribirse con un propósito), no alcanza el nivel avanzado.",
+     "La coherencia interna es el criterio decisivo. Una propuesta con una excelente actividad de apertura y una salida de campo bien organizada, pero sin momentos de construcción conceptual ni criterios de evaluación, no alcanza el nivel avanzado. La pregunta que hay que hacerse siempre es: ¿cómo pasarán los estudiantes de la experiencia a la comprensión, y cómo sabré que lo lograron?"
+    ]
+   },
+   {
+    "h": "Cómo aparece este criterio en los casos de la prueba",
+    "p": [
+     "Los casos de planeación suelen presentar un propósito del plan de área y una evidencia que lo pone en cuestión: un diagnóstico, resultados de pruebas externas, intereses de los estudiantes o una condición del contexto. Las opciones se escalonan así: la inferior mantiene el propósito sin considerar la evidencia; la mínima agrega actividades de refuerzo o motivación sin modificar el propósito; la satisfactoria reformula el propósito, pero no lo conecta con la evaluación o con la disciplina; la avanzada lo reformula como desempeño, lo ancla en el contexto y en los referentes curriculares y prevé cómo se evaluará.",
+     "En los casos de propuesta, la clave suele estar en lo que falta: momentos de formalización, criterios de evaluación conocidos por los estudiantes, articulación entre áreas o ajustes para la diversidad. La opción avanzada no reemplaza lo que funciona; lo completa."
+    ]
+   },
+   {
+    "h": "Planear desde la diversidad",
+    "p": [
+     "Planear para un grupo real implica reconocer la heterogeneidad: diferentes puntos de partida, ritmos, lenguas y condiciones. El Decreto 1421 de 2017 introduce el diseño universal para el aprendizaje y los Planes Individuales de Ajustes Razonables (PIAR) como parte de la planeación. Una propuesta avanzada formula propósitos comunes y diferencia los apoyos, sin segregar ni rebajar las expectativas.",
+     "Desde una perspectiva crítica, la exigencia de articular los propósitos con el plan de estudios convive con una tensión: los planes institucionales suelen copiar referentes nacionales sin adecuarlos al territorio. La rúbrica pide usar el plan de estudios como referente, no obedecerlo mecánicamente; el docente avanzado lo articula con las características de su grupo y, cuando es necesario, propone su revisión en las instancias colegiadas."
+    ]
+   }
+  ],
+  "niv": {
+   "sub": "Síntesis de niveles del criterio, según la rúbrica",
+   "f": [
+    [
+     "Avanzado",
+     "Establece propósitos según las características de sus estudiantes, articulados con la disciplina y coherentes con la evaluación; usa el plan de estudios y lo articula con su práctica; organiza el conocimiento según la diversidad del grupo; reflexiona con su formación, su experiencia y el diálogo pedagógico; sustenta sus estrategias en la disciplina y en principios pedagógicos."
+    ],
+    [
+     "Satisfactorio",
+     "Sus propósitos consideran a los estudiantes y la disciplina, pero solo algunos son coherentes con la evaluación; usa elementos del plan de estudios sin articularlos siempre; atiende parcialmente la diversidad; reflexiona y se actualiza en algunas ocasiones."
+    ],
+    [
+     "Mínimo",
+     "Considera algunas características de sus estudiantes; usa de manera limitada el plan de estudios; no articula los contenidos con el grupo; rara vez recurre al diálogo pedagógico; conoce la disciplina, pero no la vincula con sus estrategias."
+    ],
+    [
+     "Inferior",
+     "Diseña propósitos sin considerar a sus estudiantes ni la evaluación; ignora el plan de estudios; no reflexiona ni se actualiza; muestra limitaciones en el lenguaje y las categorías de la disciplina."
+    ]
+   ]
+  },
+  "caso": {
+   "t": "Usted es docente de Matemáticas en grado séptimo en Cartagena. El diagnóstico muestra que los estudiantes operan con números enteros, pero no interpretan situaciones de cambio (temperaturas, saldos, alturas sobre el nivel del mar). El plan de estudios ubica en el periodo los números racionales. Muchos estudiantes trabajan los fines de semana en el comercio turístico del centro histórico.",
+   "q": [
+    "Formule un propósito pertinente para el periodo y explique por qué lo es.",
+    "Diseñe una secuencia de tres momentos coherente con ese propósito, con sus criterios de evaluación.",
+    "Redacte una versión de nivel mínimo y una de nivel inferior del mismo propósito, y explique qué les falta."
+   ]
+  },
+  "taller": [
+   "Tome un plan de clase propio y evalúe la coherencia entre propósitos, actividades y evaluación con los cinco aspectos de la rúbrica.",
+   "Reformule tres propósitos de su plan de área para que respondan a evidencias, se formulen como desempeños y se correspondan con un criterio de evaluación.",
+   "Presente su planeación a un colega y registre qué cambiaría a partir del diálogo pedagógico.",
+   "Resuelva el simulacro del componente 2 y discuta en grupo los casos en los que eligió la opción satisfactoria."
+  ],
+  "ver": [
+   "¿Qué cinco aspectos componen el criterio de reflexión y planeación en la rúbrica?",
+   "¿Qué condición separa el nivel satisfactorio del avanzado en el aspecto «propósitos claros»?",
+   "¿Qué fuente de reflexión falta en el nivel mínimo?",
+   "¿Por qué «que los estudiantes conozcan» rara vez es un propósito avanzado?"
+  ],
+  "src": [
+   "rubrica",
+   "decreto1421",
+   "estandares"
+  ],
+  "rub": {
+   "nota": "Descripciones tomadas de la rúbrica preliminar de la ECDF para docentes de aula (MEN e ICFES, 2015), condensadas sin alterar su sentido. El marco de la Resolución 018987 de 2025 conserva los criterios y componentes; la rúbrica es un referente formativo y no el instrumento oficial de calificación del proceso vigente.",
+   "a": [
+    {
+     "c": "Pertinencia de los propósitos pedagógicos y disciplinares",
+     "a": "El docente establece propósitos claros en su práctica educativa y pedagógica.",
+     "n": [
+      "Establece los propósitos teniendo en cuenta las características de sus estudiantes; los define de forma articulada con la disciplina y son coherentes con la propuesta de evaluación de los aprendizajes.",
+      "Establece los propósitos teniendo en cuenta las características de sus estudiantes y los articula con la disciplina, pero solo algunos son coherentes con la propuesta de evaluación.",
+      "Establece los propósitos teniendo en cuenta algunas características de sus estudiantes; están parcialmente articulados con la disciplina y no son coherentes con la evaluación.",
+      "Diseña los propósitos sin tener en cuenta las características de sus estudiantes; están desarticulados de la disciplina y no son coherentes con la evaluación."
+     ]
+    },
+    {
+     "c": "Pertinencia de los propósitos pedagógicos y disciplinares",
+     "a": "Los contenidos se orientan y articulan con el plan de estudios de la institución educativa.",
+     "n": [
+      "Utiliza el plan de estudios como referente para definir y organizar los contenidos de su curso y los articula con el desarrollo de su práctica.",
+      "Utiliza elementos del plan de estudios como referente para definir y organizar los contenidos, pero no siempre los articula con su práctica.",
+      "Utiliza de manera limitada el plan de estudios como referente y no articula los contenidos con el desarrollo de su práctica.",
+      "Define los contenidos de su curso sin tener en cuenta el plan de estudios de su institución."
+     ]
+    },
+    {
+     "c": "Pertinencia de los propósitos pedagógicos y disciplinares",
+     "a": "El docente organiza el conocimiento disciplinar a partir del nivel de sus estudiantes.",
+     "n": [
+      "Organiza el conocimiento disciplinar articulando los contenidos con las características y diferencias de su grupo.",
+      "Organiza el conocimiento disciplinar articulando parcialmente los contenidos con las características y diferencias del grupo.",
+      "Organiza el conocimiento disciplinar sin articular los contenidos con las características y diferencias del grupo.",
+      "Organiza el conocimiento disciplinar sin tener en cuenta las características y diferencias de su grupo."
+     ]
+    },
+    {
+     "c": "Propuesta pedagógica y disciplinar",
+     "a": "El docente reflexiona permanentemente sobre su práctica educativa y pedagógica.",
+     "n": [
+      "Usa su formación, su experiencia y el diálogo pedagógico para analizar, sustentar y transformar su práctica; muestra interés en actualizarse continuamente y valora el impacto de su práctica en el contexto institucional y social.",
+      "En algunas ocasiones usa su formación, su experiencia y el diálogo pedagógico para transformar su práctica; muestra algún interés en actualizarse y valora el impacto de su práctica en la institución.",
+      "En algunas ocasiones usa su formación y experiencia para proponer cambios, pero rara vez recurre al diálogo pedagógico; muestra poco interés en actualizarse y reconoce de forma limitada el impacto de su práctica.",
+      "No tiene en cuenta su formación, su experiencia ni el diálogo pedagógico para proponer cambios; no muestra interés en actualizarse ni percibe el impacto de su práctica en los estudiantes."
+     ]
+    },
+    {
+     "c": "Propuesta pedagógica y disciplinar",
+     "a": "El docente demuestra dominio pedagógico y disciplinar.",
+     "n": [
+      "Define las estrategias de enseñanza teniendo en cuenta el lenguaje y las categorías de la disciplina; sustenta su práctica en perspectivas o principios pedagógicos y evalúa sus alcances y limitaciones.",
+      "Define algunas estrategias teniendo en cuenta aspectos del lenguaje y las categorías de la disciplina; usa adecuadamente perspectivas pedagógicas y reconoce solo algunos de sus alcances y limitaciones.",
+      "Manifiesta conocer el lenguaje y las categorías de la disciplina, pero no los vincula con sus estrategias; hace un uso limitado de perspectivas o principios pedagógicos.",
+      "Muestra limitaciones en el uso del lenguaje y las categorías de la disciplina, sin vínculo con sus estrategias ni con perspectivas pedagógicas."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "m5",
+  "n": "Módulo 5",
+  "t": "Praxis pedagógica",
+  "h": 8,
+  "prop": "Analizar las interacciones y los procesos didácticos del aula a la luz de la rúbrica, con énfasis en la participación de los estudiantes, la evaluación formativa y la atención a sus características.",
+  "res": [
+   "Reconoce interacciones que sostienen la comunicación, la participación y el interés de los estudiantes.",
+   "Selecciona estrategias, recursos y formas de evaluación formativa coherentes con la naturaleza de la disciplina y con los propósitos.",
+   "Considera las características sociales, culturales y emocionales y las diferencias de aprendizaje de sus estudiantes en el desarrollo de la clase."
+  ],
+  "sec": [
+   {
+    "h": "Interacción pedagógica: tres aspectos",
+    "p": [
+     "La rúbrica desagrega este componente en la comunicación permanente y adecuada con los estudiantes, las estrategias de participación que favorecen el aprendizaje y las estrategias que generan interés en las actividades de aula (MEN e ICFES, 2015). La comunicación de nivel avanzado se orienta a la formación integral dentro y fuera del aula, atiende las inquietudes de los estudiantes y emplea un lenguaje que favorece el aprendizaje. El nivel mínimo atiende a veces las inquietudes, pero con un lenguaje que no favorece el aprendizaje: la rúbrica reconoce así que el tono, la ironía o la descalificación son decisiones pedagógicas con efectos.",
+     "La participación se gradúa por cobertura y coherencia: todos los estudiantes involucrados en estrategias coherentes con los propósitos (avanzado), la mayoría (satisfactorio), solo algunos o con estrategias poco coherentes (mínimo), y escasa implicación con estrategias incoherentes (inferior). El interés, por su parte, depende de dos capacidades: plantear situaciones que mantengan a los estudiantes involucrados y leer la dinámica de la clase para hacer ajustes. El docente mínimo reconoce la dinámica, pero no ajusta.",
+     "Las interacciones de nivel avanzado tienen rasgos reconocibles: dan tiempo para pensar antes de responder, piden explicar procedimientos, convierten la divergencia y el error en objeto de análisis colectivo, protegen a quien se equivoca y valoran el proceso de pensamiento por encima de la respuesta esperada."
+    ]
+   },
+   {
+    "h": "Procesos didácticos: tres aspectos",
+    "p": [
+     "El segundo componente comprende la evaluación formativa, las estrategias metodológicas y los recursos, y el reconocimiento de las características de los estudiantes (MEN e ICFES, 2015). En evaluación, el nivel avanzado usa diversas estrategias y fuentes para evaluar y retroalimentar, y comparte y discute los criterios de evaluación con los estudiantes; el satisfactorio evalúa con diversas fuentes, pero retroalimenta solo en ocasiones y pocas veces discute los criterios. El Decreto 1290 de 2009 respalda esta exigencia al definir la evaluación como formativa y orientada a reorientar los procesos.",
+     "En metodología, la rúbrica introduce un criterio exigente: las estrategias deben ser coherentes con la naturaleza de la disciplina, y los recursos, digitales, análogos u otros, deben articularse con las actividades y el propósito de la clase. No basta usar tecnología o material concreto; importa para qué se usa. En el reconocimiento de los estudiantes, el avanzado considera sus características sociales, económicas y culturales, reconoce la diversidad de actitudes, creencias y emociones y atiende las diferencias de aprendizaje; el mínimo considera las características, pero no las involucra, y desconoce las emociones del grupo."
+    ]
+   },
+   {
+    "h": "Cómo aparece este criterio en los casos de la prueba",
+    "p": [
+     "Los casos de interacción suelen narrar un momento de clase: una pregunta inesperada, un error, una participación concentrada en pocos estudiantes, un silencio. La opción inferior ignora o descalifica; la mínima corrige o responde de manera directa y continúa con lo planeado; la satisfactoria acoge el momento, pero sin involucrar a todo el grupo o sin conectarlo con el propósito; la avanzada lo devuelve al grupo, lo convierte en objeto de pensamiento y lo articula con el propósito de la clase.",
+     "En los casos didácticos, la evidencia típica es una brecha entre lo que los estudiantes hacen (ejercicios, algoritmos, decodificación, cuestionarios literales) y lo que deberían lograr (problemas, comprensión, interpretación, producción con propósito). La opción avanzada cambia la estrategia según la naturaleza de la disciplina y hace visibles los criterios de evaluación; la satisfactoria agrega un elemento valioso, pero aislado."
+    ]
+   },
+   {
+    "h": "Didácticas específicas que la prueba suele indagar",
+    "p": [
+     "Los casos situacionales recorren las áreas y los niveles. Algunas ideas didácticas aparecen con frecuencia: la escritura como proceso (planear, escribir, revisar, reescribir); la enseñanza explícita de estrategias de comprensión lectora; la resolución de problemas como punto de partida de la matemática; la indagación en ciencias; el trabajo con fuentes diversas en ciencias sociales; las actividades rectoras de la educación inicial (juego, arte, literatura y exploración del medio); y la organización del aula multigrado en modelos flexibles como Escuela Nueva.",
+     "La expresión «naturaleza de la disciplina» merece una lectura crítica. Cada disciplina escolar tiene formas propias de producir y validar conocimiento: la argumentación con evidencias en ciencias sociales, la modelación en matemáticas, la indagación en ciencias naturales, la producción con propósito comunicativo en lenguaje. En contextos interculturales, esa naturaleza dialoga con otros sistemas de conocimiento; el docente avanzado no los subordina ni los folcloriza, sino que los pone en relación."
+    ]
+   }
+  ],
+  "niv": {
+   "sub": "Síntesis de niveles del criterio, según la rúbrica",
+   "f": [
+    [
+     "Avanzado",
+     "Interactúa dentro y fuera del aula con un lenguaje que favorece el aprendizaje; involucra a los estudiantes con estrategias coherentes con los propósitos y ajusta según la dinámica; evalúa y retroalimenta con diversas fuentes y discute los criterios; usa estrategias propias de la disciplina y recursos articulados; considera el contexto, las emociones y las diferencias del grupo."
+    ],
+    [
+     "Satisfactorio",
+     "Interactúa en clase, pero poco fuera de ella; involucra a la mayoría; hace algunos ajustes; retroalimenta en ocasiones y pocas veces discute los criterios; la mayor parte de la clase es coherente con la disciplina; generalmente considera las diferencias."
+    ],
+    [
+     "Mínimo",
+     "Atiende a veces las inquietudes con un lenguaje que no favorece el aprendizaje; solo algunos participan; reconoce la dinámica sin ajustar; usa pocas fuentes de evaluación; sus estrategias son poco coherentes con la disciplina; considera características sin involucrarlas."
+    ],
+    [
+     "Inferior",
+     "No atiende las inquietudes; no promueve la participación ni el interés; no evalúa ni retroalimenta; usa estrategias ajenas a la disciplina y recursos desarticulados; ignora las características de los estudiantes."
+    ]
+   ]
+  },
+  "caso": {
+   "t": "Usted orienta Lengua Castellana en grado noveno en Valledupar. Los estudiantes escriben reseñas de canciones vallenatas para el periódico escolar. Al revisar los borradores, encuentra opiniones sin argumentos y párrafos desordenados. La entrega al periódico es en dos semanas.",
+   "q": [
+    "Describa una interacción de retroalimentación de nivel avanzado y otra de nivel mínimo.",
+    "¿Qué estrategia didáctica permite que los estudiantes mejoren sus textos antes de la entrega?",
+    "¿Cómo integraría la autoevaluación y la coevaluación en el proceso?"
+   ]
+  },
+  "taller": [
+   "Grabe o reconstruya diez minutos de una clase propia y analice las interacciones con los tres aspectos de interacción pedagógica.",
+   "Diseñe una rúbrica de retroalimentación para una tarea de su área, discútala con sus estudiantes antes de usarla y registre los cambios que propongan.",
+   "Revise una secuencia propia: ¿qué estrategias son propias de la naturaleza de su disciplina y cuáles no?",
+   "Resuelva el simulacro del componente 3 y compare sus elecciones con las de sus colegas."
+  ],
+  "ver": [
+   "¿Qué seis aspectos componen el criterio de praxis pedagógica en la rúbrica?",
+   "Según la rúbrica, ¿qué diferencia el nivel satisfactorio del avanzado en la evaluación formativa?",
+   "¿Qué significa que una estrategia sea coherente con la naturaleza de la disciplina?",
+   "¿Por qué la retroalimentación sin oportunidad de reescritura suele ser insuficiente?"
+  ],
+  "src": [
+   "rubrica",
+   "decreto1290"
+  ],
+  "rub": {
+   "nota": "Descripciones tomadas de la rúbrica preliminar de la ECDF para docentes de aula (MEN e ICFES, 2015), condensadas sin alterar su sentido. El marco de la Resolución 018987 de 2025 conserva los criterios y componentes; la rúbrica es un referente formativo y no el instrumento oficial de calificación del proceso vigente.",
+   "a": [
+    {
+     "c": "Interacción pedagógica",
+     "a": "Hay una comunicación permanente y adecuada entre el docente y sus estudiantes.",
+     "n": [
+      "Sus interacciones con los estudiantes, en clase y en otros espacios de la institución, se orientan a fortalecer la formación integral; atiende sus inquietudes y emplea un lenguaje que favorece el aprendizaje.",
+      "Sus interacciones en clase fortalecen la formación integral, pero interactúa poco con los estudiantes en otros espacios; algunas veces atiende sus inquietudes con un lenguaje que favorece el aprendizaje.",
+      "Sus interacciones en clase se orientan generalmente a la enseñanza; muestra poca disposición fuera del aula y, aunque a veces atiende inquietudes, emplea un lenguaje que no favorece el aprendizaje.",
+      "Sus interacciones, en clase y fuera de ella, no se orientan a la formación integral, y no atiende las inquietudes de los estudiantes."
+     ]
+    },
+    {
+     "c": "Interacción pedagógica",
+     "a": "El docente propicia estrategias de participación de los estudiantes que favorecen su aprendizaje.",
+     "n": [
+      "Usa estrategias de participación coherentes con los propósitos de la clase, en las que los estudiantes están involucrados y que favorecen la enseñanza y el aprendizaje.",
+      "Usa estrategias de participación coherentes con los propósitos, en las que la mayoría de los estudiantes está involucrada.",
+      "Usa estrategias de participación poco coherentes con los propósitos o en las que solo algunos estudiantes se involucran.",
+      "Usa estrategias de participación no coherentes con los propósitos, en las que por lo general los estudiantes se involucran poco."
+     ]
+    },
+    {
+     "c": "Interacción pedagógica",
+     "a": "Utiliza estrategias que generan interés de los estudiantes en las actividades de aula.",
+     "n": [
+      "Plantea situaciones o actividades que mantienen a los estudiantes involucrados durante la clase y considera la dinámica que se genera para hacer ajustes que permitan cumplir los propósitos.",
+      "Plantea actividades que mantienen a los estudiantes involucrados durante parte de la clase y hace algunos ajustes según la dinámica.",
+      "Plantea actividades que solo involucran a unos pocos estudiantes; reconoce la dinámica de la clase, pero no hace ajustes.",
+      "No plantea actividades que promuevan la atención ni reconoce que la dinámica de la clase influye en el cumplimiento de sus propósitos."
+     ]
+    },
+    {
+     "c": "Procesos didácticos",
+     "a": "El docente utiliza estrategias de evaluación formativa en el proceso de enseñanza y aprendizaje.",
+     "n": [
+      "Usa diversas estrategias y fuentes (tareas, ejercicios en clase, evaluaciones escritas, exposiciones) para evaluar y retroalimentar a sus estudiantes, y comparte y discute con ellos los criterios de evaluación.",
+      "Usa estrategias y fuentes para evaluar; en algunas ocasiones retroalimenta y pocas veces comparte o discute los criterios de evaluación.",
+      "Usa algunas estrategias y fuentes para evaluar y muy pocas veces comparte y discute los criterios de evaluación.",
+      "No usa estrategias para evaluar y retroalimentar, ni comparte o discute los criterios de evaluación."
+     ]
+    },
+    {
+     "c": "Procesos didácticos",
+     "a": "El docente utiliza estrategias metodológicas y recursos educativos (digitales, análogos y otros) acordes con las finalidades del proceso de enseñanza y aprendizaje.",
+     "n": [
+      "Desarrolla la clase con estrategias coherentes con la naturaleza de la disciplina y usa recursos y materiales articulados con las actividades y el propósito de la clase.",
+      "Desarrolla la mayor parte de la clase con estrategias coherentes con la disciplina y usa recursos generalmente articulados con las actividades y el propósito.",
+      "Usa estrategias poco coherentes con la naturaleza de la disciplina; los recursos no siempre se articulan con las actividades y el propósito.",
+      "Usa estrategias que no tienen en cuenta la naturaleza de la disciplina; los recursos están desarticulados de las actividades y el propósito."
+     ]
+    },
+    {
+     "c": "Procesos didácticos",
+     "a": "El docente reconoce las características y particularidades de los estudiantes en el desarrollo de su práctica.",
+     "n": [
+      "Considera las características sociales, económicas y culturales de los estudiantes, reconoce la diversidad de actitudes, creencias y emociones, y tiene en cuenta las diferencias de aprendizaje del grupo para lograr los propósitos.",
+      "Generalmente considera características sociales, económicas o culturales, reconoce la diversidad de actitudes, creencias y emociones y, la mayoría de las veces, tiene en cuenta las diferencias del grupo.",
+      "Considera características sociales, económicas o culturales, pero no las involucra en su práctica; desconoce las actitudes, creencias y emociones del grupo y atiende las diferencias de manera limitada.",
+      "Desarrolla su práctica sin tener en cuenta las características sociales, económicas o culturales, las actitudes, creencias y emociones, ni las diferencias de sus estudiantes."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "m6",
+  "n": "Módulo 6",
+  "t": "Ambiente en el aula e institucional",
+  "h": 8,
+  "prop": "Comprender el ambiente de aula como construcción relacional y democrática, y reconocer las actuaciones de nivel avanzado en las relaciones con los estudiantes, la convivencia y las dinámicas del grupo.",
+  "res": [
+   "Analiza situaciones de aula y elige actuaciones respetuosas, asertivas y oportunas.",
+   "Organiza los momentos de la clase y las formas de trabajo de acuerdo con su propuesta de aula.",
+   "Promueve acuerdos de convivencia y actúa oportunamente frente a su incumplimiento, activando las rutas de atención cuando corresponde."
+  ],
+  "sec": [
+   {
+    "h": "Relaciones docente-estudiantes: dos aspectos",
+    "p": [
+     "La rúbrica desagrega este componente en un clima de aula de respeto y comunicación asertiva y dialógica, y en la toma de decisiones acordes con las situaciones y necesidades que surgen en la práctica (MEN e ICFES, 2015). El clima de nivel avanzado reúne tres rasgos: trato respetuoso en todas las interacciones y respuesta asertiva al comportamiento de los estudiantes; promoción de la cohesión del grupo y de relaciones de respeto y apoyo mutuo; y motivación de la participación, incorporando las opiniones de los estudiantes. El nivel mínimo no es consistente en el trato y a veces es indiferente al comportamiento del grupo.",
+     "La toma de decisiones se gradúa por anticipación y oportunidad: el avanzado prevé y reconoce los comportamientos e interacciones que pueden afectar el ambiente y responde asertivamente sin afectar la clase; el satisfactorio los reconoce y responde, pero no siempre evita que afecten la clase; el mínimo los reconoce, pero no responde oportunamente; el inferior no los reconoce.",
+     "Las actuaciones de nivel avanzado combinan cuidado y exigencia: leen los cambios de conducta como señales, protegen la intimidad, no exponen a los estudiantes frente al grupo, mantienen los ajustes razonables a los que tienen derecho y activan los apoyos institucionales con oportunidad."
+    ]
+   },
+   {
+    "h": "Dinámicas del aula: dos aspectos",
+    "p": [
+     "El segundo componente comprende la estructura formativa y la organización de los momentos de clase, y la existencia y cumplimiento de normas de comportamiento y convivencia (MEN e ICFES, 2015). La estructura de nivel avanzado favorece el proceso de enseñanza y aprendizaje y propone formas de organización, como el trabajo individual, en grupo o colectivo y la distribución de los tiempos, acordes con cada momento. En el nivel mínimo, la estructura no se relaciona con el proceso de aprendizaje y las formas de organización limitan la clase.",
+     "En las normas, la rúbrica distingue con precisión: el avanzado promueve el cumplimiento de los acuerdos durante la clase y actúa oportunamente frente a su incumplimiento; el satisfactorio lo promueve parcialmente y, por lo general, actúa oportunamente; el mínimo comunica las normas, pero no realiza acciones para que se cumplan; el inferior no las establece o actúa de manera inoportuna o inadecuada. Aunque la rúbrica habla de «acuerdos», no prescribe un método para construirlos; la construcción participativa es coherente con la Ley 1620 de 2013 y con la formación ciudadana, y es la vía que suelen privilegiar las opciones avanzadas."
+    ]
+   },
+   {
+    "h": "Cómo aparece este criterio en los casos de la prueba",
+    "p": [
+     "Los casos de ambiente presentan, con frecuencia, un cambio de conducta de un estudiante, un conflicto en el grupo, una situación de exclusión o de riesgo, o un desorden recurrente. La opción inferior sanciona, ignora o expone; la mínima remite a otra instancia sin intervenir pedagógicamente o comunica la norma sin más; la satisfactoria interviene con respeto, pero solo en el momento o solo con algunos; la avanzada atiende la situación con oportunidad, protege a los involucrados, trabaja con el grupo las causas y, cuando corresponde, activa la ruta institucional.",
+     "En los casos de dinámica de aula, la evidencia suele mostrar la causa del problema: ritmos distintos sin tareas previstas, transiciones sin rutinas, grupos sin roles, normas que nadie construyó. La opción avanzada actúa sobre la causa y no solo sobre el síntoma."
+    ]
+   },
+   {
+    "h": "Rutas y deberes de protección",
+    "p": [
+     "La Ley 1620 de 2013 crea la ruta de atención integral para la convivencia escolar, con cuatro componentes: promoción, prevención, atención y seguimiento. El Decreto 1965 de 2013 clasifica las situaciones en tipos I, II y III y fija protocolos para cada una. Ante indicios de maltrato, abuso o riesgo, el Código de la Infancia y la Adolescencia (Ley 1098 de 2006) obliga a activar la ruta de protección. En la prueba, las opciones que esperan más evidencias, que hablan primero con la familia presuntamente implicada o que exponen al estudiante se ubican en niveles bajos.",
+     "En los cargos directivos y de orientación, el componente se denomina ambiente institucional y comprende la relación con la comunidad educativa y las dinámicas de la institución: clima escolar, funcionamiento del comité de convivencia, gobierno escolar y bienestar de los docentes. La rúbrica de 2015 que se presenta aquí corresponde a docentes de aula; para los demás cargos, los criterios son análogos, pero sus descripciones específicas no se reproducen en este curso."
+    ]
+   }
+  ],
+  "niv": {
+   "sub": "Síntesis de niveles del criterio, según la rúbrica",
+   "f": [
+    [
+     "Avanzado",
+     "Trata con respeto a todos y responde asertivamente; promueve la cohesión y el apoyo mutuo; prevé las situaciones que afectan el ambiente y responde sin afectar la clase; estructura la clase con formas de organización acordes con cada momento; promueve el cumplimiento de los acuerdos y actúa oportunamente."
+    ],
+    [
+     "Satisfactorio",
+     "Trata con respeto en la mayoría de las interacciones; reconoce y responde a las situaciones, pero no siempre evita que afecten la clase; su estructura favorece por lo general el aprendizaje; promueve parcialmente los acuerdos y, por lo general, actúa a tiempo."
+    ],
+    [
+     "Mínimo",
+     "No es consistente en el trato y a veces es indiferente; reconoce las situaciones, pero no responde oportunamente; su estructura no se relaciona con el aprendizaje; comunica las normas sin promover su cumplimiento."
+    ],
+    [
+     "Inferior",
+     "No trata con respeto ni fomenta la cohesión; no reconoce las situaciones que afectan el ambiente; no sigue una estructura; no establece acuerdos o actúa de manera inoportuna o inadecuada."
+    ]
+   ]
+  },
+  "caso": {
+   "t": "Usted es directora de grupo de octavo en Sincelejo. En las últimas semanas, un estudiante nuevo, que llegó de Venezuela, es excluido de los trabajos en grupo y recibe apodos. Usted se entera por una compañera que circulan memes sobre él en el grupo de WhatsApp del curso.",
+   "q": [
+    "¿Qué tipo de situación es según el Decreto 1965 de 2013 y qué protocolo corresponde?",
+    "Redacte las cuatro actuaciones posibles, una por nivel de desempeño.",
+    "¿Qué acciones de promoción y prevención podría liderar con el grupo?"
+   ]
+  },
+  "taller": [
+   "Revise el manual de convivencia de su institución e identifique la ruta para cada tipo de situación.",
+   "Diseñe con un grupo de estudiantes un acuerdo de convivencia de aula y un mecanismo para revisarlo.",
+   "Planifique una clase indicando, para cada momento, la forma de organización (individual, grupal, colectiva) y el tiempo, y justifique cada decisión.",
+   "Resuelva el simulacro del componente 4 y discuta en grupo las situaciones de protección."
+  ],
+  "ver": [
+   "¿Qué cuatro aspectos componen el criterio de ambiente en el aula en la rúbrica?",
+   "¿Qué distingue, según la rúbrica, el nivel satisfactorio del avanzado en la toma de decisiones?",
+   "¿Qué hace y qué deja de hacer el docente de nivel mínimo frente a las normas?",
+   "¿Cuáles son los cuatro componentes de la ruta de atención integral?"
+  ],
+  "src": [
+   "rubrica",
+   "ley1620",
+   "decreto1965",
+   "ley1098"
+  ],
+  "rub": {
+   "nota": "Descripciones tomadas de la rúbrica preliminar de la ECDF para docentes de aula (MEN e ICFES, 2015), condensadas sin alterar su sentido. El marco de la Resolución 018987 de 2025 conserva los criterios y componentes; la rúbrica es un referente formativo y no el instrumento oficial de calificación del proceso vigente.",
+   "a": [
+    {
+     "c": "Relaciones docente - estudiantes",
+     "a": "Existe un clima de aula en el cual predomina un ambiente de respeto y comunicación asertiva y dialógica.",
+     "n": [
+      "Trata a sus estudiantes con respeto en todas las interacciones y responde asertivamente a su comportamiento; promueve la cohesión del grupo y relaciones de respeto y apoyo mutuo; motiva la participación, incorpora sus opiniones y logra que la mayoría participe.",
+      "Trata con respeto a sus estudiantes en la mayoría de las interacciones y responde oportunamente; promueve la cohesión y, por lo general, relaciones respetuosas; motiva la participación y logra que algunos participen.",
+      "No es consistente en el trato respetuoso y a veces es indiferente al comportamiento de los estudiantes; promueve ocasionalmente la cohesión, pero predomina el trato irrespetuoso entre ellos; propicia la participación sin lograr involucrarlos.",
+      "No trata con respeto a sus estudiantes y es indiferente a su comportamiento; no fomenta la participación ni la cohesión, lo que se manifiesta en falta de respeto entre los estudiantes."
+     ]
+    },
+    {
+     "c": "Relaciones docente - estudiantes",
+     "a": "El docente toma decisiones en el aula acordes con las situaciones y necesidades que surgen en el desarrollo de la práctica.",
+     "n": [
+      "Prevé, reconoce e identifica los comportamientos e interacciones que pueden afectar el ambiente de aula, y responde asertivamente a las circunstancias y necesidades que surgen sin afectar la clase.",
+      "Reconoce los comportamientos o interacciones que afectan el ambiente de aula y responde a las circunstancias que surgen, pero no siempre evita que afecten la clase.",
+      "Reconoce los comportamientos que afectan el ambiente, pero no responde oportunamente; rara vez identifica las necesidades que surgen y su respuesta afecta el desarrollo de la clase.",
+      "No reconoce los comportamientos que afectan el ambiente de aula, desconoce las necesidades que surgen y no les da respuesta adecuada."
+     ]
+    },
+    {
+     "c": "Dinámicas del aula",
+     "a": "En la práctica se evidencia una estructura formativa y una organización de los momentos de clase acordes con la propuesta de aula del docente.",
+     "n": [
+      "Realiza la clase con una estructura que favorece la enseñanza y el aprendizaje, y propone formas de organización (trabajo individual, en grupo o colectivo, distribución de tiempos) acordes con cada momento.",
+      "Sigue una estructura que, por lo general, favorece el aprendizaje, con formas de organización apropiadas que facilitan parcialmente el desarrollo de la clase.",
+      "Sigue una estructura que no se relaciona con el proceso de enseñanza y aprendizaje, con formas de organización que, por lo general, limitan la clase.",
+      "Desarrolla la clase sin una estructura que favorezca el aprendizaje, con formas de organización inapropiadas para sus momentos."
+     ]
+    },
+    {
+     "c": "Dinámicas del aula",
+     "a": "Existen normas de comportamiento y convivencia y se cumplen en el aula.",
+     "n": [
+      "Promueve el cumplimiento de los acuerdos de comportamiento y convivencia durante la clase y actúa oportunamente frente a su incumplimiento.",
+      "Promueve parcialmente el cumplimiento de los acuerdos y, por lo general, actúa oportunamente frente a su incumplimiento.",
+      "Comunica las normas y acuerdos, pero no realiza acciones que promuevan su cumplimiento y pocas veces actúa oportunamente.",
+      "No establece normas y acuerdos o no promueve su cumplimiento, y actúa de manera inoportuna o inadecuada frente a su incumplimiento."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "m7",
+  "n": "Módulo 7",
+  "t": "La autoevaluación del desempeño",
+  "h": 3,
+  "prop": "Asumir la autoevaluación como un ejercicio de reflexión honesta y fundamentada sobre el propio desempeño, coherente con el sentido formativo del proceso.",
+  "res": [
+   "Identifica las funciones de su cargo y las evidencias de su desempeño en cada una.",
+   "Valora su desempeño con criterios explícitos y argumenta su valoración.",
+   "Se ubica en los 21 aspectos de la rúbrica y prioriza los aspectos de mejora."
+  ],
+  "sec": [
+   {
+    "h": "Qué es y cuánto pesa",
+    "p": [
+     "La autoevaluación es un cuestionario diseñado por la universidad con diferentes tipos de preguntas, en el que el educador califica su desempeño en las funciones y actividades propias de su cargo. Se expresa de 0 a 5 puntos y la valoración asignada por el educador se respeta y no se modifica (Resolución 018987 de 2025, art. 11)."
+    ]
+   },
+   {
+    "h": "Reflexionar con evidencias",
+    "p": [
+     "Que la valoración no se modifique no la convierte en un trámite. La reflexión sobre la propia práctica es el fundamento de todo el proceso, según el artículo 8 de la resolución. Una autoevaluación seria parte de evidencias: planeaciones, producciones de los estudiantes, resultados de evaluaciones anuales de desempeño, participación en proyectos institucionales, formación realizada.",
+     "Las mismas categorías de la rúbrica (contexto, planeación, praxis y ambiente) sirven como guía para autoevaluarse. Ubicarse con honestidad en cada nivel permite identificar las áreas de mejora, que son también las áreas de estudio prioritarias para la prueba pedagógica."
+    ]
+   },
+   {
+    "h": "Autoevaluarse con la rúbrica",
+    "p": [
+     "Los 21 aspectos de la rúbrica de la ECDF permiten una autoevaluación más fina que la que ofrecen los cuatro criterios generales. El ejercicio que propone este módulo consiste en ubicarse, aspecto por aspecto, en uno de los cuatro niveles y sustentar la ubicación con una evidencia concreta. Las descripciones del nivel avanzado funcionan entonces como horizonte de mejora, y las del satisfactorio y el mínimo como espejo de lo que se hace a medias.",
+     "Dos advertencias. La primera: la herramienta de este curso es formativa y no reemplaza el cuestionario de autoevaluación de la universidad, cuya estructura y preguntas define el operador. La segunda: la honestidad no es solo una virtud ética, sino una condición de utilidad. Una autoevaluación inflada no mejora la práctica ni orienta el estudio; una autoevaluación fundamentada identifica con precisión los aspectos que conviene trabajar antes de la prueba."
+    ]
+   }
+  ],
+  "niv": null,
+  "caso": null,
+  "taller": [
+   "Construya un portafolio breve con una evidencia de su desempeño por cada criterio de la rúbrica.",
+   "Complete la autoevaluación por aspectos de este módulo e identifique los tres aspectos con menor nivel.",
+   "Ubíquese en uno de los cuatro niveles en cada componente y argumente su ubicación con las evidencias.",
+   "Compare su autoevaluación con su resultado en el simulacro de entrada e identifique coincidencias y diferencias."
+  ],
+  "ver": [
+   "¿Qué escala tiene la autoevaluación y quién puede modificarla?",
+   "¿Qué evidencias de su práctica sustentan su ubicación en el criterio de praxis pedagógica?"
+  ],
+  "src": [
+   "res18987",
+   "rubrica"
+  ],
+  "auto": true
+ },
+ {
+  "id": "m8",
+  "n": "Módulo 8",
+  "t": "Énfasis por cargo",
+  "h": 6,
+  "prop": "Ajustar la preparación al cuadernillo del cargo en que se inscribe, reconociendo cómo cambia el foco de cada criterio para docentes de aula, docentes orientadores, coordinadores y rectores.",
+  "res": [
+   "Identifica el cuadernillo que le corresponde y el foco de cada criterio en su cargo.",
+   "Analiza casos propios de su cargo con la tabla de niveles."
+  ],
+  "sec": [
+   {
+    "h": "Seis cuadernillos",
+    "p": [
+     "La universidad diseña seis cuadernillos: rector o director rural, coordinador, docente de preescolar, docente de básica primaria, docente de básica secundaria y media, y docente orientador (Resolución 018987 de 2025, art. 10). Todos comparten los cuatro criterios y sus ocho componentes, pero el foco cambia."
+    ]
+   },
+   {
+    "h": "Docentes de aula",
+    "p": [
+     "En preescolar, el énfasis está en el desarrollo integral y en las actividades rectoras de la educación inicial. En primaria, en la alfabetización, el pensamiento matemático y la integración de áreas, a menudo en aulas multigrado. En secundaria y media, en la didáctica de cada disciplina, la argumentación y la orientación de los jóvenes hacia sus trayectorias."
+    ]
+   },
+   {
+    "h": "Una advertencia sobre las rúbricas por cargo",
+    "p": [
+     "La rúbrica que este curso desarrolla en los módulos 3 a 6 corresponde a docentes de aula (MEN e ICFES, 2015). En la ECDF existieron descripciones análogas para otros cargos, pero no se reproducen aquí porque el curso no dispone de sus textos completos verificados. Para docentes orientadores, coordinadores y rectores, la recomendación es leer la rúbrica de aula a la luz de la denominación de sus componentes en la Resolución 018987 de 2025 y contrastarla con la guía orientadora de su cargo cuando la universidad la publique."
+    ]
+   },
+   {
+    "h": "Docente orientador",
+    "p": [
+     "Los componentes se redefinen como pertinencia de los propósitos de la orientación, propuesta del docente orientador, interacción pedagógica en la orientación escolar, procesos de orientación escolar, y relaciones con la comunidad educativa y dinámicas de la institución. Los casos suelen involucrar salud mental, rutas de atención, orientación socio-ocupacional, convivencia y trabajo con familias."
+    ]
+   },
+   {
+    "h": "Coordinador",
+    "p": [
+     "Según la guía orientadora de 2024, la prueba de coordinador tuvo 96 preguntas y su marco se organizó en cuatro criterios, ocho componentes y 24 acciones: entre otras, liderar reuniones con familias y estrategias de vínculo con la comunidad, liderar la formulación y el seguimiento del PEI, promover la evaluación formativa y los ajustes para estudiantes que requieren apoyo, y cuidar el clima escolar y el funcionamiento de los comités de convivencia (Universidad de Antioquia, 2024)."
+    ]
+   },
+   {
+    "h": "Rector o director rural",
+    "p": [
+     "Los componentes se refieren a la pertinencia de los propósitos de la dirección escolar, la propuesta pedagógica y de dirección, la interacción pedagógica y los procesos de dirección escolar, y el ambiente institucional. Los casos suelen indagar por el liderazgo pedagógico, la gestión del PEI y del plan de mejoramiento, la relación con la comunidad y las autoridades étnicas, y el bienestar del equipo docente."
+    ]
+   }
+  ],
+  "niv": null,
+  "caso": null,
+  "taller": [
+   "Consulte la guía orientadora de su cargo cuando la universidad la publique y compárela con este módulo.",
+   "Escriba un caso de su cargo, con cuatro opciones graduadas por nivel, y preséntelo para la revisión de sus colegas."
+  ],
+  "ver": [
+   "¿Cómo se denomina el cuarto criterio para coordinadores y rectores?",
+   "¿Qué tipo de situaciones son frecuentes en el cuadernillo de docente orientador?"
+  ],
+  "src": [
+   "res18987",
+   "guiaudea"
+  ]
+ }
+]

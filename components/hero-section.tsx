@@ -7,10 +7,10 @@ import { UserRole, canAccessAdmin, canAccessTeacher } from '@/types/database'
 
 /** Etapas de la carrera docente que acompaña Legado Docente (Horizonte institucional). */
 const ETAPAS = [
-  { nombre: 'Ingreso por mérito', estado: 'Ruta abierta hoy', abierta: true },
-  { nombre: 'Primeros años en el cargo', estado: 'En preparación', abierta: false },
-  { nombre: 'Ascenso y reubicación', estado: 'En preparación', abierta: false },
-  { nombre: 'Liderazgo y dirección', estado: 'En preparación', abierta: false },
+  { nombre: 'Ingreso por mérito', estado: 'Ruta abierta hoy', abierta: true, href: '/cursos/pilcd' },
+  { nombre: 'Primeros años en el cargo', estado: 'Ruta abierta hoy', abierta: true, href: '/cursos/periodo-de-prueba' },
+  { nombre: 'Ascenso y reubicación', estado: 'Ruta abierta hoy', abierta: true, href: '/cursos/ascenso-y-reubicacion' },
+  { nombre: 'Liderazgo y dirección', estado: 'Ruta abierta hoy', abierta: true, href: '/cursos/directivos' },
 ]
 
 /** Los tres arcos del isotipo, de afuera hacia adentro. */
@@ -136,7 +136,7 @@ export default function HeroSection({ onNavigate, isAuthenticated, role }: HeroP
                 )}
               </div>
               {e.abierta ? (
-                <button onClick={() => onNavigate('courses')} className="mt-3 text-left group cursor-pointer">
+                <button onClick={() => window.open(e.href, '_blank', 'noopener')} className="mt-3 text-left group cursor-pointer">
                   <span className="block text-[15px] sm:text-[17px] font-extrabold leading-snug text-white group-hover:text-[#E6C565] transition-colors">
                     {e.nombre}
                   </span>

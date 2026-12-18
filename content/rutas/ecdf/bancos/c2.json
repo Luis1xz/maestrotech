@@ -1,0 +1,872 @@
+[
+{
+"c": 2,
+"s": "Pertinencia de los propósitos pedagógicos y disciplinares",
+"caso": "Usted es docente de Lengua Castellana en grado octavo en una institución pública de Santa Marta, cuyos estudiantes provienen de barrios cercanos al centro histórico y a la zona turística de El Rodadero. El análisis de los textos producidos por los estudiantes en el primer periodo muestra que logran narrar experiencias personales con coherencia y detalle, pero no sostienen una opinión con argumentos: cuando se les pide opinar, enumeran gustos o repiten lo que dicen otros, sin razones ni evidencias. Los Estándares Básicos de Competencias en Lenguaje para el ciclo de octavo y noveno incluyen la producción de textos argumentativos que evidencien el conocimiento de la lengua y el control sobre su uso en contextos comunicativos. Los estudiantes participan activamente en debates informales sobre el turismo, el costo de vida, el agua y la transformación de sus barrios, y muestran opiniones divididas sobre estos temas.",
+"preg": "¿Cuál propósito es más pertinente para el segundo periodo?",
+"op": [
+[
+"Que los estudiantes produzcan textos argumentativos sobre problemas de la ciudad, formulando una tesis, sustentándola con razones y evidencias, y considerando contraargumentos.",
+"A",
+"Se deriva de la evidencia diagnóstica, responde al estándar del ciclo y aprovecha temas que los estudiantes ya debaten."
+],
+[
+"Que los estudiantes escriban textos de opinión sobre temas de interés general, expresando su punto de vista con claridad.",
+"S",
+"Apunta a la argumentación, pero sin exigir tesis, razones y evidencias ni anclarse en los problemas que los estudiantes debaten."
+],
+[
+"Que los estudiantes reconozcan las características formales de los distintos tipos de texto: narrativo, descriptivo, expositivo y argumentativo.",
+"M",
+"Se queda en el reconocimiento formal y no apunta a la producción argumentativa que el diagnóstico muestra como necesidad."
+],
+[
+"Que los estudiantes fortalezcan la escritura narrativa, en la que ya muestran avances, para consolidar sus logros antes de abordar otros tipos de texto.",
+"I",
+"Insiste en lo que ya dominan y posterga la competencia que requiere atención."
+]
+],
+"ev": "Propósitos formulados a partir de evidencias de los aprendizajes y alineados con los estándares."
+},
+{
+"c": 2,
+"s": "Pertinencia de los propósitos pedagógicos y disciplinares",
+"caso": "Usted orienta Ciencias Sociales en grado quinto en una sede de El Banco (Magdalena), un municipio ribereño del río Magdalena que limita con Bolívar y Cesar, en la región de la Depresión Momposina. El plan de área establece como propósito del periodo «que los estudiantes memoricen los departamentos de Colombia con sus capitales». Usted observa que los estudiantes no comprenden por qué su municipio pertenece al Magdalena si está más cerca de Mompox, Tamalameque o El Paso, que pertenecen a otros departamentos, y que confunden las nociones de municipio, departamento y región. Muchas familias viajan con frecuencia por el río a municipios vecinos para comerciar o hacer trámites. Los Estándares de Ciencias Sociales para cuarto y quinto proponen reconocer la organización político-administrativa de Colombia y las relaciones entre las distintas formas de organización del territorio.",
+"preg": "¿Cómo debería reformularse el propósito?",
+"op": [
+[
+"Que los estudiantes comprendan la organización político-administrativa de Colombia y la relación entre municipio, departamento y región, a partir del análisis de la ubicación y las relaciones de su propio municipio.",
+"A",
+"Pasa de la memorización a la comprensión conceptual, atiende la confusión identificada y parte del territorio de los estudiantes."
+],
+[
+"Que los estudiantes ubiquen su municipio, su departamento y su región en el mapa de Colombia e identifiquen sus capitales.",
+"S",
+"Parte del territorio propio, pero sigue centrado en la ubicación y no en la comprensión de las relaciones territoriales."
+],
+[
+"Que los estudiantes elaboren un mapa de Colombia con los departamentos coloreados y sus capitales señaladas.",
+"M",
+"Describe una actividad, no un propósito de aprendizaje, y no atiende la comprensión de las relaciones territoriales."
+],
+[
+"Que los estudiantes memoricen los departamentos y capitales de la región Caribe primero, para luego avanzar con el resto del país.",
+"I",
+"Reduce el volumen, pero conserva la memorización sin abordar las nociones que generan confusión."
+]
+],
+"ev": "Propósitos orientados a la comprensión conceptual y no a la memorización, a partir del territorio."
+},
+{
+"c": 2,
+"s": "Pertinencia de los propósitos pedagógicos y disciplinares",
+"caso": "Usted es docente de transición en una institución pública de Bucaramanga, con 26 niños de cinco años. La institución le pide que los niños terminen el año leyendo y escribiendo convencionalmente, porque «así llegan mejor preparados a primero», y le sugiere usar planas de letras y sílabas. Algunas familias apoyan esta exigencia y preguntan por qué sus hijos aún no leen. Las orientaciones del Ministerio de Educación Nacional para la educación inicial y las bases curriculares de preescolar plantean que el propósito es potenciar el desarrollo integral de los niños a través de las actividades rectoras del juego, el arte, la literatura y la exploración del medio. Usted observa que los niños disfrutan cuando les lee cuentos, se interesan por los letreros del aula, intentan escribir sus nombres a su manera y hacen preguntas sobre lo que dicen los textos que encuentran en su entorno.",
+"preg": "¿Qué propósito es más pertinente para el grado transición en relación con el lenguaje?",
+"op": [
+[
+"Que los niños se acerquen a la lengua escrita con sentido, explorando libros, formulando hipótesis sobre la escritura, escuchando y creando narraciones, y usando la escritura en situaciones de juego y comunicación reales.",
+"A",
+"Es coherente con las orientaciones de la educación inicial y promueve la alfabetización emergente sin forzar un aprendizaje convencional prematuro."
+],
+[
+"Que los niños reconozcan su nombre escrito y el de sus compañeros, y lean cuentos ilustrados con la docente.",
+"S",
+"Acerca a los niños a la escritura con sentido, pero de forma limitada, sin hipótesis propias ni uso de la escritura en el juego."
+],
+[
+"Que los niños aprendan las letras del alfabeto y sus sonidos mediante planas y ejercicios de repetición, para que lleguen a primero leyendo.",
+"M",
+"Responde a la presión institucional con prácticas mecánicas que no corresponden a la didáctica de la educación inicial."
+],
+[
+"Que los niños no tengan contacto con la lengua escrita hasta primero, para no adelantar procesos que corresponden a la básica primaria.",
+"I",
+"Desconoce que la alfabetización emergente es un propósito legítimo de la educación inicial."
+]
+],
+"ev": "Propósitos coherentes con las actividades rectoras y la alfabetización emergente en la educación inicial."
+},
+{
+"c": 2,
+"s": "Pertinencia de los propósitos pedagógicos y disciplinares",
+"caso": "Usted es docente de Física en grado once en una institución pública de Manizales. El plan de área propone como propósito del periodo «resolver problemas de cinemática con las ecuaciones del movimiento uniformemente acelerado», con énfasis en la preparación para las pruebas Saber 11. Al aplicar una prueba diagnóstica con preguntas conceptuales y de cálculo, encuentra que la mayoría de los estudiantes resuelve las ecuaciones sin dificultad, pero cree que un objeto más pesado cae más rápido que uno liviano, aun sin resistencia del aire, y no puede explicar por qué una hoja de papel arrugada cae más rápido que una extendida. Cuando discute estas preguntas con el grupo, los estudiantes defienden sus ideas con ejemplos de la vida cotidiana. La institución dispone de cronómetros, sensores básicos y un espacio para realizar experiencias sencillas de caída libre.",
+"preg": "¿Qué ajuste del propósito es más pertinente?",
+"op": [
+[
+"Que los estudiantes contrasten sus ideas previas sobre la caída de los cuerpos con evidencias experimentales y construyan una explicación del movimiento que articule el modelo físico con la resolución de problemas.",
+"A",
+"Atiende la concepción alternativa identificada, integra la construcción conceptual con el procedimiento y se basa en la evidencia diagnóstica."
+],
+[
+"Que los estudiantes realicen experimentos de caída libre y verifiquen con las ecuaciones los tiempos de caída de distintos objetos.",
+"S",
+"Introduce la evidencia experimental, pero no confronta de manera explícita la concepción alternativa del grupo."
+],
+[
+"Que los estudiantes resuelvan problemas de mayor complejidad con las ecuaciones de cinemática, dado que ya dominan las básicas.",
+"M",
+"Avanza en el procedimiento, pero deja intacta la concepción errónea que el diagnóstico reveló."
+],
+[
+"Que los estudiantes memoricen la definición de aceleración de la gravedad y su valor numérico.",
+"I",
+"La memorización del dato no transforma la concepción alternativa."
+]
+],
+"ev": "Propósitos que atienden las concepciones alternativas de los estudiantes identificadas en el diagnóstico."
+},
+{
+"c": 2,
+"s": "Pertinencia de los propósitos pedagógicos y disciplinares",
+"caso": "Usted es rector de una institución pública de Sincelejo con tres sedes y dos jornadas. El plan de mejoramiento institucional del año anterior incluía doce metas distribuidas en las cuatro áreas de gestión: directiva, académica, administrativa y financiera, y de la comunidad. Al finalizar el año, solo se cumplieron dos. Al revisar el plan con el equipo directivo, encuentra metas formuladas como «mejorar la calidad educativa» o «fortalecer la convivencia», sin indicadores, sin responsables ni plazos, y sin relación clara con los resultados de la autoevaluación institucional. Varios docentes manifiestan que no conocían el plan. La guía de autoevaluación y mejoramiento institucional del Ministerio propone partir de la autoevaluación para priorizar y formular metas medibles. Usted debe orientar la formulación del nuevo plan, que será presentado al consejo directivo y a la secretaría de educación.",
+"preg": "¿Qué orientación es más pertinente para formular los propósitos de la gestión directiva?",
+"op": [
+[
+"Priorizar con el equipo pocas metas derivadas del análisis de la autoevaluación, formuladas con indicadores verificables, responsables, plazos y recursos, y con un mecanismo de seguimiento periódico.",
+"A",
+"Responde a la evidencia del incumplimiento anterior y convierte el plan en una herramienta de gestión con propósitos medibles y alcanzables."
+],
+[
+"Reducir el plan a cinco metas prioritarias, asignando un responsable a cada una.",
+"S",
+"Prioriza y asigna responsables, pero sin indicadores, plazos ni mecanismo de seguimiento."
+],
+[
+"Mantener las doce metas del plan anterior, ya que siguen siendo necesarias, y exigir a los docentes mayor compromiso para cumplirlas.",
+"M",
+"Repite la formulación que fracasó y atribuye el incumplimiento solo al compromiso de los docentes."
+],
+[
+"Ampliar el plan con nuevas metas en todas las áreas de gestión para mostrar ambición institucional ante la secretaría de educación.",
+"I",
+"Aumenta la dispersión y la improbabilidad de cumplimiento."
+]
+],
+"ev": "Formulación de propósitos directivos priorizados, verificables y con seguimiento."
+},
+{
+"c": 2,
+"s": "Pertinencia de los propósitos pedagógicos y disciplinares",
+"caso": "Usted es docente orientador en una institución pública de Pasto con estudiantes de sexto a once. Al revisar los registros de atención del año anterior, encuentra que el 70 % de las atenciones individuales se relacionaron con conflictos de pareja, situaciones de celos y control, y consumo de alcohol en estudiantes de noveno a once, en especial después de fiestas y eventos del barrio. El comité de convivencia también atendió dos casos de violencia en el noviazgo. El plan de orientación vigente, formulado hace varios años, se centra en talleres de técnicas de estudio para todos los grados y no incluye acciones de promoción ni de prevención relacionadas con estas situaciones. La Ley 1620 de 2013 establece la promoción de la convivencia, los derechos humanos y la educación para la sexualidad como componentes de la ruta de atención integral. Debe formular el nuevo plan.",
+"preg": "¿Qué propósito es más pertinente para el nuevo plan de orientación?",
+"op": [
+[
+"Desarrollar con los estudiantes de noveno a once acciones de promoción de relaciones afectivas sanas y prevención del consumo de alcohol, construidas con su participación y articuladas con las familias.",
+"A",
+"Se fundamenta en la evidencia de los registros y orienta la acción hacia las necesidades reales de la población."
+],
+[
+"Incluir en el plan dos talleres anuales sobre relaciones de pareja y consumo de alcohol para los grados superiores.",
+"S",
+"Atiende las problemáticas identificadas, pero de manera puntual, sin participación de los estudiantes ni de las familias."
+],
+[
+"Aumentar la atención individual para responder a la demanda de casos de conflictos de pareja y consumo.",
+"M",
+"Responde a los casos, pero no formula un propósito de promoción y prevención."
+],
+[
+"Mantener los talleres de técnicas de estudio, ya que el rendimiento académico es la prioridad de la institución.",
+"I",
+"Desconoce la evidencia sobre las problemáticas que más afectan a los estudiantes."
+]
+],
+"ev": "Propósitos de la orientación escolar derivados del análisis de los registros de atención."
+},
+{
+"c": 2,
+"s": "Pertinencia de los propósitos pedagógicos y disciplinares",
+"caso": "Usted es docente de Educación Artística en grado noveno en una institución pública del oriente de Cali. El plan de área propone como propósito del periodo «que los estudiantes conozcan la historia del arte occidental desde el Renacimiento», con clases expositivas y una evaluación escrita sobre autores, obras y fechas. Muchos estudiantes participan en grupos de salsa, hip hop, música del Pacífico y muralismo en sus barrios, y algunos han representado a su comuna en festivales de la ciudad. En las clases, sin embargo, se muestran poco interesados y dicen que lo que se enseña «no tiene nada que ver con ellos». Las orientaciones pedagógicas para la Educación Artística en básica y media del Ministerio proponen el desarrollo de la sensibilidad, la apreciación estética y la comunicación, a partir de la relación entre las prácticas artísticas y los contextos culturales de los estudiantes.",
+"preg": "¿Qué propósito es más pertinente?",
+"op": [
+[
+"Que los estudiantes analicen y produzcan expresiones artísticas, estableciendo relaciones entre las prácticas culturales de su ciudad y otras tradiciones artísticas, incluida la occidental.",
+"A",
+"Parte de las prácticas de los estudiantes, amplía su horizonte cultural y propone un desempeño de análisis y producción."
+],
+[
+"Que los estudiantes reconozcan en la historia del arte occidental antecedentes de la salsa, el hip hop y el muralismo.",
+"S",
+"Conecta con sus prácticas, pero subordina lo local a lo occidental y no incluye la producción artística."
+],
+[
+"Que los estudiantes practiquen libremente las expresiones artísticas de su preferencia durante las clases.",
+"M",
+"Reconoce sus intereses, pero renuncia a un propósito formativo que amplíe sus horizontes."
+],
+[
+"Que los estudiantes conozcan la historia del arte occidental mediante presentaciones multimedia más atractivas.",
+"I",
+"Cambia el medio, pero mantiene un propósito centrado en la información y ajeno a la experiencia de los estudiantes."
+]
+],
+"ev": "Propósitos disciplinares que articulan las prácticas culturales de los estudiantes con otras tradiciones."
+},
+{
+"c": 2,
+"s": "Pertinencia de los propósitos pedagógicos y disciplinares",
+"caso": "Usted es docente de grado primero en una sede de Quibdó, con 27 niños de seis años. En el diagnóstico inicial identifica que algunos niños ya leen palabras sencillas y escriben frases cortas, otros reconocen algunas letras y escriben su nombre, y varios aún no diferencian el dibujo de la escritura ni saben para qué sirve escribir. Algunos niños no cursaron el grado de transición, y otros llegaron de veredas de los ríos Atrato y San Juan. El plan de aula elaborado por el área prevé el mismo propósito y las mismas actividades para todo el grupo, con un avance semanal de letras. Usted observa que los niños más avanzados terminan rápido y se aburren, y que los que están empezando se frustran y dejan las actividades sin terminar. Los Derechos Básicos de Aprendizaje de Lenguaje para primer grado proponen la comprensión del sistema de escritura y su uso con propósitos comunicativos.",
+"preg": "¿Qué propósito es más pertinente para atender esta diversidad?",
+"op": [
+[
+"Que todos los niños avancen en la comprensión del sistema de escritura desde su punto de partida, con propósitos graduados y actividades diferenciadas que les permitan participar en las mismas situaciones de lectura y escritura.",
+"A",
+"Reconoce la heterogeneidad evidenciada, mantiene un horizonte común y diferencia los apoyos sin segregar."
+],
+[
+"Que los niños avancen en la lectura y la escritura con actividades de refuerzo para quienes van más atrasados.",
+"S",
+"Reconoce la diversidad, pero formula un propósito único y concibe la diferencia solo como atraso."
+],
+[
+"Que los niños que ya leen ayuden a los demás mientras el docente se concentra en quienes aún no diferencian dibujo y escritura.",
+"M",
+"Puede ser útil como estrategia puntual, pero no formula propósitos para todos ni garantiza el avance de quienes ya leen."
+],
+[
+"Que todos los niños aprendan las vocales y las consonantes en el mismo orden y al mismo ritmo, para garantizar la igualdad.",
+"I",
+"La igualdad de tratamiento desconoce los distintos puntos de partida."
+]
+],
+"ev": "Propósitos graduados según la diversidad de puntos de partida identificada en el diagnóstico."
+},
+{
+"c": 2,
+"s": "Pertinencia de los propósitos pedagógicos y disciplinares",
+"caso": "Usted es coordinador académico de una institución pública en Armenia con una sede central de secundaria y cuatro sedes rurales de primaria en veredas del municipio. Los docentes de grado sexto informan que los estudiantes que llegan de las sedes rurales tienen dificultades para adaptarse a la dinámica de secundaria: pasan de tener un solo docente a tener muchos docentes, con horarios fragmentados, mayor exigencia de autonomía y desplazamientos largos. Algunos estudiantes se sienten perdidos y no se integran con sus compañeros de la zona urbana. La deserción en sexto grado es la más alta de la institución y se concentra en los estudiantes provenientes de las sedes rurales. Los docentes de quinto y de sexto no se reúnen ni comparten información sobre los estudiantes. El plan de mejoramiento institucional incluye como prioridad la permanencia escolar.",
+"preg": "¿Qué propósito es más pertinente para la gestión de la coordinación?",
+"op": [
+[
+"Diseñar con los docentes de quinto y sexto una estrategia de transición que incluya acompañamiento a los estudiantes, articulación curricular entre sedes y seguimiento a la permanencia durante el primer semestre.",
+"A",
+"Aborda el problema de la deserción con una propuesta institucional basada en el análisis de sus causas."
+],
+[
+"Programar con los docentes de sexto una jornada de inducción para los estudiantes que llegan de las sedes rurales.",
+"S",
+"Atiende la adaptación, pero de forma puntual, sin articulación curricular ni seguimiento a la permanencia."
+],
+[
+"Exigir a las sedes rurales que preparen mejor a sus estudiantes para la secundaria.",
+"M",
+"Atribuye el problema solo a las sedes de procedencia y no asume la responsabilidad de la secundaria."
+],
+[
+"Aplicar un examen de nivelación al ingreso de sexto para ubicar a los estudiantes según sus resultados.",
+"I",
+"Puede generar exclusión y no atiende las causas de la dificultad de adaptación."
+]
+],
+"ev": "Propósitos de coordinación orientados a la permanencia y a la transición entre niveles."
+},
+{
+"c": 2,
+"s": "Pertinencia de los propósitos pedagógicos y disciplinares",
+"caso": "Usted es docente de Inglés en grado sexto en una institución rural del departamento de Boyacá, que recibe estudiantes de cinco sedes de primaria. El plan de área, copiado del de una institución urbana, propone que al terminar el año los estudiantes dominen los tiempos verbales del presente, pasado y futuro, y que lean textos de mediana extensión. En el diagnóstico, usted encuentra que la mayoría de los estudiantes no ha tenido contacto previo con el inglés, porque en las sedes de primaria no había docente del área ni recursos para su enseñanza, y algunos solo conocen palabras sueltas de canciones o videojuegos. Los estudiantes muestran curiosidad y disposición para aprender. El currículo sugerido de Inglés del Ministerio para sexto grado propone que los estudiantes se comuniquen en situaciones sencillas y cotidianas, a partir de temas relacionados con su entorno.",
+"preg": "¿Qué propósito es más pertinente para este grupo?",
+"op": [
+[
+"Que los estudiantes desarrollen habilidades comunicativas básicas para presentarse, describir su entorno y comprender textos cortos sobre temas cotidianos, avanzando progresivamente en las estructuras gramaticales.",
+"A",
+"Se ajusta al punto de partida real del grupo, prioriza la comunicación y organiza la gramática al servicio de esa finalidad."
+],
+[
+"Que los estudiantes aprendan a presentarse y saludar en inglés antes de abordar los tiempos verbales del plan de área.",
+"S",
+"Se ajusta al punto de partida, pero con una meta comunicativa muy limitada para el año."
+],
+[
+"Que los estudiantes dominen los tres tiempos verbales, tal como lo establece el plan de área, para no quedar rezagados frente a otros grupos.",
+"M",
+"Ignora el diagnóstico y fija un propósito poco realista para estudiantes sin contacto previo con la lengua."
+],
+[
+"Que los estudiantes memoricen un vocabulario básico de cien palabras durante el año.",
+"I",
+"El vocabulario aislado no constituye un propósito comunicativo."
+]
+],
+"ev": "Propósitos ajustados al diagnóstico y orientados a la competencia comunicativa."
+},
+{
+"c": 2,
+"s": "Pertinencia de los propósitos pedagógicos y disciplinares",
+"caso": "Usted es docente de Ciencias Naturales en grado séptimo en una institución pública de Puerto Asís (Putumayo), con estudiantes mestizos, de familias campesinas y de los pueblos indígenas nasa, siona y awá. Los estudiantes conocen muchas plantas medicinales y alimenticias que usan sus familias y comunidades, y saben clasificarlas según sus usos, el lugar donde crecen o su relación con otros seres. El plan de área propone como propósito del periodo «clasificar los seres vivos según los cinco reinos», con un enfoque centrado en la memorización de características. En una actividad inicial, los estudiantes llevaron al aula plantas de sus huertas y explicaron con detalle sus usos. El PEI de la institución reconoce la diversidad cultural y la interculturalidad, y los estándares de Ciencias Naturales proponen comprender la clasificación de los seres vivos y valorar otros sistemas de conocimiento.",
+"preg": "¿Qué reformulación es más pertinente?",
+"op": [
+[
+"Que los estudiantes comprendan los criterios científicos de clasificación de los seres vivos y los contrasten con los sistemas de clasificación de las plantas que usan sus comunidades, reconociendo el valor de ambos saberes.",
+"A",
+"Mantiene el contenido disciplinar, lo pone en diálogo con los saberes locales y promueve una comprensión crítica de la clasificación."
+],
+[
+"Que los estudiantes comprendan los criterios científicos de clasificación usando como ejemplos las plantas medicinales de la región.",
+"S",
+"Usa el contexto y busca la comprensión, pero no reconoce los sistemas de clasificación de las comunidades como saber."
+],
+[
+"Que los estudiantes elaboren un herbario de plantas medicinales para la feria de la ciencia.",
+"M",
+"Es una actividad, no un propósito, y desplaza el contenido disciplinar previsto."
+],
+[
+"Que los estudiantes clasifiquen las plantas medicinales de su región según los cinco reinos.",
+"I",
+"Usa el contexto como ejemplo, pero no promueve la comprensión de los criterios ni el diálogo de saberes."
+]
+],
+"ev": "Diálogo de saberes entre el conocimiento científico y los saberes tradicionales."
+},
+{
+"c": 2,
+"s": "Pertinencia de los propósitos pedagógicos y disciplinares",
+"caso": "Usted es docente de Matemáticas en grado décimo en una institución pública de Cúcuta. Su planeación para el periodo de trigonometría tiene como propósito «resolver triángulos rectángulos» mediante la aplicación de las razones trigonométricas y del teorema de Pitágoras en ejercicios del libro. Al revisar los resultados de las pruebas Saber 11 de la institución en los últimos tres años, nota que los estudiantes tienen especial dificultad en la interpretación de gráficas y en la modelación de situaciones con funciones, y que obtienen mejores resultados en las preguntas de cálculo directo. En clase, los estudiantes han mostrado interés por fenómenos como las mareas, el sonido o la medición de alturas de edificios y árboles sin subirlos. Los estándares de Matemáticas para décimo y once proponen modelar situaciones de variación periódica con funciones trigonométricas y usar argumentos geométricos para resolver problemas.",
+"preg": "¿Qué ajuste del propósito es más pertinente?",
+"op": [
+[
+"Que los estudiantes modelen situaciones periódicas o de medición indirecta con funciones trigonométricas, interpretando sus gráficas y argumentando sus conclusiones.",
+"A",
+"Integra la trigonometría con la modelación y la interpretación de gráficas, que los resultados muestran como necesidades."
+],
+[
+"Que los estudiantes apliquen las razones trigonométricas a problemas de medición indirecta de su entorno.",
+"S",
+"Contextualiza la trigonometría, pero no incorpora la modelación con funciones ni la interpretación de gráficas."
+],
+[
+"Que los estudiantes practiquen preguntas de la prueba Saber 11 relacionadas con trigonometría.",
+"M",
+"Se centra en el formato de la prueba y no en el desarrollo de la competencia."
+],
+[
+"Que los estudiantes resuelvan triángulos rectángulos y oblicuángulos con mayor rapidez y precisión.",
+"I",
+"Mantiene el énfasis procedimental y no atiende las dificultades identificadas."
+]
+],
+"ev": "Propósitos que responden a evidencias de evaluación externa con enfoque en la modelación."
+},
+{
+"c": 2,
+"s": "Pertinencia de los propósitos pedagógicos y disciplinares",
+"caso": "Usted es docente de Educación Ética y Valores Humanos en grado décimo en una institución pública de Medellín. El plan de área propone como propósito del periodo «que los estudiantes conozcan las teorías éticas de Aristóteles, Kant y Mill», con lecturas de fragmentos y una evaluación escrita sobre los conceptos centrales de cada autor. En las clases, los estudiantes comentan con frecuencia dilemas sobre el uso de las redes sociales, la difusión de fotografías íntimas sin consentimiento, la presión de grupo para consumir sustancias y la discriminación por la apariencia o el origen. El comité de convivencia atendió recientemente un caso de ciberacoso en el grado. Varios estudiantes dicen que las teorías éticas «son de otra época». Las orientaciones del área proponen el desarrollo del juicio moral y la reflexión crítica sobre las situaciones de la vida cotidiana.",
+"preg": "¿Qué propósito es más pertinente?",
+"op": [
+[
+"Que los estudiantes analicen dilemas éticos de su vida cotidiana, como los que surgen en las redes sociales, usando las teorías éticas como herramientas para argumentar sus decisiones.",
+"A",
+"Conserva el contenido disciplinar, pero lo pone al servicio del razonamiento moral sobre situaciones significativas."
+],
+[
+"Que los estudiantes apliquen las teorías éticas a dilemas propuestos en el libro de texto.",
+"S",
+"Vincula la teoría con el razonamiento moral, pero con dilemas ajenos a los que los estudiantes viven."
+],
+[
+"Que los estudiantes memoricen los postulados básicos de las tres teorías éticas para responder evaluaciones escritas.",
+"M",
+"Reduce la ética a información y no desarrolla el juicio moral."
+],
+[
+"Que los estudiantes debatan libremente los dilemas que les interesan, sin referencia a teorías, para que expresen sus opiniones.",
+"I",
+"Valora la participación, pero renuncia a la fundamentación que da rigor al razonamiento ético."
+]
+],
+"ev": "Propósitos que articulan la teoría ética con el razonamiento sobre dilemas significativos."
+},
+{
+"c": 2,
+"s": "Pertinencia de los propósitos pedagógicos y disciplinares",
+"caso": "Usted es docente de grado tercero en una institución pública de Riohacha, con niños wayuu, mestizos y de familias migrantes. Los resultados de la evaluación de periodo muestran que la mayoría de los estudiantes resuelve bien las sumas y restas con algoritmo, incluso con reagrupación, pero falla en los problemas en los que debe decidir qué operación usar, por ejemplo, cuando debe hallar cuánto falta o comparar dos cantidades. Muchos niños buscan palabras clave como «más» o «quedan» para decidir si suman o restan, y se equivocan cuando el problema no las tiene. El plan de área propone para el siguiente periodo iniciar la multiplicación. Usted observa que los niños participan con interés cuando los problemas se relacionan con situaciones del mercado, del juego o de la familia. Los Derechos Básicos de Aprendizaje de tercer grado proponen resolver problemas que requieran sumar, restar, multiplicar o dividir.",
+"preg": "¿Cuál propósito es más pertinente para el siguiente periodo?",
+"op": [
+[
+"Que los estudiantes comprendan el sentido de las operaciones, resolviendo problemas de diversa estructura en los que decidan y justifiquen qué operación usar, incluyendo situaciones que introduzcan la multiplicación.",
+"A",
+"Atiende la dificultad identificada y la integra con el nuevo contenido, centrándose en la comprensión del sentido de las operaciones."
+],
+[
+"Que los estudiantes resuelvan problemas de suma y resta de mayor dificultad antes de iniciar la multiplicación.",
+"S",
+"Atiende la dificultad, pero sin centrarse en el sentido de las operaciones ni integrar el nuevo contenido."
+],
+[
+"Que los estudiantes repitan ejercicios de suma y resta hasta alcanzar mayor rapidez.",
+"M",
+"Refuerza lo que ya dominan; el problema es la comprensión de los problemas, no el cálculo."
+],
+[
+"Que los estudiantes aprendan las tablas de multiplicar del 2 al 9, como lo establece el plan.",
+"I",
+"Avanza en el contenido sin atender la dificultad de comprensión que muestran los resultados."
+]
+],
+"ev": "Propósitos centrados en el sentido de las operaciones a partir de la evidencia evaluativa."
+},
+{
+"c": 2,
+"s": "Pertinencia de los propósitos pedagógicos y disciplinares",
+"caso": "Usted es docente de Tecnología en grado décimo en una institución técnica de Barranquilla con énfasis en electricidad, articulada con el SENA. Los estudiantes realizan con destreza montajes eléctricos domiciliarios, como circuitos de iluminación y tomacorrientes, siguiendo instrucciones y planos sencillos. Sin embargo, cuando se les pregunta por qué un circuito funciona o falla, no saben explicar los principios físicos que lo sustentan, como la ley de Ohm o la diferencia entre circuitos en serie y en paralelo, ni conocen las normas de seguridad del Reglamento Técnico de Instalaciones Eléctricas (RETIE) que deben cumplir. En una práctica, un estudiante hizo una conexión que habría representado un riesgo real en una vivienda. Varios estudiantes aspiran a trabajar como técnicos electricistas al terminar el bachillerato. La propuesta curricular de la media técnica busca formar competencias laborales con fundamento científico.",
+"preg": "¿Qué propósito es más pertinente?",
+"op": [
+[
+"Que los estudiantes diseñen, ejecuten y justifiquen instalaciones eléctricas, explicando sus fundamentos físicos y verificando el cumplimiento de las normas técnicas de seguridad.",
+"A",
+"Integra el saber hacer con la comprensión y la responsabilidad técnica, aspectos que el caso muestra como débiles."
+],
+[
+"Que los estudiantes expliquen los principios físicos de las instalaciones que realizan en el taller.",
+"S",
+"Integra comprensión y práctica, pero omite la responsabilidad técnica y la verificación de las normas de seguridad."
+],
+[
+"Que los estudiantes perfeccionen la técnica de montaje para alcanzar mayor velocidad y precisión.",
+"M",
+"Refuerza la destreza que ya tienen y no atiende la comprensión ni la seguridad."
+],
+[
+"Que los estudiantes memoricen el reglamento técnico de instalaciones eléctricas para aprobar la certificación.",
+"I",
+"La memorización de la norma no garantiza su comprensión ni su aplicación."
+]
+],
+"ev": "Propósitos que integran la práctica técnica con la comprensión científica y la normatividad."
+},
+{
+"c": 2,
+"s": "Propuesta pedagógica y disciplinar",
+"caso": "Usted es docente de Lengua Castellana en grado once en una institución pública de Bogotá. Su propuesta para el periodo consiste en la lectura de «Cien años de soledad» de Gabriel García Márquez, con controles de lectura semanales sobre los acontecimientos de cada capítulo, en forma de preguntas de selección múltiple. Al terminar el periodo, los estudiantes recuerdan los nombres de los personajes y los sucesos principales, pero no logran interpretar los sentidos de la obra, como la soledad, el tiempo cíclico o la violencia, ni relacionarla con la historia de Colombia, por ejemplo con la masacre de las bananeras de 1928. Algunos estudiantes manifestaron que leyeron resúmenes en internet para responder los controles. Los estándares de Lenguaje para décimo y once proponen el análisis crítico de obras literarias y su relación con los contextos sociales, culturales e históricos en que se producen.",
+"preg": "¿Qué ajuste fortalece la propuesta?",
+"op": [
+[
+"Incorporar momentos de discusión interpretativa, análisis de símbolos y estructuras, lectura de fuentes históricas y críticas, y producción de ensayos en los que los estudiantes sustenten sus interpretaciones.",
+"A",
+"Pasa del control de la lectura literal a la interpretación y la argumentación, coherente con los propósitos de la enseñanza de la literatura."
+],
+[
+"Incluir dos sesiones de discusión sobre los temas principales de la novela y una pregunta interpretativa en cada control.",
+"S",
+"Introduce la interpretación, pero de forma parcial, sin fuentes históricas ni producción argumentativa."
+],
+[
+"Aumentar la frecuencia de los controles de lectura para asegurar que todos los estudiantes lean la obra completa.",
+"M",
+"Refuerza el control de la lectura literal, que es justamente el límite de la propuesta."
+],
+[
+"Reemplazar la novela por una obra más corta y accesible para que los estudiantes la comprendan mejor.",
+"I",
+"El problema no es la extensión, sino la mediación didáctica de la lectura."
+]
+],
+"ev": "Propuesta didáctica de la literatura orientada a la interpretación y la argumentación."
+},
+{
+"c": 2,
+"s": "Propuesta pedagógica y disciplinar",
+"caso": "Usted es docente de Matemáticas en grado sexto en una institución pública de Neiva. Su propuesta para enseñar fracciones consiste en definir el concepto como «parte de un todo», mostrar ejemplos de pizzas y tortas divididas en el tablero y asignar ejercicios de suma, resta, multiplicación y división de fracciones con los algoritmos correspondientes. Los estudiantes realizan correctamente las operaciones cuando se les presentan como ejercicios, pero no pueden ubicar fracciones en la recta numérica, ni decidir cuál de dos fracciones es mayor, ni explicar por qué un medio es igual a dos cuartos. Algunos afirman que un tercio es mayor que un medio porque tres es mayor que dos. En la institución hay regletas, tangram y material para fabricar tiras de fracciones. Los estándares de Matemáticas para sexto y séptimo proponen interpretar las fracciones en diferentes contextos y representaciones.",
+"preg": "¿Qué cambio en la propuesta es más pertinente?",
+"op": [
+[
+"Diseñar situaciones con material concreto y representaciones diversas (áreas, longitudes, conjuntos y recta numérica) en las que los estudiantes construyan el significado de la fracción antes de formalizar los procedimientos.",
+"A",
+"Aborda la comprensión conceptual mediante múltiples representaciones, que es lo que la evidencia muestra como débil."
+],
+[
+"Usar la recta numérica para ubicar fracciones después de explicar la definición y los procedimientos.",
+"S",
+"Agrega una representación clave, pero al final y sin construir el significado antes de formalizar."
+],
+[
+"Aumentar la cantidad de ejercicios de operaciones con fracciones para consolidar el procedimiento.",
+"M",
+"Refuerza el procedimiento, que ya dominan, sin construir el significado."
+],
+[
+"Explicar con mayor detalle la definición de fracción y pedir que la copien en el cuaderno.",
+"I",
+"Mantiene un enfoque transmisivo que no ha producido comprensión."
+]
+],
+"ev": "Propuesta didáctica basada en múltiples representaciones para la construcción conceptual."
+},
+{
+"c": 2,
+"s": "Propuesta pedagógica y disciplinar",
+"caso": "Usted es docente de grado cuarto en una sede rural de Sogamoso (Boyacá), con 16 estudiantes cuyas familias se dedican a la agricultura de papa, cebolla y hortalizas. Quiere desarrollar un proyecto de aula sobre la huerta escolar que integre Ciencias Naturales, Matemáticas y Lengua Castellana, aprovechando un terreno disponible en la sede y el interés de algunos padres en apoyar. Su borrador incluye la preparación del terreno, la siembra, el riego y la cosecha a lo largo de un semestre, con un cronograma de actividades, pero no especifica qué aprendizajes de cada área se desarrollarán en cada momento ni cómo se evaluarán. La directora rural le advierte que el proyecto puede convertirse en una actividad agrícola sin propósitos pedagógicos claros. Los Derechos Básicos de Aprendizaje de cuarto grado de las tres áreas ofrecen referentes para definir los aprendizajes esperados.",
+"preg": "¿Qué ajuste fortalece la propuesta?",
+"op": [
+[
+"Definir los aprendizajes esperados de cada área vinculados a las actividades de la huerta, como ciclo de vida de las plantas, medición y registro de datos y escritura de informes, con criterios e instrumentos de evaluación para cada uno.",
+"A",
+"Convierte la actividad en un proyecto pedagógico con intencionalidad disciplinar explícita y evaluación coherente."
+],
+[
+"Definir los aprendizajes de Ciencias Naturales vinculados a la huerta y evaluar con un informe final.",
+"S",
+"Da intencionalidad disciplinar, pero solo en un área y sin criterios durante el proceso."
+],
+[
+"Ampliar las actividades prácticas de la huerta para que los estudiantes tengan más experiencia directa.",
+"M",
+"Más actividad no resuelve la falta de intencionalidad pedagógica."
+],
+[
+"Desarrollar el proyecto de la huerta en las horas de Ciencias Naturales y mantener separadas las demás áreas.",
+"I",
+"Renuncia a la integración que daba sentido al proyecto."
+]
+],
+"ev": "Intencionalidad disciplinar y evaluación en los proyectos integrados."
+},
+{
+"c": 2,
+"s": "Propuesta pedagógica y disciplinar",
+"caso": "Usted es docente de Química en grado décimo en una institución pública de Tunja que cuenta con un laboratorio dotado. Su propuesta para la unidad de reacciones químicas incluye cuatro prácticas de laboratorio en las que los estudiantes siguen una guía con pasos detallados, mezclan los reactivos indicados y llenan una tabla de resultados con los cambios observados. Los estudiantes cumplen las guías con orden y entregan los informes a tiempo, pero no saben explicar qué ocurrió en cada reacción, ni relacionar lo observado con las ecuaciones químicas, ni plantear preguntas sobre lo que vieron. Cuando un resultado no coincide con lo esperado, simplemente lo corrigen para que coincida con la guía. Los estándares de Ciencias Naturales proponen que los estudiantes formulen preguntas, planteen hipótesis, diseñen experimentos y saquen conclusiones a partir de los datos obtenidos.",
+"preg": "¿Qué ajuste es más pertinente?",
+"op": [
+[
+"Transformar las prácticas en actividades de indagación en las que los estudiantes formulen preguntas e hipótesis, diseñen parte del procedimiento, registren y discutan sus resultados con base en los modelos químicos.",
+"A",
+"Convierte el laboratorio en un espacio de pensamiento científico y no solo de ejecución de pasos."
+],
+[
+"Pedir que, antes de cada práctica, los estudiantes formulen una hipótesis sobre lo que ocurrirá.",
+"S",
+"Introduce un elemento de indagación, pero mantiene el procedimiento cerrado y no discute los resultados con los modelos."
+],
+[
+"Mantener las guías, pero añadir preguntas de comprensión al final de cada práctica.",
+"M",
+"Mejora parcialmente, pero conserva la lógica de seguir instrucciones sin participación en la indagación."
+],
+[
+"Sustituir las prácticas por videos de reacciones químicas para ahorrar reactivos y tiempo.",
+"I",
+"Elimina la experiencia directa y no resuelve la falta de razonamiento científico."
+]
+],
+"ev": "El laboratorio como espacio de indagación científica."
+},
+{
+"c": 2,
+"s": "Propuesta pedagógica y disciplinar",
+"caso": "Usted es docente de Ciencias Sociales en grado octavo en una institución pública de Cartagena, cuyos estudiantes son en su mayoría afrodescendientes de barrios populares y de corregimientos cercanos como La Boquilla. Quiere abordar la historia de la esclavización y la resistencia de los pueblos africanos en el Caribe colombiano. Su propuesta inicial consiste en una exposición sobre la trata trasatlántica, con mapas de las rutas comerciales, y una evaluación con preguntas de fechas y lugares. Algunos estudiantes han comentado que en la escuela la historia de los africanos solo se cuenta como historia de esclavos. A pocos kilómetros de la ciudad se encuentra San Basilio de Palenque, cuyo espacio cultural fue declarado por la Unesco obra maestra del patrimonio oral e inmaterial de la humanidad. La Cátedra de Estudios Afrocolombianos es obligatoria en las instituciones educativas según la normativa vigente.",
+"preg": "¿Qué ajuste fortalece la propuesta pedagógica?",
+"op": [
+[
+"Incorporar el análisis de fuentes primarias y secundarias, el estudio de las formas de resistencia como el cimarronaje y San Basilio de Palenque, y la reflexión sobre sus legados en el presente, con una evaluación que valore el análisis histórico.",
+"A",
+"Amplía la perspectiva más allá de la victimización, desarrolla habilidades de pensamiento histórico y conecta el pasado con el presente."
+],
+[
+"Incluir el estudio de San Basilio de Palenque como ejemplo de resistencia dentro de la exposición.",
+"S",
+"Incorpora la perspectiva de la agencia, pero sin análisis de fuentes ni evaluación del pensamiento histórico."
+],
+[
+"Complementar la exposición con un documental sobre la esclavización.",
+"M",
+"Aporta información, pero no cambia la lógica transmisiva ni la evaluación memorística."
+],
+[
+"Organizar una dramatización de la vida de los esclavizados para que los estudiantes se pongan en su lugar.",
+"I",
+"Puede ser problemática y banalizar el sufrimiento; además, no desarrolla el análisis histórico."
+]
+],
+"ev": "Pensamiento histórico, análisis de fuentes y perspectiva de agencia en la enseñanza de la historia afrocolombiana."
+},
+{
+"c": 2,
+"s": "Propuesta pedagógica y disciplinar",
+"caso": "Usted es docente de Educación Física en grado séptimo en una institución pública de Cúcuta, con grupos de 36 estudiantes y una sola cancha. Su propuesta para el periodo consiste en la enseñanza del baloncesto mediante ejercicios técnicos de lanzamiento, pase y dribling, organizados en filas, para luego jugar partidos al final del periodo. Varios estudiantes se aburren con los ejercicios repetitivos y preguntan cuándo van a jugar, mientras que otros, con menor habilidad o experiencia, evitan participar, se ubican al final de las filas o piden permiso para ir al baño. Al final del periodo, en los partidos, solo los más hábiles tocan el balón. Usted ha observado que, cuando juegan libremente en el descanso, los estudiantes inventan reglas y se organizan en equipos pequeños. Las orientaciones pedagógicas del área proponen el desarrollo de la competencia motriz y la participación de todos los estudiantes.",
+"preg": "¿Qué ajuste es más pertinente?",
+"op": [
+[
+"Organizar la enseñanza a partir de juegos modificados y situaciones de juego reducido, en los que la técnica se aprenda en contexto, con reglas que garanticen la participación de todos.",
+"A",
+"Responde a la desmotivación y a la exclusión, y es coherente con enfoques comprensivos de la enseñanza del deporte."
+],
+[
+"Alternar los ejercicios técnicos con partidos cortos en cada clase para mantener la motivación.",
+"S",
+"Introduce el juego, pero sin modificarlo para garantizar la participación de todos ni enseñar la técnica en contexto."
+],
+[
+"Agrupar a los estudiantes según su habilidad para que avancen a ritmos distintos en los ejercicios técnicos.",
+"M",
+"Puede atender diferencias, pero mantiene la lógica repetitiva y puede reforzar la exclusión."
+],
+[
+"Permitir que los estudiantes con menor habilidad realicen otras actividades mientras los demás practican baloncesto.",
+"I",
+"Excluye a quienes más necesitan oportunidades de aprendizaje."
+]
+],
+"ev": "Enseñanza comprensiva del deporte y participación de todos los estudiantes."
+},
+{
+"c": 2,
+"s": "Propuesta pedagógica y disciplinar",
+"caso": "Usted es docente de grado segundo en una institución pública de Sincelejo. Ha diseñado una secuencia didáctica de cuatro semanas para la producción de textos instructivos, en la que los niños escribirán recetas de comidas tradicionales de la región, como el mote de queso, el bollo limpio o los dulces de la Semana Santa, a partir de entrevistas a sus familias. La secuencia tiene actividades motivadoras: visita de una cocinera tradicional, preparación de una receta en el aula y lectura de recetarios. Sin embargo, la evaluación consiste en una calificación final del texto, asignada por usted, sin criterios conocidos por los estudiantes y sin momentos de revisión. En una prueba piloto, los niños entregaron recetas sin lista de ingredientes o con pasos desordenados, y no sabían por qué obtuvieron su calificación. El sistema institucional de evaluación establece que la evaluación debe ser formativa.",
+"preg": "¿Qué ajuste fortalece la coherencia de la propuesta?",
+"op": [
+[
+"Construir con los estudiantes criterios de valoración del texto instructivo, usarlos en revisiones intermedias y en la autoevaluación, y retroalimentar los borradores antes de la versión final.",
+"A",
+"Integra la evaluación al proceso de escritura con criterios explícitos y fortalece la autorregulación de los estudiantes."
+],
+[
+"Socializar con los niños los criterios de calificación antes de que escriban la versión final.",
+"S",
+"Hace explícitos los criterios, pero sin revisiones intermedias, autoevaluación ni retroalimentación de borradores."
+],
+[
+"Mantener la calificación final, pero explicar a los estudiantes sus errores después de devolver el texto.",
+"M",
+"La retroalimentación posterior no permite mejorar el texto ni desarrolla la autorregulación."
+],
+[
+"Calificar el esfuerzo y la participación en lugar del texto final, para no desmotivar a los niños.",
+"I",
+"Evita la evaluación del aprendizaje, que es necesaria para orientar el proceso."
+]
+],
+"ev": "Evaluación formativa integrada al proceso: criterios explícitos, retroalimentación y autoevaluación."
+},
+{
+"c": 2,
+"s": "Propuesta pedagógica y disciplinar",
+"caso": "Usted es docente orientador en una institución pública de Montería. Su propuesta para la orientación socio-ocupacional de grado once consiste en una charla anual en la que varias universidades presentan sus programas y en la aplicación de un test de intereses vocacionales en el segundo semestre. Al finalizar el año, muchos estudiantes siguen sin claridad sobre su futuro, algunos eligen carreras sin conocer sus condiciones de acceso, su duración o su campo laboral, y otros desconocen las opciones de formación técnica y tecnológica o las becas y créditos disponibles. Varios estudiantes de familias rurales manifiestan que no saben si podrán seguir estudiando. Los registros muestran que una parte importante de los egresados no continúa estudios. Las orientaciones del Ministerio de Educación Nacional para la orientación socio-ocupacional proponen un proceso continuo que inicie en los grados anteriores a once.",
+"preg": "¿Qué ajuste fortalece la propuesta de orientación?",
+"op": [
+[
+"Diseñar un proceso de orientación socio-ocupacional que inicie en noveno, combine autoconocimiento, exploración del mundo laboral y educativo de la región, encuentros con egresados y acompañamiento a la toma de decisiones.",
+"A",
+"Convierte la orientación en un proceso continuo y contextualizado, no en un evento aislado."
+],
+[
+"Iniciar en décimo talleres de autoconocimiento y mantener en once la charla de universidades y el test.",
+"S",
+"Amplía el proceso, pero no incluye la exploración del mundo laboral regional ni el acompañamiento a las decisiones."
+],
+[
+"Invitar a más universidades a la charla anual para ampliar la oferta conocida por los estudiantes.",
+"M",
+"Amplía la información, pero mantiene el carácter de evento aislado."
+],
+[
+"Aplicar más test vocacionales a lo largo del año para obtener un diagnóstico más preciso de los intereses de cada estudiante.",
+"I",
+"Más instrumentos no sustituyen el proceso de exploración y reflexión."
+]
+],
+"ev": "Orientación socio-ocupacional como proceso continuo y contextualizado."
+},
+{
+"c": 2,
+"s": "Propuesta pedagógica y disciplinar",
+"caso": "Usted es docente de Biología en grado noveno en una institución pública de Leticia, con estudiantes indígenas ticuna, cocama y uitoto, y mestizos. Quiere abordar la biodiversidad amazónica con una propuesta basada en proyectos. Los estudiantes eligieron estudiar la disminución de los peces en el río Amazonas, un tema que preocupa a sus familias, muchas de las cuales viven de la pesca. Su borrador tiene un buen planteamiento del problema y preguntas de investigación interesantes, pero las actividades son principalmente búsquedas en internet y presentaciones en diapositivas, a pesar de que la conectividad es limitada. Los estudiantes cuentan con acceso al río, a los mercados de pescado y a pescadores y sabedores indígenas que conocen los ciclos de las especies. El área de Ciencias Naturales propone desarrollar la indagación científica y el diálogo de saberes como parte del enfoque intercultural del PEI.",
+"preg": "¿Qué ajuste fortalece la propuesta?",
+"op": [
+[
+"Incorporar trabajo de campo con registro de datos, entrevistas a pescadores y sabedores indígenas, análisis de la información recogida y elaboración de propuestas que se socialicen con la comunidad.",
+"A",
+"Convierte el proyecto en una investigación auténtica, con fuentes diversas y proyección comunitaria."
+],
+[
+"Organizar una salida de campo al río para que los estudiantes observen las condiciones de pesca.",
+"S",
+"Introduce la experiencia directa, pero sin registro sistemático de datos ni diálogo con pescadores y sabedores."
+],
+[
+"Pedir que las presentaciones finales incluyan videos y animaciones para hacerlas más atractivas.",
+"M",
+"Mejora la forma, pero no el proceso de construcción del conocimiento."
+],
+[
+"Ampliar las fuentes de consulta en internet para que los estudiantes accedan a información científica más actualizada.",
+"I",
+"Mejora la información, pero mantiene la investigación como recopilación secundaria."
+]
+],
+"ev": "Aprendizaje basado en proyectos con investigación auténtica y diálogo con la comunidad."
+},
+{
+"c": 2,
+"s": "Propuesta pedagógica y disciplinar",
+"caso": "Usted es coordinador académico de una institución pública en Popayán. Los docentes de primaria proponen implementar un plan lector institucional, porque los resultados en las pruebas de lenguaje han disminuido y los estudiantes leen poco fuera de clase. La propuesta incluye la lectura obligatoria de un libro por mes, seleccionado por los docentes, con evaluaciones escritas sobre el contenido al final de cada mes. Algunos docentes señalan que una propuesta similar se aplicó hace unos años y que los estudiantes terminaron leyendo resúmenes y asociando la lectura con las notas. La institución cuenta con una biblioteca escolar dotada con la colección del Plan Nacional de Lectura y Escritura, que se usa poco. Usted debe orientar el ajuste de la propuesta antes de presentarla al consejo académico, considerando el propósito de formar lectores autónomos.",
+"preg": "¿Qué orientación fortalece la propuesta pedagógica del plan lector?",
+"op": [
+[
+"Sugerir que el plan combine la lectura de diversos géneros con espacios de lectura libre y compartida, tertulias, uso de la biblioteca escolar y formas de evaluación centradas en la comprensión y el gusto por la lectura.",
+"A",
+"Orienta el plan hacia la formación de lectores, no solo hacia el control de la lectura."
+],
+[
+"Sugerir que se reduzca a un libro por periodo y que la evaluación incluya una pregunta sobre la opinión del lector.",
+"S",
+"Aligera la carga y abre un espacio personal, pero conserva el control como eje del plan."
+],
+[
+"Apoyar la propuesta tal como está, porque garantiza que los estudiantes lean al menos doce libros al año.",
+"M",
+"La cantidad de libros leídos con evaluaciones de contenido no garantiza la formación de lectores."
+],
+[
+"Sugerir que la lectura se realice en casa para no afectar el tiempo de las clases.",
+"I",
+"Desplaza la responsabilidad a las familias y pierde la mediación del docente."
+]
+],
+"ev": "Planes lectores orientados a la formación de lectores y no al control de la lectura."
+},
+{
+"c": 2,
+"s": "Propuesta pedagógica y disciplinar",
+"caso": "Usted es docente de Filosofía en grado once en una institución pública de Barranquilla. Su propuesta para la unidad de epistemología consiste en exposiciones sobre las teorías del conocimiento de Platón, Descartes y Kant, en las que usted explica los conceptos centrales mientras los estudiantes toman notas, y una evaluación escrita al final de la unidad. Los estudiantes cumplen con las notas y la evaluación, pero no participan en clase. En las conversaciones informales, sin embargo, los estudiantes se preguntan cómo saber si una noticia que circula en redes sociales es verdadera, comentan videos de teorías conspirativas y discuten si se puede confiar en lo que dicen los influenciadores. Varios estudiantes compartieron recientemente una noticia falsa sobre la institución. Las orientaciones pedagógicas para la Filosofía en la educación media proponen el desarrollo del pensamiento crítico a partir de problemas.",
+"preg": "¿Qué ajuste fortalece la propuesta?",
+"op": [
+[
+"Plantear la unidad desde preguntas como ¿cómo sabemos lo que sabemos? y ¿cómo distinguimos lo verdadero de lo falso en la información?, y abordar las teorías como respuestas filosóficas a esos problemas, con análisis de casos de desinformación.",
+"A",
+"Conecta la tradición filosófica con preguntas vitales de los estudiantes y desarrolla el pensamiento crítico."
+],
+[
+"Iniciar la unidad con un caso de desinformación y luego desarrollar las exposiciones previstas sobre las teorías.",
+"S",
+"Conecta con el interés, pero la conexión es solo de apertura; el problema no organiza la unidad."
+],
+[
+"Reemplazar las teorías clásicas por talleres de verificación de noticias.",
+"M",
+"Atiende el interés, pero abandona el contenido filosófico que da profundidad a la reflexión."
+],
+[
+"Agregar lecturas originales de los autores para profundizar en sus teorías.",
+"I",
+"Aumenta el rigor textual, pero no resuelve la desconexión con las preguntas de los estudiantes."
+]
+],
+"ev": "Enseñanza de la filosofía a partir de problemas significativos."
+},
+{
+"c": 2,
+"s": "Propuesta pedagógica y disciplinar",
+"caso": "Usted es docente de grado quinto en una institución pública de Pereira que tiene un enfoque de educación inclusiva. En su grupo de 30 estudiantes hay una estudiante con discapacidad visual total que usa braille y cuenta con apoyo de una docente de apoyo pedagógico dos veces por semana. Al planear una secuencia de Ciencias Naturales de tres semanas sobre el sistema solar, su propuesta se basa en videos, láminas e imágenes proyectadas, con una evaluación escrita en tinta. La estudiante tiene un Plan Individual de Ajustes Razonables, elaborado según el Decreto 1421 de 2017. En una clase anterior, la estudiante quedó al margen de la actividad y dijo que se aburría. Otros estudiantes del grupo también presentan dificultades de atención cuando la clase se basa solo en imágenes. La institución dispone de material para elaborar modelos táctiles y de una impresora braille en la secretaría de educación.",
+"preg": "¿Qué ajuste hace la propuesta accesible para todos los estudiantes?",
+"op": [
+[
+"Diseñar la secuencia con principios del diseño universal para el aprendizaje, incluyendo modelos táctiles, descripciones orales, materiales en braille y actividades multisensoriales que beneficien a todo el grupo.",
+"A",
+"Garantiza la participación de la estudiante sin segregarla y enriquece la experiencia de todos, en coherencia con el Decreto 1421 de 2017."
+],
+[
+"Incluir algunos materiales táctiles en la secuencia y entregar a la estudiante una versión en braille de las guías.",
+"S",
+"Garantiza el acceso, pero sin diseñar la secuencia para todos ni integrar la experiencia multisensorial."
+],
+[
+"Elaborar una guía en braille para que la estudiante trabaje de forma independiente mientras el grupo ve los videos.",
+"M",
+"Garantiza el acceso al contenido, pero la separa de la experiencia compartida del grupo."
+],
+[
+"Pedir a un compañero que le describa las imágenes durante la clase.",
+"I",
+"Puede ser un apoyo puntual, pero traslada al compañero una responsabilidad que corresponde al diseño de la propuesta."
+]
+],
+"ev": "Diseño universal para el aprendizaje y ajustes razonables (Decreto 1421 de 2017)."
+},
+{
+"c": 2,
+"s": "Propuesta pedagógica y disciplinar",
+"caso": "Usted es rector de una institución pública de Valledupar con preescolar, básica y media. Al revisar los planes de área como parte de la autoevaluación institucional, encuentra que cada uno está organizado con un formato distinto: algunos son listas de temas por periodo, otros incluyen competencias, desempeños y criterios de evaluación, y otros fueron descargados de internet sin ajustes. No hay coherencia entre los planes y el modelo pedagógico del PEI, que declara un enfoque socioconstructivista, ni articulación entre grados. Varios docentes nuevos manifiestan que no saben qué deben enseñar ni con qué criterios evaluar. Las visitas de la secretaría de educación han señalado la necesidad de actualizar el currículo. El consejo académico, según la Ley 115 de 1994 y su reglamentación, tiene entre sus funciones la organización del plan de estudios y la orientación de su ejecución.",
+"preg": "¿Qué acción es más pertinente desde la dirección escolar?",
+"op": [
+[
+"Liderar con el consejo académico un proceso de revisión curricular que establezca una estructura común para los planes de área, alineada con el modelo pedagógico, los referentes nacionales y el SIEE, con acompañamiento a los docentes.",
+"A",
+"Asume el liderazgo pedagógico del currículo y promueve la coherencia institucional mediante un proceso participativo."
+],
+[
+"Elaborar con el consejo académico un formato común para los planes de área alineado con el PEI.",
+"S",
+"Promueve la coherencia, pero se queda en el formato, sin proceso de revisión ni acompañamiento a los docentes."
+],
+[
+"Solicitar a cada jefe de área que ajuste su plan a un formato institucional en un plazo de dos semanas.",
+"M",
+"Unifica la forma, pero no garantiza la coherencia pedagógica ni la apropiación por parte de los docentes."
+],
+[
+"Contratar a un asesor externo para que reescriba los planes de área con un formato único.",
+"I",
+"Puede producir documentos coherentes, pero sin la participación ni la apropiación del equipo docente."
+]
+],
+"ev": "Liderazgo pedagógico del rector en la coherencia curricular."
+},
+{
+"c": 2,
+"s": "Pertinencia de los propósitos pedagógicos y disciplinares",
+"caso": "Usted es docente de Ciencias Sociales en grado noveno en una institución pública de Plato (Magdalena), a orillas del río Magdalena. En las elecciones locales recientes, varios estudiantes repetían que «votar no sirve para nada», que los cargos públicos se reparten entre unas pocas familias y que en el pueblo todo se consigue con favores. Algunos comentaron que sus familiares recibieron ofrecimientos a cambio de su voto. Al mismo tiempo, varios estudiantes participaron en la organización de una protesta por la falta de agua potable en su barrio. El plan de área propone como propósito del periodo «que los estudiantes conozcan la estructura del Estado colombiano según la Constitución de 1991», con énfasis en las ramas del poder y los órganos de control. Los estándares de Competencias Ciudadanas proponen la participación y la responsabilidad democrática como uno de sus grupos.",
+"preg": "¿Qué reformulación del propósito es más pertinente?",
+"op": [
+[
+"Que los estudiantes comprendan la estructura del Estado y los mecanismos de participación ciudadana, y los usen para analizar críticamente problemas de la vida política de su municipio y formular propuestas de acción.",
+"A",
+"Mantiene el contenido constitucional y lo convierte en herramienta de análisis y de agencia ciudadana frente a la desconfianza expresada por los estudiantes."
+],
+[
+"Que los estudiantes comprendan los mecanismos de participación ciudadana a partir de casos nacionales difundidos en los medios.",
+"S",
+"Supera la memorización, pero no ancla el análisis en la vida política del municipio ni incluye la acción."
+],
+[
+"Que los estudiantes memoricen las ramas del poder público y las funciones de cada una para la evaluación de periodo.",
+"M",
+"Reduce la formación ciudadana a información y no responde a las percepciones que los estudiantes manifestaron."
+],
+[
+"Que los estudiantes debatan sus opiniones sobre la política local sin necesidad de estudiar la Constitución.",
+"I",
+"Valora la participación, pero renuncia al conocimiento que permite argumentar y actuar con fundamento."
+]
+],
+"ev": "Propósitos de formación ciudadana que articulan el conocimiento constitucional con el análisis del contexto local."
+},
+{
+"c": 2,
+"s": "Propuesta pedagógica y disciplinar",
+"caso": "Usted es docente de transición en una sede rural de Lorica (Córdoba), cerca de la ciénaga y del río Sinú. Planea un proyecto pedagógico sobre los animales del río porque los niños hablan constantemente de las babillas, las garzas, las hicoteas y los bocachicos que ven con sus familias, algunas de las cuales viven de la pesca. Los niños hacen muchas preguntas: dónde duermen los peces, por qué la babilla tiene dientes grandes, a dónde van las garzas. Su borrador consiste en una serie de fichas para colorear, una por animal, durante cuatro semanas, y una exposición de las fichas al final para las familias. La sede está a pocos minutos caminando de la orilla del río, y varios padres han ofrecido acompañar actividades. Las bases curriculares para la educación inicial y preescolar proponen la exploración del medio como actividad rectora y los proyectos que partan de los intereses de los niños.",
+"preg": "¿Qué ajuste hace la propuesta más coherente con la educación inicial?",
+"op": [
+[
+"Organizar el proyecto en torno a la exploración y las preguntas de los niños: salidas a la orilla del río, observación y registro con dibujos propios, relatos de las familias, juegos de roles y construcción colectiva de un libro o mural sobre lo descubierto.",
+"A",
+"Integra las actividades rectoras, parte de la curiosidad de los niños y les permite construir conocimiento de manera activa y significativa."
+],
+[
+"Combinar las fichas con una salida a la orilla del río para que los niños observen los animales.",
+"S",
+"Introduce la exploración, pero de forma aislada; no integra las actividades rectoras ni las preguntas de los niños."
+],
+[
+"Mantener las fichas, pero agregar videos de cada animal para que los niños los conozcan mejor.",
+"M",
+"Enriquece la información, pero mantiene a los niños en un rol pasivo, sin exploración propia."
+],
+[
+"Reducir el proyecto a una semana, porque los niños de transición no sostienen la atención durante cuatro semanas en un mismo tema.",
+"I",
+"La duración no es el problema; un proyecto basado en el interés de los niños puede sostenerse si propone exploración genuina."
+]
+],
+"ev": "Proyectos de aula en educación inicial basados en la exploración, el juego y el interés de los niños."
+}
+]

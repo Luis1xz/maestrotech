@@ -1,0 +1,872 @@
+[
+{
+"c": 1,
+"s": "Contexto social, económico y cultural",
+"caso": "Usted orienta Ciencias Sociales en grado octavo en una institución de Magangué (Bolívar). Entre agosto y noviembre, cuando el Magdalena crece, la asistencia cae hasta un 40 %: varias familias se desplazan a los playones para la pesca y el cuidado del ganado, y algunos estudiantes reman hasta dos horas para llegar. El plan de área, heredado de una institución urbana, programa en ese periodo una unidad sobre la Revolución Industrial europea con evaluaciones escritas semanales. Durante el primer periodo usted registró en su diario de campo que los estudiantes hablan con dominio de los ciclos de creciente y bajante, de las ciénagas que se conectan y de los cambios en la pesca de bocachico. La coordinación le pide un plan de ajuste que no reduzca la exigencia conceptual del grado. Algunos colegas sugieren mantener la unidad tal como está y enviar talleres a quienes falten.",
+"preg": "¿Cuál de las siguientes decisiones evidencia una lectura pertinente del contexto para ajustar la planeación?",
+"op": [
+[
+"Reorganizar la unidad en torno a un problema territorial, la relación entre el ciclo del río, el trabajo y la economía regional, con tareas que puedan avanzar sin asistencia diaria, y articular desde allí los conceptos de transformación productiva previstos para el grado.",
+"A",
+"La decisión parte de evidencias registradas (asistencia, saberes de los estudiantes) y transforma el contexto en contenido de aprendizaje sin renunciar a los conceptos del grado. Es la lectura del contexto que valora la prueba: el entorno como condición y como objeto de enseñanza."
+],
+[
+"Mantener la unidad prevista, pero incorporar ejemplos del río y del trabajo de las familias para hacerla más cercana, y enviar guías a quienes se ausenten durante la creciente.",
+"S",
+"Usa el contexto como ejemplo y atiende la inasistencia, pero no reorganiza la enseñanza desde el problema territorial ni flexibiliza de fondo los tiempos."
+],
+[
+"Mantener la unidad tal como está y programar talleres de nivelación en diciembre para quienes se ausenten durante la creciente, con el fin de garantizar que todos cubran el mismo contenido.",
+"M",
+"Reconoce el problema de asistencia, pero lo trata como déficit individual y desplaza la respuesta fuera del periodo; no usa la información del contexto para transformar la práctica."
+],
+[
+"Solicitar a la coordinación que se reduzcan los contenidos del periodo, dado que las condiciones del territorio impiden alcanzar los aprendizajes esperados para el grado.",
+"I",
+"Confunde la adaptación al contexto con la reducción de expectativas. Las condiciones del territorio exigen flexibilizar los tiempos y las mediaciones, no rebajar los propósitos formativos."
+]
+],
+"ev": "Uso de evidencias del contexto (asistencia, saberes previos, ciclo productivo) para ajustar la planeación sin disminuir la exigencia conceptual."
+},
+{
+"c": 1,
+"s": "Contexto institucional y profesional",
+"caso": "Usted llegó por traslado a una institución de Quibdó cuyo Proyecto Educativo Institucional (PEI) declara un enfoque etnoeducativo afrocolombiano, de acuerdo con la Ley 70 de 1993 y el Decreto 804 de 1995. En la primera reunión de área nota que los planes de Lengua Castellana no incluyen ninguna referencia a la tradición oral del Pacífico, aunque el PEI menciona expresamente los alabaos, los arrullos y la décima como patrimonio que la escuela debe recuperar. Dos colegas antiguos afirman que eso «es tarea del área de Artística» y que Lengua debe concentrarse en preparar las pruebas Saber. Usted debe entregar su plan de aula del primer periodo en tres semanas y quiere que sea coherente con el horizonte institucional sin generar un conflicto con el equipo. El rector ha manifestado que espera que los planes de aula reflejen el PEI, que será revisado este año.",
+"preg": "¿Qué acción expresa mejor una comprensión del contexto institucional en la elaboración de su plan?",
+"op": [
+[
+"Revisar con el área los lineamientos del PEI y proponer una secuencia en la que la tradición oral del Pacífico sea objeto de análisis literario y de producción textual, mostrando cómo esa articulación también desarrolla las competencias evaluadas externamente.",
+"A",
+"Parte del documento que orienta la institución, involucra al equipo y muestra que la coherencia con el PEI y el desarrollo de competencias no son excluyentes. Evidencia lectura del contexto institucional y profesional."
+],
+[
+"Incluir en su plan una unidad sobre la tradición oral del Pacífico articulada con las competencias del área, aunque sin socializarla con el equipo de área.",
+"S",
+"Es coherente con el PEI, pero no involucra al equipo ni contribuye a la reflexión colectiva del área."
+],
+[
+"Elaborar su plan incluyendo la tradición oral únicamente en las actividades de cierre de periodo, para cumplir con el PEI sin afectar el tiempo de preparación de las pruebas externas.",
+"M",
+"Reduce el enfoque etnoeducativo a una actividad accesoria; cumple formalmente con el PEI, pero no lo incorpora en la estructura de la enseñanza."
+],
+[
+"Acoger la postura de los colegas antiguos, pues conocen mejor la institución, y dejar la tradición oral para el área de Educación Artística.",
+"I",
+"Antepone la costumbre del equipo al horizonte institucional acordado por la comunidad educativa. El PEI, según el artículo 73 de la Ley 115 de 1994, orienta la acción de todas las áreas."
+]
+],
+"ev": "Coherencia entre plan de aula y PEI; reconocimiento del marco etnoeducativo (Ley 70 de 1993, Decreto 804 de 1995)."
+},
+{
+"c": 2,
+"s": "Pertinencia de los propósitos pedagógicos y disciplinares",
+"caso": "Usted enseña Matemáticas en grado quinto en una sede rural de Ciénaga de Oro (Córdoba). Los resultados de la prueba diagnóstica institucional muestran que el 70 % del grupo resuelve correctamente algoritmos de multiplicación, pero solo el 25 % logra interpretar situaciones de proporcionalidad presentadas en contextos cotidianos. Los Derechos Básicos de Aprendizaje (DBA) del grado incluyen la interpretación y el uso de la proporcionalidad directa. En la comunidad, muchas familias venden queso y ñame por libras y arrobas en el mercado del domingo. Usted debe formular los propósitos de una secuencia didáctica de seis semanas y presentarlos al comité de evaluación de la sede. Algunos estudiantes acompañan a sus padres en las ventas y ayudan a calcular precios y cantidades. Al conversar con ellos, usted observa que resuelven mentalmente situaciones de proporcionalidad que no reconocen en los ejercicios escritos.",
+"preg": "¿Cuál propósito es más pertinente para esta secuencia?",
+"op": [
+[
+"Que los estudiantes interpreten y resuelvan situaciones de proporcionalidad directa a partir de las prácticas de compra y venta de la comunidad, argumentando sus procedimientos con tablas y razones.",
+"A",
+"El propósito responde a la brecha identificada en el diagnóstico, se ancla en el DBA del grado y en prácticas culturales reales, y explicita el desempeño esperado (interpretar, resolver, argumentar)."
+],
+[
+"Que los estudiantes resuelvan problemas de proporcionalidad directa del libro de texto aplicando la regla de tres.",
+"S",
+"Atiende la brecha del diagnóstico y el DBA, pero no se ancla en el contexto ni exige argumentar los procedimientos."
+],
+[
+"Que los estudiantes automaticen los algoritmos de multiplicación y división con números de hasta cuatro cifras mediante ejercicios diarios de cálculo.",
+"M",
+"Insiste en lo que el grupo ya domina y no atiende la dificultad evidenciada por el diagnóstico."
+],
+[
+"Que los estudiantes conozcan la historia del sistema métrico decimal y las razones por las que reemplazó a las unidades tradicionales.",
+"I",
+"Puede ser un contenido interesante, pero no se deriva de la evidencia diagnóstica ni del DBA priorizado, y no formula un desempeño matemático observable."
+]
+],
+"ev": "Propósitos derivados del diagnóstico, alineados con los DBA y contextualizados en prácticas comunitarias."
+},
+{
+"c": 2,
+"s": "Propuesta pedagógica y disciplinar",
+"caso": "Usted orienta Ciencias Naturales en grado noveno en Barrancabermeja. Ha decidido trabajar la unidad de ecosistemas acuáticos a partir de una pregunta problematizadora: ¿por qué ha disminuido la pesca artesanal en la ciénaga San Silvestre? Dispone de seis semanas, de un laboratorio con equipos básicos y de la posibilidad de una salida de campo con apoyo de una asociación de pescadores. Al revisar su borrador, la coordinadora académica observa que la secuencia tiene una excelente actividad de apertura y una salida de campo bien organizada, pero que no es claro cómo los estudiantes pasarán de la observación a la explicación científica ni cómo se valorará ese avance. Los estudiantes han mostrado gran interés en el tema, porque varios de ellos son hijos de pescadores que han visto reducirse sus ingresos en los últimos años.",
+"preg": "¿Qué ajuste fortalece la coherencia de la propuesta?",
+"op": [
+[
+"Incluir momentos explícitos de formulación de hipótesis, registro y análisis de datos de la salida, contraste con conceptos de cadenas tróficas y contaminación, y criterios de valoración para la explicación final que los estudiantes construyan.",
+"A",
+"Articula la experiencia con la construcción conceptual y define cómo se evaluará el avance. La coherencia de una propuesta se juzga por la relación entre propósitos, actividades y evaluación."
+],
+[
+"Agregar después de la salida una sesión de socialización en la que los grupos presenten lo que observaron y el docente explique los conceptos de cadenas tróficas.",
+"S",
+"Acerca la observación a los conceptos, pero el docente hace la explicación y no se definen criterios de valoración."
+],
+[
+"Añadir una prueba escrita al final de la unidad con preguntas sobre los conceptos de ecosistema, población y comunidad para verificar el aprendizaje.",
+"M",
+"Agrega evaluación, pero desconectada de la pregunta problematizadora y de los datos recogidos; no resuelve el vacío entre observación y explicación."
+],
+[
+"Ampliar la salida de campo a dos jornadas para que los estudiantes tengan más tiempo de observación directa en la ciénaga.",
+"I",
+"Más observación no garantiza el tránsito hacia la explicación; el problema identificado es de mediación didáctica, no de tiempo de exposición."
+]
+],
+"ev": "Coherencia interna de la secuencia: propósito, actividades de construcción conceptual y criterios de evaluación."
+},
+{
+"c": 3,
+"s": "Interacción pedagógica",
+"caso": "Durante una clase de Lengua Castellana en grado séptimo, en un colegio de Soledad (Atlántico), usted pide a los estudiantes que interpreten un fragmento de un cuento de Manuel Zapata Olivella. Un estudiante responde con una interpretación que se aparta de la que usted había previsto: sostiene que el personaje no huye por miedo, sino por dignidad. Algunos compañeros se ríen y otro dice que «eso no es lo que dice el texto». Usted percibe que el estudiante ha hecho una lectura con argumentos, aunque incompleta. Quedan veinte minutos de clase y la actividad prevista era un cuestionario de comprensión literal. El plan de área propone desarrollar la interpretación de textos literarios y la argumentación oral. En clases anteriores, este mismo estudiante había participado poco, y su intervención ha despertado el interés de otros compañeros que antes no hablaban.",
+"preg": "¿Cuál intervención favorece una interacción pedagógica que promueve el pensamiento?",
+"op": [
+[
+"Pedir al estudiante que señale las pistas del texto que sustentan su lectura, invitar a otros a contrastarla con evidencias y convertir la discusión en el eje de los minutos restantes.",
+"A",
+"Valida la participación, exige sustento textual y convierte la divergencia en oportunidad de aprendizaje colectivo; la interacción se centra en la argumentación y no en la respuesta esperada."
+],
+[
+"Reconocer el aporte del estudiante, pedirle que explique brevemente su lectura y retomar después el cuestionario previsto.",
+"S",
+"Valida la participación, pero no convierte la divergencia en objeto de discusión con evidencias para todo el grupo."
+],
+[
+"Llamar la atención a quienes se rieron y pedir al estudiante que escriba su interpretación en casa para revisarla en la siguiente clase.",
+"M",
+"Atiende el clima, pero individualiza y aplaza la discusión; pierde la oportunidad de construir comprensión en el grupo."
+],
+[
+"Agradecer la participación, aclarar cuál es la interpretación correcta del fragmento y continuar con el cuestionario previsto para no perder el ritmo de la clase.",
+"I",
+"Cierra la discusión con la autoridad del docente y desaprovecha una interpretación argumentada; refuerza que hay una sola lectura válida."
+]
+],
+"ev": "Interacción que promueve la argumentación con evidencias y el respeto por la divergencia interpretativa."
+},
+{
+"c": 3,
+"s": "Procesos didácticos",
+"caso": "Usted es docente de grado tercero en una sede urbana de Valledupar, con un grupo de 32 estudiantes. Al revisar los cuadernos al final de cada semana, observa que la mayoría de los estudiantes escribe textos narrativos con una secuencia temporal clara, con inicio, desarrollo y final, pero sin signos de puntuación, con oraciones muy largas unidas por «y entonces» y con párrafos que no se diferencian entre sí. Hasta ahora, la corrección ha consistido en marcar en rojo los errores y devolver el cuaderno con una nota. Los estudiantes no suelen volver sobre sus textos y repiten los mismos errores en el siguiente escrito; algunos han empezado a escribir cada vez menos para «no tener tantos errores». Cuando usted lee en voz alta uno de sus textos, los niños notan que es difícil entenderlo. Usted dispone de cuatro semanas antes del cierre del periodo, y los Derechos Básicos de Aprendizaje del grado incluyen la revisión y corrección de los propios escritos.",
+"preg": "¿Qué estrategia didáctica es más adecuada para mejorar la escritura del grupo?",
+"op": [
+[
+"Implementar ciclos de planeación, escritura, revisión entre pares con una lista de verificación breve y reescritura, acompañados de modelado en voz alta del uso de la puntuación sobre un texto colectivo.",
+"A",
+"Asume la escritura como proceso, ofrece criterios explícitos y hace que los estudiantes vuelvan sobre sus textos; el modelado muestra cómo se toman decisiones de puntuación."
+],
+[
+"Devolver los textos con comentarios sobre puntuación y párrafos y pedir a cada estudiante que los reescriba antes de la siguiente entrega.",
+"S",
+"Introduce la reescritura, pero sin criterios compartidos, revisión entre pares ni modelado."
+],
+[
+"Continuar la corrección en rojo, pero con mayor detalle, explicando al margen cada error para que los estudiantes los identifiquen.",
+"M",
+"Mantiene al estudiante como receptor de la corrección; la evidencia del caso muestra que no vuelve sobre su texto, por lo cual el problema persiste."
+],
+[
+"Dedicar las cuatro semanas a ejercicios de puntuación en oraciones aisladas antes de pedir nuevos textos, para que los estudiantes dominen las reglas.",
+"I",
+"Descontextualiza la norma ortográfica del acto de escribir; las reglas aprendidas en oraciones aisladas rara vez se transfieren a la producción textual."
+]
+],
+"ev": "Didáctica de la escritura como proceso; retroalimentación que el estudiante usa para reescribir."
+},
+{
+"c": 4,
+"s": "Relaciones docentes-estudiantes",
+"caso": "Usted es docente de Lengua Castellana y directora de grupo de décimo grado en una institución pública de Sincelejo. Una estudiante que solía participar activamente, entregar sus trabajos a tiempo y liderar actividades del curso, deja de entregar trabajos desde hace tres semanas, se sienta al final del salón y responde con monosílabos. Sus compañeros comentan que su familia está atravesando una situación difícil, al parecer relacionada con la separación de sus padres y problemas económicos, pero ella no ha hablado del tema con ningún docente. En la última clase, cuando usted le preguntó por una tarea pendiente frente al grupo, ella respondió de forma cortante, dijo que la dejaran en paz y salió del aula. Otro docente le sugiere que la remita de inmediato a coordinación por irrespeto y que le haga una anotación en el observador. La institución cuenta con orientación escolar, y el manual de convivencia establece que las situaciones deben abordarse con un enfoque formativo.",
+"preg": "¿Cuál es la actuación más pertinente?",
+"op": [
+[
+"Buscar un diálogo privado, en un momento tranquilo, para expresar preocupación por su bienestar, ofrecer flexibilidad en las entregas y, si la situación lo amerita, activar el acompañamiento de orientación escolar con su consentimiento.",
+"A",
+"Reconoce el cambio de conducta como señal, protege la intimidad de la estudiante y combina apoyo pedagógico con la remisión a orientación, según la ruta de atención de la Ley 1620 de 2013."
+],
+[
+"Conversar en privado con la estudiante sobre la tarea pendiente y ofrecerle un plazo adicional, sin indagar por su situación personal.",
+"S",
+"Protege su intimidad y ofrece flexibilidad, pero no atiende las señales de afectación ni activa el acompañamiento."
+],
+[
+"Esperar a que la estudiante se acerque por iniciativa propia, para no invadir su vida privada, y registrar las tareas pendientes en la plataforma académica.",
+"M",
+"Respeta la privacidad, pero deja de lado la responsabilidad de cuidado del docente frente a señales de riesgo; la pasividad no es neutralidad."
+],
+[
+"Remitir el caso a coordinación por irrespeto, ya que la estudiante salió del aula sin autorización y es necesario mantener la autoridad frente al grupo.",
+"I",
+"Lee el comportamiento solo como falta disciplinaria e ignora las señales de afectación; puede agravar el distanciamiento."
+]
+],
+"ev": "Relación pedagógica basada en el cuidado; lectura de señales y activación de rutas de apoyo (Ley 1620 de 2013)."
+},
+{
+"c": 4,
+"s": "Dinámicas del aula",
+"caso": "Usted es docente de Ciencias Sociales en un curso de sexto grado de una institución pública de Montería. Los trabajos en grupo terminan casi siempre del mismo modo: dos o tres estudiantes hacen todo, otros conversan o usan el celular, y algunos se quejan de que sus ideas no se tienen en cuenta. Usted ha intentado asignar la nota del grupo según el producto final, pero esto ha generado conflictos y reclamos de quienes trabajaron más, y algunos padres han pedido que sus hijos trabajen solos. El grupo tiene 38 estudiantes, el aula es estrecha y las mesas son individuales, por lo que organizar los grupos toma tiempo. Usted ha observado que las tareas que asigna pueden ser resueltas por una sola persona y que no se definen responsabilidades dentro de los grupos. Usted quiere mantener el trabajo colaborativo porque considera que es importante para el aprendizaje y para la formación ciudadana de los estudiantes.",
+"preg": "¿Qué cambio favorece una dinámica colaborativa más equitativa?",
+"op": [
+[
+"Diseñar tareas que requieran la contribución de cada integrante, asignar roles rotativos con funciones claras e incluir en la valoración la autoevaluación y la coevaluación del proceso, además del producto.",
+"A",
+"Estructura la interdependencia positiva y la responsabilidad individual, y hace visible el proceso; son condiciones reconocidas del aprendizaje cooperativo."
+],
+[
+"Asignar roles fijos a cada integrante y calificar el producto final con una nota grupal, revisando el avance a mitad del trabajo.",
+"S",
+"Estructura el trabajo, pero sin rotación ni valoración del proceso y la responsabilidad individual."
+],
+[
+"Permitir que los estudiantes elijan libremente a sus compañeros de grupo para que trabajen con quienes tienen afinidad y disminuyan los conflictos.",
+"M",
+"Puede reducir tensiones, pero tiende a reproducir exclusiones y no resuelve la distribución desigual del trabajo."
+],
+[
+"Sustituir el trabajo en grupo por trabajo individual hasta que el curso demuestre que puede colaborar adecuadamente.",
+"I",
+"Renuncia al propósito formativo; la colaboración se aprende con andamiaje, no se exige como requisito previo."
+]
+],
+"ev": "Organización del trabajo cooperativo: interdependencia, roles, responsabilidad individual y evaluación del proceso."
+},
+{
+"c": 1,
+"s": "Contexto social, económico y cultural",
+"caso": "Usted es docente de Educación Física en una institución pública de Riohacha a la que asisten estudiantes wayuu, criollos y migrantes venezolanos. Al planear un torneo interno de microfútbol y voleibol para el segundo periodo, observa que las estudiantes wayuu no participan en las actividades que implican contacto físico ni en las que exigen cambiarse de ropa en el colegio, y que algunas faltan los días de clase de Educación Física. Algunos colegas interpretan esta conducta como falta de interés o pereza, y sugieren calificarlas con desempeño bajo. Una madre wayuu, integrante del consejo de padres, le comenta que en su comunidad existen normas sobre el cuerpo y la vestimenta de las jóvenes, especialmente después del encierro que marca el paso a la adultez, que la escuela desconoce. El PEI de la institución declara un enfoque intercultural, y la normativa sobre etnoeducación reconoce la participación de las comunidades en la educación.",
+"preg": "¿Qué decisión refleja una lectura adecuada del contexto cultural?",
+"op": [
+[
+"Dialogar con la familia y con las estudiantes para comprender esas normas, y rediseñar con ellas actividades y uniformes alternativos que garanticen su participación plena en el área.",
+"A",
+"Reconoce la diversidad cultural como condición de la práctica y construye la respuesta con la comunidad, en coherencia con el enfoque diferencial y el principio de interculturalidad."
+],
+[
+"Permitir que las estudiantes wayuu participen solo en las actividades sin contacto y adaptar algunas prendas, sin consultar con la familia.",
+"S",
+"Busca garantizar la participación, pero decide sin dialogar con la comunidad y limita su experiencia en el área."
+],
+[
+"Eximir a las estudiantes wayuu de las actividades del área y asignarles trabajos escritos sobre deportes para que obtengan su calificación.",
+"M",
+"Evita el conflicto, pero las priva del derecho a la educación física; la exención no es una adaptación pertinente."
+],
+[
+"Exigir la participación en igualdad de condiciones para todos los estudiantes, porque las normas del área deben ser iguales para garantizar la equidad.",
+"I",
+"Confunde igualdad formal con equidad; aplicar la misma exigencia sin considerar diferencias culturales produce exclusión."
+]
+],
+"ev": "Interculturalidad y enfoque diferencial: construcción de alternativas con la comunidad."
+},
+{
+"c": 2,
+"s": "Pertinencia de los propósitos pedagógicos y disciplinares",
+"caso": "Usted enseña Inglés en grado once en una institución pública de Cartagena. La institución ha decidido que el último periodo se dedique exclusivamente a la resolución de simulacros de la prueba Saber 11, con el propósito de mejorar el puntaje institucional. Al revisar los resultados de los simulacros anteriores, usted identifica que los estudiantes reconocen vocabulario aislado y resuelven bien las preguntas de completar avisos cortos, pero fallan en comprender textos de más de dos párrafos, en identificar la idea principal y en hacer inferencias. Muchos de ellos trabajan en el sector turístico del centro histórico los fines de semana, como vendedores, guías informales o meseros, y usan el inglés oral de manera funcional con visitantes extranjeros. Algunos expresan que quieren mejorar su inglés para conseguir mejores empleos. El currículo sugerido de Inglés propone desarrollar la comprensión lectora a partir de textos auténticos y de temas relevantes para los estudiantes.",
+"preg": "¿Cuál propósito es más pertinente para el periodo?",
+"op": [
+[
+"Desarrollar estrategias de comprensión de textos extensos (predicción, identificación de ideas principales, inferencia) a partir de materiales auténticos relacionados con el turismo local, y aplicarlas también en los ítems tipo prueba.",
+"A",
+"Atiende la dificultad identificada, aprovecha el saber práctico de los estudiantes y vincula la preparación para la prueba con un aprendizaje transferible."
+],
+[
+"Trabajar la comprensión de textos extensos con lecturas del libro de texto y algunas preguntas tipo prueba.",
+"S",
+"Atiende la dificultad identificada, pero no aprovecha el saber práctico de los estudiantes ni materiales auténticos."
+],
+[
+"Resolver un simulacro completo por semana y revisar las respuestas correctas en clase para familiarizar a los estudiantes con el formato de la prueba.",
+"M",
+"Familiariza con el formato, pero no enseña las estrategias que los resultados muestran deficientes; repetir el instrumento no es una propuesta pedagógica."
+],
+[
+"Fortalecer el vocabulario mediante listas temáticas memorizadas cada semana, ya que es la base para comprender cualquier texto.",
+"I",
+"El diagnóstico indica que el vocabulario aislado ya se reconoce; el problema está en la comprensión de textos extensos."
+]
+],
+"ev": "Propósitos coherentes con el diagnóstico, que integran la preparación externa con el desarrollo de competencias."
+},
+{
+"c": 3,
+"s": "Procesos didácticos",
+"caso": "Usted es docente de preescolar en el grado transición en una sede rural de Mompox (Bolívar), con 20 niños de cinco años. Durante una exploración en el patio, los niños encuentran un nido de iguana en la arena, cerca de la cerca, y comienzan a hacer preguntas con entusiasmo: ¿por qué pone los huevos en la arena?, ¿cuándo nacen?, ¿la mamá los cuida?, ¿cuántos huevos hay? Algunos cuentan que en sus casas han visto iguanas en los árboles del patio y en la orilla del río. Usted tenía planeada para esa semana una actividad de reconocimiento de figuras geométricas con fichas, prevista en el plan del periodo. La coordinadora le ha recordado que debe cumplir con lo planeado. Las bases curriculares del grado transición se organizan en torno al juego, el arte, la literatura y la exploración del medio como actividades rectoras, y proponen que las experiencias pedagógicas partan de los intereses y preguntas de los niños.",
+"preg": "¿Qué decisión es más coherente con la didáctica de la educación inicial?",
+"op": [
+[
+"Acoger el interés de los niños y organizar un proyecto de exploración sobre la iguana, en el que surjan oportunidades para observar, contar, comparar formas y tamaños, dibujar y narrar lo que descubren.",
+"A",
+"Aprovecha la curiosidad como motor del aprendizaje y articula las actividades rectoras; las nociones matemáticas previstas pueden trabajarse dentro del proyecto."
+],
+[
+"Dedicar esa mañana a observar el nido con los niños y conversar sobre sus preguntas, y retomar al día siguiente la actividad de figuras.",
+"S",
+"Acoge el interés, pero como episodio aislado; no lo convierte en proyecto que integre las actividades rectoras."
+],
+[
+"Explicar en el aula, con láminas, el ciclo de vida de los reptiles y luego pedir a los niños que coloreen una ficha con las etapas.",
+"M",
+"Convierte la curiosidad en una exposición transmisiva y en una ficha; no favorece la exploración ni la construcción activa."
+],
+[
+"Responder brevemente las preguntas de los niños y retomar la actividad de figuras geométricas, para cumplir con la planeación semanal.",
+"I",
+"Prioriza la planeación sobre el interés genuino de los niños y desaprovecha una oportunidad auténtica de exploración."
+]
+],
+"ev": "Didáctica de la educación inicial a partir de las actividades rectoras y del interés de los niños."
+},
+{
+"c": 4,
+"s": "Dinámicas del aula",
+"caso": "Usted es docente de grado cuarto en una institución pública de Barranquilla, y recibió el grupo a mitad de año, después del traslado de la docente anterior. Ha notado que los estudiantes interrumpen constantemente, hablan al mismo tiempo, se levantan sin permiso y se pierde mucho tiempo en las transiciones entre actividades, como sacar los cuadernos o pasar al patio. Las normas del aula fueron establecidas por la docente anterior y están escritas en una cartelera, pero los estudiantes no las recuerdan ni las consideran propias. Cuando usted levanta la voz, el grupo hace silencio unos minutos y luego vuelve el desorden. Algunos estudiantes le han dicho que con la profesora anterior «había más castigos». Usted ha registrado que pierde cerca de quince minutos por clase en llamados de atención. El manual de convivencia propone la construcción participativa de acuerdos de aula y un enfoque formativo de la disciplina.",
+"preg": "¿Qué estrategia favorece una dinámica de aula más organizada y formativa?",
+"op": [
+[
+"Construir con los estudiantes acuerdos de convivencia del aula, definir rutinas para las transiciones, practicarlas y revisarlas periódicamente en asambleas breves.",
+"A",
+"La participación en la construcción de normas favorece su apropiación; las rutinas explícitas reducen el tiempo perdido y la revisión periódica sostiene los acuerdos."
+],
+[
+"Revisar con los estudiantes las normas de la cartelera, ajustar las que no entiendan y recordarlas cuando haya desorden.",
+"S",
+"Abre cierta participación, pero no construye acuerdos propios ni rutinas para las transiciones."
+],
+[
+"Reforzar la cartelera de normas existente leyéndola al inicio de cada clase y recordarla cuando se presente desorden.",
+"M",
+"Mantiene normas ajenas al grupo y las convierte en recordatorio verbal; no cambia las condiciones de la dinámica."
+],
+[
+"Establecer un sistema de puntos negativos para quienes interrumpan y comunicarlo a las familias semanalmente.",
+"I",
+"El control externo puede producir efectos momentáneos, pero no desarrolla autorregulación ni apropiación de las normas."
+]
+],
+"ev": "Construcción participativa de acuerdos y rutinas; autorregulación sobre control externo."
+},
+{
+"c": 1,
+"s": "Contexto institucional y profesional",
+"caso": "Usted es docente de grado sexto en una institución pública de El Carmen de Bolívar, en los Montes de María, que recibe estudiantes de su sede urbana y de seis sedes rurales. La institución adelanta la autoevaluación institucional anual, y en el componente de gestión académica los indicadores muestran altas tasas de reprobación en grado sexto durante los últimos tres años. Usted forma parte del equipo de docentes de ese grado y tiene acceso a los resultados por área, a los registros de asistencia y a las actas de las comisiones de evaluación y promoción. Varios colegas atribuyen la reprobación a que «los niños llegan mal preparados de primaria» y proponen pedir mayor exigencia a las sedes rurales que envían estudiantes. Usted ha observado que algunos estudiantes que reprueban tienen buenos resultados en ciertas áreas, y que la asistencia de los estudiantes rurales disminuye en temporada de cosecha de aguacate y ñame.",
+"preg": "¿Qué postura profesional contribuye mejor al análisis institucional del problema?",
+"op": [
+[
+"Proponer que el equipo analice los datos disponibles por área y por sede de procedencia, revise las prácticas de transición entre primaria y secundaria y formule acciones de mejoramiento compartidas, incluidas las del propio grado sexto.",
+"A",
+"Asume la reprobación como problema institucional, usa evidencias y reconoce la corresponsabilidad del grado; es coherente con la lógica de la autoevaluación y del plan de mejoramiento."
+],
+[
+"Analizar los resultados de grado sexto en su propia área y proponer actividades de nivelación para los estudiantes que reprueban.",
+"S",
+"Usa evidencias y asume su responsabilidad, pero no lleva el análisis al equipo ni a la institución."
+],
+[
+"Respaldar la propuesta de los colegas, ya que la preparación de los estudiantes en primaria es determinante para su desempeño posterior.",
+"M",
+"Atribuye la causa a otros actores sin examinar evidencias ni la propia práctica; desplaza la responsabilidad."
+],
+[
+"Diseñar un examen de admisión para el grado sexto que identifique a los estudiantes que requieren nivelación antes de iniciar el año.",
+"I",
+"Puede generar exclusión y no se basa en un análisis de causas; además, la institución pública no puede condicionar el acceso de ese modo."
+]
+],
+"ev": "Análisis institucional basado en datos y corresponsabilidad profesional en el mejoramiento."
+},
+{
+"c": 2,
+"s": "Propuesta pedagógica y disciplinar",
+"caso": "Usted orienta Ciencias Sociales en grado once en una institución pública de Popayán. Quiere abordar el conflicto armado y la construcción de paz en el marco de la Cátedra de la Paz, establecida por la Ley 1732 de 2014. Algunos estudiantes tienen familiares que han sido víctimas de desplazamiento, desaparición o reclutamiento, y otros pertenecen a familias de excombatientes en proceso de reincorporación, aunque esta información no es conocida por todo el grupo. Su borrador de unidad propone un debate en el que los estudiantes, divididos en equipos, defiendan las posiciones de los distintos actores del conflicto: el Estado, las guerrillas, los paramilitares y las víctimas. La orientadora escolar le advierte sobre posibles riesgos emocionales y de estigmatización. Usted dispone del informe final de la Comisión de la Verdad, de testimonios publicados por el Centro Nacional de Memoria Histórica y de experiencias de iniciativas de paz de la región.",
+"preg": "¿Qué ajuste hace la propuesta más pertinente?",
+"op": [
+[
+"Sustituir el debate de posiciones por un trabajo con fuentes diversas, como testimonios del informe de la Comisión de la Verdad, que permita comprender causas e impactos, con acuerdos previos de cuidado y con acompañamiento de orientación escolar.",
+"A",
+"Mantiene el rigor histórico y la pluralidad de fuentes, pero protege a los estudiantes y desplaza la actividad de la confrontación a la comprensión; incorpora el cuidado como condición pedagógica."
+],
+[
+"Mantener el debate, pero informar previamente a los estudiantes y permitir que quienes lo deseen no participen.",
+"S",
+"Introduce un cuidado mínimo, pero conserva una actividad de confrontación riesgosa y no diversifica las fuentes."
+],
+[
+"Evitar el tema del conflicto armado en esta unidad y abordar la paz únicamente desde la convivencia escolar, para no afectar a los estudiantes.",
+"M",
+"Elude un contenido que la ley y el currículo establecen; el cuidado no implica silenciar la historia reciente."
+],
+[
+"Mantener el debate tal como está, porque los estudiantes de grado once deben aprender a argumentar posiciones aunque sean difíciles.",
+"I",
+"La argumentación es valiosa, pero ignorar las condiciones del grupo puede producir revictimización; la pertinencia exige considerar el contexto."
+]
+],
+"ev": "Pertinencia ética y disciplinar en temas sensibles: pluralidad de fuentes y cuidado (Ley 1732 de 2014)."
+},
+{
+"c": 3,
+"s": "Interacción pedagógica",
+"caso": "Usted dicta Matemáticas en grado octavo en una institución pública de Santa Marta, con un grupo de 36 estudiantes. Al plantear un problema de ecuaciones de primer grado, un estudiante pasa al tablero y responde con un procedimiento incorrecto, pero que muestra una lógica coherente: aplicó la propiedad distributiva solo al primer término del paréntesis y obtuvo un resultado equivocado. Usted sabe, por las evaluaciones anteriores, que este error es frecuente en el grupo y que varios estudiantes cometen el mismo procedimiento sin darse cuenta. Algunos compañeros se apresuran a decir que la respuesta está mal. El estudiante se muestra inseguro y quiere borrar lo que escribió. Usted tiene la opción de corregirlo directamente y continuar con el siguiente ejercicio, o de utilizarlo de otra manera. Los estándares de Matemáticas proponen desarrollar procesos de razonamiento, comunicación y validación de procedimientos.",
+"preg": "¿Qué intervención aprovecha mejor el error para el aprendizaje?",
+"op": [
+[
+"Presentar el procedimiento al grupo, sin identificar al autor, y pedir que verifiquen el resultado sustituyendo valores, para que descubran dónde falla y expliquen por qué.",
+"A",
+"Convierte el error en objeto de análisis colectivo, protege al estudiante y promueve que el grupo construya la comprensión de la propiedad distributiva mediante la verificación."
+],
+[
+"Explicar al grupo el error frecuente con un ejemplo distinto y pedir que corrijan sus procedimientos.",
+"S",
+"Aborda el error en el grupo, pero el docente explica en lugar de que los estudiantes descubran por qué falla."
+],
+[
+"Señalar al estudiante su error, mostrar el procedimiento correcto en el tablero y asignar ejercicios similares para practicar.",
+"M",
+"Corrige el resultado, pero no permite que el estudiante comprenda por qué su razonamiento falla; el error frecuente persistirá en otros estudiantes."
+],
+[
+"Felicitar al estudiante por su esfuerzo y continuar con el siguiente problema, para no desmotivarlo frente al grupo.",
+"I",
+"Protege la motivación, pero omite la retroalimentación necesaria; el error queda sin abordar."
+]
+],
+"ev": "Uso pedagógico del error como fuente de aprendizaje colectivo."
+},
+{
+"c": 3,
+"s": "Procesos didácticos",
+"caso": "Usted es docente de aula en una institución pública de Turbo (Antioquia), en el Urabá, que implementa el modelo flexible Escuela Nueva en sus sedes rurales. En su sede multigrado atiende a 22 niños de primero a quinto, en una sola aula, con familias dedicadas al cultivo de plátano y a la pesca. Las guías de aprendizaje disponibles están desactualizadas, presentan situaciones ajenas al contexto de los niños, y algunos estudiantes avanzan en ellas sin comprender, copiando respuestas de las guías de compañeros que ya las terminaron. Los niños más pequeños dependen de usted para avanzar y los mayores trabajan solos sin retroalimentación. Usted ha observado que, cuando los niños trabajan en grupo sobre situaciones de su entorno, como la finca o el río, participan con más interés. Quiere mejorar la calidad del aprendizaje sin abandonar el modelo, que propone el aprendizaje activo, el trabajo cooperativo y la relación con la comunidad.",
+"preg": "¿Qué estrategia es más pertinente?",
+"op": [
+[
+"Revisar y adaptar las guías al contexto local, incorporar momentos de socialización y verificación de comprensión, y organizar el trabajo cooperativo entre estudiantes de distintos grados con roles de monitoría.",
+"A",
+"Fortalece el modelo desde sus propios principios (aprendizaje activo, cooperativo y flexible), actualiza los materiales y añade mecanismos de verificación de comprensión."
+],
+[
+"Revisar oralmente la comprensión de cada estudiante al terminar cada guía, manteniendo las guías existentes.",
+"S",
+"Verifica la comprensión, pero no actualiza los materiales ni aprovecha el trabajo cooperativo entre grados."
+],
+[
+"Exigir que todos los estudiantes terminen las guías en los tiempos previstos, con revisión de cuadernos al final de cada semana.",
+"M",
+"Refuerza el cumplimiento formal y la copia; no atiende el problema de comprensión."
+],
+[
+"Sustituir el trabajo por guías por clases magistrales por grado, alternando su tiempo entre los cinco grupos.",
+"I",
+"En un aula multigrado, la clase magistral por grados reduce drásticamente el tiempo de atención efectiva y abandona las ventajas del modelo."
+]
+],
+"ev": "Didáctica en aula multigrado y fortalecimiento de modelos educativos flexibles."
+},
+{
+"c": 4,
+"s": "Relaciones docentes-estudiantes",
+"caso": "Usted orienta Química en grado décimo en una institución pública de Bucaramanga. Un estudiante con diagnóstico de trastorno por déficit de atención e hiperactividad (TDAH) tiene un Plan Individual de Ajustes Razonables (PIAR), elaborado según el Decreto 1421 de 2017 con la participación de su familia, en el que se establece que puede levantarse durante la clase en momentos acordados y entregar los informes de laboratorio por partes. Algunos compañeros se quejan de que «él tiene privilegios» y han hecho comentarios en voz alta durante la clase. El estudiante empieza a sentirse incómodo, se muestra más inquieto y le pide en privado que no le dé un trato diferente frente al grupo, aunque reconoce que los ajustes le ayudan. Sus resultados académicos han mejorado desde que se implementaron. La institución tiene un enfoque de educación inclusiva y cuenta con una docente de apoyo pedagógico.",
+"preg": "¿Qué actuación favorece una relación pedagógica respetuosa e inclusiva?",
+"op": [
+[
+"Conversar en privado con el estudiante para acordar cómo aplicar los ajustes con discreción, y trabajar con el grupo la noción de equidad mostrando que todos pueden necesitar apoyos distintos para aprender.",
+"A",
+"Respeta la voz del estudiante, mantiene los ajustes a los que tiene derecho y transforma la percepción del grupo desde una pedagogía de la diversidad."
+],
+[
+"Mantener los ajustes y explicar al grupo que el estudiante tiene derecho a ellos por disposición normativa, sin conversar antes con él.",
+"S",
+"Garantiza el derecho, pero no escucha al estudiante ni trabaja la noción de equidad desde la pedagogía."
+],
+[
+"Suspender los ajustes, como lo pide el estudiante, para que no se sienta señalado frente a sus compañeros.",
+"M",
+"Los ajustes razonables son un derecho; suspenderlos afecta su aprendizaje. La solución es la forma de aplicarlos, no su eliminación."
+],
+[
+"Explicar al grupo el diagnóstico del estudiante para que comprendan sus necesidades y dejen de quejarse.",
+"I",
+"Vulnera la confidencialidad de la información de salud del estudiante y puede aumentar la estigmatización."
+]
+],
+"ev": "Inclusión y ajustes razonables (Decreto 1421 de 2017), con respeto por la confidencialidad y la voz del estudiante."
+},
+{
+"c": 1,
+"s": "Contexto social, económico y cultural",
+"caso": "Usted es docente de primaria en una sede pública de Cúcuta cercana a la frontera con Venezuela. En el último año, la matrícula de niños provenientes de Venezuela ha aumentado de manera importante y algunos llegan sin documentos escolares que acrediten el grado cursado. Varias familias se trasladan con frecuencia, en busca de trabajo o vivienda, lo cual ocasiona ingresos y retiros a mitad de año. En su grupo de tercero hay cinco estudiantes en esa situación, con niveles muy diversos de lectura y escritura: uno lee con fluidez, dos reconocen algunas palabras y dos aún no han iniciado su proceso de alfabetización. Algunos de ellos estuvieron varios meses sin escolarizar. La normativa del Ministerio permite la validación de grados mediante evaluaciones para los estudiantes sin documentos. La institución cuenta con una orientadora y participa en una estrategia de la secretaría para la integración de la población migrante.",
+"preg": "¿Qué acción responde mejor a este contexto?",
+"op": [
+[
+"Realizar una valoración pedagógica inicial de cada estudiante, ubicarlo según sus aprendizajes y diseñar apoyos flexibles que permitan avanzar aunque su permanencia sea intermitente.",
+"A",
+"Reconoce la movilidad como condición del contexto y garantiza el derecho a la educación con base en evidencias del aprendizaje, no en documentos."
+],
+[
+"Ubicar a los estudiantes según su edad y ofrecerles refuerzo en lectura y escritura mientras se adaptan.",
+"S",
+"Garantiza el acceso y ofrece apoyo, pero sin valoración pedagógica individual ni flexibilidad ante la movilidad."
+],
+[
+"Ubicar a los cinco estudiantes en el mismo subgrupo de refuerzo para trabajar con ellos de manera separada mientras se adaptan.",
+"M",
+"Agrupar por procedencia y no por aprendizajes puede segregar; los niveles de los cinco son diversos."
+],
+[
+"Solicitar a las familias los certificados de estudio antes de ubicar a los estudiantes en un grado, para respetar el proceso formal de matrícula.",
+"I",
+"Condiciona el derecho a la educación a requisitos documentales; la normativa colombiana permite la valoración pedagógica para ubicar a los estudiantes migrantes."
+]
+],
+"ev": "Garantía del derecho a la educación de población migrante y valoración pedagógica como base de la ubicación."
+},
+{
+"c": 2,
+"s": "Pertinencia de los propósitos pedagógicos y disciplinares",
+"caso": "Usted es docente de Tecnología e Informática en una institución pública de Pasto, y le asignan diseñar el plan de área para grado séptimo. La institución tiene una sala de cómputo con veinte equipos y conectividad intermitente, y la mayoría de los estudiantes accede a internet solo a través del celular de sus padres, con datos limitados. El plan anterior estaba centrado en el manejo de procesadores de texto y hojas de cálculo, con evaluaciones prácticas sobre funciones de los programas. En las conversaciones de aula, los estudiantes muestran preocupación por la desinformación que circula en redes sociales sobre su comunidad, por ejemplo, rumores sobre el volcán Galeras o noticias falsas sobre personas del barrio. Algunos estudiantes han compartido información falsa sin darse cuenta. Las orientaciones para la educación en tecnología del Ministerio proponen la apropiación crítica de la tecnología y su relación con la sociedad.",
+"preg": "¿Qué propósito es más pertinente para el plan?",
+"op": [
+[
+"Que los estudiantes analicen críticamente información que circula en entornos digitales, verifiquen fuentes y produzcan contenidos responsables, usando los recursos disponibles en la institución y en el celular.",
+"A",
+"Responde a una necesidad identificada por los propios estudiantes, considera las condiciones reales de acceso y orienta la tecnología hacia la ciudadanía digital y el pensamiento crítico."
+],
+[
+"Que los estudiantes aprendan a buscar información en internet y a identificar noticias falsas en la sala de cómputo.",
+"S",
+"Se acerca a la necesidad expresada, pero no considera el acceso real por celular ni incluye la producción responsable."
+],
+[
+"Que los estudiantes dominen las funciones avanzadas de los procesadores de texto y de las hojas de cálculo para su futura vida laboral.",
+"M",
+"Mantiene un enfoque instrumental que no responde a las necesidades expresadas ni a las condiciones de conectividad."
+],
+[
+"Que los estudiantes conozcan la historia de la computación y los componentes de un computador.",
+"I",
+"Es un contenido informativo que no se deriva de las necesidades del contexto ni formula un desempeño crítico."
+]
+],
+"ev": "Propósitos situados en las condiciones de acceso y en necesidades formativas de ciudadanía digital."
+},
+{
+"c": 3,
+"s": "Interacción pedagógica",
+"caso": "Usted orienta Filosofía en grado once en una institución pública de Tunja, con un grupo de 34 estudiantes. Ha notado que en sus clases participan casi siempre los mismos cinco estudiantes, que intervienen con rapidez y con un vocabulario filosófico elaborado, mientras el resto permanece en silencio. Cuando pregunta directamente a quienes no participan, responden con frases breves o dicen que no saben, aunque en sus trabajos escritos muestran reflexiones interesantes. En una conversación informal, algunos le comentan que temen equivocarse frente a los compañeros que «saben más» y que sienten que sus ideas no son suficientemente buenas. Usted suele formular las preguntas a todo el grupo y dar la palabra al primero que levanta la mano. Las orientaciones pedagógicas para la Filosofía en la educación media proponen el diálogo y la argumentación como estrategias centrales para el desarrollo del pensamiento crítico.",
+"preg": "¿Qué estrategia favorece una participación más amplia?",
+"op": [
+[
+"Incorporar momentos de escritura reflexiva individual y de discusión en parejas antes del diálogo en plenaria, y valorar explícitamente el proceso de pensamiento por encima de la respuesta correcta.",
+"A",
+"Ofrece tiempo y espacios seguros para elaborar ideas, reduce la exposición y legitima la duda como parte de la reflexión filosófica."
+],
+[
+"Hacer preguntas dirigidas a los estudiantes que menos participan y reconocer públicamente sus aportes.",
+"S",
+"Busca ampliar la participación, pero sin crear espacios previos de elaboración que reduzcan el temor a equivocarse."
+],
+[
+"Asignar una nota de participación a cada estudiante según el número de intervenciones en clase.",
+"M",
+"Puede aumentar la cantidad de intervenciones, pero también la ansiedad, y no atiende el temor expresado por los estudiantes."
+],
+[
+"Pedir a los cinco estudiantes que más participan que guarden silencio durante algunas clases para que los demás intervengan.",
+"I",
+"Restringe a quienes participan sin crear condiciones para que los otros se sientan seguros de hacerlo."
+]
+],
+"ev": "Interacción que crea condiciones de seguridad para la participación y valora el proceso de pensamiento."
+},
+{
+"c": 4,
+"s": "Relaciones docentes-estudiantes",
+"caso": "Usted es director de grupo de noveno grado en una institución pública de Ibagué. Un estudiante le informa, en privado y visiblemente nervioso, que un compañero está siendo objeto de burlas reiteradas en un grupo de WhatsApp del curso desde hace un mes, con memes y mensajes sobre su orientación sexual, y que algunos de esos mensajes se han compartido en otros grupos. El estudiante afectado no ha comentado nada, sigue asistiendo con normalidad, aunque usted ha notado que se ha aislado en los descansos. El informante le muestra algunas capturas de pantalla y le pide que no revele que fue él quien le contó, porque teme represalias. El manual de convivencia de la institución, ajustado a la Ley 1620 de 2013, incluye un protocolo para las situaciones de ciberacoso y establece la confidencialidad de quienes informan. La institución cuenta con orientación escolar y un comité de convivencia activo.",
+"preg": "¿Qué actuación es la más adecuada?",
+"op": [
+[
+"Proteger la identidad del informante, documentar la situación y activar el protocolo de atención del manual de convivencia según la tipificación correspondiente, garantizando la protección y el acompañamiento del estudiante afectado.",
+"A",
+"La situación puede constituir ciberacoso; la Ley 1620 de 2013 y el Decreto 1965 de 2013 establecen protocolos de atención, y la confidencialidad del informante es parte de la protección."
+],
+[
+"Hablar en privado con el estudiante afectado para conocer su situación y ofrecerle apoyo antes de decidir si informa a la institución.",
+"S",
+"Muestra cuidado, pero aplaza la activación del protocolo que la situación exige."
+],
+[
+"Hablar con todo el curso sobre el respeto a la diversidad sexual, sin mencionar el caso, para que los responsables reflexionen.",
+"M",
+"La prevención es valiosa, pero no sustituye la atención de una situación concreta de posible acoso, que exige activar el protocolo."
+],
+[
+"Esperar a que el estudiante afectado manifieste algo, ya que no ha mostrado señales de afectación y podría no querer que se intervenga.",
+"I",
+"La ausencia de señales visibles no descarta el daño; el docente tiene el deber de actuar ante una situación conocida."
+]
+],
+"ev": "Activación de la ruta de atención integral para la convivencia escolar (Ley 1620 y Decreto 1965 de 2013)."
+},
+{
+"c": 1,
+"s": "Contexto institucional y profesional",
+"caso": "Usted es docente de Matemáticas en una institución pública de Montería y forma parte de la comisión de evaluación y promoción de grado octavo. En la reunión de cierre del tercer periodo, la comisión debe analizar los casos de doce estudiantes con desempeño bajo en dos o más áreas, varios de los cuales han tenido desempeño bajo desde el primer periodo. El Sistema Institucional de Evaluación de los Estudiantes (SIEE), construido según el Decreto 1290 de 2009, establece que la comisión debe analizar los casos y recomendar actividades de refuerzo y superación. Un colega propone simplemente registrar los casos en el acta y esperar al final del año para decidir la promoción, porque considera que «ya no hay tiempo». Usted sabe que algunos de esos estudiantes tienen situaciones familiares complejas y que otros tienen dificultades específicas en algunas áreas. Queda un periodo académico para terminar el año.",
+"preg": "¿Qué postura es más coherente con el marco institucional de evaluación?",
+"op": [
+[
+"Proponer que se analicen las causas de cada caso y se definan, con los docentes de las áreas implicadas, estrategias de apoyo y fechas de seguimiento, informando a las familias según lo previsto en el SIEE.",
+"A",
+"El Decreto 1290 de 2009 asigna a las comisiones la función de definir estrategias de apoyo durante el año; la propuesta convierte la evaluación en herramienta de mejoramiento."
+],
+[
+"Proponer que cada docente defina actividades de recuperación para sus estudiantes y las informe a coordinación.",
+"S",
+"Introduce apoyos, pero sin análisis de causas ni estrategias articuladas entre áreas."
+],
+[
+"Apoyar la propuesta de registrar los casos y decidir al final del año, pues aún quedan semanas para que los estudiantes se recuperen por su cuenta.",
+"M",
+"Desconoce el carácter formativo y continuo de la evaluación y las funciones de seguimiento de la comisión."
+],
+[
+"Proponer que los estudiantes con bajo desempeño en tres o más áreas sean reportados como reprobados desde ahora para que las familias tomen medidas.",
+"I",
+"Anticipa una decisión de promoción antes de tiempo y sin apoyo; contradice la finalidad formativa del SIEE."
+]
+],
+"ev": "Funciones de las comisiones de evaluación y carácter formativo de la evaluación (Decreto 1290 de 2009)."
+},
+{
+"c": 2,
+"s": "Propuesta pedagógica y disciplinar",
+"caso": "Usted es docente de Educación Artística en una institución pública de San Basilio de Palenque (Bolívar), cuyo PEI reconoce la lengua palenquera, la organización social en kuagros y las prácticas culturales del territorio, en el marco de la etnoeducación afrocolombiana. Le corresponde diseñar un proyecto para grado sexto en el segundo semestre. Tiene a su disposición a sabedores de la comunidad, entre ellos músicos de tambor y cantadoras de lumbalú, tambores y un espacio abierto. Los estudiantes conocen la música tradicional y participan en el Festival de Tambores y Expresiones Culturales, pero muestran poco interés en la expresión plástica y visual, que asocian con dibujar en el cuaderno. Algunos sabedores han manifestado que los jóvenes desconocen los significados de los símbolos de la tradición. Las orientaciones pedagógicas para la Educación Artística proponen la relación entre las prácticas artísticas y los contextos culturales.",
+"preg": "¿Qué propuesta articula mejor lo pedagógico, lo disciplinar y lo cultural?",
+"op": [
+[
+"Un proyecto en el que los estudiantes investiguen con los sabedores los símbolos y relatos asociados a la música tradicional y los traduzcan a producciones plásticas (murales, máscaras, ilustraciones), con momentos de reflexión sobre técnica y significado.",
+"A",
+"Parte de lo que los estudiantes conocen y valoran, incorpora a los sabedores como fuente legítima de conocimiento y desarrolla competencias plásticas con sentido cultural."
+],
+[
+"Un proyecto de murales sobre la cultura palenquera elaborado a partir de imágenes consultadas en internet.",
+"S",
+"Articula lo cultural y lo plástico, pero no reconoce a los sabedores como fuente ni parte de la música que los estudiantes viven."
+],
+[
+"Un proyecto exclusivamente musical, dado que los estudiantes muestran interés en la música y no en la plástica.",
+"M",
+"Se adapta al interés, pero renuncia al desarrollo de la expresión plástica, que es parte del propósito disciplinar del área."
+],
+[
+"Un taller de técnicas de dibujo y pintura basado en la reproducción de obras reconocidas del arte universal, para ampliar el horizonte cultural de los estudiantes.",
+"I",
+"Puede tener valor formativo, pero desconoce el contexto, el PEI y los intereses identificados."
+]
+],
+"ev": "Articulación entre el saber disciplinar, el PEI etnoeducativo y los saberes comunitarios."
+},
+{
+"c": 3,
+"s": "Procesos didácticos",
+"caso": "Usted orienta Biología en grado once en una institución pública de Villavicencio. Al evaluar la unidad de genética, observa que los estudiantes resuelven correctamente ejercicios de cruces mendelianos con cuadros de Punnett, pero cuando se les plantea una situación real, como la herencia de una enfermedad en una familia o la selección de semillas en los cultivos de arroz de la región, no logran aplicar lo aprendido ni explicar sus razonamientos. Su enseñanza se ha basado en explicaciones en el tablero seguidas de ejercicios tipo del libro, y la evaluación ha consistido en ejercicios similares. Algunos estudiantes le han preguntado si la genética sirve para algo fuera del colegio. Varios estudiantes provienen de familias dedicadas a la ganadería y la agricultura en el piedemonte llanero. Los estándares de Ciencias Naturales proponen explicar fenómenos y aplicar el conocimiento científico en la solución de problemas.",
+"preg": "¿Qué cambio didáctico favorece la transferencia del aprendizaje?",
+"op": [
+[
+"Plantear la unidad a partir de casos y problemas auténticos (árboles genealógicos, mejoramiento de cultivos de la región), en los que los estudiantes deban decidir qué conceptos aplicar y justificar sus razonamientos.",
+"A",
+"La transferencia requiere que los estudiantes enfrenten situaciones abiertas y decidan cómo aplicar los conceptos, no solo que ejecuten procedimientos en ejercicios tipo."
+],
+[
+"Incluir al final de la unidad algunos problemas de aplicación sobre herencia de enfermedades, resueltos en grupo con apoyo del docente.",
+"S",
+"Introduce la aplicación, pero tarde y de forma accesoria; la unidad sigue organizada desde los ejercicios tipo."
+],
+[
+"Aumentar el número de ejercicios de cruces mendelianos para consolidar el dominio del procedimiento.",
+"M",
+"Refuerza lo que ya dominan; el problema es la aplicación en situaciones nuevas, no la ejecución del procedimiento."
+],
+[
+"Presentar un video explicativo sobre enfermedades hereditarias al final de la unidad.",
+"I",
+"Aporta información, pero no implica a los estudiantes en la aplicación activa de los conceptos."
+]
+],
+"ev": "Didáctica orientada a la transferencia mediante problemas auténticos."
+},
+{
+"c": 4,
+"s": "Dinámicas del aula",
+"caso": "Usted orienta Lengua Castellana en grado quinto en una institución pública de Neiva, con un grupo de 35 estudiantes. Su clase está programada inmediatamente después del recreo. Los estudiantes regresan al aula agitados, sudorosos y con conflictos sin resolver del juego, como discusiones sobre quién ganó un partido o quién empujó a quién, lo cual afecta los primeros quince minutos de clase. Usted ha intentado comenzar de inmediato con la actividad prevista, pero el grupo tarda en concentrarse, algunos estudiantes siguen discutiendo durante la clase y en ocasiones los conflictos escalan a insultos. Otros docentes que tienen clase en ese horario reportan la misma situación. Usted ha observado que, cuando los estudiantes tienen un momento para calmarse y hablar de lo ocurrido, se integran mejor a la actividad. El proyecto de convivencia de la institución propone estrategias de resolución pacífica de conflictos en el aula.",
+"preg": "¿Qué estrategia favorece la dinámica del aula?",
+"op": [
+[
+"Establecer una rutina de transición al regresar del recreo, con un breve momento de respiración o lectura en voz alta y un espacio para expresar y canalizar los conflictos según los acuerdos del grupo.",
+"A",
+"Reconoce la necesidad de regulación emocional, crea condiciones para el aprendizaje y aprovecha el momento para formar en la resolución de conflictos."
+],
+[
+"Esperar unos minutos a que los estudiantes se calmen y luego iniciar la actividad recordando las normas de convivencia.",
+"S",
+"Reconoce la agitación, pero no establece una rutina ni canaliza los conflictos."
+],
+[
+"Iniciar la clase con una evaluación corta para que los estudiantes se concentren rápidamente.",
+"M",
+"Usa la evaluación como mecanismo de control y no atiende la causa de la agitación."
+],
+[
+"Pedir a coordinación que los estudiantes de su curso tengan un recreo separado de los demás grupos.",
+"I",
+"Aísla al grupo sin desarrollar habilidades de convivencia ni de autorregulación."
+]
+],
+"ev": "Rutinas de transición y regulación emocional como condición del aprendizaje."
+},
+{
+"c": 1,
+"s": "Contexto social, económico y cultural",
+"caso": "Usted es docente de grado segundo en una sede pública de Tumaco (Nariño), con 28 niños. Varios estudiantes faltan a clase los días de pago de subsidios o cuando sus familias deben atender trámites en la cabecera municipal, a la que llegan después de largos recorridos en lancha o por carretera. Además, en algunos hogares los niños asumen el cuidado de hermanos menores mientras sus padres trabajan en la pesca, la recolección de piangua o el comercio informal. Usted observa que estas ausencias afectan especialmente la continuidad de la lectura inicial: los niños que faltan con frecuencia olvidan lo aprendido y se retrasan frente a sus compañeros. Algunos padres le han manifestado que quieren ayudar a sus hijos, pero que no saben cómo hacerlo o no tienen tiempo. Muchas familias conservan cantos, arrullos, adivinanzas y cuentos de la tradición oral del Pacífico. La sede cuenta con una pequeña colección de libros.",
+"preg": "¿Qué acción considera mejor la situación de las familias y el aprendizaje de los estudiantes?",
+"op": [
+[
+"Concertar con las familias estrategias de apoyo a la lectura en casa adecuadas a sus condiciones, enviar materiales sencillos y organizar el trabajo de aula de modo que quienes regresan puedan retomar su proceso.",
+"A",
+"Reconoce las condiciones socioeconómicas sin culpabilizar, involucra a las familias y adapta la organización del aula para dar continuidad."
+],
+[
+"Enviar talleres de lectura a casa para los días de inasistencia, sin concertarlos con las familias.",
+"S",
+"Da continuidad, pero no considera las condiciones de las familias ni las involucra."
+],
+[
+"Enviar comunicaciones escritas recordando a las familias la obligatoriedad de la asistencia y las consecuencias de las inasistencias.",
+"M",
+"Puede ser necesaria en algunos casos, pero por sí sola no considera las causas ni apoya el aprendizaje."
+],
+[
+"Avanzar con los estudiantes que asisten regularmente y dejar para el final del año la nivelación de quienes faltan.",
+"I",
+"Profundiza la brecha y no garantiza la continuidad del proceso lector."
+]
+],
+"ev": "Corresponsabilidad con las familias y adaptación de la enseñanza a las condiciones socioeconómicas."
+},
+{
+"c": 2,
+"s": "Pertinencia de los propósitos pedagógicos y disciplinares",
+"caso": "Usted orienta Química en grado décimo en una institución pública de Medellín, ubicada cerca de una quebrada urbana afectada por vertimientos industriales y domésticos, cuyas aguas presentan mal olor y espuma en algunas temporadas. Al planear la unidad sobre soluciones y concentraciones, encuentra en el plan de área un propósito centrado en el cálculo de molaridad y normalidad a partir de ejercicios del libro de texto. Los estudiantes han manifestado interés en saber si el agua de la quebrada es apta para el riego de las huertas comunitarias del sector, que cultivan algunas de sus familias. La institución cuenta con un laboratorio básico y con kits para análisis sencillos de calidad del agua, y una universidad pública de la ciudad ofrece apoyo a proyectos escolares de ciencia. Los estándares de Ciencias Naturales proponen relacionar los conceptos químicos con problemas de la vida cotidiana y del entorno.",
+"preg": "¿Cómo debería reformularse el propósito de la unidad?",
+"op": [
+[
+"Que los estudiantes comprendan y apliquen los conceptos de concentración para analizar muestras de agua del río, interpretar resultados con base en criterios de calidad y comunicar conclusiones a la comunidad.",
+"A",
+"Mantiene el contenido disciplinar, pero lo orienta a una situación real y significativa que demanda su uso; además, incluye la comunicación de resultados."
+],
+[
+"Que los estudiantes calculen concentraciones a partir de datos oficiales de calidad del agua de ríos de Colombia.",
+"S",
+"Contextualiza el cálculo, pero no aborda el río cercano ni la comunicación a la comunidad."
+],
+[
+"Que los estudiantes resuelvan con precisión ejercicios de molaridad y normalidad, pues son la base para comprender cualquier situación química posterior.",
+"M",
+"Reitera el propósito descontextualizado y no aprovecha el interés expresado ni la situación del entorno."
+],
+[
+"Que los estudiantes realicen una campaña de sensibilización sobre la contaminación del río.",
+"I",
+"Es una acción valiosa, pero desplaza el propósito disciplinar de la unidad hacia una actividad que no exige el aprendizaje químico previsto."
+]
+],
+"ev": "Propósitos disciplinares orientados a la comprensión de problemas del entorno."
+},
+{
+"c": 3,
+"s": "Interacción pedagógica",
+"caso": "Usted es docente orientador en una institución pública de Florencia (Caquetá), cuyos estudiantes provienen de barrios periféricos y de veredas afectadas por el conflicto armado. Desarrolla un taller de proyecto de vida con estudiantes de noveno grado. Al iniciar la actividad, uno de ellos afirma que no tiene sentido planear el futuro porque «aquí uno no tiene oportunidades», que sus hermanos terminaron el bachillerato y no consiguieron trabajo, y que lo único que queda es irse o «rebuscarse». Varios compañeros asienten y otros guardan silencio. El taller estaba diseñado para que cada estudiante escribiera sus metas a cinco años en una ficha. Usted sabe que en la región existen programas técnicos del SENA, una universidad pública y algunas iniciativas productivas juveniles. Las orientaciones sobre proyecto de vida y orientación socio-ocupacional proponen partir de la realidad de los estudiantes y de las oportunidades del territorio.",
+"preg": "¿Cuál intervención favorece una interacción formativa en este momento?",
+"op": [
+[
+"Reconocer la afirmación como una lectura legítima de la realidad, abrir un diálogo sobre las condiciones del territorio y, a partir de allí, identificar con el grupo oportunidades, redes y trayectorias posibles antes de formular metas.",
+"A",
+"No niega la experiencia de los estudiantes, la convierte en punto de partida y construye un horizonte de posibilidades situado, que da sentido a la actividad."
+],
+[
+"Reconocer la opinión del estudiante y motivar al grupo con ejemplos de egresados exitosos antes de continuar con la escritura de metas.",
+"S",
+"Valida la opinión, pero no analiza las condiciones del territorio ni construye con el grupo trayectorias posibles."
+],
+[
+"Suspender el taller y remitir al estudiante a orientación individual por posible desmotivación.",
+"M",
+"Patologiza una lectura colectiva de la realidad y desaprovecha el potencial formativo del diálogo grupal."
+],
+[
+"Explicar que el éxito depende principalmente del esfuerzo personal y continuar con la escritura de metas.",
+"I",
+"Desconoce las condiciones estructurales que los estudiantes señalan y puede generar desconexión con la actividad."
+]
+],
+"ev": "Interacción que reconoce la experiencia de los estudiantes y construye horizontes situados."
+},
+{
+"c": 4,
+"s": "Relaciones docentes-estudiantes",
+"caso": "Usted orienta Ciencias Sociales en grado séptimo en una institución pública de Armenia (Quindío). En una clase sobre la colonización antioqueña y el poblamiento de la región, un estudiante cuestiona en tono desafiante una información que usted presentó sobre la historia del Quindío, diciendo que su abuelo le contó algo distinto, que los primeros pobladores no llegaron a tierras vacías y que hubo conflictos por la tierra. Algunos compañeros se ríen y esperan ver cómo reacciona usted. La información que usted presentó proviene de una fuente académica reconocida, aunque usted sabe que la historiografía regional ha debatido la imagen de una colonización pacífica. El estudiante suele participar poco en clase. Los estándares de Ciencias Sociales proponen el uso de diversas fuentes, el reconocimiento de múltiples perspectivas y el desarrollo del pensamiento histórico.",
+"preg": "¿Qué respuesta fortalece una relación pedagógica basada en el respeto y el conocimiento?",
+"op": [
+[
+"Valorar el aporte del estudiante como una fuente oral, proponer contrastarla con la fuente académica y explicar al grupo que la historia se construye con diversas voces y métodos de verificación.",
+"A",
+"Transforma la tensión en aprendizaje sobre el trabajo histórico, legitima la memoria oral y mantiene el rigor, sin entrar en una lucha de autoridad."
+],
+[
+"Reconocer el interés del estudiante, explicar por qué la fuente académica es más confiable y ofrecerle revisar juntos la versión de su abuelo en otro momento.",
+"S",
+"Mantiene el respeto, pero jerarquiza las fuentes sin análisis y aplaza el aprendizaje para el grupo."
+],
+[
+"Pedir al estudiante que exprese sus inconformidades con respeto y después de clase, para no interrumpir la explicación.",
+"M",
+"Atiende el tono, pero aplaza y personaliza un aporte que podía enriquecer al grupo."
+],
+[
+"Aclarar que la información presentada proviene de una fuente académica y, por tanto, es la versión válida que debe aprender.",
+"I",
+"Impone la autoridad de la fuente sin abrir el análisis y desconoce el valor de la memoria oral como fuente histórica."
+]
+],
+"ev": "Relación pedagógica que transforma la confrontación en aprendizaje disciplinar."
+},
+{
+"c": 4,
+"s": "Dinámicas del aula",
+"caso": "Usted es coordinador de convivencia de una institución pública en Yopal (Casanare). Varios docentes de grado octavo reportan que en el grupo B se presentan frecuentes discusiones, exclusión de algunos estudiantes, apodos y bajo rendimiento colectivo, y que el grupo se ha dividido en subgrupos enfrentados. Los docentes han aplicado anotaciones en el observador y han citado a algunos padres, pero la situación persiste e incluso ha empeorado. Dos estudiantes han solicitado cambio de grupo. El director de grupo manifiesta que no sabe qué más hacer. El comité escolar de convivencia aún no ha abordado el caso. Usted sabe que en el grupo se integraron este año estudiantes de otra institución que fue cerrada. La Ley 1620 de 2013 establece la ruta de atención integral con componentes de promoción, prevención, atención y seguimiento, y el manual de convivencia establece las funciones de la coordinación.",
+"preg": "¿Qué acción es la más pertinente desde su rol?",
+"op": [
+[
+"Convocar a los docentes del grupo para analizar la situación con base en evidencias, acordar estrategias pedagógicas comunes de convivencia en el aula y, si es necesario, presentar el caso al comité escolar de convivencia con un plan de seguimiento.",
+"A",
+"Aborda la dinámica del grupo desde la gestión pedagógica colectiva y articula la ruta institucional; supera el registro disciplinario individual."
+],
+[
+"Pedir a la orientadora que realice talleres de convivencia con el grupo B y hacer seguimiento a los casos registrados en el observador.",
+"S",
+"Busca una respuesta formativa, pero delega en orientación sin acuerdos pedagógicos del equipo docente."
+],
+[
+"Aumentar las sanciones previstas en el manual de convivencia para los estudiantes reincidentes del grupo B.",
+"M",
+"Refuerza la vía punitiva, que ya mostró ser insuficiente, sin analizar la dinámica grupal."
+],
+[
+"Redistribuir a los estudiantes del grupo B en los otros cursos de octavo para disolver las dinámicas negativas.",
+"I",
+"Desplaza el problema sin abordarlo y puede afectar la convivencia de los otros grupos."
+]
+],
+"ev": "Gestión pedagógica de la convivencia desde el rol directivo y articulación con el comité escolar."
+}
+]

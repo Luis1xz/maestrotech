@@ -2,8 +2,9 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { BookOpen, Clock, ArrowRight, AlertCircle, RefreshCw, TrendingUp, Compass, Lightbulb } from 'lucide-react'
+import { BookOpen, Clock, ArrowRight, AlertCircle, RefreshCw, TrendingUp } from 'lucide-react'
 import { useAuth } from '@/hooks/use-auth'
+import { packageBySlug } from '@/lib/package-courses'
 import { useCourses } from '@/hooks/use-courses'
 import { Course } from '@/types/database'
 import { getThumbnailUrl } from '@/lib/supabase/storage'
@@ -14,33 +15,30 @@ interface CoursesViewProps {
 }
 
 const EFMC = 'english-for-my-classroom'
+const INGRESO = 'curso-preparacion-ingreso-carrera-docente-140h'
 
+/** Rutas en el orden de la carrera docente; cada filtro muestra su curso. */
 const FILTROS = [
-  { id: 'todas', label: 'Todas' },
-  { id: 'ingreso', label: 'Ingreso a la carrera docente' },
-  { id: 'ingles', label: 'Inglés para el aula' },
-  { id: 'proximas', label: 'Próximas rutas' },
+  { id: 'todas', label: 'Todas', slug: '' },
+  { id: 'ingreso', label: 'Ingreso', slug: INGRESO },
+  { id: 'pp', label: 'Período de prueba', slug: 'evaluacion-periodo-de-prueba' },
+  { id: 'ascenso', label: 'Ascenso y reubicación', slug: 'evaluacion-ascenso-reubicacion-1278' },
+  { id: 'ingles', label: 'Inglés para el aula', slug: EFMC },
+  { id: 'directivos', label: 'Directivos', slug: 'directivos-mejoramiento-institucional' },
+  { id: 'proximas', label: 'Próximas rutas', slug: '' },
 ] as const
 type Filtro = (typeof FILTROS)[number]['id']
+const ORDEN = [INGRESO, 'evaluacion-periodo-de-prueba', 'evaluacion-ascenso-reubicacion-1278', EFMC, 'directivos-mejoramiento-institucional']
+const NUEVAS = new Set(ORDEN.slice(1))
+const etiqueta = (slug: string, horas?: number | null) =>
+  slug === EFMC ? '12 semanas' : `${horas || packageBySlug(slug)?.hours || 140} horas`
 
 const PROXIMAS = [
   {
     icon: TrendingUp,
-    title: 'Reubicación y ascenso',
-    description: 'Para docentes nombrados bajo el Decreto Ley 1278 de 2002: preparación de la evaluación para avanzar en el escalafón.',
-    tags: ['Decreto Ley 1278', 'Escalafón', 'Evaluación'],
-  },
-  {
-    icon: Compass,
-    title: 'Directivos',
-    description: 'Para rectores, coordinadores y directores rurales: gestión escolar, liderazgo pedagógico y convivencia.',
-    tags: ['Gestión escolar', 'Liderazgo', 'Convivencia'],
-  },
-  {
-    icon: Lightbulb,
-    title: 'Práctica',
-    description: 'Para docentes del sector oficial y privado: didácticas, evaluación, inclusión e inteligencia artificial en el aula.',
-    tags: ['Didácticas', 'Inclusión', 'IA en el aula'],
+    title: 'Evaluación anual de desempeño',
+    description: 'Para docentes y directivos docentes en propiedad: la evaluación de cada año, sus evidencias y su relación con el plan de desarrollo profesional.',
+    tags: ['Decreto Ley 1278', 'Evidencias', 'Plan de mejora'],
   },
 ]
 
@@ -48,11 +46,9 @@ export default function CoursesView({ onSelectCourse, onNavigate }: CoursesViewP
   const [filtro, setFiltro] = useState<Filtro>('todas')
   const { isAuthenticated } = useAuth()
   const { courses: todos, loading, error, refetch } = useCourses()
-  const courses =
-    filtro === 'proximas' ? [] :
-    filtro === 'ingles' ? todos.filter((c) => c.slug === EFMC) :
-    filtro === 'ingreso' ? todos.filter((c) => c.slug !== EFMC) :
-    todos
+  const ordenados = [...todos].sort((a, b) => (ORDEN.indexOf(a.slug) + 99) % 99 - (ORDEN.indexOf(b.slug) + 99) % 99)
+  const elegido = FILTROS.find((f) => f.id === filtro)?.slug
+  const courses = filtro === 'proximas' ? [] : elegido ? ordenados.filter((c) => c.slug === elegido) : ordenados
   const verProximas = filtro === 'todas' || filtro === 'proximas'
 
   return (
@@ -69,7 +65,7 @@ export default function CoursesView({ onSelectCourse, onNavigate }: CoursesViewP
           </h1>
           <div className="gold-divider mx-auto mb-6" />
           <p className="text-[#1E293B] text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-            Cada ruta acompaña un momento de la carrera docente, del ingreso por mérito al liderazgo. Hoy hay dos abiertas: la preparación para el ingreso a la carrera docente (140 horas) e inglés para el aula (12 semanas). Las demás están en preparación.
+            Cada ruta acompaña un momento de la carrera docente, del ingreso por mérito al liderazgo institucional: ingreso, período de prueba, ascenso y reubicación, inglés para el aula y directivos. La de evaluación anual de desempeño está en preparación.
           </p>
         </motion.div>
 
@@ -181,7 +177,7 @@ export default function CoursesView({ onSelectCourse, onNavigate }: CoursesViewP
                         </span>
                       )}
                       <span className="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-gold-metallic text-[#1A1A1A] shadow-xs">
-                        {course.slug === 'english-for-my-classroom' ? 'Nueva ruta' : `${course.duration_hours || 140} Horas Certificables`}
+                        {NUEVAS.has(course.slug) ? 'Nueva ruta' : `${course.duration_hours || 140} Horas Certificables`}
                       </span>
                     </div>
                   </div>
@@ -205,7 +201,7 @@ export default function CoursesView({ onSelectCourse, onNavigate }: CoursesViewP
                     )}
                     <span className="flex items-center gap-1 font-bold text-[#9C7316]">
                       <Clock className="w-3.5 h-3.5 text-[#C99E32]" />
-                      {course.slug === 'english-for-my-classroom' ? '12 semanas' : `${course.duration_hours || 140} Horas`}
+                      {etiqueta(course.slug, course.duration_hours)}
                     </span>
                   </div>
 

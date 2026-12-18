@@ -4,8 +4,12 @@ import { hydrateStore, readStore } from '@/lib/platform-store-server'
 import { hasCourseAccess } from '@/lib/access'
 import { issuePackageToken } from '@/lib/package-token'
 import { EFMC_COURSE_ID } from '@/lib/english-course'
+import { PACKAGE_COURSES } from '@/lib/package-courses'
 
-const PACKAGES: Record<string, string> = { efmc: EFMC_COURSE_ID }
+const PACKAGES: Record<string, string> = {
+  efmc: EFMC_COURSE_ID,
+  ...Object.fromEntries(PACKAGE_COURSES.map((c) => [c.pkg, c.courseId])),
+}
 
 /** Entrega el pase temporal de un paquete interactivo a quien está matriculado en su curso. */
 export async function POST(req: NextRequest) {
@@ -22,5 +26,6 @@ export async function POST(req: NextRequest) {
   }
   const token = issuePackageToken(me.id, pkg)
   if (!token) return NextResponse.json({ error: 'El servicio no está disponible.' }, { status: 503 })
-  return NextResponse.json({ base: `/api/paquetes/${pkg}/${token}/` })
+  const base = pkg === 'efmc' ? `/api/paquetes/efmc/${token}/` : `/api/paquetes/ruta/${pkg}/${token}/`
+  return NextResponse.json({ base })
 }
