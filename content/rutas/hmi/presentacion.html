@@ -112,6 +112,17 @@ h1,h2{font-weight:800!important}
 @media(max-width:560px){.logo .ld-name span{display:none}.logo .ld-name b{font-size:15px!important}.logo .ld-logo{width:36px;height:36px}}
 .sym img.ld-sym{width:100%;max-width:360px;height:auto;display:block;margin:auto;filter:drop-shadow(0 20px 40px rgba(0,0,0,.25))}
 </style>
+<style id="ld-logo-videos">
+.vx-card img.lg{display:block;width:clamp(72px,13vw,132px);height:auto;margin:0 auto 2%;transform:scale(.85);opacity:0;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .8s}
+.vx-card.in img.lg{transform:none;opacity:1}
+.stage img.ld-arcs{position:absolute;right:6cqw;top:50%;width:30cqw;height:auto;transform:translateY(-50%);opacity:1;filter:drop-shadow(0 1.5cqw 3cqw rgba(0,0,0,.28));animation:ldpop .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ldpop{from{opacity:0;transform:translateY(-50%) scale(.8)}to{opacity:1;transform:translateY(-50%) scale(1)}}
+.stage .brand{display:flex;align-items:center;gap:.8cqw;font-family:Inter,system-ui,sans-serif!important;letter-spacing:0!important;font-weight:800;font-size:1.45cqw!important}
+.stage .brand img,.ld-ft-logo{width:2.6cqw;height:2.6cqw;display:inline-block;vertical-align:middle}
+.ld-foot-brand{display:inline-flex;align-items:center;gap:10px;font-family:Inter,system-ui,sans-serif!important;letter-spacing:0!important;font-weight:800!important}
+.ld-foot-brand img{width:40px;height:40px}
+@media (prefers-reduced-motion:reduce){.vx-card img.lg,.stage img.ld-arcs{transition:none;animation:none;opacity:1;transform:translateY(-50%)}.vx-card img.lg{transform:none}}
+</style>
 </head>
 <body>
 <div class="strip"></div>
@@ -291,7 +302,7 @@ h1,h2{font-weight:800!important}
 </div></section>
 </main>
 <footer class="band"><div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 48px">
- <div><b style="font-family:var(--serif);font-size:22px;letter-spacing:3px;color:#fff">LEGADO DOCENTE</b><p style="font-family:var(--serif);font-style:italic;color:#f2d888;font-size:18px">Aprende, comparte, deja huella</p></div>
+ <div><b class="ld-foot-brand" style="font-size:22px;color:#fff"><img src="/logo-icon.png" alt="">LEGADO DOCENTE</b><p style="font-family:var(--serif);font-style:italic;color:#f2d888;font-size:18px">Aprende, comparte, deja huella</p></div>
  <p style="font-size:15px;max-width:58ch">Plataforma de desarrollo profesional para educadores colombianos, del ingreso por mérito al liderazgo. Ruta Directivos · Hacia el Mejoramiento Institucional.</p>
 </div></footer>
 <script>

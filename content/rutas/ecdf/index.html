@@ -213,6 +213,17 @@ h1,h2{font-weight:800!important}
 @media(max-width:560px){.logo .ld-name span{display:none}.logo .ld-name b{font-size:15px!important}.logo .ld-logo{width:36px;height:36px}}
 .sym img.ld-sym{width:100%;max-width:360px;height:auto;display:block;margin:auto;filter:drop-shadow(0 20px 40px rgba(0,0,0,.25))}
 </style>
+<style id="ld-logo-videos">
+.vx-card img.lg{display:block;width:clamp(72px,13vw,132px);height:auto;margin:0 auto 2%;transform:scale(.85);opacity:0;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .8s}
+.vx-card.in img.lg{transform:none;opacity:1}
+.stage img.ld-arcs{position:absolute;right:6cqw;top:50%;width:30cqw;height:auto;transform:translateY(-50%);opacity:1;filter:drop-shadow(0 1.5cqw 3cqw rgba(0,0,0,.28));animation:ldpop .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ldpop{from{opacity:0;transform:translateY(-50%) scale(.8)}to{opacity:1;transform:translateY(-50%) scale(1)}}
+.stage .brand{display:flex;align-items:center;gap:.8cqw;font-family:Inter,system-ui,sans-serif!important;letter-spacing:0!important;font-weight:800;font-size:1.45cqw!important}
+.stage .brand img,.ld-ft-logo{width:2.6cqw;height:2.6cqw;display:inline-block;vertical-align:middle}
+.ld-foot-brand{display:inline-flex;align-items:center;gap:10px;font-family:Inter,system-ui,sans-serif!important;letter-spacing:0!important;font-weight:800!important}
+.ld-foot-brand img{width:40px;height:40px}
+@media (prefers-reduced-motion:reduce){.vx-card img.lg,.stage img.ld-arcs{transition:none;animation:none;opacity:1;transform:translateY(-50%)}.vx-card img.lg{transform:none}}
+</style>
 </head>
 <body>
 <div class="strip"></div>
@@ -362,7 +373,7 @@ h1,h2{font-weight:800!important}
 </main>
 
 <footer class="band"><div class="wrap" style="display:grid;gap:10px">
- <p style="font-family:'Playfair Display',Georgia,serif;font-style:italic;color:#f2d888;font-size:19px">Aprende, comparte, deja huella</p>
+ <p style="font-family:Inter,system-ui,sans-serif;font-style:italic;color:#f2d888;font-size:19px">Aprende, comparte, deja huella</p>
  <p>Legado Docente no es una entidad oficial ni tiene vínculo con el Ministerio de Educación Nacional, la Comisión Nacional del Servicio Civil ni las universidades que aplican la evaluación. Consulte la información oficial en <a href="https://www.mineducacion.gov.co/">mineducacion.gov.co</a> y en la secretaría de educación de su entidad territorial.</p>
 </div></footer>
 
@@ -556,7 +567,7 @@ function capRender(){const c=CAPS[CP.m],s=c[CP.s],st=$('stage');if(!st)return;co
  case 'grid':body=`<div class="gd">${it.map((x,k)=>`<div class="an" style="--d:${(.3+k*.4).toFixed(2)}s">${esc(x)}</div>`).join('')}</div>`;break;
  default:{const mk={checks:"'✓'",locks:"'◆'",task:"'→'",list:"'▸'"}[s.k]||"'▸'";body=`<ul style="--m:${mk}">${it.map((x,k)=>`<li class="an" ${D(k)}>${esc(x)}</li>`).join('')}</ul>`}}
  const kind={checks:'list',locks:'list',task:'list'}[s.k]||s.k;
- st.innerHTML=`<div class="sl s-${kind}">${s.k!=='title'?`<h5 class="an">${esc(s.t)}</h5>`:''}${body}${s.foot?`<p class="note2 an" ${D(it.length||2)}>${esc(s.foot)}</p>`:''}<div class="ft"><span><b>LEGADO DOCENTE</b> · ${esc(m.n)}</span><span>${CP.s+1} / ${c.length}</span></div></div>`;
+ st.innerHTML=`<div class="sl s-${kind}">${s.k!=='title'?`<h5 class="an">${esc(s.t)}</h5>`:''}${body}${s.foot?`<p class="note2 an" ${D(it.length||2)}>${esc(s.foot)}</p>`:''}<div class="ft"><span><img class="ld-ft-logo" src="/logo-icon.png" alt=""> <b>LEGADO DOCENTE</b> · ${esc(m.n)}</span><span>${CP.s+1} / ${c.length}</span></div></div>`;
  st.setAttribute('aria-label',`Diapositiva ${CP.s+1} de ${c.length}: ${s.t}`);
  $('csegs').querySelectorAll('i').forEach((e,k)=>{e.className=k<CP.s?'on':k===CP.s?'cur':''});
  $('cnum').textContent=`${CP.s+1} de ${c.length}`;capBtn()}

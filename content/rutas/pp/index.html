@@ -202,6 +202,17 @@ h1,h2{font-weight:800!important}
 .stage:fullscreen .sc{position:absolute;inset:0}
 .ctrl button[aria-pressed="true"]{background:var(--blue,#0038DF);color:#fff;border-color:var(--blue,#0038DF)}
 </style>
+<style id="ld-logo-videos">
+.vx-card img.lg{display:block;width:clamp(72px,13vw,132px);height:auto;margin:0 auto 2%;transform:scale(.85);opacity:0;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .8s}
+.vx-card.in img.lg{transform:none;opacity:1}
+.stage img.ld-arcs{position:absolute;right:6cqw;top:50%;width:30cqw;height:auto;transform:translateY(-50%);opacity:1;filter:drop-shadow(0 1.5cqw 3cqw rgba(0,0,0,.28));animation:ldpop .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ldpop{from{opacity:0;transform:translateY(-50%) scale(.8)}to{opacity:1;transform:translateY(-50%) scale(1)}}
+.stage .brand{display:flex;align-items:center;gap:.8cqw;font-family:Inter,system-ui,sans-serif!important;letter-spacing:0!important;font-weight:800;font-size:1.45cqw!important}
+.stage .brand img,.ld-ft-logo{width:2.6cqw;height:2.6cqw;display:inline-block;vertical-align:middle}
+.ld-foot-brand{display:inline-flex;align-items:center;gap:10px;font-family:Inter,system-ui,sans-serif!important;letter-spacing:0!important;font-weight:800!important}
+.ld-foot-brand img{width:40px;height:40px}
+@media (prefers-reduced-motion:reduce){.vx-card img.lg,.stage img.ld-arcs{transition:none;animation:none;opacity:1;transform:translateY(-50%)}.vx-card img.lg{transform:none}}
+</style>
 </head>
 <body>
 <div class="strip"></div>
@@ -360,7 +371,7 @@ h1,h2{font-weight:800!important}
 </div></section>
 </main>
 <footer class="band"><div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 48px">
- <div><b style="font-family:var(--serif);font-size:22px;letter-spacing:3px;color:#fff">LEGADO DOCENTE</b><p style="font-family:var(--serif);font-style:italic;color:#f2d888;font-size:18px">Aprende, comparte, deja huella</p></div>
+ <div><b class="ld-foot-brand" style="font-size:22px;color:#fff"><img src="/logo-icon.png" alt="">LEGADO DOCENTE</b><p style="font-family:var(--serif);font-style:italic;color:#f2d888;font-size:18px">Aprende, comparte, deja huella</p></div>
  <p style="font-size:15px;max-width:58ch">Plataforma de desarrollo profesional para educadores colombianos, del ingreso por mérito al liderazgo. Ruta Ingreso · Del nombramiento a la propiedad.</p>
 </div></footer>
 <script>
@@ -427,8 +438,8 @@ function capStop(){if(CUR){CUR.pause()}}
 function capMount(root,ci){const c=D.caps[ci];const base=`audio/c${String(ci+1).padStart(2,'0')}-`;
  const kind=c.kind==='Cierre del curso'?'Cápsula de cierre del curso':'Cápsula de '+c.kind.toLowerCase();
  root.className='cap';root.innerHTML=`<div class="stage${ci%2?' alt':''}" role="region" aria-label="${esc(kind)}: ${esc(c.title)}">
- <svg class="arcs" viewBox="0 0 168 168" aria-hidden="true"><defs><linearGradient id="cg${ci}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a97a1c"/><stop offset=".3" stop-color="#e9c766"/><stop offset=".48" stop-color="#fff1bf"/><stop offset=".66" stop-color="#d4a63a"/><stop offset="1" stop-color="#9c6f17"/></linearGradient></defs><g fill="none" stroke="url(#cg${ci})" stroke-width="9" stroke-linecap="round"><path class="a1" d="M84 12 A72 72 0 1 1 22 120"/><path class="a2" d="M84 30 A54 54 0 1 1 36 110"/><path class="a3" d="M84 48 A36 36 0 1 1 50 100"/></g></svg>
- <div class="sc"></div><div class="brand">LEGADO DOCENTE</div><div class="ccap" aria-live="polite"></div><div class="prog"><i></i></div>
+ <img class="ld-arcs" src="/logo-icon.png" alt="" aria-hidden="true">
+ <div class="sc"></div><div class="brand"><img src="/logo-icon.png" alt="">LEGADO DOCENTE</div><div class="ccap" aria-live="polite"></div><div class="prog"><i></i></div>
  <div class="cover"><p class="k">Módulo ${c.mod} · ${esc(kind)}</p><h5 class="t">${esc(c.title)}</h5><p class="meta">${c.scenes.length} escenas · duración ${c.dur}</p><button class="play" type="button">▶ Reproducir cápsula</button></div></div>
  <div class="ctrl"><button type="button" data-a="prev" aria-label="Escena anterior">◀</button><button type="button" class="primary" data-a="toggle">▶ Reproducir</button><button type="button" data-a="next" aria-label="Escena siguiente">▶▶</button><button type="button" data-a="restart">↺ Reiniciar</button><button type="button" data-a="cc" aria-pressed="false">Subtítulos</button><button type="button" data-a="fs">⛶ Pantalla completa</button><small></small></div>`;
  const st=root.querySelector('.stage'),box=root.querySelector('.sc'),bar=root.querySelector('.prog i'),cov=root.querySelector('.cover'),tg=root.querySelector('[data-a=toggle]'),info=root.querySelector('small');
