@@ -8,6 +8,7 @@
  *   /cursos/ingles             English for My Classroom (página del curso o su aula)
  *   /cursos/ingles/semana-01   Una semana del curso de inglés
  *   /cursos/periodo-de-prueba  Evaluación del período de prueba
+ *   /cursos/evaluacion-anual   Evaluación anual de desempeño (Evidenciar el oficio)
  *   /cursos/ascenso-y-reubicacion  Evaluación para el ascenso y la reubicación (ECDF 1278)
  *   /cursos/directivos         Directivos: hacia el mejoramiento institucional
  *   /simulador                 Simulador CNSC
@@ -36,6 +37,7 @@ export const COURSE_ALIASES: Record<string, string> = {
   pilcd: 'curso-preparacion-ingreso-carrera-docente-140h',
   ingles: 'english-for-my-classroom',
   'periodo-de-prueba': 'evaluacion-periodo-de-prueba',
+  'evaluacion-anual': 'evaluacion-anual-desempeno',
   'ascenso-y-reubicacion': 'evaluacion-ascenso-reubicacion-1278',
   directivos: 'directivos-mejoramiento-institucional',
 }

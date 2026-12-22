@@ -15,7 +15,7 @@ export interface PackagePage {
 }
 
 export interface PackageCourse {
-  pkg: 'pp' | 'ecdf' | 'hmi'
+  pkg: 'pp' | 'ecdf' | 'hmi' | 'ead'
   courseId: string
   slug: string
   alias: string
@@ -252,6 +252,69 @@ export const PACKAGE_COURSES: PackageCourse[] = [
       { n: 'Módulo 3', h: '5 h', t: 'Autoevaluación institucional', d: 'Lectura de contexto, valoración de componentes y perfil institucional.' },
       { n: 'Módulo 4', h: '5 h', t: 'Formulación anual del PMI', d: 'Objetivo, metas, indicadores, acciones, programación y recursos del PMI.' },
       { n: 'Módulo 5', h: '2,5 h', t: 'Seguimiento y nuevo ciclo', d: 'Ruta participativa de seguimiento y PMI final consolidado.' },
+    ],
+  },
+  {
+    pkg: 'ead',
+    courseId: 'c7eb1c90-f128-4cea-9dcf-8d0a3fb7c8de',
+    slug: 'evaluacion-anual-desempeno',
+    alias: 'evaluacion-anual',
+    title: 'Evidenciar el oficio: evaluación anual de desempeño',
+    subtitle: 'Decreto Ley 1278 · Guía 31 (MEN) con las reglas vigentes',
+    kicker: 'Ruta · Evaluación anual de desempeño',
+    short: 'Evaluación anual',
+    hours: 20,
+    tagline: 'La evaluación se decide al comienzo del año, no en la carpeta de noviembre.',
+    description:
+      'Para docentes y directivos docentes en propiedad: entender para qué existe la evaluación anual y qué reglas la rigen hoy, concertar contribuciones verificables, reunir evidencias pertinentes, calificar y reclamar con fundamento, y convertir el resultado en un plan de desarrollo profesional.',
+    stats: [
+      ['20', 'horas en total'],
+      ['6', 'módulos, del 0 al 5'],
+      ['12', 'cápsulas dialogadas'],
+      ['70 / 30', 'peso de las competencias'],
+    ],
+    storageKeys: ['ld-evidenciar-curso-v1', 'ld-evidenciar-m0'],
+    pages: [
+      { slug: 'curso', file: 'index.html', lessonId: 'les-ead-curso', label: 'Curso completo', title: 'Evidenciar el oficio', detail: 'Los seis módulos, sus cápsulas, talleres y productos.' },
+    ],
+    goals: [
+      'Explicar para qué existe la evaluación anual de desempeño y qué reglas la rigen hoy, más allá de lo que dice la Guía 31.',
+      'Nombrar el propio trabajo con el lenguaje de las competencias funcionales, comportamentales y sus actuaciones intencionales.',
+      'Concertar al inicio del año una ponderación argumentada y contribuciones con verbo, objeto y condición de calidad.',
+      'Reunir evidencias pertinentes, de fuentes documentales y testimoniales, sin convertir la carpeta en un archivo de papeles.',
+      'Calificar con criterio, conocer los recursos de reposición y apelación, y transformar el resultado en un plan de desarrollo.',
+    ],
+    why: [
+      { t: 'La carpeta de noviembre no es la evaluación', d: 'Lo que no se concierta al comienzo del año no puede exigirse ni demostrarse al final.' },
+      { t: 'Las reglas cambiaron', d: 'Desde 2010 hay una sola calificación al cierre del año. El curso lee la Guía 31 con lo que hoy está vigente y recuerda revisar cada año la circular de su secretaría.' },
+      { t: 'Una evaluación que puede formar', d: 'Bien llevada, la evaluación anual deja de ser un trámite de firmas y orienta el desarrollo profesional del docente.' },
+    ],
+    how: [
+      { t: 'Cápsulas dialogadas', d: 'Doce conversaciones entre una docente rural, un docente de media, un rector, una coordinadora y una formadora, con voces naturales.' },
+      { t: 'Lecturas en paralelo y casos', d: 'La Guía 31 leída junto a lo que cambió, con ejemplos y contraejemplos de contribuciones y evidencias.' },
+      { t: 'Un producto por módulo', d: 'Ficha de situación, mapa de competencias, Anexo 5 en borrador, plan de evidencias, autovaloración razonada y plan de desarrollo.' },
+    ],
+    audience: 'Docentes y directivos docentes en propiedad regidos por el Decreto Ley 1278 de 2002, y rectores o coordinadores que actúan como evaluadores.',
+    includes: [
+      '20 horas en 6 módulos',
+      '12 cápsulas dialogadas con voces naturales',
+      'Herramientas interactivas, lecturas y cuestionarios',
+      'Su avance guardado en su cuenta',
+      'Seis productos para su propia evaluación',
+    ],
+    faq: [
+      ['¿A quién evalúan cada año?', 'A docentes y directivos docentes que superaron el periodo de prueba y llevan al menos tres meses en el establecimiento. El curso explica los detalles.'],
+      ['¿Sirve si soy evaluador?', 'Sí. Cada módulo incluye lo que necesita el rector o coordinador para conducir la concertación, la valoración y la retroalimentación.'],
+      ['¿Reemplaza la orientación de mi secretaría?', 'No. El curso tiene fines formativos; revise siempre la circular anual de su secretaría de educación.'],
+      ['¿Qué produzco?', 'Seis productos, entre ellos el Anexo 5 en borrador, el plan de evidencias y su Plan de Desarrollo Personal y Profesional.'],
+    ],
+    modules: [
+      { n: 'Módulo 0', h: '2,5 h', t: 'Punto de partida: sentido y régimen vigente', d: 'Ficha de situación.' },
+      { n: 'Módulo 1', h: '2,5 h', t: 'Qué se evalúa: competencias y actuaciones intencionales', d: 'Mapa de competencias del cargo.' },
+      { n: 'Módulo 2', h: '5 h', t: 'Concertar: la entrevista de inicio', d: 'Anexo 5 en borrador.' },
+      { n: 'Módulo 3', h: '5 h', t: 'Evidenciar: la carpeta como relato del año', d: 'Plan de evidencias y Tabla resumen.' },
+      { n: 'Módulo 4', h: '2,5 h', t: 'Calificar, notificar, reclamar', d: 'Autovaloración razonada y ruta de recursos.' },
+      { n: 'Módulo 5', h: '2,5 h', t: 'Del resultado al desarrollo profesional', d: 'Plan de Desarrollo Personal y Profesional.' },
     ],
   },
 ]

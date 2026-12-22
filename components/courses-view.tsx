@@ -22,25 +22,19 @@ const FILTROS = [
   { id: 'todas', label: 'Todas', slug: '' },
   { id: 'ingreso', label: 'Ingreso', slug: INGRESO },
   { id: 'pp', label: 'Período de prueba', slug: 'evaluacion-periodo-de-prueba' },
+  { id: 'anual', label: 'Evaluación anual', slug: 'evaluacion-anual-desempeno' },
   { id: 'ascenso', label: 'Ascenso y reubicación', slug: 'evaluacion-ascenso-reubicacion-1278' },
   { id: 'ingles', label: 'Inglés para el aula', slug: EFMC },
   { id: 'directivos', label: 'Directivos', slug: 'directivos-mejoramiento-institucional' },
-  { id: 'proximas', label: 'Próximas rutas', slug: '' },
 ] as const
 type Filtro = (typeof FILTROS)[number]['id']
-const ORDEN = [INGRESO, 'evaluacion-periodo-de-prueba', 'evaluacion-ascenso-reubicacion-1278', EFMC, 'directivos-mejoramiento-institucional']
+const ORDEN = [INGRESO, 'evaluacion-periodo-de-prueba', 'evaluacion-anual-desempeno', 'evaluacion-ascenso-reubicacion-1278', EFMC, 'directivos-mejoramiento-institucional']
 const NUEVAS = new Set(ORDEN.slice(1))
 const etiqueta = (slug: string, horas?: number | null) =>
   slug === EFMC ? '12 semanas' : `${horas || packageBySlug(slug)?.hours || 140} horas`
 
-const PROXIMAS = [
-  {
-    icon: TrendingUp,
-    title: 'Evaluación anual de desempeño',
-    description: 'Para docentes y directivos docentes en propiedad: la evaluación de cada año, sus evidencias y su relación con el plan de desarrollo profesional.',
-    tags: ['Decreto Ley 1278', 'Evidencias', 'Plan de mejora'],
-  },
-]
+/** Rutas en preparación; vacía mientras todas estén abiertas. */
+const PROXIMAS: { icon: typeof TrendingUp; title: string; description: string; tags: string[] }[] = []
 
 export default function CoursesView({ onSelectCourse, onNavigate }: CoursesViewProps) {
   const [filtro, setFiltro] = useState<Filtro>('todas')
@@ -48,8 +42,8 @@ export default function CoursesView({ onSelectCourse, onNavigate }: CoursesViewP
   const { courses: todos, loading, error, refetch } = useCourses()
   const ordenados = [...todos].sort((a, b) => (ORDEN.indexOf(a.slug) + 99) % 99 - (ORDEN.indexOf(b.slug) + 99) % 99)
   const elegido = FILTROS.find((f) => f.id === filtro)?.slug
-  const courses = filtro === 'proximas' ? [] : elegido ? ordenados.filter((c) => c.slug === elegido) : ordenados
-  const verProximas = filtro === 'todas' || filtro === 'proximas'
+  const courses = elegido ? ordenados.filter((c) => c.slug === elegido) : ordenados
+  const verProximas = filtro === 'todas' && PROXIMAS.length > 0
 
   return (
     <div className="min-h-screen bg-white py-24 px-6">
@@ -127,7 +121,7 @@ export default function CoursesView({ onSelectCourse, onNavigate }: CoursesViewP
         )}
 
         {/* Empty state */}
-        {!loading && !error && courses.length === 0 && filtro !== 'proximas' && (
+        {!loading && !error && courses.length === 0 && (
           <div className="max-w-md mx-auto text-center p-12 rounded-3xl bg-white border border-[#E2E8F0] shadow-sm">
             <div className="w-14 h-14 rounded-2xl bg-[#F8FAFC] flex items-center justify-center mx-auto mb-4 text-[#0038DF]">
               <BookOpen className="w-7 h-7" />

@@ -13,6 +13,7 @@ const LINKS: Record<string, [string, string][]> = {
   Rutas: [
     ['Ingreso a la carrera docente', '/cursos/pilcd'],
     ['Evaluación del período de prueba', '/cursos/periodo-de-prueba'],
+    ['Evaluación anual de desempeño', '/cursos/evaluacion-anual'],
     ['Ascenso y reubicación', '/cursos/ascenso-y-reubicacion'],
     ['Inglés para el aula', '/cursos/ingles'],
     ['Directivos', '/cursos/directivos'],
