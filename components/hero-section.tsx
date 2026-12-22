@@ -7,11 +7,13 @@ import { UserRole, canAccessAdmin, canAccessTeacher } from '@/types/database'
 
 /** Etapas de la carrera docente que acompaña Legado Docente (Horizonte institucional). */
 const ETAPAS = [
-  { nombre: 'Ingreso por mérito', estado: 'Ruta abierta hoy', abierta: true, href: '/cursos/pilcd' },
+  { nombre: 'Ingreso por mérito', estado: 'Inscríbase hoy', abierta: true, destacada: true, href: '/cursos/pilcd' },
   { nombre: 'Primeros años en el cargo', estado: 'Ruta abierta hoy', abierta: true, href: '/cursos/periodo-de-prueba' },
+  { nombre: 'Evaluación anual', estado: 'Ruta abierta hoy', abierta: true, href: '/cursos/evaluacion-anual' },
   { nombre: 'Ascenso y reubicación', estado: 'Ruta abierta hoy', abierta: true, href: '/cursos/ascenso-y-reubicacion' },
+  { nombre: 'Inglés para el aula', estado: 'Ruta abierta hoy', abierta: true, href: '/cursos/ingles' },
   { nombre: 'Liderazgo y dirección', estado: 'Ruta abierta hoy', abierta: true, href: '/cursos/directivos' },
-]
+] as { nombre: string; estado: string; abierta: boolean; destacada?: boolean; href: string }[]
 
 /** Los tres arcos del isotipo, de afuera hacia adentro. */
 const ARCOS = [
@@ -121,18 +123,29 @@ export default function HeroSection({ onNavigate, isAuthenticated, role }: HeroP
       <div className="relative border-t border-[#E6C565]/45" style={{ background: 'rgba(0,14,70,0.42)' }}>
         <ol
           aria-label="Etapas de la carrera docente que acompañamos"
-          className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 xl:px-[120px] py-6 lg:py-7 grid grid-cols-2 sm:grid-cols-4 gap-y-6"
+          className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 xl:px-[120px] py-6 lg:py-7 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-y-6 gap-x-3"
         >
           {ETAPAS.map((e, i) => (
-            <li key={e.nombre} className="pr-4">
+            <li
+              key={e.nombre}
+              className={
+                e.destacada
+                  ? 'relative -ml-3 mr-4 -my-3 px-3 py-3 rounded-2xl bg-[#E6C565]/[0.14] ring-1 ring-[#E6C565]/70 shadow-[0_0_32px_rgba(230,197,101,0.22)]'
+                  : 'pr-4'
+              }
+            >
               <div className="flex items-center" aria-hidden="true">
                 <span
                   className={`w-[18px] h-[18px] rounded-full shrink-0 ${
-                    e.abierta ? 'bg-[#E6C565] ring-[5px] ring-[#E6C565]/25' : 'border-[3px] border-[#E6C565]'
+                    e.destacada
+                      ? 'bg-[#E6C565] ring-[6px] ring-[#E6C565]/35 motion-safe:animate-pulse'
+                      : e.abierta
+                        ? 'bg-[#E6C565] ring-[5px] ring-[#E6C565]/25'
+                        : 'border-[3px] border-[#E6C565]'
                   }`}
                 />
                 {i < ETAPAS.length - 1 && (
-                  <span className={`flex-1 h-0.5 ml-2 bg-[#E6C565]/55 ${i === 1 ? 'hidden sm:block' : ''}`} />
+                  <span className="hidden lg:block flex-1 h-0.5 ml-2 bg-[#E6C565]/55" />
                 )}
               </div>
               {e.abierta ? (
@@ -140,7 +153,12 @@ export default function HeroSection({ onNavigate, isAuthenticated, role }: HeroP
                   <span className="block text-[15px] sm:text-[17px] font-extrabold leading-snug text-white group-hover:text-[#E6C565] transition-colors">
                     {e.nombre}
                   </span>
-                  <span className="mt-0.5 inline-flex items-center gap-1 text-[13px] font-bold text-[#E6C565]">
+                  {e.destacada && (
+                    <span className="mt-1.5 inline-block rounded-full bg-gold-metallic px-2.5 py-0.5 text-[11px] font-extrabold text-[#1A1A1A]">
+                      Curso del momento
+                    </span>
+                  )}
+                  <span className="mt-1 flex w-fit items-center gap-1 text-[13px] font-bold text-[#E6C565]">
                     {e.estado} <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                   </span>
                 </button>

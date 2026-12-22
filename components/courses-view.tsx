@@ -59,7 +59,7 @@ export default function CoursesView({ onSelectCourse, onNavigate }: CoursesViewP
           </h1>
           <div className="gold-divider mx-auto mb-6" />
           <p className="text-[#1E293B] text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-            Cada ruta acompaña un momento de la carrera docente, del ingreso por mérito al liderazgo institucional: ingreso, período de prueba, ascenso y reubicación, inglés para el aula y directivos. La de evaluación anual de desempeño está en preparación.
+            Cada ruta acompaña un momento de la carrera docente, del ingreso por mérito al liderazgo institucional: ingreso, período de prueba, evaluación anual, ascenso y reubicación, inglés para el aula y directivos.
           </p>
         </motion.div>
 
@@ -151,8 +151,17 @@ export default function CoursesView({ onSelectCourse, onNavigate }: CoursesViewP
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: i * 0.08 }}
                 onClick={() => onSelectCourse(course.slug)}
-                className="group p-6 rounded-2xl bg-white border-2 border-[#C99E32] hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col justify-between"
+                className={`group relative p-6 rounded-2xl border-2 hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col justify-between ${
+                  course.slug === INGRESO
+                    ? 'bg-gradient-to-b from-[#FFF8E1] to-white border-[#C99E32] ring-4 ring-[#E6C565]/45 shadow-[0_16px_40px_rgba(201,158,50,0.28)]'
+                    : 'bg-white border-[#C99E32]'
+                }`}
               >
+                {course.slug === INGRESO && (
+                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 z-10 whitespace-nowrap rounded-full bg-[#0038DF] px-4 py-1 text-xs font-extrabold text-white shadow-md ring-2 ring-[#E6C565]">
+                    ★ Curso del momento
+                  </span>
+                )}
                 <div>
                   {/* Thumbnail / Header */}
                   <div className="relative aspect-video rounded-xl overflow-hidden mb-5 bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-center">

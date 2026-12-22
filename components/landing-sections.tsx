@@ -322,8 +322,9 @@ const PATHS = [
     tags: ['140 horas', 'Núcleo común', 'Saberes específicos'],
     stripeColor: 'bg-[#0038DF]',
     iconColor: 'bg-[#0038DF]/10 text-[#0038DF]',
-    students: 'Abierta hoy',
+    students: 'Curso del momento',
     href: '/cursos/pilcd',
+    destacada: true,
   },
   {
     icon: ShieldCheck,
@@ -393,13 +394,42 @@ export function PathsSection({ onNavigate }: { onNavigate: (v: string) => void }
           </h2>
           <div className="gold-divider mx-auto mb-6" />
           <p className="text-base sm:text-lg text-[#64748B] max-w-2xl mx-auto">
-            Cada ruta acompaña una etapa o una necesidad de la carrera docente, del ingreso por mérito al liderazgo institucional. Hoy están abiertas cinco; la de evaluación anual de desempeño está en preparación.
+            Cada ruta acompaña una etapa o una necesidad de la carrera docente, del ingreso por mérito al liderazgo institucional. Hoy están abiertas las seis.
           </p>
         </FadeIn>
 
         <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
-          {PATHS.map(({ icon: Icon, title, description, tags, stripeColor, iconColor, students, href }, i) => (
+          {PATHS.map(({ icon: Icon, title, description, tags, stripeColor, iconColor, students, href, destacada }, i) => (
             <FadeIn key={title} delay={i * 0.08}>
+              {destacada ? (
+                <div
+                  onClick={() => window.open(href, '_blank', 'noopener')}
+                  className="group relative h-full p-8 rounded-3xl bg-gradient-to-br from-[#0038DF] to-[#002299] text-white ring-2 ring-[#E6C565] shadow-[0_18px_48px_rgba(0,34,153,0.35)] card-lift cursor-pointer overflow-hidden"
+                >
+                  <div className="absolute -right-20 -bottom-20 w-52 h-52 rounded-full border-[10px] border-[#C99E32]/50 pointer-events-none" aria-hidden="true" />
+                  <div className="absolute top-0 left-0 w-full h-1.5 bg-gold-metallic" />
+                  <div className="relative flex items-start justify-between mb-5">
+                    <div className="w-12 h-12 rounded-2xl bg-white/15 text-[#E6C565] flex items-center justify-center">
+                      <Icon className="w-6 h-6" strokeWidth={2} />
+                    </div>
+                    <span className="text-xs font-extrabold text-[#1A1A1A] bg-gold-metallic px-3 py-1 rounded-full shadow-xs">
+                      {students}
+                    </span>
+                  </div>
+                  <h3 className="relative title-h1 font-extrabold text-xl text-white mb-3">{title}</h3>
+                  <p className="relative text-sm text-white/85 leading-relaxed mb-5">{description}</p>
+                  <div className="relative flex flex-wrap gap-2">
+                    {tags.map((tag) => (
+                      <span key={tag} className="text-xs px-3 py-1.5 rounded-lg bg-white/10 text-white border border-white/25 font-semibold">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <span className="relative mt-6 inline-flex items-center gap-1.5 rounded-full bg-gold-metallic px-5 py-2 text-sm font-extrabold text-[#1A1A1A]">
+                    Ver el curso <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                  </span>
+                </div>
+              ) : (
               <div
                 onClick={() => (href ? window.open(href, '_blank', 'noopener') : undefined)}
                 className={`group relative h-full p-8 rounded-3xl bg-white border border-[#E2E8F0] transition-all duration-300 overflow-hidden shadow-xs ${href ? 'hover:border-[#C99E32] card-lift cursor-pointer hover:shadow-lg' : 'opacity-90'}`}
@@ -426,6 +456,7 @@ export function PathsSection({ onNavigate }: { onNavigate: (v: string) => void }
                   {href ? <>Ver el curso <ArrowRight className="w-4 h-4" /></> : 'Próximamente'}
                 </div>
               </div>
+              )}
             </FadeIn>
           ))}
         </div>
