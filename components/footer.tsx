@@ -2,7 +2,7 @@
 
 import { Sparkles } from 'lucide-react'
 
-const LINKS: Record<string, [string, string][]> = {
+const LINKS: Record<string, ([string, string] | [string, string, string])[]> = {
   Plataforma: [
     ['Rutas de formación', '/cursos'],
     ['Simulador CNSC', '/simulador'],
@@ -16,7 +16,7 @@ const LINKS: Record<string, [string, string][]> = {
     ['Evaluación anual de desempeño', '/cursos/evaluacion-anual'],
     ['Ascenso de grado y reubicación salarial', '/cursos/ascenso-y-reubicacion'],
     ['Inglés para el aula', '/cursos/ingles'],
-    ['Directivos', '/cursos/directivos'],
+    ['Directivos: hacia el mejoramiento institucional', '/cursos/directivos', 'Guía No. 34'],
   ],
   Cuenta: [
     ['Ingresar', '/ingresar'],
@@ -86,11 +86,12 @@ export default function Footer({ onNavigate }: FooterProps) {
             <div key={cat}>
               <p className="text-xs font-extrabold text-[#0038DF] uppercase tracking-widest mb-4">{cat}</p>
               <ul className="space-y-2.5">
-                {links.map(([label, href]) => (
+                {links.map(([label, href, detalle]) => (
                   <li key={label}>
                     <a href={href} className="text-sm text-[#1E293B]/80 hover:text-[#0038DF] transition-colors font-medium">
                       {label}
                     </a>
+                    {detalle && <span className="block text-xs text-[#64748B] mt-0.5">{detalle}</span>}
                   </li>
                 ))}
               </ul>
