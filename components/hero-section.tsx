@@ -9,7 +9,7 @@ import { UserRole, canAccessAdmin, canAccessTeacher } from '@/types/database'
 const ETAPAS = [
   { nombre: 'Ingreso por mérito', estado: 'Inscríbase hoy', abierta: true, destacada: true, href: '/cursos/pilcd' },
   { nombre: 'Primeros años en el cargo', estado: 'Ruta abierta hoy', abierta: true, href: '/cursos/periodo-de-prueba' },
-  { nombre: 'Evaluación anual y desempeño', estado: 'Ruta abierta hoy', abierta: true, href: '/cursos/evaluacion-anual' },
+  { nombre: 'Evaluación anual de desempeño', estado: 'Ruta abierta hoy', abierta: true, href: '/cursos/evaluacion-anual' },
   { nombre: 'Ascenso y reubicación', estado: 'Ruta abierta hoy', abierta: true, href: '/cursos/ascenso-y-reubicacion' },
   { nombre: 'Inglés para el aula', estado: 'Ruta abierta hoy', abierta: true, href: '/cursos/ingles' },
   { nombre: 'Liderazgo y dirección', estado: 'Ruta abierta hoy', abierta: true, href: '/cursos/directivos' },
