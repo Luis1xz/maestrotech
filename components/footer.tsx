@@ -100,7 +100,7 @@ export default function Footer({ onNavigate }: FooterProps) {
 
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-8 border-t border-[#E2E8F0]">
           <p className="text-xs text-[#64748B]">
-            © 2026 Legado Docente SAS. Bogotá, Colombia. Todos los derechos reservados.
+            © 2026 Legado Docente. Colombia. Todos los derechos reservados.
           </p>
           <p className="text-xs text-[#64748B]">
             Aprende, comparte, deja huella.

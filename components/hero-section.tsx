@@ -9,7 +9,7 @@ import { UserRole, canAccessAdmin, canAccessTeacher } from '@/types/database'
 const ETAPAS = [
   { nombre: 'Ingreso por mérito', estado: 'Inscríbase hoy', abierta: true, destacada: true, href: '/cursos/pilcd' },
   { nombre: 'Primeros años en el cargo', estado: 'Ruta abierta hoy', abierta: true, href: '/cursos/periodo-de-prueba' },
-  { nombre: 'Evaluación anual', estado: 'Ruta abierta hoy', abierta: true, href: '/cursos/evaluacion-anual' },
+  { nombre: 'Evaluación anual y desempeño', estado: 'Ruta abierta hoy', abierta: true, href: '/cursos/evaluacion-anual' },
   { nombre: 'Ascenso y reubicación', estado: 'Ruta abierta hoy', abierta: true, href: '/cursos/ascenso-y-reubicacion' },
   { nombre: 'Inglés para el aula', estado: 'Ruta abierta hoy', abierta: true, href: '/cursos/ingles' },
   { nombre: 'Liderazgo y dirección', estado: 'Ruta abierta hoy', abierta: true, href: '/cursos/directivos' },
@@ -150,7 +150,7 @@ export default function HeroSection({ onNavigate, isAuthenticated, role }: HeroP
               </div>
               {e.abierta ? (
                 <button onClick={() => window.open(e.href, '_blank', 'noopener')} className="mt-3 text-left group cursor-pointer">
-                  <span className="block text-[15px] sm:text-[17px] font-extrabold leading-snug text-white group-hover:text-[#E6C565] transition-colors">
+                  <span className="block text-[15px] sm:text-[16px] font-extrabold leading-snug text-white group-hover:text-[#E6C565] transition-colors">
                     {e.nombre}
                   </span>
                   {e.destacada && (
@@ -164,7 +164,7 @@ export default function HeroSection({ onNavigate, isAuthenticated, role }: HeroP
                 </button>
               ) : (
                 <div className="mt-3">
-                  <span className="block text-[15px] sm:text-[17px] font-extrabold leading-snug text-white">{e.nombre}</span>
+                  <span className="block text-[15px] sm:text-[16px] font-extrabold leading-snug text-white">{e.nombre}</span>
                   <span className="mt-0.5 block text-[13px] font-bold text-white/65">{e.estado}</span>
                 </div>
               )}
