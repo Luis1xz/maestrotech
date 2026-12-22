@@ -679,10 +679,10 @@ function Promo({
         <div className="max-w-[1180px] mx-auto">
           <p className="text-sm font-bold text-[#9C7316]">Por qué importa</p>
           <h2 className="mt-2 text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0038DF] max-w-3xl">
-            La escuela le pidió al inglés un lugar en todas las aulas
+            Hoy más que nunca la escuela colombiana abre las puertas al inglés en todas las aulas.
           </h2>
           <p className="mt-4 text-lg text-[#334155] max-w-2xl">
-            Pero no siempre acompañó a quienes debían llevarlo allí. Este curso existe para acompañarle a usted.
+            ¡Aprenderlo junto a sus estudiantes también es enseñar!
           </p>
           <div className="mt-10 grid md:grid-cols-3 gap-5">
             {EVIDENCIA.map((e) => (

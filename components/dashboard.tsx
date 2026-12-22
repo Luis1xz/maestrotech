@@ -254,7 +254,7 @@ export default function Dashboard({
             <div className="w-8 h-8 shrink-0 group-hover:scale-105 transition-transform duration-300">
               <img src="/logo-icon.png" alt="Legado Docente" className="w-full h-full object-contain" />
             </div>
-            <span className="font-extrabold font-display text-[#0038DF]">Legado Docente</span>
+            <span className="leading-none"><span className="block font-extrabold font-display text-[#0038DF]">LEGADO DOCENTE</span><span className="block text-[10px] text-[#9C7316] italic font-medium tracking-tight mt-0.5">«Aprende, comparte, deja huella»</span></span>
           </button>
           <button
             onClick={() => setSidebarOpen(false)}

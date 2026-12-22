@@ -16,8 +16,9 @@ export default function TermsPage() {
             <div className="w-8 h-8 shrink-0 group-hover:scale-105 transition-transform duration-300">
               <img src="/logo-icon.png" alt="Legado Docente Logo" className="w-full h-full object-contain" />
             </div>
-            <span className="text-base font-bold tracking-tight text-[#142D49] font-display">
-              Legado Docente
+            <span className="leading-none">
+              <span className="block text-base font-extrabold tracking-tight text-[#0038DF] font-display">LEGADO DOCENTE</span>
+              <span className="block text-[10px] text-[#9C7316] italic font-medium tracking-tight mt-0.5">«Aprende, comparte, deja huella»</span>
             </span>
           </Link>
           <Link

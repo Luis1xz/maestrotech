@@ -504,7 +504,7 @@ export default function CandidateOnboardingModal({
                     Caracterización Inteligente
                   </span>
                 </div>
-                <p className="text-[11px] text-[#64748B] italic">
+                <p className="text-[11px] text-[#9C7316] italic font-medium">
                   «Aprende, comparte, deja huella»
                 </p>
               </div>

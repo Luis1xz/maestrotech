@@ -121,8 +121,8 @@ export default function Navigation({ onNavigate, currentView, onOpenAuth }: NavP
               <span className="text-base lg:text-xl font-extrabold tracking-tight text-[#0038DF] font-display block leading-none whitespace-nowrap">
                 LEGADO DOCENTE
               </span>
-              <span className="text-[11px] lg:text-xs text-[#E6C565] tracking-tight whitespace-nowrap hidden sm:block mt-0.5 lg:mt-1 font-medium">
-                “Aprende, comparte, deja huella”
+              <span className="text-[11px] lg:text-xs text-[#9C7316] italic tracking-tight whitespace-nowrap hidden sm:block mt-0.5 lg:mt-1 font-medium">
+                «Aprende, comparte, deja huella»
               </span>
             </div>
           </button>

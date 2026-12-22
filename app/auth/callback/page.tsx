@@ -313,8 +313,9 @@ function AuthCallbackContent() {
           <div className="w-9 h-9 shrink-0">
             <img src="/logo-icon.png" alt="Legado Docente" className="w-full h-full object-contain" />
           </div>
-          <span className="font-extrabold text-lg tracking-tight text-[#0038DF] font-display">
-            LEGADO DOCENTE
+          <span className="leading-none">
+            <span className="block font-extrabold text-lg tracking-tight text-[#0038DF] font-display">LEGADO DOCENTE</span>
+            <span className="block text-[10px] text-[#9C7316] italic font-medium tracking-tight mt-0.5">«Aprende, comparte, deja huella»</span>
           </span>
         </div>
 
