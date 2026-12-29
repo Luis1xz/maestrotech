@@ -117,6 +117,7 @@ const THUMBS: Record<string, string> = {
   'les-m0-v1': '/thumbnails/m0-v1.jpg',
   'les-m0-v2': '/thumbnails/m0-v2.jpg',
   'les-m0-v3': '/thumbnails/m0-v3.jpg',
+  'les-m0-v4': '/thumbnails/m0-v4.jpg',
 }
 
 export function lessonThumbnail(lesson?: { id?: string; thumbnail_url?: string | null } | null): string | null {
