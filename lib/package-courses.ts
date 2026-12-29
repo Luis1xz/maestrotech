@@ -57,6 +57,8 @@ export interface PackageCourse {
   profileKey?: string
   /** Clave donde se guarda el área elegida (curso de aula, módulo 12). */
   areaKey?: string
+  /** Título de la sección de módulos en la página pública */
+  modulesHeading?: string
 }
 
 export const PACKAGE_COURSES: PackageCourse[] = [
@@ -88,6 +90,7 @@ export const PACKAGE_COURSES: PackageCourse[] = [
     ],
     profileKey: 'ld-ingreso-perfil',
     areaKey: 'ld-ingreso-area',
+    modulesHeading: 'Tres versiones, 140 horas',
     goals: [
       'Entender las reglas del concurso: inscripción, empleos, requisitos, pruebas, puntajes, reclamaciones y escogencia de plaza.',
       'Responder con criterio preguntas de lectura crítica, razonamiento cuantitativo y competencias blandas.',

@@ -750,7 +750,7 @@ function Promo({
         <div className="max-w-[1180px] mx-auto">
           <p className="text-sm font-bold text-[#9C7316]">La ruta</p>
           <h2 className="mt-2 text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0038DF]">
-            {c.modules.length} módulos, {c.hours} horas
+            {c.modulesHeading || `${c.modules.length} módulos, ${c.hours} horas`}
           </h2>
           <ol className="mt-10 grid md:grid-cols-2 gap-4">
             {c.modules.map((m) => (
