@@ -1,5 +1,6 @@
 'use client'
 
+import { PACKAGE_STYLE_CSS } from '@/lib/embed-style'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowLeft,
@@ -403,6 +404,17 @@ function WeekViewer({
 
   // Si la persona usa los enlaces de dentro (siguiente semana, presentación), se refleja arriba y en la dirección.
   const onLoad = () => {
+    try {
+      const d = frame.current?.contentDocument
+      if (d && !d.getElementById('ld-estilo')) {
+        const st = d.createElement('style')
+        st.id = 'ld-estilo'
+        st.textContent = PACKAGE_STYLE_CSS + '.strip,a.logo,header .logo,header .ld-logo{display:none!important}'
+        d.head.appendChild(st)
+      }
+    } catch {
+      // nada
+    }
     setLoading(false)
     try {
       const w = efmcWeekFromPath(frame.current?.contentWindow?.location?.pathname || '')

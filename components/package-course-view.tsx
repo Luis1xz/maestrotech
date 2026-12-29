@@ -10,6 +10,7 @@ import { getCourseBySlug } from '@/services/courses'
 import { getUserLessonProgressList, markLessonCompleted } from '@/services/progress'
 import { setAfterAuth, peekAfterAuth, takeAfterAuth, setPendingPurchase } from '@/lib/after-auth'
 import { pushAnswers, restoreAnswers } from '@/lib/package-answers'
+import { PACKAGE_STYLE_CSS } from '@/lib/embed-style'
 import { packagePageFromPath, type PackageCourse, type PackagePage, type PackageProfile } from '@/lib/package-courses'
 import type { Course } from '@/types/database'
 
@@ -454,6 +455,7 @@ function PageViewer({
         const st = d.createElement('style')
         st.id = 'ld-embebido'
         st.textContent =
+          PACKAGE_STYLE_CSS +
           '.strip,a.logo,header .logo,header .ld-logo{display:none!important}header.site,header{top:0!important}header .top{justify-content:center!important}'
         d.head.appendChild(st)
       }
