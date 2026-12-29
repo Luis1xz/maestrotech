@@ -498,6 +498,19 @@ function PageViewer({
   // Si la persona usa los enlaces internos (módulo siguiente, presentación), se refleja arriba y en la dirección.
   const onLoad = () => {
     setLoading(false)
+    // El logo y la franja dorada ya están en la barra del curso: dentro del módulo se ocultan.
+    try {
+      const d = frame.current?.contentDocument
+      if (d && !d.getElementById('ld-embebido')) {
+        const st = d.createElement('style')
+        st.id = 'ld-embebido'
+        st.textContent =
+          '.strip,a.logo,header .logo,header .ld-logo{display:none!important}header.site,header{top:0!important}header .top{justify-content:center!important}'
+        d.head.appendChild(st)
+      }
+    } catch {
+      // nada
+    }
     try {
       const p = packagePageFromPath(c, frame.current?.contentWindow?.location?.pathname || '')
       if (p && p.slug !== page.slug) onOpen(p)
@@ -512,12 +525,20 @@ function PageViewer({
   const isDone = done.has(page.lessonId)
   const doneLabel = many ? (isDone ? 'Completado' : 'Marcar como completado') : isDone ? 'Curso completado' : 'Marcar el curso como completado'
 
+  void nav
   return (
     <div className="min-h-screen bg-white">
-      {nav}
-      <div className="pt-16 lg:pt-[76px]">
-        <div className="sticky top-16 lg:top-[76px] z-30 bg-white/95 backdrop-blur border-b border-[#E2E8F0]">
+      <div>
+        {/* Una sola barra: el logo de Legado Docente y los controles del curso. Las pestañas del módulo van debajo. */}
+        <div className="sticky top-0 z-30 bg-white border-b border-[#E2E8F0] border-t-[3px] border-t-[#C99E32]">
           <div className="max-w-[1440px] mx-auto px-3 sm:px-6 h-14 flex items-center gap-2 sm:gap-3">
+            <a href="/" aria-label="Legado Docente, inicio" className="shrink-0 flex items-center gap-2 pr-1 sm:pr-3 sm:border-r sm:border-[#E2E8F0]">
+              <img src="/logo-icon.png" alt="" width={36} height={36} className="w-9 h-9" />
+              <span className="hidden lg:block leading-none">
+                <span className="block text-[15px] font-extrabold text-[#0038DF]">LEGADO DOCENTE</span>
+                <span className="block text-[10px] italic font-medium text-[#9C7316] mt-0.5">«Aprende, comparte, deja huella»</span>
+              </span>
+            </a>
             {many ? (
               <>
                 <button
@@ -580,7 +601,7 @@ function PageViewer({
             title={`${c.title}: ${page.title}`}
             allow="autoplay; fullscreen; clipboard-write"
             className="w-full border-0 block"
-            style={{ height: many ? 'calc(100svh - 8.75rem)' : 'calc(100svh - 7.5rem)' }}
+            style={{ height: many ? 'calc(100svh - 3.5rem - 3rem)' : 'calc(100svh - 3.5rem)' }}
           />
         </div>
         {many && (
