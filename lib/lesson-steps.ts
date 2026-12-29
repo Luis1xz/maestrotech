@@ -3,6 +3,8 @@
  * Ruta de cada módulo: 1 simulacro de entrada · 2 videos interactivos · 3 lectura · 4 taller · 5 simulacro de salida.
  */
 
+import { MODULE_GUIDES, type LiveSession } from '@/lib/module-content'
+
 export type StepType = 'exam' | 'video' | 'reading' | 'workshop' | 'other'
 
 export interface StepGuide {
@@ -10,22 +12,25 @@ export interface StepGuide {
   tareas: string[]
   producto?: string
   cuando?: string
+  /** Encuentros en vivo del paso, con fecha para el calendario */
+  sesiones?: LiveSession[]
 }
 
 export function stepTypeOf(lesson?: { title?: string | null; video_id?: string | null } | null): StepType {
   const t = (lesson?.title || '').toLowerCase()
   if (/simulacro/.test(t)) return 'exam'
+  if (/ruta de su área|práctica semanal/.test(t)) return 'other'
   if (/taller/.test(t)) return 'workshop'
   if (/lectura|material de/.test(t)) return 'reading'
-  if (/video/.test(t) || lesson?.video_id) return 'video'
+  if (/video|historias interactivas/.test(t) || lesson?.video_id) return 'video'
   return 'other'
 }
 
 export const STEP_LABELS: Record<StepType, string> = {
   exam: 'Simulacro',
-  video: 'Video interactivo',
+  video: 'Video',
   reading: 'Lectura',
-  workshop: 'Taller sincrónico',
+  workshop: 'Encuentro y taller',
   other: 'Actividad',
 }
 
@@ -39,7 +44,6 @@ const GUIDES: Record<string, StepGuide> = {
       'Lleve ese diagnóstico al Video 3 y al taller: con él armará su plan de estudio.',
     ],
     producto: 'Diagnóstico inicial por competencia (no suma a la nota).',
-    cuando: 'Abre el jueves 17 de diciembre de 2026.',
   },
   'les-m0-v1': {
     objetivo: 'Entender la carrera docente del Decreto Ley 1278: ingreso por concurso, periodo de prueba y escalafón.',
@@ -70,104 +74,15 @@ const GUIDES: Record<string, StepGuide> = {
     ],
     producto: 'Tablero con competencias prioritarias y horas semanales (lo usará en el taller).',
   },
-  'les-m0-p3': {
-    objetivo: 'Consultar las fuentes oficiales que rigen el concurso y la carrera docente.',
-    tareas: [
-      'Lea las lecturas sugeridas: Decreto Ley 1278, Resolución 003842 de 2022 del MEN y los demás referentes.',
-      'Responda las preguntas guía en su cuaderno de trabajo, aquí mismo en la plataforma.',
-      'Diligencie en el cuaderno la ficha de su OPEC y verifique su título habilitante contra el Manual de funciones.',
-    ],
-    producto: 'Ficha de lectura de su OPEC en el cuaderno de trabajo (la revisará un compañero en el taller).',
-    cuando: 'Tiempo estimado: 40 minutos.',
-  },
-  'les-m0-p4': {
-    objetivo: 'Revisar entre pares su ficha OPEC, discutir un caso y construir su plan de estudio.',
-    tareas: [
-      'Traiga su ficha de lectura de la OPEC, el resultado del simulacro de entrada y sus horas semanales.',
-      'Actividad 1: revisión entre pares de la ficha OPEC.',
-      'Actividad 2: caso «La plaza de la profe Marleny».',
-      'Actividad 3: diligencie su plan de estudio personal.',
-    ],
-    producto: 'Ficha OPEC revisada, postura sobre el caso y plan de estudio.',
-    cuando: 'Sábado 19 de diciembre de 2026 · 2 horas en vivo. Si no puede asistir, entregue la actividad compensatoria antes del domingo 20.',
-  },
   'les-m0-p5': {
     objetivo: 'Comprobar lo aprendido en el módulo y medir su ganancia frente al simulacro de entrada.',
     tareas: [
       'Presente el simulacro: 15 preguntas (10 paralelas y 5 de transferencia), 40 minutos, un intento.',
-      'Escriba el porcentaje que obtuvo en la entrada para calcular su ganancia de aprendizaje.',
+      'Su ganancia de aprendizaje se calcula sola con el resultado de la entrada.',
       'Revise la explicación de las preguntas que falló antes de pasar al Módulo 1.',
     ],
     producto: 'Resultado de salida y ganancia de aprendizaje.',
-    cuando: 'Sábado 19 y domingo 20 de diciembre de 2026. Requisito: taller o actividad compensatoria.',
-  },
-  // ── Módulo 1 ──
-  'les-m1-p1': {
-    objetivo: 'Conocer su punto de partida en el marco normativo y la política educativa.',
-    tareas: [
-      'Presente el simulacro sin consultar: 10 preguntas, 25 minutos, un intento.',
-      'Anote su porcentaje y las competencias (M1-C1 a M1-C4) con menor resultado.',
-    ],
-    producto: 'Diagnóstico inicial del módulo (no suma a la nota).',
-    cuando: 'Abre el lunes 4 de enero de 2027.',
-  },
-  'les-m1-v1': {
-    objetivo: 'Comprender el derecho a la educación: Constitución, gratuidad y sanciones que respetan la dignidad.',
-    tareas: [
-      'Vea el video y relacione cada artículo constitucional con un caso del colegio.',
-      'Pausa 1: decida si las tres afirmaciones son verdaderas o falsas.',
-      'Pausa 2: evalúe si cada medida del caso respeta la Ley 1098 de 2006.',
-      'Lleve lo aprendido a su matriz normativa.',
-    ],
-    producto: 'Respuestas de las pausas y primeras filas de la matriz normativa.',
-  },
-  'les-m1-v2': {
-    objetivo: 'Entender cómo se organiza el servicio educativo según la Ley 115 de 1994.',
-    tareas: [
-      'Vea el video: niveles y grados, áreas obligatorias, enseñanza obligatoria, etnoeducación, PEI.',
-      'Resuelva las dos pausas interactivas.',
-      'Complete en su matriz normativa las filas de la Ley 115.',
-    ],
-    producto: 'Matriz normativa actualizada.',
-  },
-  'les-m1-v3': {
-    objetivo: 'Saber quién hace qué: Ley 715 de 2001, planes decenales y educación rural.',
-    tareas: [
-      'Vea el video: competencias de la Nación y de las entidades territoriales, institución y centro educativo.',
-      'Resuelva las dos pausas interactivas.',
-      'Escriba una necesidad educativa rural de su región: la llevará al taller.',
-    ],
-    producto: 'Necesidad rural escrita y matriz normativa actualizada.',
-  },
-  'les-m1-p3': {
-    objetivo: 'Leer las normas y planes que estructuran la educación en Colombia.',
-    tareas: [
-      'Lea las lecturas sugeridas: Constitución, Ley 115, Ley 715, Ley 1098, Decreto 4807 y planes decenales.',
-      'Responda las preguntas guía en su cuaderno de trabajo, aquí mismo en la plataforma.',
-      'Complete en el cuaderno la matriz normativa, citando el artículo exacto de cada norma.',
-    ],
-    producto: 'Matriz normativa en el cuaderno de trabajo (la revisará un compañero en el taller).',
-    cuando: 'Tiempo estimado: 230 minutos.',
-  },
-  'les-m1-p4': {
-    objetivo: 'Revisar su matriz normativa y resolver casos con el método «actor, norma, decisión».',
-    tareas: [
-      'Traiga su matriz normativa y la necesidad rural del Video 3.',
-      'Actividad 1: revisión entre pares de la matriz.',
-      'Actividad 2: estaciones de casos con el método «actor, norma, decisión».',
-    ],
-    producto: 'Matriz revisada y cuatro casos resueltos con su fundamento normativo.',
-    cuando: 'Sábado 16 de enero de 2027 · 2 horas en vivo. Si no puede asistir, entregue la actividad compensatoria antes del domingo 17.',
-  },
-  'les-m1-p5': {
-    objetivo: 'Comprobar lo aprendido en el Módulo 1 y medir su ganancia de aprendizaje.',
-    tareas: [
-      'Presente el simulacro: 15 preguntas, 40 minutos, un intento.',
-      'Calcule su ganancia con el porcentaje del simulacro de entrada.',
-      'Revise las explicaciones de las preguntas que falló.',
-    ],
-    producto: 'Resultado de salida y ganancia de aprendizaje.',
-    cuando: 'Sábado 16 y domingo 17 de enero de 2027. Requisito: taller o actividad compensatoria.',
+    cuando: 'Preséntelo después del taller del miércoles 13 de enero de 2027.',
   },
 }
 
@@ -192,6 +107,7 @@ const GENERIC: Record<StepType, StepGuide> = {
 }
 
 export function stepGuideFor(lesson?: { id?: string; title?: string | null; video_id?: string | null } | null): StepGuide {
+  if (lesson?.id && MODULE_GUIDES[lesson.id]) return MODULE_GUIDES[lesson.id]
   if (lesson?.id && GUIDES[lesson.id]) return GUIDES[lesson.id]
   return GENERIC[stepTypeOf(lesson)]
 }

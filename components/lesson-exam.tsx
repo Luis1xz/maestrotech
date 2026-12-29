@@ -1,27 +1,29 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import { AlarmClock, Check, ChevronDown, X } from 'lucide-react'
 import { fetchPlatformState, authHeaders } from '@/lib/platform-state-client'
+import { loadNotebook, saveNotebook } from '@/services/notebooks'
 
 /**
  * Simulacro interactivo dentro de una lección (Paso 1 «Simulacro de entrada» y Paso 5 «Simulacro de salida»).
- * Toma las preguntas del banco (exam_questions) cuyo campo `exam` coincide, p. ej. «M0 · Simulacro de entrada».
- * Un intento por dispositivo; el resultado queda guardado en localStorage.
- * Las respuestas correctas no llegan al navegador hasta que el estudiante entrega (/api/exams/answers).
+ * Las preguntas de los módulos del curso de ingreso llegan de /api/exams/answers; las demás, del banco (exam_questions).
+ * Un intento por persona: el avance y el resultado quedan en su cuenta y en este navegador.
+ * Las respuestas correctas no llegan al navegador hasta que el estudiante entrega.
  */
 
 interface Q {
   id: string
   number?: number
+  context?: { t: string; p: string[] }
   text: string
   options: string[]
-  correct?: number
-  explanation?: string
   competency?: string
   exam?: string
 }
 
-type AnswerKey = Record<string, { correct: number; explanation?: string }>
+type KeyItem = { correct: number; explanation?: string; feedback?: string[]; norm?: string; transfer?: boolean }
+type AnswerKey = Record<string, KeyItem>
 
 interface Saved {
   phase: 'intro' | 'run' | 'done'
@@ -31,10 +33,21 @@ interface Saved {
   end?: number
   timeout?: boolean
   entry?: number | null
+  /** Porcentaje de aciertos, para comparar entrada y salida */
+  pct?: number
   key?: AnswerKey
 }
 
 const L = 'ABCD'
+
+/** Texto con formato básico (negrita, tablas). Cualquier otra etiqueta o atributo se descarta. */
+const TAGS = 'b|i|em|strong|br|sub|sup|table|caption|thead|tbody|tr|th|td|p|ul|ol|li|q|small'
+const clean = (x: string) =>
+  x.replace(new RegExp(`<(?!\\/?(?:${TAGS})\\b)`, 'gi'), '&lt;').replace(new RegExp(`<(\\/?)(${TAGS})\\b[^>]*>`, 'gi'), '<$1$2>')
+function Html({ x, className }: { x: string; className?: string }) {
+  return <span className={`ld-html ${className || ''}`} dangerouslySetInnerHTML={{ __html: clean(x) }} />
+}
+const EMPTY: Saved = { phase: 'intro', ans: {}, cur: 0 }
 
 /** Devuelve el nombre del examen si la lección es un simulacro de módulo, o null. */
 export function examNameFor(lessonTitle?: string | null, moduleTitle?: string | null): string | null {
@@ -43,6 +56,34 @@ export function examNameFor(lessonTitle?: string | null, moduleTitle?: string | 
   const mod = moduleTitle.match(/m[oó]dulo\s+(\d+)/i)
   if (!kind || !mod) return null
   return `M${mod[1]} · Simulacro de ${kind}`
+}
+
+const storeKey = (user: string | null | undefined, exam: string) => `ld_exam_${user || 'anon'}_${exam}`
+const rowId = (exam: string) => `examen:${exam}`
+
+function readLocal(key: string): Saved | null {
+  try {
+    const raw = localStorage.getItem(key)
+    return raw ? (JSON.parse(raw) as Saved) : null
+  } catch {
+    return null
+  }
+}
+
+/** El intento más avanzado entre este navegador y la cuenta. */
+async function loadAttempt(user: string | null | undefined, exam: string): Promise<Saved> {
+  const local = readLocal(storeKey(user, exam))
+  if (!user) return local || EMPTY
+  try {
+    const { answers } = await loadNotebook(user, rowId(exam))
+    const remote = answers.intento ? (JSON.parse(answers.intento) as Saved) : null
+    const rank = (s: Saved | null) => (!s ? 0 : s.phase === 'done' ? 3 : s.phase === 'run' ? 2 : 1)
+    if (rank(remote) > rank(local)) return remote!
+    if (remote && local && rank(remote) === rank(local) && Object.keys(remote.ans).length > Object.keys(local.ans).length) return remote
+  } catch {
+    // sin conexión: se usa la copia de este navegador
+  }
+  return local || EMPTY
 }
 
 export default function LessonExam({
@@ -55,58 +96,80 @@ export default function LessonExam({
   onFinished?: () => void
 }) {
   const [questions, setQuestions] = useState<Q[] | null>(null)
-  const storageKey = `ld_exam_${userKey || 'anon'}_${examName}`
+  const [minutes, setMinutes] = useState(/salida/.test(examName) ? 40 : 25)
+  const storageKey = storeKey(userKey, examName)
   const kind = /salida/.test(examName) ? 'salida' : 'entrada'
-  const minutes = kind === 'entrada' ? 25 : 40
-  const [st, setSt] = useState<Saved>({ phase: 'intro', ans: {}, cur: 0 })
+  const [st, setSt] = useState<Saved | null>(null)
   const [warn, setWarn] = useState(false)
   const [now, setNow] = useState(Date.now())
+  const [onlyWrong, setOnlyWrong] = useState(false)
+  const [keyError, setKeyError] = useState<string | null>(null)
 
   useEffect(() => {
     let alive = true
-    fetchPlatformState()
-      .then((s: any) => {
-        if (!alive) return
-        const qs = ((s?.exam_questions || []) as Q[])
-          .filter((q) => q.exam === examName)
-          .sort((a, b) => (a.number || 0) - (b.number || 0))
-        setQuestions(qs)
-      })
-      .catch(() => alive && setQuestions([]))
-    try {
-      const raw = localStorage.getItem(storageKey)
-      setSt(raw ? JSON.parse(raw) : { phase: 'intro', ans: {}, cur: 0 })
-    } catch {
-      setSt({ phase: 'intro', ans: {}, cur: 0 })
-    }
+    setSt(null)
+    setQuestions(null)
+    ;(async () => {
+      let qs: Q[] = []
+      try {
+        const res = await fetch('/api/exams/answers', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', ...(await authHeaders()) },
+          body: JSON.stringify({ exam: examName, want: 'questions' }),
+        })
+        const j = await res.json().catch(() => ({}))
+        if (res.ok && Array.isArray(j.questions)) {
+          qs = j.questions
+          if (alive && j.minutes) setMinutes(j.minutes)
+        }
+      } catch {
+        // se intenta con el banco
+      }
+      if (!qs.length) {
+        const s = (await fetchPlatformState().catch(() => null)) as { exam_questions?: Q[] } | null
+        qs = (s?.exam_questions || []).filter((q) => q.exam === examName).sort((a, b) => (a.number || 0) - (b.number || 0))
+      }
+      const attempt = await loadAttempt(userKey, examName)
+      if (kind === 'salida' && attempt.entry == null) {
+        const entry = await loadAttempt(userKey, examName.replace('salida', 'entrada'))
+        if (entry.phase === 'done' && typeof entry.pct === 'number') attempt.entry = entry.pct
+      }
+      if (!alive) return
+      setQuestions(qs)
+      setSt({ ...attempt })
+    })()
     return () => {
       alive = false
     }
-  }, [examName, storageKey])
+  }, [examName, userKey, kind])
 
-  const save = (next: Saved) => {
+  const save = (next: Saved, toAccount = false) => {
     setSt(next)
     try {
       localStorage.setItem(storageKey, JSON.stringify(next))
     } catch {
       /* sin almacenamiento */
     }
+    if (userKey && toAccount) {
+      const { key: _key, ...rest } = next
+      void _key
+      void saveNotebook(userKey, rowId(examName), { intento: JSON.stringify(rest) })
+    }
   }
 
-  const left = st.phase === 'run' && st.start ? Math.max(0, minutes * 60 - Math.floor((now - st.start) / 1000)) : minutes * 60
+  const left = st?.phase === 'run' && st.start ? Math.max(0, minutes * 60 - Math.floor((now - st.start) / 1000)) : minutes * 60
 
   useEffect(() => {
-    if (st.phase !== 'run') return
+    if (st?.phase !== 'run') return
     const t = setInterval(() => setNow(Date.now()), 1000)
     return () => clearInterval(t)
-  }, [st.phase])
+  }, [st?.phase])
 
   useEffect(() => {
-    if (st.phase === 'run' && left <= 0) finish(true)
+    if (st?.phase === 'run' && questions?.length && left <= 0) finish(true)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [left, st.phase])
+  }, [left, st?.phase, questions?.length])
 
-  const [keyError, setKeyError] = useState<string | null>(null)
   const fetchKey = async (): Promise<AnswerKey | null> => {
     try {
       const res = await fetch('/api/exams/answers', {
@@ -123,8 +186,11 @@ export default function LessonExam({
     return null
   }
 
+  const score = (key: AnswerKey, ans: Record<number, number>) =>
+    Math.round(((questions || []).filter((q, i) => key[q.id]?.correct === ans[i]).length / Math.max(1, questions?.length || 1)) * 100)
+
   const finish = async (timeout = false, force = false) => {
-    if (!questions) return
+    if (!questions || !st) return
     const missing = questions.length - Object.keys(st.ans).length
     if (!timeout && !force && missing > 0) {
       setWarn(true)
@@ -132,26 +198,26 @@ export default function LessonExam({
     }
     setWarn(false)
     const key = await fetchKey()
-    save({ ...st, phase: 'done', end: Date.now(), timeout, key: key || undefined })
+    save({ ...st, phase: 'done', end: Date.now(), timeout, key: key || undefined, pct: key ? score(key, st.ans) : undefined }, true)
     onFinished?.()
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
-  // Si el intento ya terminó pero aún no tiene la clave (p. ej., sin conexión al entregar), se pide de nuevo.
+  // Si el intento ya terminó pero aún no tiene la clave (otro dispositivo o sin conexión al entregar), se pide de nuevo.
   useEffect(() => {
-    if (st.phase === 'done' && !st.key && questions?.length) {
-      fetchKey().then((key) => key && save({ ...st, key }))
+    if (st?.phase === 'done' && !st.key && questions?.length) {
+      fetchKey().then((key) => key && save({ ...st, key, pct: score(key, st.ans) }, st.pct == null))
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [st.phase, !!st.key, questions?.length])
+  }, [st?.phase, !!st?.key, questions?.length])
 
-  // Preguntas con su respuesta correcta (solo después de entregar)
   const graded = useMemo(
-    () => (questions || []).map((q) => ({ ...q, correct: st.key?.[q.id]?.correct ?? -1, explanation: st.key?.[q.id]?.explanation })),
-    [questions, st.key]
+    () => (questions || []).map((q) => ({ ...q, ...(st?.key?.[q.id] || { correct: -1 }) }) as Q & KeyItem),
+    [questions, st?.key]
   )
 
   const result = useMemo(() => {
-    if (!questions || !st.key) return null
+    if (!questions || !st?.key) return null
     const ok = graded.filter((q, i) => st.ans[i] === q.correct).length
     const comp: Record<string, [number, number]> = {}
     graded.forEach((q, i) => {
@@ -161,134 +227,151 @@ export default function LessonExam({
       if (st.ans[i] === q.correct) comp[k][0]++
     })
     return { ok, pct: Math.round((ok / Math.max(1, questions.length)) * 100), comp }
-  }, [questions, graded, st.key, st.ans])
+  }, [questions, graded, st?.key, st?.ans])
 
-  if (!questions) {
-    return <div className="bg-white rounded-2xl p-8 text-center text-sm text-[#64748B] border border-[#E2E8F0]">Cargando simulacro…</div>
-  }
-  if (questions.length === 0) {
-    return (
-      <div className="bg-white rounded-2xl p-8 text-center text-sm text-[#64748B] border border-[#E2E8F0]">
-        Este simulacro aún no tiene preguntas cargadas.
-      </div>
-    )
-  }
+  const card = 'bg-white rounded-2xl border border-[#E2E8F0] p-5 sm:p-8'
+  const btn = 'px-5 py-3 rounded-xl font-bold text-[15px] cursor-pointer transition-colors'
 
-  const card = 'bg-white rounded-2xl border border-[#E2E8F0] border-t-4 border-t-[#C99E32] p-5 sm:p-7 shadow-xs'
-  const btn = 'px-5 py-3 rounded-xl font-bold text-sm cursor-pointer transition-colors'
+  if (!questions || !st) return <div className={`${card} text-center text-[#64748B]`}>Cargando el simulacro…</div>
+  if (questions.length === 0) return <div className={`${card} text-center text-[#64748B]`}>Este simulacro todavía no tiene preguntas.</div>
 
   if (st.phase === 'intro') {
     return (
       <div className={card}>
-        <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#9C7316]">{examName}</p>
-        <h3 className="font-display font-extrabold text-2xl text-[#002299] mt-1 mb-3">
-          Simulacro de {kind}
-        </h3>
-        <p className="text-sm text-[#1E293B] mb-2">
-          {questions.length} preguntas de selección múltiple con única respuesta · {minutes} minutos · un intento.
-        </p>
-        <p className="text-sm text-[#475569] mb-4">
+        <h2 className="font-extrabold text-2xl text-[#002299]">{kind === 'entrada' ? 'Descubra desde dónde parte' : 'Compruebe cuánto avanzó'}</h2>
+        <p className="mt-3 text-[16px] text-[#334155] leading-relaxed max-w-[68ch]">
           {kind === 'entrada'
-            ? 'Es su punto de partida: no suma a la nota. Responda con lo que sabe hoy, sin consultar, para que el diagnóstico muestre dónde están sus brechas.'
-            : 'Diez preguntas miden lo mismo que el simulacro de entrada, con casos distintos; las demás le piden aplicar lo aprendido. Al final verá su ganancia de aprendizaje.'}
+            ? 'No suma a la nota. Responda con lo que sabe hoy, sin consultar, para que el resultado muestre qué conviene estudiar primero.'
+            : 'Parte de las preguntas miden lo mismo que el simulacro de entrada, con casos distintos. Las demás le piden aplicar lo aprendido. Al final verá su ganancia de aprendizaje.'}
         </p>
-        <ul className="text-sm text-[#475569] list-disc pl-5 mb-5 space-y-1">
-          <li>Puede moverse entre preguntas y cambiar sus respuestas antes de entregar.</li>
-          <li>Si se acaba el tiempo, se entrega con lo que haya respondido.</li>
-          <li>Al entregar verá su puntaje, sus resultados por competencia y la explicación de cada pregunta.</li>
-        </ul>
+        <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
+          {[
+            [String(questions.length), 'preguntas'],
+            [String(minutes), 'minutos'],
+            ['1', 'intento'],
+          ].map(([v, l]) => (
+            <div key={l}>
+              <dd className="text-3xl font-extrabold text-[#0038DF]">{v}</dd>
+              <dt className="text-sm text-[#64748B]">{l}</dt>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-6 text-[15px] text-[#475569] max-w-[68ch]">
+          Puede moverse entre preguntas y cambiar sus respuestas antes de entregar. Si se acaba el tiempo, se entrega lo que haya respondido.
+        </p>
         <button
-          className={`${btn} bg-[#0038DF] hover:bg-[#002299] text-white`}
-          onClick={() => save({ phase: 'run', ans: {}, cur: 0, start: Date.now() })}
+          className={`${btn} mt-6 bg-[#0038DF] hover:bg-[#002299] text-white`}
+          onClick={() => {
+            setNow(Date.now())
+            save({ phase: 'run', ans: {}, cur: 0, start: Date.now(), entry: st.entry }, true)
+          }}
         >
-          Comenzar simulacro
+          Comenzar el simulacro
         </button>
       </div>
     )
   }
 
   if (st.phase === 'run') {
-    const q = questions[st.cur]
+    const q = questions[Math.min(st.cur, questions.length - 1)]
     const answered = Object.keys(st.ans).length
+    const go = (i: number) => {
+      save({ ...st, cur: i }, true)
+      document.getElementById('ld-exam')?.scrollIntoView({ block: 'start', behavior: 'smooth' })
+    }
     return (
-      <div className={card}>
-        <div className="flex items-center justify-between text-xs font-semibold text-[#64748B]">
-          <span>
-            Pregunta {st.cur + 1} de {questions.length} · {answered} respondidas
-          </span>
-          <span className="px-3 py-1 rounded-full bg-[#002299] text-white font-extrabold tabular-nums">
-            ⏱ {Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}
-          </span>
+      <div id="ld-exam" className={`${card} scroll-mt-20`}>
+        <div className="sticky top-14 z-10 bg-white -mx-1 px-1 py-2">
+          <div className="flex items-center justify-between gap-3 text-[15px]">
+            <span className="font-bold text-[#1E293B]">
+              Pregunta {st.cur + 1} de {questions.length}
+              <span className="hidden sm:inline font-medium text-[#64748B]"> ({answered} respondidas)</span>
+            </span>
+            <span
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-extrabold tabular-nums ${
+                left < 300 ? 'bg-[#FEF2F2] text-[#B42318]' : 'bg-[#EEF2FF] text-[#002299]'
+              }`}
+            >
+              <AlarmClock className="w-4 h-4" />
+              {Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}
+            </span>
+          </div>
+          <div className="mt-2 h-1.5 bg-[#E2E8F0] rounded-full overflow-hidden">
+            <div className="h-full bg-[#C99E32] transition-all" style={{ width: `${(answered / questions.length) * 100}%` }} />
+          </div>
         </div>
-        <div className="h-2 bg-[#E2E8F0] rounded-full overflow-hidden my-4">
-          <div className="h-full bg-[#C99E32] transition-all" style={{ width: `${(answered / questions.length) * 100}%` }} />
-        </div>
-        {q.competency && <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#9C7316]">{q.competency}</p>}
-        <p className="text-base text-[#1E293B] my-3 leading-relaxed">{q.text}</p>
-        <div className="space-y-2">
+        {q.context && q.context.p.length > 0 && (
+          <div className="mt-4 rounded-xl bg-[#F6F8FC] p-5 text-[16px] text-[#334155] leading-relaxed space-y-3">
+            {q.context.t && <p className="font-extrabold text-[#1E293B]">{q.context.t}</p>}
+            {q.context.p.map((x, i) => (
+              <Html key={i} x={x} className="block overflow-x-auto" />
+            ))}
+          </div>
+        )}
+        <Html x={q.text} className="block text-[17.5px] font-bold text-[#1E293B] mt-5 mb-4 leading-relaxed" />
+        <div className="space-y-2.5" role="radiogroup">
           {q.options.map((o, i) => {
             const sel = st.ans[st.cur] === i
             return (
               <button
                 key={i}
+                role="radio"
+                aria-checked={sel}
                 onClick={() => {
                   setWarn(false)
                   save({ ...st, ans: { ...st.ans, [st.cur]: i } })
                 }}
-                className={`w-full text-left flex gap-3 items-start p-3.5 rounded-xl border-2 text-sm cursor-pointer transition-colors ${
+                className={`w-full text-left flex gap-3.5 items-start p-4 rounded-xl border-2 text-[16px] leading-relaxed cursor-pointer transition-colors ${
                   sel ? 'border-[#0038DF] bg-[#EEF2FF]' : 'border-[#E2E8F0] hover:border-[#B9C7F5] bg-white'
                 }`}
               >
                 <span
-                  className={`w-7 h-7 shrink-0 rounded-full grid place-items-center font-extrabold text-xs ${
+                  className={`w-8 h-8 shrink-0 rounded-full grid place-items-center font-extrabold text-sm ${
                     sel ? 'bg-[#0038DF] text-white' : 'bg-[#F1F5F9] text-[#002299]'
                   }`}
                 >
                   {L[i]}
                 </span>
-                <span className="pt-1">{o}</span>
+                <Html x={o} className="pt-0.5" />
               </button>
             )
           })}
         </div>
-        <div className="flex flex-wrap justify-between gap-2 mt-5">
-          <button
-            disabled={st.cur === 0}
-            onClick={() => save({ ...st, cur: st.cur - 1 })}
-            className={`${btn} bg-[#E8EEFF] text-[#0038DF] disabled:opacity-40`}
-          >
-            ← Anterior
+        <div className="flex flex-wrap justify-between gap-2 mt-6">
+          <button disabled={st.cur === 0} onClick={() => go(st.cur - 1)} className={`${btn} bg-[#EEF2FF] text-[#0038DF] disabled:opacity-40`}>
+            Anterior
           </button>
           {st.cur < questions.length - 1 ? (
-            <button onClick={() => save({ ...st, cur: st.cur + 1 })} className={`${btn} bg-[#0038DF] hover:bg-[#002299] text-white`}>
-              Siguiente →
+            <button onClick={() => go(st.cur + 1)} className={`${btn} bg-[#0038DF] hover:bg-[#002299] text-white`}>
+              Siguiente
             </button>
           ) : (
-            <button onClick={() => finish()} className={`${btn} bg-[#C99E32] hover:bg-[#9C7316] text-white`}>
-              Entregar simulacro
+            <button onClick={() => finish()} className={`${btn} btn-gold-cta text-[#1A1A1A]`}>
+              Entregar el simulacro
             </button>
           )}
         </div>
         {warn && (
-          <div className="mt-4 p-3 rounded-xl bg-[#FFFBEB] border-l-4 border-[#C99E32] text-sm">
-            Tiene {questions.length - answered} pregunta(s) sin responder.
-            <div className="flex gap-2 mt-2">
-              <button onClick={() => finish(false, true)} className={`${btn} bg-[#C99E32] text-white`}>
-                Entregar de todos modos
-              </button>
-              <button onClick={() => setWarn(false)} className={`${btn} bg-white border border-[#E2E8F0]`}>
+          <div className="mt-4 p-4 rounded-xl bg-[#FFFBEB] border border-[#E6C565] text-[15px]">
+            Le {questions.length - answered === 1 ? 'falta 1 pregunta' : `faltan ${questions.length - answered} preguntas`} por responder.
+            <div className="flex flex-wrap gap-2 mt-3">
+              <button onClick={() => setWarn(false)} className={`${btn} bg-[#0038DF] text-white`}>
                 Seguir respondiendo
+              </button>
+              <button onClick={() => finish(false, true)} className={`${btn} bg-white border border-[#CBD5E1] text-[#1E293B]`}>
+                Entregar así
               </button>
             </div>
           </div>
         )}
-        <div className="flex flex-wrap gap-1.5 mt-5">
+        <div className="flex flex-wrap gap-1.5 mt-6" aria-label="Ir a una pregunta">
           {questions.map((_, i) => (
             <button
               key={i}
-              onClick={() => save({ ...st, cur: i })}
-              className={`w-8 h-8 rounded-lg text-xs font-extrabold cursor-pointer ${
-                st.ans[i] != null ? 'bg-[#E8EEFF] text-[#0038DF]' : 'bg-[#F1F5F9] text-[#64748B]'
+              onClick={() => go(i)}
+              aria-label={`Pregunta ${i + 1}${st.ans[i] != null ? ', respondida' : ''}`}
+              className={`w-10 h-10 rounded-lg text-sm font-extrabold cursor-pointer ${
+                st.ans[i] != null ? 'bg-[#E0E7FF] text-[#0038DF]' : 'bg-[#F1F5F9] text-[#64748B]'
               } ${i === st.cur ? 'ring-2 ring-[#C99E32]' : ''}`}
             >
               {i + 1}
@@ -299,112 +382,134 @@ export default function LessonExam({
     )
   }
 
-  // Resultados
   if (!result) {
     return (
       <div className={card}>
-        <p className="text-sm text-[#1E293B]">Su intento quedó entregado.</p>
-        <p className="text-sm text-[#64748B] mt-1">{keyError || 'Calculando su resultado…'}</p>
+        <p className="font-bold text-[#1E293B]">Su simulacro quedó entregado.</p>
+        <p className="text-[#64748B] mt-1">{keyError || 'Calculando su resultado…'}</p>
       </div>
     )
   }
+
   const r = result
   const mins = st.start && st.end ? Math.max(1, Math.round((st.end - st.start) / 60000)) : 0
-  const gain = (e: number) => (e >= 100 ? null : (r.pct - e) / (100 - e))
+  const entry = st.entry
+  const gain = entry != null && entry < 100 ? (r.pct - entry) / (100 - entry) : null
+  const weak = Object.entries(r.comp)
+    .sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1])
+    .filter(([, [a, b]]) => a < b)
+    .slice(0, 2)
+    .map(([k]) => k)
+  const list = graded.map((q, i) => ({ q, i })).filter(({ q, i }) => !onlyWrong || st.ans[i] !== q.correct)
   return (
     <div className="space-y-4">
       <div className={card}>
-        <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#9C7316]">Resultado · {examName}</p>
-        <p className="font-display font-extrabold text-5xl text-[#0038DF] mt-2">
-          {r.ok} / {questions.length}
-        </p>
-        <p className="text-sm font-bold text-[#1E293B] mt-1">
-          {r.pct} % de aciertos · {mins} min{st.timeout ? ' · entregado al terminar el tiempo' : ''}
-        </p>
-        <p className="text-xs text-[#64748B] mt-2">
-          {kind === 'entrada'
-            ? 'Úselo como una brújula, no como un veredicto: señala brechas, pero no predice su puntaje en el concurso.'
-            : 'Compare este resultado con su simulacro de entrada.'}
-        </p>
-        <h4 className="font-extrabold text-[#002299] mt-5 mb-2">Por competencia</h4>
-        {Object.entries(r.comp).map(([k, [a, b]]) => (
-          <div key={k} className="flex items-center gap-3 my-2 text-sm">
-            <span className="w-40 sm:w-64 font-semibold text-[#1E293B] text-xs sm:text-sm">{k}</span>
-            <span className="flex-1 h-5 bg-[#F1F5F9] rounded-full overflow-hidden">
-              <span
-                className="block h-full rounded-full"
-                style={{ width: `${(a / b) * 100}%`, background: a / b >= 0.6 ? '#0038DF' : '#C99E32' }}
-              />
-            </span>
-            <span className="w-10 text-right font-extrabold">
-              {a}/{b}
-            </span>
-          </div>
-        ))}
-        <p className="text-xs text-[#64748B] mt-3">Anote su porcentaje y sus dos competencias más débiles: los usará en el taller y en su plan.</p>
-      </div>
-
-      {kind === 'salida' && (
-        <div className={card}>
-          <h4 className="font-extrabold text-[#002299] mb-1">Su ganancia de aprendizaje</h4>
-          <p className="text-sm text-[#475569] mb-3">g = (salida − entrada) / (100 − entrada)</p>
-          <label className="text-sm flex flex-wrap items-center gap-2">
-            Su porcentaje en el simulacro de entrada:
-            <input
-              type="number"
-              min={0}
-              max={100}
-              value={st.entry ?? ''}
-              onChange={(e) => {
-                const v = e.target.value === '' ? null : Math.max(0, Math.min(100, Number(e.target.value)))
-                save({ ...st, entry: v })
-              }}
-              className="w-24 px-3 py-2 rounded-lg border-2 border-[#E2E8F0] text-base"
-            />
-          </label>
-          {st.entry != null && gain(st.entry) != null && (
-            <p className="font-display font-extrabold text-3xl text-[#0038DF] mt-3">
-              g = {gain(st.entry)!.toFixed(2).replace('.', ',')}
+        <div className="grid md:grid-cols-[auto_1fr] gap-6 md:gap-10 items-start">
+          <div>
+            <p className="font-extrabold text-6xl text-[#0038DF] tracking-tight">{r.pct} %</p>
+            <p className="mt-1 text-[15px] text-[#475569]">
+              {r.ok} de {questions.length} aciertos en {mins} min
+              {st.timeout ? '. Se entregó al terminar el tiempo' : ''}
             </p>
-          )}
-        </div>
-      )}
-
-      <h4 className="font-extrabold text-[#002299] pt-2">Revisión pregunta por pregunta</h4>
-      {graded.map((q, i) => {
-        const s = st.ans[i]
-        const good = s === q.correct
-        return (
-          <div key={q.id} className={`bg-white rounded-2xl border border-[#E2E8F0] border-t-4 p-5 ${good ? 'border-t-[#16A34A]' : 'border-t-[#DC2626]'}`}>
-            <div className="flex justify-between gap-2 text-[11px] font-extrabold uppercase tracking-wider">
-              <span className="text-[#9C7316]">
-                Pregunta {i + 1}
-                {q.competency ? ` · ${q.competency}` : ''}
-              </span>
-              <span className={good ? 'text-[#166534]' : 'text-[#991B1B]'}>
-                {good ? 'Correcta' : s == null ? 'Sin responder' : 'Incorrecta'}
-              </span>
-            </div>
-            <p className="text-sm text-[#1E293B] my-3 leading-relaxed">{q.text}</p>
-            <div className="space-y-1.5">
-              {q.options.map((o, j) => (
-                <div
-                  key={j}
-                  className={`flex gap-3 p-2.5 rounded-lg border-2 text-sm ${
-                    j === q.correct ? 'border-[#16A34A] bg-[#F0FDF4]' : j === s ? 'border-[#DC2626] bg-[#FEF2F2]' : 'border-[#F1F5F9]'
-                  }`}
-                >
-                  <b className="text-[#002299]">{L[j]}.</b>
-                  <span>{o}</span>
-                </div>
-              ))}
-            </div>
-            {q.explanation && (
-              <div className="mt-3 p-3 rounded-lg bg-[#FFFBEB] border-l-4 border-[#C99E32] text-sm">
-                <b>Respuesta correcta: {L[q.correct as number]}.</b> {q.explanation}
+            {kind === 'salida' && entry != null && (
+              <div className="mt-5 rounded-xl bg-[#F6F8FC] px-4 py-3">
+                <p className="text-[15px] text-[#334155]">
+                  De <b>{entry} %</b> en la entrada a <b>{r.pct} %</b> en la salida.
+                </p>
+                {gain != null && (
+                  <p className="mt-1 text-[15px] text-[#334155]">
+                    Ganancia de aprendizaje: <b className={gain >= 0.3 ? 'text-[#15803D]' : 'text-[#9C7316]'}>{gain.toFixed(2).replace('.', ',')}</b>. La
+                    meta es 0,30.
+                  </p>
+                )}
               </div>
             )}
           </div>
+          <div>
+            <h3 className="font-extrabold text-[#002299]">Resultados por competencia</h3>
+            <div className="mt-3 space-y-3">
+              {Object.entries(r.comp).map(([k, [a, b]]) => (
+                <div key={k}>
+                  <div className="flex justify-between gap-3 text-[15px]">
+                    <span className="font-semibold text-[#1E293B]">{k}</span>
+                    <span className="font-extrabold tabular-nums">
+                      {a} de {b}
+                    </span>
+                  </div>
+                  <div className="mt-1 h-2.5 bg-[#E9EEF7] rounded-full overflow-hidden">
+                    <div className="h-full rounded-full" style={{ width: `${(a / b) * 100}%`, background: a / b >= 0.6 ? '#0038DF' : '#C99E32' }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+            <p className="mt-4 text-[15px] text-[#475569] leading-relaxed">
+              {weak.length === 0
+                ? 'Respondió bien todas las competencias. Siga con el módulo para sostener ese nivel.'
+                : `Empiece por ${weak.map((w) => `«${w}»`).join(' y ')}. ${
+                    kind === 'entrada' ? 'Este resultado señala qué estudiar primero; no predice su puntaje en el concurso.' : 'Repase esas unidades antes de seguir.'
+                  }`}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-3">
+        <h3 className="font-extrabold text-xl text-[#002299]">Revise cada pregunta</h3>
+        <label className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#475569] cursor-pointer">
+          <input type="checkbox" checked={onlyWrong} onChange={(e) => setOnlyWrong(e.target.checked)} className="w-4 h-4 accent-[#0038DF]" />
+          Ver solo las que fallé
+        </label>
+      </div>
+      {list.map(({ q, i }) => {
+        const s = st.ans[i]
+        const good = s === q.correct
+        return (
+          <details key={q.id} open={!good} className="group bg-white rounded-2xl border border-[#E2E8F0]">
+            <summary className="flex items-start gap-3 p-4 sm:p-5 cursor-pointer list-none">
+              <span className={`mt-0.5 w-7 h-7 shrink-0 rounded-full grid place-items-center ${good ? 'bg-[#DCFCE7] text-[#15803D]' : 'bg-[#FEE2E2] text-[#B42318]'}`}>
+                {good ? <Check className="w-4 h-4" strokeWidth={3} /> : <X className="w-4 h-4" strokeWidth={3} />}
+                <span className="sr-only">{good ? 'Correcta' : s == null ? 'Sin responder' : 'Incorrecta'}</span>
+              </span>
+              <span className="flex-1 min-w-0">
+                <span className="block text-sm text-[#64748B]">
+                  Pregunta {i + 1}
+                  {q.competency ? `, ${q.competency}` : ''}
+                </span>
+                <Html x={q.context?.t ? `${q.context.t}. ${q.text}` : q.text} className="block font-bold text-[16px] text-[#1E293B] leading-snug mt-0.5" />
+              </span>
+              <ChevronDown className="w-5 h-5 mt-1 shrink-0 text-[#94A3B8] transition-transform group-open:rotate-180" />
+            </summary>
+            <div className="px-4 sm:px-5 pb-5 space-y-3">
+              {q.context && q.context.p.length > 0 && (
+                <div className="rounded-xl bg-[#F6F8FC] p-4 text-[15px] text-[#475569] leading-relaxed space-y-2">
+                  {q.context.p.map((x, j) => (
+                    <Html key={j} x={x} className="block overflow-x-auto" />
+                  ))}
+                </div>
+              )}
+              {q.options.map((o, j) => {
+                const right = j === q.correct
+                const mine = j === s
+                return (
+                  <div
+                    key={j}
+                    className={`p-3.5 rounded-xl border-2 text-[15.5px] leading-relaxed ${
+                      right ? 'border-[#16A34A] bg-[#F0FDF4]' : mine ? 'border-[#DC2626] bg-[#FEF2F2]' : 'border-[#EEF2F7]'
+                    }`}
+                  >
+                    <p>
+                      <b className="text-[#002299]">{L[j]}. </b>
+                      <Html x={o} />
+                      {(right || mine) && <b className={right ? 'text-[#15803D]' : 'text-[#B42318]'}>{right ? (mine ? ' Su respuesta, correcta.' : ' Respuesta correcta.') : ' Su respuesta.'}</b>}
+                    </p>
+                    {q.feedback?.[j] && <Html x={q.feedback[j]} className="block mt-1.5 text-[#475569]" />}
+                  </div>
+                )
+              })}
+              {q.explanation && <p className="p-3.5 rounded-xl bg-[#FFFBEB] text-[15.5px] leading-relaxed text-[#334155]">{q.explanation}</p>}
+              {q.norm && <p className="text-sm text-[#64748B] leading-relaxed">Sustento: {q.norm}</p>}
+            </div>
+          </details>
         )
       })}
     </div>

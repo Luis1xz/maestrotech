@@ -739,3 +739,9 @@
 .delay-600 { animation-delay: 600ms; }
 .delay-700 { animation-delay: 700ms; }
 .delay-800 { animation-delay: 800ms; }
+
+/* Tablas dentro de los casos de los simulacros */
+.ld-html table{border-collapse:collapse;min-width:min(100%,420px);font-size:15px;margin:4px 0}
+.ld-html caption{text-align:left;font-weight:700;padding-bottom:6px}
+.ld-html th,.ld-html td{text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid #d9e2ef;vertical-align:top}
+.ld-html th{color:#002299;font-weight:700}

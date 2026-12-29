@@ -1,8 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
-import { motion } from 'framer-motion'
-import { Play, Pause, Volume2, VolumeX, Maximize2, RotateCcw, Sparkles, Loader2 } from 'lucide-react'
+import { Play, Pause, Volume2, VolumeX, Maximize2, RotateCcw, Loader2 } from 'lucide-react'
 import { getMaterialSignedUrl } from '@/lib/supabase/storage'
 
 interface VideoPlayerProps {
@@ -14,6 +13,9 @@ interface VideoPlayerProps {
   initialPositionSeconds?: number
   onProgress?: (watchedSeconds: number, totalSeconds: number) => void
   onEnded?: () => void
+  /** Qué sigue al terminar el video */
+  onNext?: () => void
+  nextLabel?: string
   className?: string
 }
 
@@ -42,9 +44,13 @@ export default function VideoPlayer({
   initialPositionSeconds = 0,
   onProgress,
   onEnded,
+  onNext,
+  nextLabel,
   className = '',
 }: VideoPlayerProps) {
   const [isPlaying, setIsPlaying] = useState(false)
+  const [started, setStarted] = useState(false)
+  const [ended, setEnded] = useState(false)
   const [currentTime, setCurrentTime] = useState(initialPositionSeconds)
   const [realDuration, setRealDuration] = useState(durationSeconds || 1200)
   const [isMuted, setIsMuted] = useState(false)
@@ -267,12 +273,21 @@ export default function VideoPlayer({
   // 4. Reproductor HTML5 + Nativo Estilizado de Legado Docente (Supabase Storage / MP4 / WebM / Mock)
   const progressPercent = realDuration > 0 ? Math.min(100, (currentTime / realDuration) * 100) : 0
 
+  const skip = (d: number) => {
+    const v = videoRef.current
+    if (!v) return
+    v.currentTime = Math.max(0, Math.min(v.duration || realDuration, v.currentTime + d))
+  }
+  const controlsOn = started && (showControls || !isPlaying)
+  const ctl = 'grid place-items-center w-10 h-10 rounded-lg text-white hover:bg-white/15 cursor-pointer'
+
   return (
     <div
       ref={containerRef}
-      onMouseEnter={() => setShowControls(true)}
+      onMouseMove={() => setShowControls(true)}
       onMouseLeave={() => setShowControls(false)}
-      className={`relative bg-[#142D49] aspect-video w-full overflow-hidden select-none group rounded-2xl border border-[#E5EDF5] shadow-xl ${className}`}
+      onTouchStart={() => setShowControls(true)}
+      className={`relative bg-[#0B1333] aspect-video w-full overflow-hidden select-none rounded-2xl ${className}`}
       onContextMenu={(e) => e.preventDefault()}
     >
       {/* Elemento de video HTML5 real si hay URL resuelta */}
@@ -308,133 +323,88 @@ export default function VideoPlayer({
               onProgressRef.current?.(curr, total)
             }
           }}
-          onPlay={() => setIsPlaying(true)}
+          onPlay={() => {
+            setIsPlaying(true)
+            setStarted(true)
+            setEnded(false)
+          }}
           onPause={() => setIsPlaying(false)}
           onEnded={() => {
             setIsPlaying(false)
+            setEnded(true)
             onProgressRef.current?.(realDuration, realDuration)
             onEndedRef.current?.()
           }}
           className="w-full h-full object-contain bg-black cursor-pointer"
         />
       ) : (
-        <div className="absolute inset-0 bg-gradient-to-br from-[#1E293B] via-[#0038DF]/20 to-[#142D49] flex items-center justify-center">
-          <div className="absolute w-72 h-72 rounded-full bg-[#0038DF]/20 blur-3xl pointer-events-none" />
-          <div className="absolute w-64 h-64 rounded-full bg-[#C99E32]/15 blur-3xl pointer-events-none" />
-        </div>
+        // eslint-disable-next-line @next/next/no-img-element
+        thumbnailUrl && <img src={thumbnailUrl} alt="" className="absolute inset-0 w-full h-full object-cover" />
       )}
 
-      {/* Botón central Play/Pause superpuesto cuando está en pausa o cargando */}
-      {(!isPlaying || loadingUrl) && (
-        <div
-          onClick={togglePlay}
-          className="absolute inset-0 flex items-center justify-center bg-black/40 backdrop-blur-[2px] cursor-pointer z-10"
-        >
-          <motion.button
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
-            type="button"
-            className="w-20 h-20 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30 hover:bg-white/30 transition-all shadow-2xl"
-            aria-label={isPlaying ? 'Pausar' : 'Reproducir'}
-          >
-            {loadingUrl ? (
-              <Loader2 className="w-8 h-8 text-white animate-spin" />
-            ) : (
-              <Play className="w-8 h-8 text-white fill-white translate-x-0.5" />
-            )}
-          </motion.button>
-        </div>
-      )}
-
-      {/* Info superior */}
-      <div
-        className={`absolute top-0 left-0 right-0 p-4 bg-gradient-to-b from-black/80 to-transparent flex items-center justify-between z-20 pointer-events-none transition-opacity duration-300 ${
-          showControls || !isPlaying ? 'opacity-100' : 'opacity-0'
-        }`}
-      >
-        <div className="flex items-center gap-2">
-          <div className="w-6 h-6 rounded-lg bg-[#0038DF]/30 border border-[#C99E32]/40 flex items-center justify-center">
-            <Sparkles className="w-3.5 h-3.5 text-[#E6C565]" />
-          </div>
-          <span className="text-xs font-semibold text-white/95 tracking-wide truncate max-w-md">
-            {title || 'Clase de Legado Docente'}
+      {/* Antes de empezar y en pausa: un solo botón, sin tapar la imagen */}
+      {(!isPlaying || loadingUrl) && !ended && (
+        <button type="button" onClick={togglePlay} className="absolute inset-0 grid place-items-center cursor-pointer z-10" aria-label="Reproducir el video">
+          <span className="grid place-items-center w-16 h-16 sm:w-24 sm:h-24 rounded-full bg-[#0038DF] text-white shadow-[0_10px_40px_-8px_rgba(0,20,110,.7)] ring-4 sm:ring-[6px] ring-white/85 transition-transform hover:scale-105">
+            {loadingUrl ? <Loader2 className="w-7 h-7 sm:w-10 sm:h-10 animate-spin" /> : <Play className="w-7 h-7 sm:w-10 sm:h-10 fill-white translate-x-0.5" />}
           </span>
-        </div>
-        <span className="text-xs px-2.5 py-0.5 rounded-full bg-white/15 text-white font-mono">
-          {videoProvider === 'supabase'
-            ? 'Video del curso'
-            : resolvedVideoUrl
-            ? 'HD Video Legado Docente'
-            : 'Reproductor Legado Docente'}
-        </span>
-      </div>
+        </button>
+      )}
 
-      {/* Controles inferiores */}
+      {ended && (
+        <div className="absolute inset-0 z-10 grid place-items-center bg-[#0B1333]/75 p-4 text-center">
+          <div>
+            <p className="text-white text-lg sm:text-2xl font-extrabold">Video terminado</p>
+            <div className="mt-4 flex flex-wrap justify-center gap-3">
+              <button type="button" onClick={handleRestart} className="rounded-xl border-2 border-white/70 px-5 py-2.5 text-white font-bold cursor-pointer hover:bg-white/10">
+                Ver otra vez
+              </button>
+              {onNext && (
+                <button type="button" onClick={onNext} className="rounded-xl bg-[#E6C565] px-5 py-2.5 font-extrabold text-[#1A1A1A] cursor-pointer hover:bg-[#F0D37C]">
+                  {nextLabel || 'Continuar'}
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
       <div
-        className={`absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/90 via-black/60 to-transparent transition-opacity duration-300 z-20 ${
-          showControls || !isPlaying ? 'opacity-100' : 'opacity-0'
+        className={`absolute bottom-0 inset-x-0 px-3 sm:px-4 pt-10 pb-2 bg-gradient-to-t from-black/80 to-transparent transition-opacity duration-300 z-20 ${
+          controlsOn ? 'opacity-100' : 'opacity-0 pointer-events-none'
         }`}
       >
-        {/* Barra de progreso */}
-        <div className="relative mb-3 flex items-center group/bar">
-          <input
-            type="range"
-            min={0}
-            max={realDuration}
-            value={currentTime}
-            onChange={handleSeek}
-            className="w-full h-1.5 bg-white/25 rounded-lg appearance-none cursor-pointer accent-[#39BDEB] focus:outline-none"
-          />
-        </div>
-
-        <div className="flex items-center justify-between text-xs text-white/90">
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={togglePlay}
-              className="p-1 hover:text-white transition-colors"
-            >
-              {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 fill-current" />}
+        <input
+          type="range"
+          min={0}
+          max={realDuration}
+          value={currentTime}
+          onChange={handleSeek}
+          aria-label="Avance del video"
+          style={{ background: `linear-gradient(90deg,#E6C565 ${progressPercent}%,rgba(255,255,255,.35) ${progressPercent}%)` }}
+          className="w-full h-1.5 rounded-full appearance-none cursor-pointer accent-[#E6C565]"
+        />
+        <div className="mt-1 flex items-center justify-between text-white">
+          <div className="flex items-center gap-0.5 sm:gap-1">
+            <button type="button" onClick={togglePlay} className={ctl} aria-label={isPlaying ? 'Pausar' : 'Reproducir'}>
+              {isPlaying ? <Pause className="w-5 h-5 fill-current" /> : <Play className="w-5 h-5 fill-current" />}
             </button>
-            <button
-              type="button"
-              onClick={handleRestart}
-              className="p-1 hover:text-white transition-colors"
-              title="Reiniciar video"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
+            <button type="button" onClick={() => skip(-10)} className={ctl} aria-label="Retroceder 10 segundos" title="Retroceder 10 segundos">
+              <RotateCcw className="w-5 h-5" />
             </button>
-            <button
-              type="button"
-              onClick={toggleMute}
-              className="p-1 hover:text-white transition-colors"
-            >
-              {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+            <button type="button" onClick={toggleMute} className={ctl} aria-label={isMuted ? 'Activar el sonido' : 'Silenciar'}>
+              {isMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
             </button>
-            <span className="font-mono text-white/80">
+            <span className="ml-1 text-[14px] font-semibold tabular-nums">
               {formatTime(currentTime)} / {formatTime(realDuration)}
             </span>
           </div>
-
-          <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={cyclePlaybackRate}
-              className="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[11px] font-mono text-white transition-colors"
-              title="Velocidad de reproducción"
-            >
-              {playbackRate}x
+          <div className="flex items-center gap-1">
+            <button type="button" onClick={cyclePlaybackRate} className="h-10 px-3 rounded-lg text-[14px] font-bold hover:bg-white/15 cursor-pointer" title="Velocidad">
+              {String(playbackRate).replace('.', ',')}×
             </button>
-            <span className="text-[11px] text-[#39BDEB] font-semibold">
-              {progressPercent >= 90 ? 'Completado ✓' : `${Math.round(progressPercent)}%`}
-            </span>
-            <button
-              type="button"
-              onClick={toggleFullscreen}
-              className="p-1 hover:text-white transition-colors"
-              title="Pantalla completa"
-            >
-              <Maximize2 className="w-4 h-4" />
+            <button type="button" onClick={toggleFullscreen} className={ctl} aria-label="Pantalla completa" title="Pantalla completa">
+              <Maximize2 className="w-5 h-5" />
             </button>
           </div>
         </div>

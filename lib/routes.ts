@@ -75,7 +75,7 @@ export function resolveCourseSlug(urlSlug: string): string {
 }
 
 export function resolveLessonId(urlId: string): string {
-  return /^(m\d+-[a-z]\d+)$/.test(urlId) ? `les-${urlId}` : urlId
+  return /^(m\d+-[a-z]+\d*)$/.test(urlId) ? `les-${urlId}` : urlId
 }
 
 /** Primeros segmentos válidos (el resto de rutas devuelve 404). */
