@@ -409,7 +409,9 @@ export const PACKAGE_COURSES: PackageCourse[] = [
   },
 ]
 
-export const packageBySlug = (slug: string) => PACKAGE_COURSES.find((c) => c.slug === slug) || null
+/** El curso de ingreso sigue en su formato de 5 pasos mientras se adaptan los paquetes nuevos; su configuración queda lista. */
+const ROUTED = (c: PackageCourse) => c.pkg !== 'ingreso'
+export const packageBySlug = (slug: string) => PACKAGE_COURSES.find((c) => ROUTED(c) && c.slug === slug) || null
 export const packageByPkg = (pkg: string) => PACKAGE_COURSES.find((c) => c.pkg === pkg) || null
 export const packagePageFromPath = (c: PackageCourse, seg?: string | null): PackagePage | null => {
   if (!seg) return null
