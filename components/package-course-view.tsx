@@ -42,7 +42,7 @@ async function restoreAnswers(userId: string, c: PackageCourse) {
       if (typeof remote !== 'string') continue
       const syncedAt = localStorage.getItem(`${key}:sync`) || ''
       const local = localStorage.getItem(key)
-      if (!local || (row.updated_at > syncedAt && local === localStorage.getItem(`${key}:sent`))) {
+      if (local == null || (row.updated_at > syncedAt && local === localStorage.getItem(`${key}:sent`))) {
         localStorage.setItem(key, remote)
         localStorage.setItem(`${key}:sent`, remote)
         localStorage.setItem(`${key}:sync`, row.updated_at)
@@ -58,6 +58,7 @@ async function pushAnswers(userId: string, c: PackageCourse) {
   for (const key of c.storageKeys) {
     const value = localStorage.getItem(key)
     if (value == null || value === localStorage.getItem(`${key}:sent`) || value.length > 150000) continue
+    if (value === '' && localStorage.getItem(`${key}:sent`) == null) continue
     try {
       const { data, error } = await getSupabase()
         .from('lesson_notebooks')
@@ -95,8 +96,8 @@ export default function PackageCourseView({ config: c, initialPage, onPageChange
   const saveLocal = (k: string | undefined, v: string | null) => {
     if (!k) return
     try {
-      if (v) localStorage.setItem(k, v)
-      else localStorage.removeItem(k)
+      // vacío (no borrado) para que el cambio también llegue a la cuenta
+      localStorage.setItem(k, v || '')
     } catch {
       // nada
     }
