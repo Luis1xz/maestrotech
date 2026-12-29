@@ -37,10 +37,6 @@ const nextConfig = {
     // y el curso de ingreso: aula, directivos y orientadores
     '/api/paquetes/ruta/[pkg]/[...path]': ['./content/rutas/**/*', './content/ingreso/**/*'],
   },
-  outputFileTracingExcludes: {
-    '/api/paquetes/ruta/[pkg]/[...path]': ['./content/efmc/**/*'],
-    '/api/paquetes/efmc/[...path]': ['./content/ingreso/**/*', './content/rutas/**/*'],
-  },
 }
 
 export default nextConfig
