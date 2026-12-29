@@ -431,10 +431,14 @@ function WeekViewer({
 
   return (
     <div className="min-h-screen bg-white">
-      {nav}
-      <div className="pt-16 lg:pt-[76px]">
-        <div className="sticky top-16 lg:top-[76px] z-30 bg-white/95 backdrop-blur border-b border-[#E2E8F0]">
+      <div>
+        <div className="sticky top-0 z-30 bg-white border-b border-[#E2E8F0]">
           <div className="max-w-[1440px] mx-auto px-3 sm:px-6 h-14 flex items-center gap-2 sm:gap-3">
+            <a href="/" className="flex items-center gap-2 shrink-0" aria-label="Legado Docente, inicio">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logo-icon.png" alt="" className="w-9 h-9" />
+              <span className="hidden lg:block text-[15px] font-extrabold text-[#0038DF] leading-none">LEGADO DOCENTE</span>
+            </a>
             <button
               onClick={() => onOpen(null)}
               className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0038DF] hover:text-[#002299] px-2 py-2 rounded-lg cursor-pointer"
@@ -493,7 +497,7 @@ function WeekViewer({
             title={week.n === 0 ? `${EFMC_TITLE}: presentación` : `${EFMC_TITLE}: semana ${week.n}`}
             allow="microphone; autoplay; fullscreen; clipboard-write"
             className="w-full border-0 block"
-            style={{ height: 'calc(100svh - 8.75rem)' }}
+            style={{ height: 'calc(100svh - 3.5rem - 3rem)' }}
           />
         </div>
         <div className="border-t border-[#E2E8F0] bg-[#F8FAFC]">

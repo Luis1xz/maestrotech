@@ -50,6 +50,7 @@ import { getAvatarUrl } from '@/lib/supabase/storage'
 import AIMentor from '@/components/ai-mentor'
 import MaTechChat from '@/components/matech-chat'
 import DashboardCoursesPanel from '@/components/dashboard-courses-panel'
+import DashboardHome from '@/components/dashboard-home'
 import ProfileModal from '@/components/profile-modal'
 import {
   getUserGamification,
@@ -69,12 +70,12 @@ interface DashboardProps {
 }
 
 const SIDEBAR_ITEMS = [
-  { icon: LayoutDashboard, label: 'Mi Aula Virtual', view: 'dashboard' },
+  { icon: LayoutDashboard, label: 'Mi aula', view: 'dashboard' },
   { icon: BookOpen, label: 'Mis rutas', view: 'courses' },
-  { icon: Target, label: 'Simulador CNSC', view: 'exam' },
-  { icon: Brain, label: 'Mentor Pedagógico IA', view: 'ai' },
-  { icon: Award, label: 'Mis Certificados', view: 'achievements' },
-  { icon: BarChart3, label: 'Analíticas', view: 'analytics' },
+  { icon: Target, label: 'Simulador', view: 'exam' },
+  { icon: Brain, label: 'Mentor pedagógico', view: 'ai' },
+  { icon: Award, label: 'Mis certificados', view: 'achievements' },
+  { icon: BarChart3, label: 'Mis resultados', view: 'analytics' },
 ]
 
 const ACHIEVEMENTS = [
@@ -290,7 +291,7 @@ export default function Dashboard({
                     ) : enrollments.length > 0 ? (
                       <span className="text-emerald-700 font-bold flex items-center gap-1">
                         <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0" />
-                        Estudiante Matriculado
+                        Matrícula activa
                       </span>
                     ) : (
                       <span className="text-[#64748B] font-semibold flex items-center gap-1.5">
@@ -304,7 +305,7 @@ export default function Dashboard({
               <div className="mt-4 flex items-center justify-between text-xs pt-3 border-t border-[#E2E8F0]">
                 <span className="text-[#64748B]">Cursos matriculados</span>
                 <span className={`font-bold ${enrollments.length > 0 ? 'text-emerald-700' : 'text-[#64748B]'}`}>
-                  {enrollments.length} activos
+                  {enrollments.length} {enrollments.length === 1 ? "activo" : "activos"}
                 </span>
               </div>
               <button
@@ -312,7 +313,7 @@ export default function Dashboard({
                 className="w-full mt-2.5 py-1.5 px-3 rounded-xl bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#E2E8F0] text-[#0038DF] text-[11px] font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
               >
                 <User className="w-3 h-3 text-[#C99E32]" />
-                <span>Ver y Editar Mi Perfil</span>
+                <span>Editar mi perfil</span>
               </button>
               {enrollments.length === 0 && (
                 <button
@@ -342,40 +343,18 @@ export default function Dashboard({
         {/* Navigation items */}
         <nav className="flex-1 px-3 py-4 overflow-y-auto no-scrollbar space-y-1.5">
           {SIDEBAR_ITEMS.map(({ icon: Icon, label, view }) => {
-            const isAi = view === 'ai'
             const isActive = activeView === view
             return (
               <button
                 key={view}
                 onClick={() => navigate(view)}
-                className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold transition-all duration-200 cursor-pointer ${
-                  isActive
-                    ? isAi
-                      ? 'bg-gradient-to-r from-purple-50 via-indigo-50/60 to-purple-50 text-[#7C3AED] border-r-4 border-[#7C3AED] shadow-sm'
-                      : 'bg-[#F1F5F9] text-[#0038DF] border-r-4 border-[#C99E32] shadow-2xs'
-                    : isAi
-                    ? 'text-[#7C3AED] hover:bg-purple-50/70 hover:shadow-2xs'
-                    : 'text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0038DF]'
+                aria-current={isActive ? 'page' : undefined}
+                className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-[15px] font-bold cursor-pointer transition-colors ${
+                  isActive ? 'bg-[#EEF2FF] text-[#0038DF]' : 'text-[#475569] hover:bg-[#F6F8FC] hover:text-[#0038DF]'
                 }`}
               >
-                <div className="flex items-center gap-3 min-w-0">
-                  <Icon
-                    className={`w-4.5 h-4.5 shrink-0 ${
-                      isAi
-                        ? 'text-[#7C3AED] animate-sparkle'
-                        : isActive
-                        ? 'text-[#0038DF]'
-                        : 'text-[#64748B]'
-                    }`}
-                    strokeWidth={isActive ? 2.2 : 1.8}
-                  />
-                  <span className="truncate">{label}</span>
-                </div>
-                {isAi && (
-                  <span className="px-2 py-0.5 rounded-full bg-gradient-to-r from-[#7C3AED] to-[#4F46E5] text-white text-[10px] font-extrabold uppercase tracking-wider shadow-xs animate-sparkle">
-                    ✨ IA
-                  </span>
-                )}
+                <Icon className="w-5 h-5 shrink-0" strokeWidth={isActive ? 2.2 : 1.9} />
+                <span className="truncate">{label}</span>
               </button>
             )
           })}
@@ -445,20 +424,7 @@ export default function Dashboard({
             >
               <Menu className="w-5 h-5" />
             </button>
-            <div className="flex items-center gap-2">
-              <span className="px-3.5 py-1.5 rounded-full bg-[#0038DF]/10 border border-[#0038DF]/20 text-[#0038DF] text-xs font-bold uppercase tracking-wider hidden sm:inline-flex items-center gap-1.5 shadow-2xs">
-                <Sparkles className="w-3.5 h-3.5 text-[#C99E32]" />
-                {activeView === 'courses'
-                  ? 'Catálogo y módulos (140 horas)'
-                  : activeView === 'ai'
-                  ? 'Mentor Pedagógico IA (Decreto 1278)'
-                  : activeView === 'achievements'
-                  ? 'Mis Certificados Verificables'
-                  : activeView === 'analytics'
-                  ? 'Analíticas de Competencias'
-                  : 'Mi Aula Virtual • Resumen General'}
-              </span>
-            </div>
+            <p className="text-[17px] font-extrabold text-[#1E293B]">{SIDEBAR_ITEMS.find((x) => x.view === activeView)?.label || 'Mi aula virtual'}</p>
           </div>
           <div className="flex items-center gap-3">
             {activeView !== 'courses' && (
@@ -467,7 +433,7 @@ export default function Dashboard({
                 className="px-3.5 py-1.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#C99E32] text-[#0038DF] text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-xs"
               >
                 <BookOpen className="w-3.5 h-3.5 text-[#C99E32]" />
-                <span className="hidden md:inline">Ver Plan de 140h</span>
+                <span className="hidden md:inline">Mis rutas</span>
               </button>
             )}
             <button
@@ -894,601 +860,20 @@ export default function Dashboard({
                 </motion.div>
               ) : (
                 /* VISTA DEFAULT: OVERVIEW */
-                <motion.div
-                  key="overview"
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -15 }}
-                  transition={{ duration: 0.25 }}
-                  className="space-y-6"
-                >
-                  {/* Welcome banner */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-3xl bg-white border border-[#E2E8F0] shadow-sm">
-                    <div>
-                      <div className="inline-flex items-center gap-2 mb-2">
-                        <span className="eyebrow-white-pill">
-                          <Sparkles className="w-3 h-3 text-[#C99E32]" />
-                          {isEnrolled ? 'ESTUDIANTE MATRICULADO • 140 HORAS' : 'ASPIRANTE REGISTRADO • MODO DIAGNÓSTICO'}
-                        </span>
-                      </div>
-                      <h1 className="font-display font-extrabold text-2xl md:text-3xl text-[#0038DF]">
-                        Bienvenido(a), {displayName} 👋
-                      </h1>
-                      <p className="text-[#1E293B] mt-1 text-xs sm:text-sm font-medium">
-                        {isEnrolled ? (
-                          <>
-                            Tiene acceso al <strong className="text-[#0038DF]">curso de 140 horas</strong>: videos, lecturas, talleres y simulacros de cada módulo.
-                          </>
-                        ) : (
-                          <>
-                            Comienza tu preparación presentando la <strong className="text-[#0038DF]">Prueba Diagnóstica Gratuita</strong> para medir tus competencias. Para desbloquear los 13 módulos del Curso de 140 Horas, simulacros cronometrados y el Mentor IA, matricúlate ahora.
-                          </>
-                        )}
-                      </p>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-                      {isEnrolled ? (
-                        <button
-                          onClick={() => setActiveView('courses')}
-                          className="btn-gold-cta btn-gold-pill px-6 py-3 text-xs sm:text-sm font-extrabold flex items-center gap-2 shadow-sm cursor-pointer"
-                        >
-                          <BookOpen className="w-4 h-4" />
-                          <span>Ver Mis Módulos (140h)</span>
-                        </button>
-                      ) : (
-                        <>
-                          <button
-                            onClick={() => onNavigate('pricing')}
-                            className="btn-gold-cta btn-gold-pill px-5 py-2.5 text-xs font-extrabold flex items-center gap-2 shadow-sm cursor-pointer"
-                          >
-                            <Lock className="w-3.5 h-3.5" />
-                            <span>Ver Planes y Realizar Matrícula</span>
-                          </button>
-                          <button
-                            onClick={() => onNavigate('exam')}
-                            className="px-4 py-2.5 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#0038DF] text-[#0038DF] text-xs font-bold transition-all cursor-pointer"
-                          >
-                            Presentar Diagnóstico
-                          </button>
-                        </>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* AI Mentor Companion Card */}
-                  <AIMentor
-                    mood={gamification.streakDays > 0 ? 'happy' : 'thinking'}
-                    variant="card"
-                    message={
-                      gamification.streakDays > 0
-                        ? `¡Hola de nuevo, ${displayName}! Su preparación para el concurso docente avanza con rigor. Hoy tiene activa una racha de estudio de ${gamification.streakDays} días consecutivos.`
-                        : `¡Bienvenido a su aula virtual de Legado Docente, ${displayName}! Empiece con la prueba diagnóstica gratuita para evaluar su nivel en las competencias del Decreto 1278.`
-                    }
-                    hint={
-                      gamification.streakDays > 0
-                        ? 'Consejo clave: En las preguntas de juicio situacional docente, prioriza siempre el debido proceso formativo (Decreto 1290), el diálogo reflexivo y la corresponsabilidad con el PEI.'
-                        : 'Pista pedagógica: La prueba oficial de la CNSC evalúa su capacidad para resolver dilemas pedagógicos y de convivencia con apego a la norma y a los derechos de los estudiantes.'
-                    }
+                <motion.div key="overview" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
+                  <DashboardHome
+                    name={displayName}
+                    userId={user?.id}
+                    enrollments={enrollments}
+                    loading={loading}
+                    isEnrolled={isEnrolled}
+                    onOpenCourse={(slug) => {
+                      if (onSelectCourse) onSelectCourse(slug)
+                      else onNavigate('learning')
+                    }}
+                    onOpenTab={setActiveView}
+                    onNavigate={onNavigate}
                   />
-
-                  {error && (
-                    <div className="flex items-center justify-between p-4 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-500 text-xs">
-                      <div className="flex items-center gap-2">
-                        <AlertCircle className="w-4 h-4" />
-                        <span>{error}</span>
-                      </div>
-                    </div>
-                  )}
-
-                  {/* KPI row */}
-                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                    {[
-                      {
-                        icon: BookOpen,
-                        label: 'Programa',
-                        value: '140 Horas',
-                        sub: '13 módulos',
-                        color: 'text-[#0038DF] bg-[#0038DF]/10',
-                      },
-                      {
-                        icon: CheckCircle2,
-                        label: 'Clases completadas',
-                        value: `${stats?.completedLessonsCount || 0}`,
-                        sub: 'Avance verificado',
-                        color: 'text-[#0038DF] bg-[#0038DF]/10',
-                      },
-                      {
-                        icon: Clock,
-                        label: 'Horas registradas',
-                        value: `${stats?.totalStudyHours || 0}h`,
-                        sub: 'Tiempo en plataforma',
-                        color: 'text-[#1E293B] bg-[#F1F5F9]',
-                      },
-                      {
-                        icon: Award,
-                        label: 'Certificados emitidos',
-                        value: `${certificates.length}`,
-                        sub: 'Verificables con código',
-                        color: 'text-[#9C7316] bg-[#C99E32]/15',
-                      },
-                    ].map(({ icon: Icon, label, value, sub, color }, i) => (
-                      <motion.div
-                        key={label}
-                        initial={{ opacity: 0, y: 16 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.4, delay: i * 0.05 }}
-                        className="p-5 rounded-2xl bg-white border border-[#E2E8F0] hover:border-[#C99E32] transition-all shadow-xs hover:shadow-md"
-                      >
-                        <div className={`w-10 h-10 rounded-xl ${color} flex items-center justify-center mb-3`}>
-                          <Icon className="w-5 h-5" strokeWidth={2} />
-                        </div>
-                        <p className="text-xs text-[#64748B] mb-1 font-semibold">{label}</p>
-                        <p className="font-extrabold text-xl text-[#0038DF]">{value}</p>
-                        <p className="text-[11px] mt-1 text-[#64748B]">{sub}</p>
-                      </motion.div>
-                    ))}
-                  </div>
-
-                  {/* Gamificación & Seguimiento del Progreso */}
-                  <div className="grid lg:grid-cols-3 gap-6">
-                    {/* Nivel y XP */}
-                    <div className="p-6 rounded-2xl bg-white border border-[#E2E8F0] shadow-xs space-y-4 flex flex-col justify-between">
-                      <div>
-                        <div className="flex items-center justify-between mb-3">
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-[#0038DF]">
-                            Ruta de Maestría Pedagógica
-                          </span>
-                          <span className="flex items-center gap-1 text-xs font-bold text-[#9C7316] bg-[#C99E32]/10 px-2.5 py-0.5 rounded-full border border-[#C99E32]/25">
-                            <Flame className="w-3.5 h-3.5 fill-[#C99E32]" /> {gamification.streakDays} días
-                          </span>
-                        </div>
-
-                        <div className="flex items-center gap-3 mb-4">
-                          <div className="w-12 h-12 rounded-2xl bg-[#0038DF] flex items-center justify-center text-white shadow-xs">
-                            <Zap className="w-6 h-6" />
-                          </div>
-                          <div>
-                            <h3 className="font-extrabold text-lg text-[#0038DF]">
-                              Nivel {gamification.level}: {gamification.levelTitle}
-                            </h3>
-                            <p className="text-xs text-[#64748B] font-medium">
-                              {gamification.xp} XP acumulados
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="space-y-1.5 mb-4">
-                          <div className="flex justify-between text-[11px] text-[#64748B] font-semibold">
-                            <span>Progreso hacia Nivel {Math.min(5, gamification.level + 1)}</span>
-                            <span>{gamification.xp} / {gamification.nextLevelXp} XP</span>
-                          </div>
-                          <div className="h-2.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-full overflow-hidden">
-                            <div
-                              className="h-full bg-gradient-to-r from-[#0038DF] to-[#C99E32] rounded-full transition-all duration-1000"
-                              style={{
-                                width: `${Math.min(100, Math.round((gamification.xp / gamification.nextLevelXp) * 100))}%`,
-                              }}
-                            />
-                          </div>
-                        </div>
-                      </div>
-
-                      <div>
-                        <p className="text-xs font-bold text-[#1E293B] mb-2 flex items-center gap-1.5">
-                          <Award className="w-3.5 h-3.5 text-[#C99E32]" /> Insignias Obtenidas ({gamification.unlockedBadges.length})
-                        </p>
-                        {gamification.unlockedBadges.length === 0 ? (
-                          <p className="text-[11px] text-[#64748B] italic">
-                            Presente la prueba diagnóstica o complete clases para desbloquear insignias.
-                          </p>
-                        ) : (
-                          <div className="flex flex-wrap gap-2">
-                            {gamification.unlockedBadges.map((badge: Badge) => (
-                              <span
-                                key={badge.id}
-                                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-medium text-[#1E293B]"
-                                title={badge.description}
-                              >
-                                <span>{badge.icon}</span>
-                                <span>{badge.title}</span>
-                              </span>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Fortalezas y Recomendaciones */}
-                    <div className="lg:col-span-2 p-6 rounded-2xl bg-white border border-[#E2E8F0] shadow-xs flex flex-col justify-between">
-                      <div>
-                        <div className="flex items-center justify-between mb-4">
-                          <div>
-                            <h3 className="font-extrabold text-lg text-[#0038DF]">
-                              Diagnóstico Cognitivo y Recomendaciones
-                            </h3>
-                            <p className="text-xs text-[#64748B]">
-                              Análisis de sus respuestas según los ejes del Estatuto Docente 1278
-                            </p>
-                          </div>
-                          <button
-                            onClick={() => onNavigate('exam')}
-                            className="text-xs text-[#0038DF] font-bold hover:underline cursor-pointer"
-                          >
-                            Nuevo Simulacro →
-                          </button>
-                        </div>
-
-                        {!hasDiagnosticData ? (
-                          <div className="p-6 rounded-2xl bg-[#F8FAFC] border border-dashed border-[#E2E8F0] text-center space-y-2">
-                            <Sparkles className="w-8 h-8 text-[#C99E32] mx-auto mb-1" />
-                            <h4 className="font-extrabold text-[#0038DF] text-sm">
-                              Aún no ha presentado su prueba diagnóstica
-                            </h4>
-                            <p className="text-xs text-[#64748B] max-w-md mx-auto">
-                              Responda las 5 preguntas del examen diagnóstico para identificar sus fortalezas y las normas educativas (Decreto 1278, Ley 1620, Decreto 1290) que debe reforzar.
-                            </p>
-                            <button
-                              onClick={() => onNavigate('exam')}
-                              className="btn-gold-cta btn-gold-pill px-5 py-2 text-xs font-bold cursor-pointer shadow-xs inline-flex items-center gap-1.5 mt-2"
-                            >
-                              <Target className="w-3.5 h-3.5" />
-                              <span>Presentar Prueba Diagnóstica Gratuita</span>
-                            </button>
-                          </div>
-                        ) : (
-                          <div className="grid sm:grid-cols-2 gap-4">
-                            {/* Fortalezas */}
-                            <div className="space-y-2">
-                              <span className="text-[11px] font-bold uppercase tracking-wider text-[#0038DF] flex items-center gap-1.5">
-                                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> Tus Mayores Fortalezas
-                              </span>
-                              {gamification.strengths.length === 0 ? (
-                                <p className="text-xs text-[#64748B] italic p-3 rounded-xl bg-[#F8FAFC]">
-                                  Siga practicando para consolidar sus temas fuertes.
-                                </p>
-                              ) : (
-                                gamification.strengths.map((str: TopicPerformance) => (
-                                  <div key={str.topic} className="p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
-                                    <p className="text-xs font-bold text-[#1E293B]">{str.topic}</p>
-                                    <p className="text-[11px] text-[#64748B] mt-0.5">{str.suggestion}</p>
-                                  </div>
-                                ))
-                              )}
-                            </div>
-
-                            {/* Ejes por Reforzar */}
-                            <div className="space-y-2">
-                              <span className="text-[11px] font-bold uppercase tracking-wider text-[#9C7316] flex items-center gap-1.5">
-                                <Lightbulb className="w-3.5 h-3.5 text-[#C99E32]" /> Ejes Clave por Reforzar
-                              </span>
-                              {gamification.improvementAreas.length === 0 ? (
-                                <p className="text-xs text-[#64748B] italic p-3 rounded-xl bg-emerald-50/50 border border-emerald-100 text-emerald-800">
-                                  ¡Excelente! Por el momento no tiene ejes críticos detectados.
-                                </p>
-                              ) : (
-                                gamification.improvementAreas.map((imp: TopicPerformance) => (
-                                  <div key={imp.topic} className="p-3 rounded-xl bg-[#C99E32]/8 border border-[#C99E32]/25">
-                                    <p className="text-xs font-bold text-[#1E293B]">{imp.topic}</p>
-                                    <p className="text-[11px] text-[#64748B] mt-0.5">{imp.suggestion}</p>
-                                  </div>
-                                ))
-                              )}
-                            </div>
-                          </div>
-                        )}
-                      </div>
-
-                      <div className="pt-4 mt-3 border-t border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-3">
-                        <span className="text-xs text-[#64748B] font-medium">
-                          💡 Módulo clave sugerido hoy: Módulo 1 (Decreto Ley 1278) y Módulo 6 (Decreto 1290)
-                        </span>
-                        <button
-                          onClick={() => setActiveView('courses')}
-                          className="px-4 py-2 rounded-xl bg-[#0038DF] hover:bg-[#002299] text-white text-xs font-bold shadow-xs transition-all cursor-pointer"
-                        >
-                          Ir al Plan de 140 Horas
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Cursos Matriculados + Mini Asistente IA */}
-                  <div className="grid lg:grid-cols-2 gap-6">
-                    {/* Mis Cursos Matriculados */}
-                    <div className="p-6 rounded-2xl bg-white border border-[#E2E8F0] shadow-xs flex flex-col justify-between">
-                      <div>
-                        <div className="flex items-center justify-between mb-5">
-                          <div>
-                            <h3 className="font-extrabold text-lg text-[#0038DF]">
-                              Mis Cursos y Acceso a Clases
-                            </h3>
-                            <p className="text-xs text-[#64748B]">
-                              Acceda al contenido, las lecciones en video y el material complementario
-                            </p>
-                          </div>
-                          <button
-                            onClick={() => setActiveView('courses')}
-                            className="text-xs text-[#0038DF] font-bold hover:underline shrink-0"
-                          >
-                            Ver Todo el Plan →
-                          </button>
-                        </div>
-
-                        {loading ? (
-                          <div className="py-8 text-center text-xs text-[#64748B]">
-                            Cargando sus cursos...
-                          </div>
-                        ) : filteredEnrollments.length === 0 ? (
-                          <div className="text-center py-8 px-4 rounded-2xl bg-amber-50/60 border-2 border-dashed border-amber-300/80 space-y-3">
-                            <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-900 flex items-center justify-center mx-auto shadow-xs">
-                              <Lock className="w-6 h-6 text-amber-700" />
-                            </div>
-                            <div className="space-y-1">
-                              <p className="text-sm font-extrabold text-[#1E293B]">
-                                Sin matrícula activa actualmente
-                              </p>
-                              <p className="text-xs text-[#64748B] max-w-md mx-auto leading-relaxed">
-                                Su cuenta está registrada como <strong>Aspirante</strong>. El acceso a las 140 horas de clases, grabaciones y simulacros se habilita al confirmar su pago.
-                              </p>
-                            </div>
-                            <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-                              <button
-                                onClick={() => onNavigate('pricing')}
-                                className="btn-gold-cta btn-gold-pill px-5 py-2 text-xs font-extrabold cursor-pointer shadow-xs"
-                              >
-                                Ver Planes y Realizar Matrícula
-                              </button>
-                              <button
-                                onClick={() => setActiveView('courses')}
-                                className="px-4 py-2 rounded-full bg-white border border-[#E2E8F0] hover:bg-[#F8FAFC] text-[#0038DF] text-xs font-bold cursor-pointer"
-                              >
-                                Ver Módulos de 140h
-                              </button>
-                            </div>
-                          </div>
-                        ) : (
-                          <div className="space-y-3">
-                            {filteredEnrollments.map((enr) => {
-                              const c = enr.course
-                              if (!c) return null
-                              return (
-                                <div
-                                  key={enr.id}
-                                  onClick={() => {
-                                    if (onSelectCourse) onSelectCourse(c.slug)
-                                    else onNavigate('learning')
-                                  }}
-                                  className="group flex items-center gap-4 p-4 rounded-2xl bg-white hover:bg-[#F8FAFC] border-2 border-[#E2E8F0] hover:border-[#C99E32] transition-all cursor-pointer shadow-xs"
-                                >
-                                  <div className="w-12 h-12 rounded-xl bg-[#0038DF] text-white flex items-center justify-center shrink-0 shadow-sm">
-                                    <BookOpen className="w-6 h-6 text-white" />
-                                  </div>
-                                  <div className="flex-1 min-w-0">
-                                    <div className="flex items-center gap-2">
-                                      <span className="text-[10px] font-extrabold uppercase text-[#0038DF]">
-                                        {c.category || 'Concurso Docente'}
-                                      </span>
-                                      <span className="text-[10px] px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 font-bold border border-emerald-200">
-                                        Activo
-                                      </span>
-                                    </div>
-                                    <p className="text-sm font-extrabold text-[#1E293B] truncate mt-0.5">
-                                      {c.title}
-                                    </p>
-                                    <p className="text-[11px] text-[#64748B] mt-0.5">
-                                      {c.duration_hours || 140} horas · 13 Módulos + Guías PDF
-                                    </p>
-                                  </div>
-                                  <div className="flex items-center gap-1 shrink-0">
-                                    <span className="text-xs font-bold text-[#0038DF]">Entrar</span>
-                                    <ChevronRight className="w-4 h-4 text-[#0038DF] group-hover:translate-x-1 transition-transform" />
-                                  </div>
-                                </div>
-                              )
-                            })}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Mini Asistente IA */}
-                    <div className="flex flex-col p-6 rounded-2xl bg-white border border-[#E2E8F0] shadow-xs">
-                      <div className="flex items-center gap-3 mb-4">
-                        <div className="w-10 h-10 rounded-xl bg-[#0038DF] text-white flex items-center justify-center shadow-xs">
-                          <Brain className="w-5 h-5" />
-                        </div>
-                        <div>
-                          <h3 className="font-extrabold text-lg text-[#0038DF]">
-                            Asistente Pedagógico IA
-                          </h3>
-                          <div className="flex items-center gap-1.5">
-                            <span className={`w-2 h-2 rounded-full ${isEnrolled ? 'bg-emerald-500 animate-pulse' : 'bg-[#C99E32]'}`} />
-                            <span className={`text-xs ${isEnrolled ? 'text-emerald-600' : 'text-[#9C7316]'} font-semibold`}>
-                              {isEnrolled ? 'Alineado al Estatuto Docente 1278' : 'Exclusivo para Matriculados (140h)'}
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-
-                      {!isEnrolled ? (
-                        <div className="flex-1 flex flex-col justify-center items-center text-center p-6 rounded-2xl bg-[#F8FAFC] border border-dashed border-[#E2E8F0] space-y-3">
-                          <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-[#9C7316] flex items-center justify-center mx-auto">
-                            <Brain className="w-6 h-6" />
-                          </div>
-                          <div>
-                            <p className="text-xs font-extrabold text-[#0038DF]">
-                              Mentor IA Exclusivo del Plan de 140 Horas
-                            </p>
-                            <p className="text-[11px] text-[#64748B] max-w-xs mx-auto mt-1">
-                              Resuelve dudas sobre leyes educativas, decretos 1278 y 1290, y análisis de casos las 24 horas del día.
-                            </p>
-                          </div>
-                          <button
-                            onClick={() => onNavigate('pricing')}
-                            className="btn-gold-cta btn-gold-pill px-5 py-2 text-xs font-extrabold cursor-pointer shadow-xs mt-1"
-                          >
-                            Ver Planes y Realizar Matrícula
-                          </button>
-                        </div>
-                      ) : (
-                        <>
-                          <div className="flex-1 space-y-2.5 overflow-y-auto no-scrollbar max-h-48 mb-4">
-                            {aiHistory.slice(-3).map((msg, i) => (
-                              <div
-                                key={i}
-                                className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
-                              >
-                                <div
-                                  className={`max-w-[85%] px-4 py-2 rounded-2xl text-xs leading-relaxed ${
-                                    msg.role === 'user'
-                                      ? 'bg-[#0038DF] text-white rounded-br-sm'
-                                      : 'bg-[#F8FAFC] text-[#1E293B] border border-[#E2E8F0] rounded-bl-sm font-medium'
-                                  }`}
-                                >
-                                  {msg.text}
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-
-                          <div className="flex gap-2">
-                            <input
-                              value={aiMessage}
-                              onChange={(e) => setAiMessage(e.target.value)}
-                              onKeyDown={(e) => {
-                                if (e.key === 'Enter') sendMessage()
-                              }}
-                              placeholder="Pregunte sobre Piaget, Decreto 1278 o 1290..."
-                              className="flex-1 px-4 py-2 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#0038DF] focus:bg-white focus:outline-none text-xs text-[#1E293B] placeholder-[#94A3B8] transition-all"
-                            />
-                            <button
-                              onClick={sendMessage}
-                              className="p-2.5 rounded-xl bg-[#0038DF] hover:bg-[#002299] text-white shadow-xs cursor-pointer"
-                            >
-                              <Zap className="w-4 h-4" />
-                            </button>
-                          </div>
-                        </>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Certificados y Analíticas Overview */}
-                  <div className="grid lg:grid-cols-3 gap-6">
-                    <div className="lg:col-span-2 p-6 rounded-2xl bg-white border border-[#E2E8F0] shadow-xs">
-                      <div className="flex items-center justify-between mb-5">
-                        <div>
-                          <h3 className="font-extrabold text-lg text-[#0038DF]">
-                            Evolución de Rendimiento
-                          </h3>
-                          <p className="text-xs text-[#64748B]">
-                            Puntaje acumulado en casos situacionales
-                          </p>
-                        </div>
-                        {hasProgressData && (
-                          <div className="flex items-center gap-1.5 text-xs text-[#0038DF] font-bold bg-[#0038DF]/10 px-2.5 py-1 rounded-full border border-[#0038DF]/20">
-                            <TrendingUp className="w-4 h-4" />
-                            {gamification.xp} XP
-                          </div>
-                        )}
-                      </div>
-                      {!hasProgressData ? (
-                        <div className="h-48 flex flex-col items-center justify-center text-center p-4 rounded-xl bg-[#F8FAFC] border border-dashed border-[#E2E8F0]">
-                          <div className="w-10 h-10 rounded-xl bg-[#0038DF]/10 text-[#0038DF] flex items-center justify-center mb-2">
-                            <TrendingUp className="w-5 h-5" />
-                          </div>
-                          <p className="text-xs font-bold text-[#0038DF]">Sin actividad de estudio aún</p>
-                          <p className="text-[11px] text-[#64748B] max-w-xs mt-0.5">
-                            Sus horas y puntajes se registrarán al avanzar en las lecciones o presentar su prueba diagnóstica.
-                          </p>
-                        </div>
-                      ) : (
-                        <div className="h-48">
-                          <ResponsiveContainer width="100%" height="100%">
-                            <AreaChart
-                              data={progressData}
-                              margin={{ top: 4, right: 4, bottom: 0, left: -20 }}
-                            >
-                              <defs>
-                                <linearGradient id="scoreGradOverview" x1="0" y1="0" x2="0" y2="1">
-                                  <stop offset="5%" stopColor="#0038DF" stopOpacity={0.25} />
-                                  <stop offset="95%" stopColor="#C99E32" stopOpacity={0.02} />
-                                </linearGradient>
-                              </defs>
-                              <XAxis
-                                dataKey="day"
-                                tick={{ fontSize: 12, fill: '#64748B' }}
-                                axisLine={false}
-                                tickLine={false}
-                              />
-                              <Tooltip
-                                contentStyle={{
-                                  background: '#FFFFFF',
-                                  border: '1px solid #E2E8F0',
-                                  borderRadius: '12px',
-                                  fontSize: 12,
-                                  color: '#1E293B',
-                                }}
-                                labelStyle={{ color: '#0038DF', fontWeight: 700 }}
-                                itemStyle={{ color: '#0038DF' }}
-                              />
-                              <Area
-                                type="monotone"
-                                dataKey="score"
-                                stroke="#0038DF"
-                                strokeWidth={2.5}
-                                fill="url(#scoreGradOverview)"
-                                dot={false}
-                              />
-                            </AreaChart>
-                          </ResponsiveContainer>
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="p-6 rounded-2xl bg-white border border-[#E2E8F0] shadow-xs">
-                      <h3 className="font-extrabold text-lg text-[#0038DF] mb-1">
-                        Radar de Competencias
-                      </h3>
-                      <p className="text-xs text-[#64748B] mb-4">Alineación con el Decreto 1278</p>
-                      {!hasDiagnosticData ? (
-                        <div className="h-48 flex flex-col items-center justify-center text-center p-4 rounded-xl bg-[#F8FAFC] border border-dashed border-[#E2E8F0]">
-                          <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-[#9C7316] flex items-center justify-center mb-2">
-                            <Target className="w-5 h-5" />
-                          </div>
-                          <p className="text-xs font-bold text-[#0038DF]">Diagnóstico Pendiente</p>
-                          <p className="text-[11px] text-[#64748B] max-w-xs mt-0.5">
-                            Presente la prueba de 5 preguntas para calcular sus puntajes reales por competencia.
-                          </p>
-                          <button
-                            onClick={() => onNavigate('exam')}
-                            className="btn-gold-cta btn-gold-pill px-4 py-1.5 text-[11px] font-bold cursor-pointer mt-2 shadow-xs"
-                          >
-                            Presentar Diagnóstico
-                          </button>
-                        </div>
-                      ) : (
-                        <div className="h-48">
-                          <ResponsiveContainer width="100%" height="100%">
-                            <RadarChart data={radarData}>
-                              <PolarGrid stroke="#E2E8F0" />
-                              <PolarAngleAxis
-                                dataKey="subject"
-                                tick={{ fontSize: 10, fill: '#64748B' }}
-                              />
-                              <Radar
-                                dataKey="A"
-                                stroke="#0038DF"
-                                fill="#0038DF"
-                                fillOpacity={0.2}
-                                strokeWidth={2}
-                              />
-                            </RadarChart>
-                          </ResponsiveContainer>
-                        </div>
-                      )}
-                    </div>
-                  </div>
                 </motion.div>
               )}
             </AnimatePresence>
