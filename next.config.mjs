@@ -34,12 +34,11 @@ const nextConfig = {
     // Páginas, audios y videos de English for My Classroom (se entregan solo a matriculados)
     '/api/paquetes/efmc/[...path]': ['./content/efmc/**/*'],
     // Rutas en paquete: período de prueba, ascenso y reubicación, directivos
-    '/api/paquetes/ruta/[pkg]/[...path]': ['./content/rutas/**/*'],
-    // Curso de ingreso: aula, directivos y orientadores
-    '/api/paquetes/ingreso/[...path]': ['./content/ingreso/**/*'],
+    // y el curso de ingreso: aula, directivos y orientadores
+    '/api/paquetes/ruta/[pkg]/[...path]': ['./content/rutas/**/*', './content/ingreso/**/*'],
   },
   outputFileTracingExcludes: {
-    '/api/paquetes/ruta/[pkg]/[...path]': ['./content/ingreso/**/*', './content/efmc/**/*'],
+    '/api/paquetes/ruta/[pkg]/[...path]': ['./content/efmc/**/*'],
     '/api/paquetes/efmc/[...path]': ['./content/ingreso/**/*', './content/rutas/**/*'],
   },
 }

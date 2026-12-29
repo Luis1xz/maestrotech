@@ -10,5 +10,7 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ pkg: string
   const { pkg, path: parts } = await ctx.params
   if (!packageByPkg(pkg)) return new NextResponse('No encontrado', { status: 404 })
   const [token, ...rest] = parts || []
-  return servePackageFile(req, path.join(process.cwd(), 'content', 'rutas', pkg), pkg, token, rest)
+  // El curso de ingreso vive aparte (content/ingreso); las demás rutas, en content/rutas/<pkg>
+  const root = pkg === 'ingreso' ? path.join(process.cwd(), 'content', 'ingreso') : path.join(process.cwd(), 'content', 'rutas', pkg)
+  return servePackageFile(req, root, pkg, token, rest)
 }
