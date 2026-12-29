@@ -199,8 +199,8 @@ export function getEmailLogs(): EmailLogEntry[] {
     // sin almacén: se usa el archivo temporal
   }
   try {
-    if (fs.existsSync(LOGS_FILE)) {
-      const raw = fs.readFileSync(LOGS_FILE, 'utf8');
+    if (fs.existsSync(/* turbopackIgnore: true */ LOGS_FILE)) {
+      const raw = fs.readFileSync(/* turbopackIgnore: true */ LOGS_FILE, 'utf8');
       return JSON.parse(raw);
     }
   } catch (err) {

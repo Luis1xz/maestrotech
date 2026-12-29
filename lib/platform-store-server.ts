@@ -50,7 +50,7 @@ function adminClient(): SupabaseClient | null {
 function readLocal(): PlatformStateData {
   for (const file of [TMP_FILE_PATH, DATA_FILE_PATH]) {
     try {
-      if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf8')) as PlatformStateData
+      if (fs.existsSync(/* turbopackIgnore: true */ file)) return JSON.parse(fs.readFileSync(/* turbopackIgnore: true */ file, 'utf8')) as PlatformStateData
     } catch {
       // probar la siguiente fuente
     }

@@ -82,7 +82,7 @@ export async function POST(request: NextRequest) {
     const adminClient = getSupabaseAdminClient()
     if (adminClient) {
       try {
-        const finalBuffer = await fs.readFile(tmpFullFilePath)
+        const finalBuffer = await fs.readFile(/* turbopackIgnore: true */ tmpFullFilePath)
         const bucket = category === 'thumbnails' ? 'course-thumbnails' : 'course-materials'
         const subPath = lessonId
           ? `${courseId}/${lessonId}/${fileNameWithTime}`
