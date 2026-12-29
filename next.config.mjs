@@ -26,16 +26,16 @@ const nextConfig = {
       { source: '/superusuario', destination: '/admin' },
       { source: '/privacidad', destination: '/privacy' },
       { source: '/terminos', destination: '/terms' },
+      // English for My Classroom se sirve desde la misma función que las demás rutas
+      { source: '/api/paquetes/efmc/:path*', destination: '/api/paquetes/ruta/efmc/:path*' },
     ]
   },
   // El contenido real del curso viaja con las funciones del servidor como respaldo.
   outputFileTracingIncludes: {
     '/api/**/*': ['./data/platform-store.json'],
-    // Páginas, audios y videos de English for My Classroom (se entregan solo a matriculados)
-    '/api/paquetes/efmc/[...path]': ['./content/efmc/**/*'],
     // Rutas en paquete: período de prueba, ascenso y reubicación, directivos
     // y el curso de ingreso: aula, directivos y orientadores
-    '/api/paquetes/ruta/[pkg]/[...path]': ['./content/rutas/**/*', './content/ingreso/**/*'],
+    '/api/paquetes/ruta/[pkg]/[...path]': ['./content/rutas/**/*', './content/ingreso/**/*', './content/efmc/**/*'],
   },
 }
 
