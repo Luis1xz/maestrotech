@@ -10,7 +10,7 @@ import { getCourseBySlug } from '@/services/courses'
 import { getUserLessonProgressList, markLessonCompleted } from '@/services/progress'
 import { setAfterAuth, peekAfterAuth, takeAfterAuth, setPendingPurchase } from '@/lib/after-auth'
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase/client'
-import { packagePageFromPath, type PackageCourse, type PackagePage } from '@/lib/package-courses'
+import { packagePageFromPath, type PackageCourse, type PackagePage, type PackageProfile } from '@/lib/package-courses'
 import type { Course } from '@/types/database'
 
 const WHATSAPP = '573108924512'
@@ -75,12 +75,45 @@ async function pushAnswers(userId: string, c: PackageCourse) {
 }
 
 export default function PackageCourseView({ config: c, initialPage, onPageChange, onNavigate, onOpenAuth }: Props) {
-  const { user, profile } = useAuth()
+  const { user, profile: account } = useAuth()
+  const profileName = account?.full_name
   const [access, setAccess] = useState<Access>('checking')
   const [base, setBase] = useState<string | null>(null)
   const [course, setCourse] = useState<Course | null>(null)
   const [page, setPage] = useState<PackagePage | null>(packagePageFromPath(c, initialPage))
   const [done, setDone] = useState<Set<string>>(new Set())
+  const readLocal = (k?: string) => {
+    if (!k) return null
+    try {
+      return localStorage.getItem(k)
+    } catch {
+      return null
+    }
+  }
+  const [profile, setProfile] = useState<string | null>(() => (c.profiles ? readLocal(c.profileKey) : null))
+  const [area, setArea] = useState<string | null>(() => (c.areaKey ? readLocal(c.areaKey) : null))
+  const saveLocal = (k: string | undefined, v: string | null) => {
+    if (!k) return
+    try {
+      if (v) localStorage.setItem(k, v)
+      else localStorage.removeItem(k)
+    } catch {
+      // nada
+    }
+  }
+  const chooseProfile = (id: string | null) => {
+    saveLocal(c.profileKey, id)
+    setProfile(id)
+    openPage(null)
+  }
+  const chooseArea = (id: string | null) => {
+    saveLocal(c.areaKey, id)
+    setArea(id)
+  }
+  // Páginas que ve esta persona: las de su versión y, en el módulo 12, solo su área
+  const pages = c.profiles
+    ? c.pages.filter((p) => p.profile === profile && (p.group !== 'area' || p.area === area))
+    : c.pages
 
   useEffect(() => {
     const t = window.setTimeout(() => {
@@ -107,6 +140,10 @@ export default function PackageCourseView({ config: c, initialPage, onPageChange
       if (res.ok) {
         const j = await res.json()
         await restoreAnswers(user.id, c)
+        if (c.profiles) {
+          setProfile(readLocal(c.profileKey))
+          setArea(readLocal(c.areaKey))
+        }
         setBase(j.base)
         setAccess('enrolled')
       } else {
@@ -197,14 +234,35 @@ export default function PackageCourseView({ config: c, initialPage, onPageChange
   }
 
   if (access === 'enrolled' && base) {
+    const name = profileName || ''
+    if (c.profiles && !profile && !page) {
+      return (
+        <>
+          {nav}
+          <ProfilePicker c={c} name={name} onPick={chooseProfile} />
+          <Footer onNavigate={onNavigate} />
+        </>
+      )
+    }
     // Un curso de una sola página se abre directamente
-    const current = page || (c.pages.length === 1 ? c.pages[0] : null)
+    const current = page || (pages.length === 1 ? pages[0] : null)
+    const viewerPages = current && !pages.some((p) => p.slug === current.slug) ? [current] : pages
     return current ? (
-      <PageViewer c={c} base={base} page={current} done={done} onOpen={openPage} onDone={markDone} nav={nav} />
+      <PageViewer c={c} pages={viewerPages} base={base} page={current} done={done} onOpen={openPage} onDone={markDone} nav={nav} />
     ) : (
       <>
         {nav}
-        <ClassroomHome c={c} done={done} onOpen={openPage} name={profile?.full_name || ''} />
+        <ClassroomHome
+          c={c}
+          pages={pages}
+          done={done}
+          onOpen={openPage}
+          name={name}
+          profile={c.profiles?.find((x) => x.id === profile) || null}
+          onChangeProfile={() => chooseProfile(null)}
+          area={area}
+          onChooseArea={chooseArea}
+        />
         <Footer onNavigate={onNavigate} />
       </>
     )
@@ -222,8 +280,100 @@ export default function PackageCourseView({ config: c, initialPage, onPageChange
 /* ------------------------------------------------------------------ */
 /* Aula del curso (cursos con varias páginas)                          */
 /* ------------------------------------------------------------------ */
-function ClassroomHome({ c, done, onOpen, name }: { c: PackageCourse; done: Set<string>; onOpen: (p: PackagePage) => void; name: string }) {
-  const units = c.pages
+const badge = (p: PackagePage, i: number) => {
+  if (p.group === 'simulacro') return `S${p.label.replace(/\D/g, '')}`
+  if (p.group === 'practica') return 'P'
+  if (!p.group) return p.label.replace(/\D/g, '') || i
+  return p.label.replace(/^Módulos? /, '').replace(' · su área', '').replace(/,? y |, /g, '·')
+}
+
+function ProfilePicker({ c, name, onPick }: { c: PackageCourse; name: string; onPick: (id: string) => void }) {
+  return (
+    <main className="pt-16 lg:pt-[76px] bg-[#F6F8FC] min-h-screen">
+      <section className="text-white" style={{ background: 'linear-gradient(150deg, #0038DF 0%, #002299 100%)' }}>
+        <div className="max-w-6xl mx-auto px-6 py-12 lg:py-16">
+          <p className="text-sm font-bold text-[#E6C565]">Mi curso{name ? ` · ${name.split(' ')[0]}` : ''}</p>
+          <h1 className="mt-2 text-3xl sm:text-5xl font-extrabold tracking-tight">{c.title}</h1>
+          <p className="mt-3 text-white/85 max-w-2xl">¿A qué cargo aspira? Elija su versión del curso. Puede cambiarla después desde su aula.</p>
+        </div>
+      </section>
+      <section className="max-w-6xl mx-auto px-6 py-10 grid md:grid-cols-3 gap-5">
+        {(c.profiles || []).map((p) => (
+          <button
+            key={p.id}
+            onClick={() => onPick(p.id)}
+            className="text-left rounded-2xl bg-white border-2 border-[#E2E8F0] hover:border-[#C99E32] p-6 shadow-xs hover:shadow-lg transition-all cursor-pointer flex flex-col"
+          >
+            <span className="text-xl font-extrabold text-[#0038DF]">{p.label}</span>
+            <span className="mt-2 text-[15px] text-[#475569] leading-relaxed flex-1">{p.detail}</span>
+            <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-extrabold text-[#9C7316]">
+              Elegir esta versión <ArrowRight className="w-4 h-4" />
+            </span>
+          </button>
+        ))}
+      </section>
+    </main>
+  )
+}
+
+function AreaChooser({ c, onChoose }: { c: PackageCourse; onChoose: (id: string) => void }) {
+  const areas = c.pages.filter((p) => p.group === 'area')
+  const [sel, setSel] = useState('')
+  return (
+    <div className="px-5 py-4 bg-[#FFFBF0]">
+      <p className="font-bold text-[#0038DF]">Módulo 12 · su área</p>
+      <p className="text-sm text-[#64748B]">Elija el área en la que se presenta. Verá solo esa ruta y queda guardada en su cuenta.</p>
+      <div className="mt-3 flex flex-col sm:flex-row gap-2">
+        <label className="sr-only" htmlFor="ld-area">Área</label>
+        <select
+          id="ld-area"
+          value={sel}
+          onChange={(e) => setSel(e.target.value)}
+          className="flex-1 rounded-lg border border-[#E2E8F0] bg-white px-3 py-2.5 text-sm font-bold text-[#1E293B] cursor-pointer"
+        >
+          <option value="">Elija su área…</option>
+          {areas.map((a) => (
+            <option key={a.area} value={a.area}>
+              {a.title}
+            </option>
+          ))}
+        </select>
+        <button
+          onClick={() => sel && onChoose(sel)}
+          disabled={!sel}
+          className="rounded-lg bg-[#0038DF] hover:bg-[#002299] disabled:opacity-50 px-4 py-2.5 text-sm font-bold text-white cursor-pointer"
+        >
+          Guardar mi área
+        </button>
+      </div>
+    </div>
+  )
+}
+
+function ClassroomHome({
+  c,
+  pages,
+  done,
+  onOpen,
+  name,
+  profile,
+  onChangeProfile,
+  area,
+  onChooseArea,
+}: {
+  c: PackageCourse
+  pages: PackagePage[]
+  done: Set<string>
+  onOpen: (p: PackagePage) => void
+  name: string
+  profile?: PackageProfile | null
+  onChangeProfile?: () => void
+  area?: string | null
+  onChooseArea?: (id: string | null) => void
+}) {
+  const units = pages
+  const needsArea = Boolean(c.areaKey && profile?.id === 'aula' && !area)
+  const areaAfter = needsArea ? units.findIndex((p) => p.slug === 'aula-m12') : -1
   const completed = units.filter((p) => done.has(p.lessonId)).length
   const next = units.find((p) => !done.has(p.lessonId)) || units[units.length - 1]
   return (
@@ -233,7 +383,14 @@ function ClassroomHome({ c, done, onOpen, name }: { c: PackageCourse; done: Set<
           <div>
             <p className="text-sm font-bold text-[#E6C565]">Mi curso{name ? ` · ${name.split(' ')[0]}` : ''}</p>
             <h1 className="mt-2 text-4xl sm:text-5xl font-extrabold tracking-tight">{c.title}</h1>
-            <p className="mt-3 text-white/85 max-w-xl">{c.subtitle}. Su avance se guarda en su cuenta.</p>
+            <p className="mt-3 text-white/85 max-w-xl">
+              {profile ? `Versión: ${profile.label}. ` : `${c.subtitle}. `}Su avance se guarda en su cuenta.
+            </p>
+            {profile && onChangeProfile && (
+              <button onClick={onChangeProfile} className="mt-2 text-sm font-bold text-[#E6C565] underline underline-offset-4 cursor-pointer">
+                Cambiar de versión
+              </button>
+            )}
             <button
               onClick={() => onOpen(next)}
               className="mt-7 btn-gold-cta btn-gold-pill px-7 py-3.5 font-extrabold text-[#1A1A1A] inline-flex items-center gap-2 cursor-pointer"
@@ -260,22 +417,36 @@ function ClassroomHome({ c, done, onOpen, name }: { c: PackageCourse; done: Set<
             const ok = done.has(p.lessonId)
             return (
               <li key={p.slug}>
+                {p.group === 'area' && onChooseArea && (
+                  <button
+                    onClick={() => onChooseArea(null)}
+                    className="float-right mr-5 mt-4 text-xs font-bold text-[#9C7316] underline underline-offset-2 cursor-pointer"
+                  >
+                    Cambiar de área
+                  </button>
+                )}
                 <button onClick={() => onOpen(p)} className="w-full text-left px-5 py-4 flex items-start gap-4 hover:bg-[#F8FAFC] cursor-pointer">
                   <span
                     className={`mt-0.5 w-8 h-8 rounded-full shrink-0 flex items-center justify-center text-xs font-extrabold ${
                       ok ? 'bg-[#15803D] text-white' : 'bg-[#EEF2FF] text-[#0038DF]'
                     }`}
                   >
-                    {ok ? <Check className="w-4 h-4" /> : i === 0 && p.slug === 'presentacion' ? <BookOpenText className="w-4 h-4" /> : p.label.replace(/\D/g, '') || i}
+                    {ok ? <Check className="w-4 h-4" /> : i === 0 && p.slug === 'presentacion' ? <BookOpenText className="w-4 h-4" /> : badge(p, i)}
                   </span>
                   <span className="flex-1 min-w-0">
                     <span className="block font-bold text-[#0038DF]">
                       {p.label} · {p.title}
                     </span>
-                    <span className="block text-sm text-[#64748B]">{p.detail}</span>
+                    <span className="block text-sm text-[#64748B]">
+                      {p.group === 'pendiente' && (
+                        <span className="mr-1.5 inline-block rounded-full bg-[#FFF8E1] px-2 py-0.5 text-[11px] font-bold text-[#9C7316]">En revisión</span>
+                      )}
+                      {p.detail}
+                    </span>
                   </span>
                   <ArrowRight className="w-4 h-4 text-[#0038DF] mt-1.5 shrink-0" />
                 </button>
+                {i === areaAfter && onChooseArea && <AreaChooser c={c} onChoose={onChooseArea} />}
               </li>
             )
           })}
@@ -287,6 +458,7 @@ function ClassroomHome({ c, done, onOpen, name }: { c: PackageCourse; done: Set<
 
 function PageViewer({
   c,
+  pages,
   base,
   page,
   done,
@@ -295,6 +467,7 @@ function PageViewer({
   nav,
 }: {
   c: PackageCourse
+  pages: PackagePage[]
   base: string
   page: PackagePage
   done: Set<string>
@@ -305,7 +478,7 @@ function PageViewer({
   const frame = useRef<HTMLIFrameElement>(null)
   const [src, setSrc] = useState(base + page.file)
   const [loading, setLoading] = useState(true)
-  const many = c.pages.length > 1
+  const many = pages.length > 1
 
   useEffect(() => {
     const target = base + page.file
@@ -332,9 +505,9 @@ function PageViewer({
     }
   }
 
-  const idx = c.pages.findIndex((p) => p.slug === page.slug)
-  const prev = idx > 0 ? c.pages[idx - 1] : null
-  const next = idx < c.pages.length - 1 ? c.pages[idx + 1] : null
+  const idx = pages.findIndex((p) => p.slug === page.slug)
+  const prev = idx > 0 ? pages[idx - 1] : null
+  const next = idx >= 0 && idx < pages.length - 1 ? pages[idx + 1] : null
   const isDone = done.has(page.lessonId)
   const doneLabel = many ? (isDone ? 'Completado' : 'Marcar como completado') : isDone ? 'Curso completado' : 'Marcar el curso como completado'
 
@@ -356,10 +529,10 @@ function PageViewer({
                   <select
                     aria-label="Elegir parte del curso"
                     value={page.slug}
-                    onChange={(e) => onOpen(c.pages.find((p) => p.slug === e.target.value) || null)}
+                    onChange={(e) => onOpen(pages.find((p) => p.slug === e.target.value) || null)}
                     className="appearance-none rounded-lg border border-[#E2E8F0] bg-white pl-3 pr-8 py-2 text-sm font-bold text-[#1E293B] max-w-[52vw] sm:max-w-none truncate cursor-pointer"
                   >
-                    {c.pages.map((p) => (
+                    {pages.map((p) => (
                       <option key={p.slug} value={p.slug}>
                         {p.label} · {p.title}
                       </option>

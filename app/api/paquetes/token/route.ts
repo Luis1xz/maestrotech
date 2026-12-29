@@ -26,6 +26,7 @@ export async function POST(req: NextRequest) {
   }
   const token = issuePackageToken(me.id, pkg)
   if (!token) return NextResponse.json({ error: 'El servicio no está disponible.' }, { status: 503 })
-  const base = pkg === 'efmc' ? `/api/paquetes/efmc/${token}/` : `/api/paquetes/ruta/${pkg}/${token}/`
+  const base =
+    pkg === 'efmc' ? `/api/paquetes/efmc/${token}/` : pkg === 'ingreso' ? `/api/paquetes/ingreso/${token}/` : `/api/paquetes/ruta/${pkg}/${token}/`
   return NextResponse.json({ base })
 }

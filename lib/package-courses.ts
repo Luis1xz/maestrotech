@@ -1,3 +1,5 @@
+import { INGRESO_KEYS, INGRESO_PAGES } from '@/lib/ingreso-pages'
+
 /**
  * Rutas cuyo contenido son páginas interactivas propias (content/rutas/<pkg>), entregadas solo a matriculados.
  * English for My Classroom tiene su propia vista (lib/english-course.ts); estas comparten una vista común.
@@ -12,10 +14,22 @@ export interface PackagePage {
   label: string
   title: string
   detail: string
+  /** Cursos con varias versiones: a cuál pertenece la página */
+  profile?: string
+  /** modulo, area, practica, simulacro o pendiente */
+  group?: string
+  /** Ruta por área (curso de aula): solo se muestra la elegida */
+  area?: string
+}
+
+export interface PackageProfile {
+  id: string
+  label: string
+  detail: string
 }
 
 export interface PackageCourse {
-  pkg: 'pp' | 'ecdf' | 'hmi' | 'ead'
+  pkg: 'pp' | 'ecdf' | 'hmi' | 'ead' | 'ingreso'
   courseId: string
   slug: string
   alias: string
@@ -38,9 +52,82 @@ export interface PackageCourse {
   includes: string[]
   faq: [string, string][]
   modules: { n: string; t: string; h: string; d: string }[]
+  /** Versiones del curso que la persona elige al entrar (se guarda en profileKey). */
+  profiles?: PackageProfile[]
+  profileKey?: string
+  /** Clave donde se guarda el área elegida (curso de aula, módulo 12). */
+  areaKey?: string
 }
 
 export const PACKAGE_COURSES: PackageCourse[] = [
+  {
+    pkg: 'ingreso',
+    courseId: '2aac8ece-e71b-4c7c-99be-9b4fe37879da',
+    slug: 'curso-preparacion-ingreso-carrera-docente-140h',
+    alias: 'pilcd',
+    title: 'Curso de preparación para el ingreso a la carrera docente',
+    subtitle: 'Tres versiones: docente de aula, directivo docente y docente orientador',
+    kicker: 'Ruta · Ingreso por mérito · Curso del momento',
+    short: 'Ingreso',
+    hours: 140,
+    tagline: 'Prepárese para el concurso de méritos con el curso hecho para el cargo al que aspira.',
+    description:
+      'Un núcleo común de doce temas y una formación propia para cada perfil: el saber de su área si aspira a docente de aula, las cuatro gestiones si aspira a directivo docente y el ejercicio del cargo si aspira a docente orientador. Al entrar, usted elige su versión.',
+    stats: [
+      ['140', 'horas en total'],
+      ['3', 'versiones del curso'],
+      ['14', 'áreas para docentes de aula'],
+      ['2', 'simulacros de 100 preguntas'],
+    ],
+    storageKeys: INGRESO_KEYS,
+    pages: INGRESO_PAGES,
+    profiles: [
+      { id: 'aula', label: 'Docente de aula', detail: 'Trece módulos, del 0 al 12. En el módulo 12 estudia la parte común y la ruta de su área, entre catorce.' },
+      { id: 'directivos', label: 'Directivo docente', detail: 'Quince módulos: once del núcleo y cuatro de gestión. Casos distintos para rector, coordinador y director rural.' },
+      { id: 'orientadores', label: 'Docente orientador', detail: 'Dieciséis módulos: diez del núcleo y seis sobre el ejercicio del cargo de orientación escolar.' },
+    ],
+    profileKey: 'ld-ingreso-perfil',
+    areaKey: 'ld-ingreso-area',
+    goals: [
+      'Entender las reglas del concurso: inscripción, empleos, requisitos, pruebas, puntajes, reclamaciones y escogencia de plaza.',
+      'Responder con criterio preguntas de lectura crítica, razonamiento cuantitativo y competencias blandas.',
+      'Dominar el componente de su perfil: pedagogía y su área, gestión directiva u orientación escolar.',
+      'Leer casos de la escuela colombiana y decidir con base en la norma, la pedagogía y la ética profesional.',
+      'Medir su avance con simulacros de entrada, de salida y dos simulacros generales de 100 preguntas.',
+    ],
+    why: [
+      { t: 'Un curso para cada cargo', d: 'Docentes de aula, directivos y orientadores presentan pruebas distintas. Cada versión prepara para la suya, con el núcleo común compartido.' },
+      { t: 'Práctica con casos reales', d: 'Cada módulo trae casos de instituciones colombianas, rurales y urbanas, con preguntas como las del concurso y su explicación.' },
+      { t: 'Sabe dónde está', d: 'Los simulacros entregan resultados por competencia para que usted dedique su tiempo a lo que más necesita.' },
+    ],
+    how: [
+      { t: 'Simulacro de entrada', d: 'Diez preguntas para reconocer su punto de partida en cada módulo.' },
+      { t: 'Videos con preguntas y lectura por unidades', d: 'Voces naturales, juego y tarjetas de repaso para fijar lo importante.' },
+      { t: 'Taller y simulacro de salida', d: 'Un taller de aplicación y casos con entre 15 y 25 preguntas, con resultados por competencia.' },
+    ],
+    audience: 'Licenciados, profesionales y normalistas que se presentan al concurso de méritos para docente de aula, directivo docente (rector, coordinador o director rural) o docente orientador.',
+    includes: [
+      '140 horas de formación',
+      'Tres versiones: aula, directivos y orientadores',
+      '14 rutas por área para docentes de aula',
+      'Dos simulacros generales de 100 preguntas',
+      'Su avance guardado en su cuenta',
+    ],
+    faq: [
+      ['¿Cómo elijo mi versión?', 'Al entrar al curso elige si aspira a docente de aula, directivo docente o docente orientador. Puede cambiarla después desde su aula.'],
+      ['¿Qué pasa con el área en el curso de aula?', 'Al llegar al módulo 12 elige su área una sola vez. Queda guardada en su cuenta y ve solo esa ruta.'],
+      ['¿Los simulacros son la prueba oficial?', 'No. Son material de formación independiente, con una distribución de preguntas de diseño propio, no oficial.'],
+      ['¿Incluye la entrevista?', 'La preparación para la entrevista se ofrece aparte y no forma parte de este curso.'],
+    ],
+    modules: [
+      { n: 'Núcleo', h: '12 temas', t: 'Inducción, normas, institución, desarrollo, pedagogía, currículo y evaluación', d: 'Compartido por las tres versiones, adaptado a cada cargo.' },
+      { n: 'Núcleo', h: '', t: 'Inclusión, convivencia, lectura crítica, razonamiento cuantitativo y competencias blandas', d: 'Con casos y preguntas propias para cada perfil.' },
+      { n: 'Aula', h: '13 módulos', t: 'Saber su área y saber enseñarla', d: 'Parte común y una ruta entre catorce áreas.' },
+      { n: 'Directivos', h: '15 módulos', t: 'Gestión directiva, académica, administrativa y comunitaria', d: 'Casos para rector, coordinador y director rural.' },
+      { n: 'Orientadores', h: '16 módulos', t: 'El cargo, atención individual, prevención, orientación vocacional y familias', d: 'El módulo O3, protección y rutas, se publicará tras su revisión profesional.' },
+      { n: 'Simulacros', h: '2', t: 'Dos simulacros generales de 100 preguntas', d: '200 minutos cada uno, con resultados por competencia.' },
+    ],
+  },
   {
     pkg: 'pp',
     courseId: '5a956706-0715-431e-a71a-f16481256457',
@@ -323,7 +410,10 @@ export const packageBySlug = (slug: string) => PACKAGE_COURSES.find((c) => c.slu
 export const packageByPkg = (pkg: string) => PACKAGE_COURSES.find((c) => c.pkg === pkg) || null
 export const packagePageFromPath = (c: PackageCourse, seg?: string | null): PackagePage | null => {
   if (!seg) return null
-  const last = seg.split('/').filter(Boolean).pop() || ''
+  const path = seg.replace(/\/+$/, '')
+  const byFile = c.pages.find((p) => p.file.includes('/') && (path === p.file || path.endsWith('/' + p.file)))
+  if (byFile) return byFile
+  const last = path.split('/').filter(Boolean).pop() || ''
   const clean = last.replace(/\.html$/, '')
-  return c.pages.find((p) => p.slug === clean || p.file.replace(/\.html$/, '') === clean) || null
+  return c.pages.find((p) => p.slug === clean || (!p.file.includes('/') && p.file.replace(/\.html$/, '') === clean)) || null
 }
